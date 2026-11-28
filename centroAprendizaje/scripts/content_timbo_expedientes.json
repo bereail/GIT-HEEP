@@ -659,23 +659,65 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Si un documento ya incorporado tiene un error, no se borra: se corrige con un documento oficial nuevo que lo \"subsana\"."
+              "text": "Si un documento ya incorporado tiene un error, no se borra: se corrige (\"subsana\") con un documento oficial nuevo. En corto: \"Subsanar documentos\" → tildá el documento con el error → Continuar → pegá el número del documento oficial que lo corrige → Confirmar → en Documentos Pendientes, tildalo → \"Incorporar Documentos\" → Continuar → Confirmar."
             },
             {
               "type": "text",
-              "text": "Tené listo el número del documento oficial que corrige el error. En el expediente, tocá \"Subsanar Documentos\", tildá el documento con el error → Continuar, y escribí el número del documento que lo corrige → Confirmar."
+              "text": "Antes de empezar, tené a mano el número del documento oficial que corrige el error. Tiene que ser un documento oficial ya generado en TIMBÓ, no un archivo suelto."
             },
             {
-              "type": "text",
-              "text": "El documento que agregaste aparece marcado \"PS\" (pendiente de subsanación) en Documentos pendientes: tildalo y tocá \"Incorporar documentos\". El original queda marcado \"SN\" (subsanado)."
+              "type": "step",
+              "number": 1,
+              "explanation": "Abrí la herramienta de subsanación.",
+              "doThis": "Dentro del expediente, en \"Documentos del Expediente\", tocá \"Subsanar documentos\" (arriba a la derecha de la lista).",
+              "lookFor": "Se abre la ventana \"Subsanar documentos\".",
+              "image": "subs-link.jpg",
+              "alt": "Lista de documentos incorporados de un expediente con el enlace Subsanar documentos arriba a la derecha",
+              "caption": "\"Subsanar documentos\", sobre la lista de documentos incorporados"
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Elegí el documento que tiene el error.",
+              "doThis": "Tildá el documento que vas a corregir → \"Continuar\".",
+              "lookFor": "La ventana avisa que solo subsana documentos de este expediente: los de expedientes vinculados se subsanan en cada uno.",
+              "image": "subs-elegir.jpg",
+              "alt": "Ventana Subsanar documentos con la lista Documentos a subsanar, uno tildado, y el botón Continuar",
+              "caption": "1: tildá el documento con el error. 2: \"Continuar\""
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Indicá el documento que lo corrige.",
+              "doThis": "En \"Documentos de Subsanación\", pegá el número del documento oficial (empieza con DOC-…). Revisá la referencia que aparece debajo para asegurarte de que es el correcto → \"Confirmar\".",
+              "lookFor": "Debajo del número aparece la referencia del documento que encontró TIMBÓ.",
+              "image": "subs-numero.jpg",
+              "alt": "Segundo paso de Subsanar documentos: número del documento oficial pegado, su referencia debajo y el botón Confirmar",
+              "caption": "1: el número del documento que corrige (debajo, su referencia). 2: \"Confirmar\""
+            },
+            {
+              "type": "step",
+              "number": 4,
+              "explanation": "Incorporalo al expediente.",
+              "doThis": "Bajá a \"Documentos Pendientes\", tildá el documento nuevo → \"Incorporar Documentos\" → \"Continuar\" → \"Confirmar\".",
+              "lookFor": "Mientras tanto, el documento con el error queda marcado \"PS\" con un punto naranja. Al incorporar, el nuevo entra con su propio número de orden y el original pasa a \"SN\".",
+              "image": "subs-incorporar.jpg",
+              "alt": "Expediente con un documento marcado PS, el documento nuevo tildado en Documentos Pendientes y el botón Incorporar Documentos",
+              "caption": "1: el documento con el error, marcado \"PS\". 2: tildá el nuevo en Documentos Pendientes. 3: \"Incorporar Documentos\""
+            },
+            {
+              "type": "step",
+              "number": 5,
+              "explanation": "Si querés, revisá qué orden lo corrigió.",
+              "doThis": "En el documento marcado \"SN\", tocá ⋮ → \"Ver documento de subsanación\".",
+              "lookFor": "Ves el documento indicando qué orden lo subsana.",
+              "image": "subs-ver-subsanacion.jpg",
+              "alt": "Documento marcado SN con su menú abierto en la opción Ver documento de subsanación",
+              "caption": "1: el documento ya subsanado (\"SN\"). 2: ⋮ → \"Ver documento de subsanación\""
             },
             {
               "type": "warning",
               "text": "Las carátulas y las providencias no se pueden subsanar."
-            },
-            {
-              "type": "tip",
-              "text": "El documento que corrige tiene que ser un documento oficial ya generado en TIMBÓ (no un archivo suelto). Para ver qué orden corrigió a cuál: ⋮ del documento marcado → \"Ver documento de subsanación\"."
             },
             {
               "type": "video",
@@ -764,11 +806,51 @@
           "bloques": [
             {
               "type": "text",
-              "text": "La guarda temporal sirve para apartar un expediente mientras esperás algo (un informe, un dictamen). No todos los usuarios tienen este permiso."
+              "text": "La guarda temporal sirve para apartar un expediente mientras esperás algo (un informe, un dictamen). En corto: Asignados → ⋮ → \"Gestor de Expediente\" → al final, \"Enviar Expediente\" → \"Enviar a Guarda Temporal\" → comentario → Continuar → Confirmar. No todos los usuarios tienen este permiso."
             },
             {
-              "type": "text",
-              "text": "Enviar Expediente → Enviar a Guarda Temporal → escribí el motivo (opcional) → Continuar → Confirmar. Para retomarlo: pestaña Guarda temporal → ⋮ → Volver a carga de documentación → comentario → confirmar. Vuelve a la pestaña Gestión."
+              "type": "step",
+              "number": 1,
+              "explanation": "Entrá al expediente.",
+              "doThis": "En la pestaña \"Asignados\", tocá ⋮ del expediente → \"Gestor de Expediente\".",
+              "lookFor": "Se abre el expediente con sus documentos.",
+              "image": "gua-gestor.jpg",
+              "alt": "Pestaña Asignados con el menú de tres puntos de un expediente abierto en Gestor de Expediente",
+              "caption": "1: pestaña \"Asignados\". 2: ⋮ del expediente. 3: \"Gestor de Expediente\""
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Envialo a guarda temporal.",
+              "doThis": "Bajá hasta el final de la página → \"Enviar Expediente\" → \"Enviar a Guarda Temporal\". Escribí el comentario → \"Continuar\" → \"Confirmar\".",
+              "lookFor": "El expediente pasa a la pestaña \"Guarda temporal\".",
+              "image": "gua-enviar.jpg",
+              "alt": "Ventana Acciones con las opciones Enviar a Guarda Temporal y Realizar Pase, sobre el botón Enviar Expediente",
+              "caption": "1: \"Enviar Expediente\", al final de la página. 2: \"Enviar a Guarda Temporal\""
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Para retomarlo, primero asignátelo.",
+              "doThis": "Andá a la pestaña \"Guarda temporal\" y tocá \"Todos\" en el expediente para asignártelo a vos.",
+              "lookFor": "Aparece en tus Asignados con el estado \"Guarda Temporal\".",
+              "image": "gua-recuperar-todos.jpg",
+              "alt": "Pestaña Guarda temporal con expedientes en estado Guarda Temporal y el enlace Todos para asignarlo",
+              "caption": "1: pestaña \"Guarda temporal\". 2: \"Todos\", para asignártelo"
+            },
+            {
+              "type": "step",
+              "number": 4,
+              "explanation": "Volvelo a carga de documentación.",
+              "doThis": "En Asignados, tocá ⋮ del expediente → \"Acciones\" → \"Volver a carga de documentación\". Escribí tu comentario y confirmá.",
+              "lookFor": "El expediente queda disponible para seguir trabajándolo.",
+              "image": "gua-volver-carga.jpg",
+              "alt": "Ventana Acciones con la opción Volver a carga de documentación, sobre un expediente en estado Guarda Temporal",
+              "caption": "1: el estado \"Guarda Temporal\". 2: \"Volver a carga de documentación\""
+            },
+            {
+              "type": "tip",
+              "text": "Mientras está en guarda temporal, cualquiera de la oficina puede consultar el expediente, pero nadie le puede agregar documentos. Para enviar a guarda se necesita un permiso especial: pedíselo a los administradores de TIMBÓ."
             },
             {
               "type": "warning",
@@ -777,14 +859,6 @@
             {
               "type": "tip",
               "text": "Cuando un expediente terminó y no tiene nada pendiente, se lo devuelve al área de origen. La guarda y el archivo los hacen solo los usuarios habilitados (Circular UG TIMBÓ 3/2025)."
-            },
-            {
-              "type": "tip",
-              "text": "Para sacar un expediente de la guarda temporal, primero asignátelo a vos mismo. Después: ⋮ → Acciones → \"Volver a carga de documentación\" → comentario → confirmar."
-            },
-            {
-              "type": "tip",
-              "text": "Mientras está en guarda temporal, cualquiera de la oficina puede consultar el expediente, pero nadie le puede agregar documentos. Para enviar a guarda se necesita un permiso especial: pedíselo a los administradores de TIMBÓ."
             },
             {
               "type": "video",
@@ -873,35 +947,81 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Si un expediente está en otra oficina y necesitás consultarlo, podés pedir una vista. Si sos de la oficina que lo tiene, podés compartirla vos."
+              "text": "Si un expediente está en otra oficina y necesitás consultarlo, podés pedir una vista. Si sos de la oficina que lo tiene, podés compartirla vos. En corto: Expedientes → Gestión de visualización → \"Nuevo Trámite\" → \"Solicitud vista de expediente\" (para pedir) o \"Compartir Vista de Expediente\" (para dar)."
             },
             {
               "type": "text",
-              "text": "Para pedir una vista: Expedientes → Gestión de visualización → Nuevo Trámite → Solicitud vista de expediente → escribí el número y buscalo con la lupa → indicá hasta qué fecha la necesitás y el motivo → Enviar."
+              "text": "Para pedir una vista: Expedientes → Gestión de visualización → Nuevo Trámite → Solicitud vista de expediente → escribí el número y buscalo con la lupa → indicá hasta qué fecha la necesitás y el motivo → Enviar. Cuando te la aprueben, vas a verla en la pestaña \"En curso\"."
             },
             {
               "type": "text",
-              "text": "Cuando te la aprueben, vas a ver \"Visualizar Expediente\" en \"En curso\". Tocá ⋮ → Gestor de Trámite para ver los documentos."
+              "text": "Para compartir una vista (si tenés el expediente):"
             },
             {
-              "type": "text",
-              "text": "Para compartir una vista (si tenés el expediente): Nuevo Trámite → Compartir vista de expediente → buscá y seleccioná los expedientes → agregá destinatarios (personas, una lista o una oficina) → elegí fecha de inicio y de fin → Guardar."
+              "type": "step",
+              "number": 1,
+              "explanation": "Iniciá el trámite.",
+              "doThis": "Expedientes → Gestión de visualización → \"Nuevo Trámite\" → \"Compartir Vista de Expediente\".",
+              "lookFor": "En la pestaña \"En curso\" de Gestión de visualización ves tanto las vistas que diste como las que recibiste.",
+              "image": "vis-nuevo-tramite.jpg",
+              "alt": "Pantalla Nuevo Trámite con dos opciones: Solicitud vista de expediente y Compartir Vista de Expediente",
+              "caption": "1: \"Solicitud vista de expediente\", para pedir una. 2: \"Compartir Vista de Expediente\", para darla"
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Buscá y elegí los expedientes.",
+              "doThis": "Completá los filtros de búsqueda (número, tema, motivo, fechas, oficina…) → \"Buscar\". Tildá cada expediente o todos los resultados. Abajo aparece la tabla de seleccionados: sacá los que no correspondan.",
+              "lookFor": "TIMBÓ avisa los límites: hasta 1000 expedientes por búsqueda y hasta 500 seleccionados.",
+              "image": "vis-filtros.jpg",
+              "alt": "Formulario Compartir Vista de Expediente con los filtros de búsqueda y el botón Buscar",
+              "caption": "1: los filtros de búsqueda. 2: \"Buscar\". Debajo, el aviso de los límites"
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Elegí a quién y hasta cuándo.",
+              "doThis": "En \"Agregar Destinatarios\" elegí Usuarios, Lista de Destinatarios u Oficina (para una oficina: jurisdicción y oficina → \"Agregar\"). Revisá la lista y sacá a quien no corresponda. Elegí la fecha de inicio y de fin de la vista → \"Guardar\".",
+              "lookFor": "En \"En curso\" aparecen los expedientes compartidos y en \"Vistas Compartidas\" el detalle de la gestión.",
+              "image": "vis-destinatarios.jpg",
+              "alt": "Formulario con el desplegable Agregar Destinatarios (Usuarios, Lista de Destinatarios, Oficina), las fechas de visualización y el botón Guardar",
+              "caption": "1: a quién (usuarios, una lista u oficina). 2: desde y hasta cuándo. 3: \"Guardar\""
             },
             {
               "type": "warning",
-              "text": "Compartir vistas tiene un máximo de 500 expedientes por vez, y puede tardar hasta una hora en procesarse — no es instantáneo. Los destinatarios reciben un correo cuando está listo."
+              "text": "Compartir una vista no es instantáneo: según la cantidad de expedientes y de usuarios, puede demorar unos minutos."
             },
             {
-              "type": "tip",
-              "text": "Así también se le da vista al Tribunal de Cuentas: compartiendo el expediente desde \"Gestión de visualización\". El expediente sigue su trámite mientras el TCP lo ve (Circular UG TIMBÓ 9/2026)."
+              "type": "text",
+              "text": "Si te compartieron una vista:"
             },
             {
-              "type": "tip",
-              "text": "¿Te dieron vista y querés responder? En \"Gestión de visualización\" → \"En curso\": ⋮ → \"Gestor de trámite\" → \"Enviar trámite\" → \"Generar informe\". Escribilo o adjuntalo (documento oficial o PDF) y guardá: le llega a quien te compartió la vista."
+              "type": "step",
+              "number": 1,
+              "explanation": "Abrí el expediente compartido.",
+              "doThis": "Expedientes → Gestión de visualización → pestaña \"En curso\" → ⋮ → \"Gestor de Trámite\".",
+              "lookFor": "Ves los documentos que forman parte del expediente.",
+              "image": "vis-gestor-tramite.jpg",
+              "alt": "Gestión de visualización, pestaña En Curso, con el menú de tres puntos abierto en Gestor de Trámite",
+              "caption": "1: pestaña \"En Curso\". 2: ⋮ de la solicitud. 3: \"Gestor de Trámite\""
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Si hace falta, respondé con un informe.",
+              "doThis": "\"Enviar Trámite\" (abajo a la derecha) → \"Generar Informe\". Escribilo en el campo de texto o adjuntalo (documento oficial o PDF) → \"Guardar\" → \"Guardar\" otra vez → \"Informe Realizado\" → Continuar → Confirmar.",
+              "lookFor": "Les llega un aviso por mail a quien dio la vista y a quien subió el informe.",
+              "image": "vis-generar-informe.jpg",
+              "alt": "Ventana Acciones con el aviso Se solicita información y el formulario Generar Informe",
+              "caption": "\"Generar Informe\", dentro de \"Enviar Trámite\""
             },
             {
               "type": "tip",
               "text": "¿Te respondieron con un informe? Te llega un mail con el número de solicitud. Pegalo en el buscador de \"Gestión de visualización\" → \"En curso\" → ⋮ → Previsualizar. Desde ahí podés descargar el informe y subirlo al expediente."
+            },
+            {
+              "type": "tip",
+              "text": "Así también se le da vista al Tribunal de Cuentas: compartiendo el expediente desde \"Gestión de visualización\". El expediente sigue su trámite mientras el TCP lo ve (Circular UG TIMBÓ 9/2026)."
             },
             {
               "type": "video",

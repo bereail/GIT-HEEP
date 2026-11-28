@@ -232,8 +232,23 @@ tomar un expediente (9:00–9:45), subir un archivo (11:30–13:00) y hacer un p
 - Faltaba el paso de la providencia: comentario obligatorio → «Continuar» → «¿Deseas realizar la acción "Realizar
   Pase"?» → «Confirmar» (16:30–17:15).
 
-Los videos en sí no se pudieron bajar para sacar capturas (YouTube pide un componente extra de yt-dlp que el control
-de permisos de Claude no deja bajar solo): queda para decidir con la usuaria.
+~~Los videos no se pudieron bajar~~: las capturas se sacan desde Chrome sin bajar el video (`scripts/capturas/`).
+
+**Subsanar, guarda temporal y vistas (28/11), contra sus videos «Trabajando en TIMBÓ»:** las tres lecciones pasaron
+a pasos numerados con capturas (`subs-*`, `gua-*`, `vis-*`). Cambios de texto:
+- `subsanar-documento` (LW7dfhIkwmQ, 0:40–1:50): decía que el documento **nuevo** queda marcado «PS». En la pantalla
+  (1:21–1:24) «PS» con punto naranja lo tiene el documento **con el error**; el nuevo figura «S» en Documentos
+  Pendientes y, al incorporarlo, el original pasa a «SN». Se agregó el aviso de la ventana: solo subsana documentos
+  del expediente actual; los de expedientes vinculados, uno por uno.
+- `guarda-y-archivo` (chjAuO6mX1c): para retomarlo, en la pestaña «Guarda temporal» se toca «Todos» para
+  asignárselo (0:55) y después, en Asignados, ⋮ → «Acciones» → «Volver a carga de documentación». Se quitó «vuelve a
+  la pestaña Gestión», que el video no dice.
+- `vistas-de-expediente` (cIxZoNUAbHc): decía «puede tardar hasta una hora»; no se encontró la fuente (entró en
+  67efb79 sin referencia) y el video dice «puede demorar unos minutos» (2:05): se siguió al video. La pantalla muestra
+  «El límite de expedientes por búsqueda es de 1000. El límite para seleccionar es de 500» (0:44). Se agregaron los
+  pasos para responder con un informe (2:30–3:20).
+- Se descartaron los cuadros con la lista de destinatarios (1:36–1:48: nombres, CUIL y correos reales) y los de la
+  vista desde adentro con el nombre de quien cargó los documentos; en los demás se taparon los iniciadores.
 
 ## Normativa leída el 16/11/2026 (documentos que nunca se habían leído completos)
 
