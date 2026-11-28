@@ -1078,19 +1078,48 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Andá a Documentos oficiales → Gestión → Nuevo documento oficial → Documentos Oficiales → Iniciar. Elegí quién lo va a producir (vos u otra persona) y el Tipo de Documento → Guardar. Queda en \"Pendientes\"."
+              "text": "En corto: Documentos oficiales → Gestión → \"Nuevo Documento Oficial\" → productor y tipo → Guardar → en Pendientes, ⋮ → \"Documento oficial\" → referencia y firmantes → Acciones → \"Enviar a Firmar\"."
             },
             {
-              "type": "text",
-              "text": "Tocá ⋮ → Documento oficial para redactarlo o subir el PDF, según el tipo. Completá la \"Referencia\" (el título) y, si corresponde, elegí los firmantes en orden."
+              "type": "step",
+              "number": 1,
+              "explanation": "Empezá un documento nuevo.",
+              "doThis": "Documentos oficiales → Gestión → \"Nuevo documento oficial\" → Documentos Oficiales → Iniciar.",
+              "image": "docof-nuevo.jpg",
+              "alt": "Documentos oficiales, Gestión, con el botón Nuevo Documento Oficial marcado",
+              "caption": "El botón \"Nuevo Documento Oficial\", arriba a la derecha"
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Elegí quién lo produce y el tipo.",
+              "doThis": "Quién lo va a producir (vos u otra persona) y el Tipo de Documento → \"Guardar\".",
+              "lookFor": "Queda en \"Pendientes\".",
+              "image": "docof-formulario.jpg",
+              "alt": "Formulario Documentos Oficiales con Usuario Productor, Tipo de Documento y el botón Guardar marcados",
+              "caption": "1: Usuario Productor (\"Yo mismo\" u otra persona). 2: Tipo de Documento. 3: \"Guardar\""
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Redactalo o subí el PDF.",
+              "doThis": "En \"Pendientes\", ⋮ → \"Documento oficial\" para redactarlo o subir el PDF, según el tipo. Completá la \"Referencia\" (el título) y, si corresponde, elegí los firmantes en orden.",
+              "image": "docof-menu-documento-oficial.jpg",
+              "alt": "Pestaña Pendientes con el menú de tres puntos abierto y la opción Documento oficial marcada",
+              "caption": "1: la pestaña \"Pendientes\". 2: ⋮ → \"Documento oficial\""
             },
             {
               "type": "practice",
               "text": "Ejemplo de referencia bien escrita: \"Circular Nº 0001 - 2025 - Horario de atención al público\". Si el documento va a un expediente, conviene incluir su número: \"EE-2025-00000027-APPSF-Cap — Ref. Adquisición de mobiliario\". Evitá referencias genéricas como \"Nota\" o \"Rectificación\"."
             },
             {
-              "type": "text",
-              "text": "Cuando está listo, tocá Acciones → Enviar a Firmar (o \"Enviar a Revisar\" si querés que alguien lo mire antes) → comentario → Continuar → Confirmar."
+              "type": "step",
+              "number": 4,
+              "explanation": "Mandalo a firmar.",
+              "doThis": "\"Acciones\" → \"Enviar a Firmar\" (o \"Enviar a Revisar\" si querés que alguien lo mire antes) → comentario → \"Continuar\" → \"Confirmar\".",
+              "image": "docof-enviar-a-firmar.jpg",
+              "alt": "Ventana Acciones con Enviar a Firmar, Enviar a Revisar y Rechazar Documento Oficial",
+              "caption": "Las tres opciones de \"Acciones\" mientras lo producís"
             },
             {
               "type": "tip",
@@ -1131,11 +1160,36 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Andá a Documentos oficiales → Gestión → Pendientes. En el documento, tocá ⋮ → Evaluar: leelo con atención y abrí los archivos adjuntos antes de decidir."
+              "text": "En corto: Documentos oficiales → Gestión → Pendientes → ⋮ → \"Evaluar\" → Acciones → Aprobar/Firmar → Continuar → Firma electrónica → Confirmar."
             },
             {
-              "type": "text",
-              "text": "Tocá Acciones y elegí Aprobar/Firmar, Enviar a Revisar o Rechazar. Después: Continuar → Firma electrónica → Confirmar."
+              "type": "step",
+              "number": 1,
+              "explanation": "Abrí el documento.",
+              "doThis": "Documentos oficiales → Gestión → Pendientes. En el documento, ⋮ → \"Evaluar\".",
+              "lookFor": "Leelo con atención y abrí los archivos adjuntos antes de decidir.",
+              "image": "firma-evaluar.jpg",
+              "alt": "Pestaña Pendientes con el menú de tres puntos del documento abierto y la opción Evaluar resaltada",
+              "caption": "⋮ → \"Evaluar\""
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Elegí qué hacer.",
+              "doThis": "\"Acciones\" → Aprobar/Firmar, Enviar a Revisar o Rechazar.",
+              "image": "firma-acciones.jpg",
+              "alt": "Ventana Acciones con Aprobar Firma Conjunta, Enviar a Revisar y Rechazar Documento Oficial",
+              "caption": "En un documento de firma conjunta, la opción se llama \"Aprobar Firma Conjunta\""
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Firmá.",
+              "doThis": "\"Continuar\" → \"Firma electrónica\" → \"Confirmar\".",
+              "lookFor": "Si aparece \"Firmador digital inhabilitado\", la firma digital no está disponible: TIMBÓ pide activar el firmador (\"Moorea Signer\").",
+              "image": "firma-sistema.jpg",
+              "alt": "Paso para elegir el sistema de firma: Firma electrónica o Firma digital, con el aviso Firmador digital inhabilitado",
+              "caption": "1: firma electrónica. 2: firma digital, que necesita el firmador"
             },
             {
               "type": "tip",
