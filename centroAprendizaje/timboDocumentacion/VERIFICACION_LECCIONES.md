@@ -222,6 +222,16 @@ listas con nombres y correos. Al mirar las pantallas, además: en «Ofertas pres
 «Completar Evaluación» (el video dice «esperar evaluación»), y los formularios del pliego se habilitan en orden
 («Debe completar los formularios previos»).
 
+**Expedientes (28/11), contra la «Capacitación en Gestión de Expedientes Electrónicos y Documentos Oficiales»
+(qVf-yyXoE0k, entorno de capacitación, julio de 2025):** capturas en `app/static/img/timbo-expedientes/exp-*` para
+tomar un expediente (9:00–9:45), subir un archivo (11:30–13:00) y hacer un pase (16:00–17:15). Dos cambios en
+`enviar-pase`:
+- Decía «Oficina primaria» y «Oficina secundaria». En el video hay **un solo campo «Oficina»**: se escribe el nombre
+  o el código y, al elegirla, TIMBÓ muestra su dirección y la «Oficina 2° Nivel». El texto anterior venía de
+  `guia_usuarios.html` (captura `realizar-pase.jpg`, que no está en el repo y no se pudo cotejar). Se siguió al video.
+- Faltaba el paso de la providencia: comentario obligatorio → «Continuar» → «¿Deseas realizar la acción "Realizar
+  Pase"?» → «Confirmar» (16:30–17:15).
+
 Los videos en sí no se pudieron bajar para sacar capturas (YouTube pide un componente extra de yt-dlp que el control
 de permisos de Claude no deja bajar solo): queda para decidir con la usuaria.
 

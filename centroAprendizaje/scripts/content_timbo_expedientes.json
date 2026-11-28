@@ -436,14 +436,20 @@
               "number": 1,
               "explanation": "Buscalo en tu oficina.",
               "doThis": "Andá a Expedientes → Gestión.",
-              "lookFor": "Cuando un expediente llega a tu oficina por un pase, aparece con la palabra \"Todos\" en azul."
+              "lookFor": "Cuando un expediente llega a tu oficina por un pase, aparece con la palabra \"Todos\" en azul.",
+              "image": "exp-gestion-todos.jpg",
+              "alt": "Expedientes, pestaña Gestión, con un expediente que muestra Todos en azul",
+              "caption": "1: la pestaña \"Gestión\". 2: \"Todos\", en azul: nadie lo tomó todavía"
             },
             {
               "type": "step",
               "number": 2,
               "explanation": "Asignátelo.",
               "doThis": "Tocá la palabra \"Todos\" y elegí \"Asignar a mí mismo\".",
-              "lookFor": "El expediente pasa a tu pestaña \"Asignados\"."
+              "lookFor": "El expediente pasa a tu pestaña \"Asignados\".",
+              "image": "exp-asignar-a-mi-mismo.jpg",
+              "alt": "Ventana Asignar Expediente con el botón Asignar a mí mismo y un buscador de usuarios",
+              "caption": "\"Asignar a mí mismo\". Abajo, el buscador para asignárselo a otra persona (si tenés ese permiso)"
             },
             {
               "type": "tip",
@@ -499,7 +505,10 @@
               "type": "step",
               "number": 1,
               "explanation": "Entrá al expediente.",
-              "doThis": "Acciones → \"Subir nuevo archivo\"."
+              "doThis": "Acciones → \"Subir nuevo archivo\".",
+              "image": "exp-acciones-subir-archivo.jpg",
+              "alt": "Documentos del expediente con el menú Acciones abierto y la opción Subir nuevo archivo marcada",
+              "caption": "1: \"Acciones\", abajo a la derecha. 2: \"Subir nuevo archivo\""
             },
             {
               "type": "step",
@@ -512,7 +521,10 @@
               "number": 3,
               "explanation": "Ponele nombre y referencia.",
               "doThis": "Revisá el campo \"Nombre\" y escribí una \"Referencia\" corta que diga qué es el archivo. Tocá \"Subir\".",
-              "lookFor": "Queda en \"Documentos pendientes\"."
+              "lookFor": "Queda en \"Documentos pendientes\".",
+              "image": "exp-subir-archivos-nombre-referencia.jpg",
+              "alt": "Ventana Subir Archivos con el archivo elegido y los campos Nombre y Referencia",
+              "caption": "1: Nombre. 2: Referencia (obligatoria). 3: \"Subir\""
             },
             {
               "type": "warning",
@@ -643,19 +655,35 @@
           "bloques": [
             {
               "type": "text",
-              "text": "En corto: \"Enviar Expediente\" → \"Realizar Pase\" → elegí la oficina primaria y la secundaria → Continuar."
+              "text": "En corto: \"Enviar Expediente\" → \"Realizar Pase\" → elegí la oficina → Continuar → escribí la providencia → Continuar → Confirmar."
             },
             {
               "type": "step",
               "number": 1,
               "explanation": "Cuando terminaste tu parte, abrí el pase.",
-              "doThis": "Tocá \"Enviar Expediente\" (al final de la pantalla) y elegí \"Realizar Pase\"."
+              "doThis": "Tocá \"Enviar Expediente\" (al final de la pantalla) y elegí \"Realizar Pase\".",
+              "image": "exp-realizar-pase.jpg",
+              "alt": "Ventana Acciones con las opciones Enviar a Guarda Temporal y Realizar Pase",
+              "caption": "\"Realizar Pase\" (\"Enviar a Guarda Temporal\" aparece solo si tenés ese permiso)"
             },
             {
               "type": "step",
               "number": 2,
               "explanation": "Elegí a qué oficina va.",
-              "doThis": "Oficina primaria (el ministerio u organismo) y Oficina secundaria (la oficina exacta): podés escribir el nombre o pegar el código → Continuar."
+              "doThis": "Escribí el nombre de la oficina o pegá su código, y elegila. Revisá que sea la correcta: TIMBÓ muestra su dirección y la oficina de 2° nivel de la que depende → \"Continuar\".",
+              "image": "exp-pase-oficina.jpg",
+              "alt": "Paso Realizar Pase con el campo Oficina, los datos de la oficina elegida y el botón Continuar",
+              "caption": "1: la oficina de destino. 2: \"Continuar\""
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Escribí la providencia.",
+              "doThis": "El comentario es obligatorio: decí para qué lo mandás → \"Continuar\". TIMBÓ te pregunta si estás seguro: \"Confirmar\".",
+              "lookFor": "El expediente llega a la pestaña \"Gestión\" de la otra oficina, con \"Todos\" en azul hasta que alguien lo toma.",
+              "image": "exp-pase-providencia.jpg",
+              "alt": "Paso del comentario: Ingresá un comentario para acompañar la acción seleccionada, con el botón Continuar",
+              "caption": "1: la providencia. 2: \"Continuar\"; después, \"Confirmar\""
             },
             {
               "type": "concepts",
