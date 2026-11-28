@@ -2260,20 +2260,40 @@
               "number": 1,
               "explanation": "Mirá lo que llegó.",
               "doThis": "Bandeja \"Licitaciones y concursos\", pestaña \"Asignados\": el proceso está en \"Evaluar ofertas\". En \"Acciones\" ves el acta de apertura, todas las ofertas con sus documentos embebidos y el cuadro comparativo (de menor a mayor precio por renglón).",
-              "lookFor": "El cuadro comparativo se puede descargar en Excel."
+              "lookFor": "El cuadro comparativo se puede descargar en Excel.",
+              "image": "evaluador-acta-apertura.jpg",
+              "alt": "Proceso en estado Evaluar Ofertas con los enlaces Acta de Apertura de Ofertas y Cuadro comparativo de ofertas, y el botón Acciones",
+              "caption": "1: el acta de apertura y el cuadro comparativo. 2: \"Acciones\", con el estado \"Evaluar Ofertas\" al lado"
             },
             {
               "type": "step",
               "number": 2,
               "explanation": "Abrí cada oferta.",
-              "doThis": "Andá a \"Ofertas presentadas\" (filtrá por número de proceso). Están en \"Esperar evaluación\". En cada una, \"Acciones\"."
+              "doThis": "Andá a \"Ofertas presentadas\" y filtrá por número de proceso. En cada oferta, \"Acciones\" (desde el menú ⋮ de la oferta).",
+              "lookFor": "En la pantalla figuran con el estado \"Completar Evaluación\" (en el video lo nombran \"esperar evaluación\").",
+              "image": "evaluador-ofertas-presentadas.jpg",
+              "alt": "Ofertas Presentadas filtradas por número de proceso, con el menú de tres puntos de la oferta marcado",
+              "caption": "1: el número de proceso en el filtro. 2: el menú ⋮ de la oferta"
             },
             {
               "type": "step",
               "number": 3,
-              "explanation": "Completá las 3 evaluaciones.",
-              "doThis": "Económica (requisitos y precios), administrativa y técnica. En cada fila: \"Editar\" → elegí el resultado → al terminar cada formulario, \"Enviar\".",
-              "lookFor": "Ver la tabla de abajo. Si algo no cumple o es inconveniente, poné el motivo."
+              "explanation": "Elegí el formulario.",
+              "doThis": "Económica (requisitos y precios), administrativa y técnica.",
+              "lookFor": "Mientras falten formularios, las acciones para cerrar la oferta quedan deshabilitadas.",
+              "image": "evaluador-tres-formularios.jpg",
+              "alt": "Ventana Acciones con los tres formularios a completar: Evaluación Económica, Administrativa y Técnica",
+              "caption": "Los 3 formularios de cada oferta"
+            },
+            {
+              "type": "step",
+              "number": 4,
+              "explanation": "Evaluá fila por fila.",
+              "doThis": "En cada fila: \"Editar\" → elegí el resultado → \"Guardar\". Al terminar cada formulario, \"Enviar\".",
+              "lookFor": "Ver la tabla de abajo. Si algo no cumple o es inconveniente, poné el motivo.",
+              "image": "evaluador-requisitos-cumple.jpg",
+              "alt": "Ventana Requisitos Mínimos de Participación con las opciones Cumple, No Cumple, Pendiente Subsanación y Pendiente, y el botón Guardar",
+              "caption": "1: el resultado de la fila (acá, un requisito). 2: \"Guardar\". Si hace falta, se suma un anexo con \"Examinar\""
             },
             {
               "type": "diagram",
@@ -2305,7 +2325,7 @@
             },
             {
               "type": "step",
-              "number": 4,
+              "number": 5,
               "explanation": "Cerrá la oferta.",
               "doThis": "Con los 3 formularios listos, tocá \"Oferta evaluada\".",
               "lookFor": "Pasa a tu pestaña \"Pendientes\" (no a \"Finalizados\": eso ocurre recién con la adjudicación). Evaluadas todas, y cerradas las subsanaciones, el proceso pasa a \"Selección de renglones y oferentes\"."
