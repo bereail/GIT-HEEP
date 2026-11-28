@@ -1713,15 +1713,30 @@
               "type": "step",
               "number": 1,
               "explanation": "Creá el proceso.",
-              "doThis": "Bandeja \"Licitaciones y concursos\" → \"Gestión de compras y contrataciones\" → \"Nuevo trámite\" → \"Proceso de contratación\". Completá una breve descripción, la jurisdicción comitente superior, la jurisdicción comitente, el expediente y el procedimiento de selección. Después, \"Enviar\".",
-              "lookFor": "Queda en \"Asignados\", estado \"Gestionar contratación\", con un número de instancia provisorio. El número definitivo lo da TIMBÓ cuando el Supervisor aprueba el pliego."
+              "doThis": "Bandeja \"Licitaciones y concursos\" → \"Gestión de compras y contrataciones\" → \"Nuevo trámite\" → \"Proceso de contratación\".",
+              "image": "gestor-nuevo-tramite.jpg",
+              "alt": "Pantalla Gestión de Compras y Contrataciones con el botón Nuevo Trámite marcado",
+              "caption": "El botón \"Nuevo Trámite\", arriba a la derecha"
             },
             {
               "type": "step",
               "number": 2,
+              "explanation": "Completá los datos del proceso.",
+              "doThis": "Una breve descripción, la jurisdicción comitente superior, la jurisdicción comitente, el expediente (tocá el botón de búsqueda al lado del número) y el procedimiento de selección. Después, \"Enviar\".",
+              "lookFor": "Queda en \"Asignados\", estado \"Gestionar contratación\", con un número de instancia provisorio. El número definitivo lo da TIMBÓ cuando el Supervisor aprueba el pliego.",
+              "image": "gestor-formulario-proceso.jpg",
+              "alt": "Formulario Proceso de Contratación con los campos Nombre del Proceso, Jurisdicción Comitente Superior, Jurisdicción Comitente y Número de Expediente marcados",
+              "caption": "Los datos del proceso. La Jurisdicción Contratante viene cargada"
+            },
+            {
+              "type": "step",
+              "number": 3,
               "explanation": "Completá los 8 formularios del pliego.",
               "doThis": "En el proceso, \"Acciones\". Completá cada formulario y tocá \"Guardar\" (lo que guardás no se pierde si salís).",
-              "lookFor": "Ver la tabla de abajo. Recién con los 8 completos te deja avanzar."
+              "lookFor": "Ver la tabla de abajo. Se habilitan en orden: TIMBÓ no deja abrir uno sin completar los anteriores (\"Debe completar los formularios previos\"). Recién con los 8 completos te deja avanzar.",
+              "image": "gestor-ocho-formularios.jpg",
+              "alt": "Proceso en estado Gestionar Contratación con la lista de los 8 formularios a la izquierda y el botón Acciones marcado",
+              "caption": "1: los 8 formularios, en orden. 2: \"Acciones\""
             },
             {
               "type": "diagram",
@@ -1768,10 +1783,13 @@
             },
             {
               "type": "step",
-              "number": 3,
+              "number": 4,
               "explanation": "Mandalo a revisar.",
               "doThis": "Con todo guardado, elegí: enviar a la jurisdicción comitente (para que lo revise), enviar al Supervisor (para aprobar o rechazar) o anular la instancia.",
-              "lookFor": "Enviado al Supervisor, queda en tu pestaña \"Pendientes\" (estado \"Evaluar contratación supervisor\") y no podés tocarlo hasta que vuelva."
+              "lookFor": "Enviado al Supervisor, queda en tu pestaña \"Pendientes\" (estado \"Evaluar contratación supervisor\") y no podés tocarlo hasta que vuelva.",
+              "image": "gestor-enviar-supervisor.jpg",
+              "alt": "Ventana Acciones con las opciones A Jurisdicción Comitente, A Supervisor y Anular",
+              "caption": "Las tres opciones de \"Acciones\" con el pliego guardado"
             },
             {
               "type": "warning",
