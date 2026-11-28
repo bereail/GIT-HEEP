@@ -288,11 +288,34 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Todo expediente empieza con un pedido de carátula, que después aprueba la oficina caratuladora (generalmente la Mesa de Entradas)."
+              "text": "Todo expediente empieza con un pedido de carátula, que después aprueba la oficina caratuladora (generalmente la Mesa de Entradas). En corto: Expedientes → Solicitud de caratulación → \"Nuevo Trámite\" → \"Solicitud de caratulación\" → \"Iniciar\" → completá el formulario → \"Guardar\"."
             },
             {
-              "type": "text",
-              "text": "Andá a Expedientes → Solicitud de caratulación → Nuevo Trámite → Solicitud de caratulación → Iniciar."
+              "type": "step",
+              "number": 1,
+              "explanation": "Abrí un trámite nuevo.",
+              "doThis": "Expedientes → Solicitud de caratulación → \"Nuevo Trámite\".",
+              "image": "car-nuevo-tramite.jpg",
+              "alt": "Pantalla Solicitud de caratulación con las pestañas En curso, Caratuladas y Rechazadas, y el botón Nuevo Trámite marcado",
+              "caption": "El botón \"Nuevo Trámite\", arriba a la derecha"
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Elegí la solicitud.",
+              "doThis": "\"Solicitud de caratulación\" → \"Iniciar\".",
+              "image": "car-iniciar.jpg",
+              "alt": "Pantalla Nuevo Trámite con la opción Solicitud de Caratulación y el enlace Iniciar marcado",
+              "caption": "\"Iniciar\", al lado de \"Solicitud de Caratulación\""
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Indicá el tipo y el código.",
+              "doThis": "Interno o externo, si es urgente, el código del trámite y la oficina caratuladora.",
+              "image": "car-interno-codigo.jpg",
+              "alt": "Formulario Solicitud de Caratulación con Interno o Externo, Es urgente, Código del Trámite y Oficina caratuladora marcados",
+              "caption": "1: interno o externo. 2: urgente (solo si te lo indicaron). 3: el código del trámite. 4: la oficina caratuladora"
             },
             {
               "type": "concepts",
@@ -320,6 +343,16 @@
               ]
             },
             {
+              "type": "step",
+              "number": 4,
+              "explanation": "Escribí el motivo.",
+              "doThis": "Un resumen del tema con los datos que lo identifican. Revisá también el tipo de visibilidad.",
+              "lookFor": "El campo trae un texto modelo: \"Solicitud de [TRÁMITE Nº1] sobre [INSERTE DESCRIPCIÓN]\".",
+              "image": "car-motivo.jpg",
+              "alt": "Campo Motivo con el texto modelo y Tipo de Visibilidad con Público y Reservado",
+              "caption": "1: el motivo (trae un texto modelo). 2: la visibilidad, que viene en \"Público\""
+            },
+            {
               "type": "practice",
               "text": "Mirá este ejemplo de motivo bien escrito: \"Solicitud de compra de 200 cajas de guantes de nitrilo talle M para el Servicio de Guardia — Pedido interno 45/2026\". Compáralo con uno mal escrito: \"Varios guardia\" o \"Compras\" — un motivo así corre riesgo de que te rechacen la carátula."
             },
@@ -328,8 +361,14 @@
               "text": "Si el motivo no coincide con el código del trámite elegido, la Mesa de Entradas puede rechazar la solicitud. Si el trámite involucra a un paciente, consultá con tu jefe/a qué datos corresponde poner — el material no da una regla específica para datos de salud."
             },
             {
-              "type": "text",
-              "text": "Al guardar y confirmar, se genera un número de solicitud y el pedido queda en la pestaña \"En curso\", a la espera de que la oficina caratuladora lo revise."
+              "type": "step",
+              "number": 5,
+              "explanation": "Guardá.",
+              "doThis": "Al final del formulario, \"Guardar\" y confirmá.",
+              "lookFor": "Se genera un número de solicitud y el pedido queda en la pestaña \"En curso\", a la espera de que la oficina caratuladora lo revise.",
+              "image": "car-guardar.jpg",
+              "alt": "Final del formulario con Responsables, Expediente Relacionado y el botón Guardar marcado",
+              "caption": "\"Guardar\", al final del formulario"
             },
             {
               "type": "tip",
