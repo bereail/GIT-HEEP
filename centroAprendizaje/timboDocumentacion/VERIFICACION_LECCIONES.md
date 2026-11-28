@@ -211,9 +211,16 @@ cambió nada. Fechas: la Clase 03 se subió el 27/03/2026; la circular está en 
 (mayo de 2026), o sea que la norma es posterior y la lección sigue a la norma. Si el sistema le muestra «Adjudicar»
 al Gestor, eso solo se confirma mirándolo en TIMBÓ con un proceso preadjudicado.
 
-Diferencia entre fuentes oficiales, sin corregir: para cerrar el cronograma de impugnaciones, el Paso 04 (3:00) dice
-«presionamos enviar» y la Clase 03 (42:00), con la pantalla en vivo, «vamos a confirmar». La lección dice
-«Confirmar» (la clase muestra el botón); si alguien ve otra cosa en TIMBÓ, corregir.
+~~Diferencia entre fuentes oficiales~~ **Resuelta el 28/11 mirando la pantalla del Paso 04** (cuadros de 3:14 y
+3:18): para cerrar el cronograma de impugnaciones se toca «Enviar» y después, en la ventana «¿Deseas realizar la
+acción…?», «Confirmar». El Paso 04 nombraba el primero y la Clase 03 el segundo; la lección ahora dice los dos.
+
+**Capturas (28/11):** las lecciones del Gestor (Paso 01), del Evaluador (Paso 03) y de preadjudicar (Paso 04)
+tienen capturas anotadas sacadas de los videos oficiales, en `app/static/img/timbo-compras/` (`gestor-*`,
+`evaluador-*`, `preadj-*`). Se taparon los CUIT y se dejaron fuera del recorte el nombre del capacitador y las
+listas con nombres y correos. Al mirar las pantallas, además: en «Ofertas presentadas» el estado figura como
+«Completar Evaluación» (el video dice «esperar evaluación»), y los formularios del pliego se habilitan en orden
+(«Debe completar los formularios previos»).
 
 Los videos en sí no se pudieron bajar para sacar capturas (YouTube pide un componente extra de yt-dlp que el control
 de permisos de Claude no deja bajar solo): queda para decidir con la usuaria.

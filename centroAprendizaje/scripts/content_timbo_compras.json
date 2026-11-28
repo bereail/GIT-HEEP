@@ -2376,35 +2376,50 @@
               "number": 1,
               "explanation": "Elegí qué sigue en carrera.",
               "doThis": "Proceso en \"Selección de renglones y oferentes\": \"Acciones\" → \"Formulario selección de renglones y oferentes\". Marcá quiénes pasan → \"Enviar\".",
-              "lookFor": "Es el orden de prelación con el resumen de la evaluación. Lo que está en gris ya quedó afuera. En un renglón podés elegir más de un oferente para repartir la cantidad. Si ves un error, podés volver a evaluar."
+              "lookFor": "Es el orden de prelación con el resumen de la evaluación. Lo que está en gris ya quedó afuera. En un renglón podés elegir más de un oferente para repartir la cantidad. Si ves un error, podés volver a evaluar.",
+              "image": "preadj-seleccion-renglones.jpg",
+              "alt": "Formulario Selección de Renglones y Oferentes a Preadjudicar con las columnas de evaluación administrativa, técnica y económica marcadas, y el botón Enviar",
+              "caption": "1: el resumen de la evaluación de cada renglón. 2: \"Enviar\""
             },
             {
               "type": "step",
               "number": 2,
               "explanation": "Ordená a los evaluadores.",
               "doThis": "\"Organizar evaluadores\" → \"Añadir evaluador\", en orden (mínimo 3) → \"Enviar\".",
-              "lookFor": "El n.º 1 arma y edita el informe. Los demás, en ese orden, solo lo aprueban o lo rechazan. Puede firmar alguien que no evaluó (por ejemplo, un funcionario), si está en el formulario Evaluadores."
+              "lookFor": "El n.º 1 arma y edita el informe. Los demás, en ese orden, solo lo aprueban o lo rechazan. Puede firmar alguien que no evaluó (por ejemplo, un funcionario), si está en el formulario Evaluadores.",
+              "image": "preadj-organizar-evaluadores.jpg",
+              "alt": "Pantalla Organización de evaluadores, todavía vacía, con Añadir Evaluador y Enviar marcados",
+              "caption": "1: \"Añadir Evaluador\", uno por uno y en orden. 2: \"Enviar\""
             },
             {
               "type": "step",
               "number": 3,
               "explanation": "El evaluador n.º 1 arma el informe.",
               "doThis": "Estado \"Preadjudicar\": \"Acciones\" → \"Informe de preadjudicación\". En cada renglón, \"Editar\" → cantidad a preadjudicar → \"Guardar\". Completá los fundamentos y tu intervención → \"Siguiente evaluador\".",
-              "lookFor": "Podés usar la variable de adjudicación (±20 %). Las ofertas y los renglones desestimados aparecen solos, con el motivo."
+              "lookFor": "Podés usar la variable de adjudicación (±20 %). Las ofertas y los renglones desestimados aparecen solos, con el motivo.",
+              "image": "preadj-cantidad.jpg",
+              "alt": "Ventana Detalle de la Preadjudicación con el campo Cantidad y el botón Guardar marcados",
+              "caption": "1: la cantidad a preadjudicar del renglón. 2: \"Guardar\""
             },
             {
               "type": "step",
               "number": 4,
               "explanation": "Los demás evaluadores revisan.",
               "doThis": "Les llega un correo. Lo encuentran en \"Asignados\", abren el informe y lo aprueban o lo rechazan → \"Guardar\" → \"Siguiente evaluador\".",
-              "lookFor": "Quien lo rechaza tiene que escribir una breve descripción del motivo. Vuelve al n.º 1, que es el único que puede modificar el informe."
+              "lookFor": "Quien lo rechaza tiene que escribir una breve descripción del motivo. Vuelve al n.º 1, que es el único que puede modificar el informe.",
+              "image": "preadj-aprobar-rechazar.jpg",
+              "alt": "Informe de Preadjudicación visto por otro evaluador: Evaluación de la preadjudicación y Motivo del rechazo",
+              "caption": "1: aprobar o rechazar el informe. 2: el motivo, si lo rechazás"
             },
             {
               "type": "step",
               "number": 5,
               "explanation": "El n.º 1 carga el cronograma de impugnaciones.",
-              "doThis": "Cuando aprueba el último, cargá fecha y hora de publicación de la preadjudicación, e inicio y fin de impugnación → \"Confirmar\".",
-              "lookFor": "Pasa a \"Espera incorporaciones\" (TIMBÓ genera y firma los documentos) y después a \"Preadjudicado\". Antes de este paso, el expediente va a la URC para controlar la preadjudicación (Res. ME 73/2026 y Circular SCyGB 03/2026). Si este control aplica a los hospitales está pendiente de confirmar: la norma está dirigida a la Administración Pública Central."
+              "doThis": "Cuando aprueba el último, cargá fecha y hora de publicación de la preadjudicación, e inicio y fin de impugnación → \"Enviar\" → en la ventana que se abre, \"Confirmar\".",
+              "lookFor": "Pasa a \"Espera incorporaciones\" (TIMBÓ genera y firma los documentos) y después a \"Preadjudicado\". Antes de este paso, el expediente va a la URC para controlar la preadjudicación (Res. ME 73/2026 y Circular SCyGB 03/2026). Si este control aplica a los hospitales está pendiente de confirmar: la norma está dirigida a la Administración Pública Central.",
+              "image": "preadj-cronograma-impugnaciones.jpg",
+              "alt": "Cronograma de Impugnaciones a la Preadjudicación con la fecha estimada de publicación, el inicio y fin de impugnación y el botón Enviar",
+              "caption": "1: la publicación de la preadjudicación. 2: el período de impugnación. 3: \"Enviar\", y en la ventana que se abre, \"Confirmar\""
             },
             {
               "type": "tip",
