@@ -801,31 +801,46 @@
               "type": "step",
               "number": 1,
               "explanation": "Documentos Oficiales → Nuevo documento oficial.",
-              "doThis": "Elegí el usuario productor (puede ser otra persona, no necesariamente vos) y en tipo de documento buscá \"CD01\"."
+              "doThis": "Elegí el usuario productor (puede ser otra persona, no necesariamente vos) y en tipo de documento buscá \"CD01\".",
+              "image": "cd01-tipo.jpg",
+              "alt": "Formulario Documentos Oficiales con el buscador de Tipo de Documento mostrando CD01-Solicitud de contratación directa",
+              "caption": "En \"Tipo de Documento\", buscá \"CD\" y elegí \"CD01\""
             },
             {
               "type": "step",
               "number": 2,
               "explanation": "Completá los datos generales.",
-              "doThis": "Fecha, destinatario (la oficina a la que se lo pedís) y área solicitante."
+              "doThis": "Fecha, destinatario (la oficina a la que se lo pedís) y área solicitante.",
+              "image": "cd01-datos.jpg",
+              "alt": "Formulario CD01 con los campos Fecha, Destinatario y Área Solicitante",
+              "caption": "Fecha, destinatario y área solicitante. A la derecha, la referencia"
             },
             {
               "type": "step",
               "number": 3,
               "explanation": "El formulario tiene dos secciones: Compra de bienes y Contratación de servicios.",
-              "doThis": "Completá renglón por renglón (ítem, cantidad, descripción, precio) la sección que corresponda. Si solo usás una, poné costo total = 0 en la otra y no le cargues renglones."
+              "doThis": "Completá renglón por renglón (ítem, cantidad, descripción, precio) la sección que corresponda. Si solo usás una, poné costo total = 0 en la otra y no le cargues renglones.",
+              "image": "cd01-agregar-bien.jpg",
+              "alt": "Ventana para agregar un bien con Cantidad, Detalle, Especificación y Costo Estimado",
+              "caption": "Cada renglón: cantidad, detalle, especificación y costo estimado"
             },
             {
               "type": "step",
               "number": 4,
               "explanation": "Sumá el resto de los datos.",
-              "doThis": "Escribí la fundamentación y, si ya los tenés, cargá los proveedores propuestos. Los datos de proveedores de la Provincia se consultan en el registro de proveedores."
+              "doThis": "Escribí la fundamentación y, si ya los tenés, cargá los proveedores propuestos. Los datos de proveedores de la Provincia se consultan en el registro de proveedores.",
+              "image": "cd01-costo-fundamentacion.jpg",
+              "alt": "Campos Costo total estimado y Fundamentación del pedido, y la Nómina de proveedores propuestos",
+              "caption": "Costo total estimado, fundamentación y, si los tenés, los proveedores propuestos"
             },
             {
               "type": "step",
               "number": 5,
               "explanation": "El CD-01 es un documento con firma conjunta.",
-              "doThis": "Elegí al menos dos firmantes. Pueden ser de cualquier oficina de TIMBÓ: se buscan por nombre y apellido, no hace falta que sean de tu área."
+              "doThis": "Elegí al menos dos firmantes. Pueden ser de cualquier oficina de TIMBÓ: se buscan por nombre y apellido, no hace falta que sean de tu área.",
+              "image": "cd01-firmantes.jpg",
+              "alt": "Panel Definir firmantes con el buscador de usuarios; los resultados están tapados",
+              "caption": "\"Definir firmantes\": buscá a cada firmante por nombre y apellido (resultados tapados en la captura)"
             },
             {
               "type": "tip",
