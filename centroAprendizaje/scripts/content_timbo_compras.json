@@ -236,19 +236,28 @@
               "number": 1,
               "explanation": "Abrí la bandeja \"Participar de un proceso\". Ahí están todos los procesos electrónicos publicados.",
               "lookFor": "La fila del proceso que te interesa.",
-              "doThis": "Tocá los tres puntitos (⋮) para previsualizar y descargar el pliego, el acto que aprobó el proceso, la nómina de proveedores y el cronograma."
+              "doThis": "Tocá los tres puntitos (⋮) para previsualizar y descargar el pliego, el acto que aprobó el proceso, la nómina de proveedores y el cronograma.",
+              "image": "prov-participar.jpg",
+              "alt": "Bandeja Participar de un Proceso con un proceso publicado y su menú de tres puntos",
+              "caption": "El menú ⋮ del proceso: \"Previsualizar\" para ver la documentación, \"Participar del Proceso\" para sumarte"
             },
             {
               "type": "step",
               "number": 2,
               "explanation": "Tocá \"Participar del proceso\".",
-              "doThis": "Completá los datos del proveedor que representás, su CUIT y un correo electrónico. Después, \"Enviar\"."
+              "doThis": "Completá los datos del proveedor que representás, su CUIT y un correo electrónico. Después, \"Enviar\".",
+              "image": "prov-formulario.jpg",
+              "alt": "Formulario Participación del Proceso con los campos Nombre del Proveedor que Representa, CUIT, Email y el botón Enviar",
+              "caption": "1: proveedor que representás, CUIT y correo. 2: \"Enviar\""
             },
             {
               "type": "step",
               "number": 3,
               "explanation": "Listo: tu formulario de oferta aparece en la bandeja \"Mis ofertas\", pestaña \"Asignados\". Todavía no ofertaste: falta completar y presentar la oferta.",
-              "lookFor": "Desde los tres puntitos de esa fila podés completar la oferta, hacer consultas, ver el flujo del proceso y el historial."
+              "lookFor": "Desde los tres puntitos de esa fila podés completar la oferta, hacer consultas, ver el flujo del proceso y el historial.",
+              "image": "prov-mis-ofertas.jpg",
+              "alt": "Bandeja Mis Ofertas, pestaña Asignados, con el formulario de oferta y su menú de tres puntos",
+              "caption": "1: pestaña \"Asignados\". 2: ⋮ → \"Acciones\" para completar la oferta"
             },
             {
               "type": "pdf",
@@ -295,7 +304,10 @@
               "type": "step",
               "number": 1,
               "explanation": "Formulario \"Oferta técnica y económica\": aparecen todos los renglones del proceso.",
-              "doThis": "En cada renglón que quieras ofertar: \"Editar\" → cargá ficha técnica, cantidad y precio unitario → \"Guardar\". Al terminar los renglones, \"Enviar\"."
+              "doThis": "En cada renglón que quieras ofertar: \"Editar\" → cargá ficha técnica, cantidad y precio unitario → \"Guardar\". Al terminar los renglones, \"Enviar\".",
+              "image": "prov-renglon.jpg",
+              "alt": "Ventana de un renglón de la Oferta Técnica y Económica con Marca, Moneda, Cantidad Ofertada, Precio Unitario y Guardar",
+              "caption": "1: marca y moneda. 2: cantidad y precio unitario (decimales con coma). 3: \"Guardar\""
             },
             {
               "type": "warning",
@@ -323,7 +335,10 @@
               "type": "step",
               "number": 3,
               "explanation": "Con los dos formularios enviados, tocá \"Presentar\" (o \"Anular\" si te arrepentiste).",
-              "lookFor": "Que la oferta quede en estado \"Presentada\"."
+              "lookFor": "Que la oferta quede en estado \"Presentada\".",
+              "image": "prov-presentar.jpg",
+              "alt": "Ventana Acciones con el aviso Completaste los formularios y las opciones Anular Oferta y Presentar Oferta",
+              "caption": "1: los dos formularios, completos. 2: \"Presentar Oferta\" (arriba, \"Anular Oferta\")"
             },
             {
               "type": "warning",

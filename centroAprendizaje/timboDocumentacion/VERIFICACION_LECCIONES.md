@@ -250,6 +250,21 @@ a pasos numerados con capturas (`subs-*`, `gua-*`, `vis-*`). Cambios de texto:
 - Se descartaron los cuadros con la lista de destinatarios (1:36–1:48: nombres, CUIL y correos reales) y los de la
   vista desde adentro con el nombre de quien cargó los documentos; en los demás se taparon los iniciadores.
 
+**29/11: el resto de las lecciones con video, en pasos con capturas** (`av-*`, `aar-*`, `com-*`, `vin-*`, y en
+Compras `prov-*`):
+- Atención Virtual (ZippZTO_onI): revisar solicitudes (0:25–1:20), las 3 acciones (2:30) y trabajar el expediente
+  (5:45 «Solicitar Información», 7:30 «Enviar aviso», 7:50 guarda temporal). Coincidía; se pasó a pasos.
+- Resoluciones (htvuudJzMbg): iniciar (1:00–2:00), cadena de firmas (2:20–3:40), firmar (4:00–4:30) y
+  protocolizar (4:50–6:30). Cambio: protocolizar se hace en «Gestor de Trámite» → «Enviar Trámite» →
+  «Protocolizar Resolución» (la lección decía «⋮ → Acciones»); el link del SIN sí va por «⋮ → Acciones» (6:00).
+  Se agregó que el organismo de origen define la numeración y cuándo elegir cada tipo de firmador.
+- Comunicaciones y comunicable externo (kb6--2MdL3A). Se tapó un CUIL en el buscador de destinatarios.
+- Vincular un documento oficial (qVf-yyXoE0k, 14:30–15:20): el botón es «Vincular Documento Oficial» y en la
+  ventana se toca solo «Vincular» (la lección decía «Vincular → Confirmar → Continuar», que el video no muestra).
+- Proveedor (5qcZGh3euOU y fcEjp7lJGUE): ya coincidía; se sumaron 5 capturas. Se tapó el nombre de la empresa.
+- `buscar-expediente` sigue sin capturas: su video (awusWqQR2lE) solo muestra la previsualización de documentos.
+  `vincular-y-fusionar` y las lecciones sin video tampoco tienen.
+
 ## Normativa leída el 16/11/2026 (documentos que nunca se habían leído completos)
 
 Fuente: las páginas oficiales de normativa de TIMBÓ y de Compras, comparadas

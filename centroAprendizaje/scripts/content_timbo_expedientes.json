@@ -634,19 +634,44 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Si ya tenés un documento oficial firmado (por ejemplo, una nota) y querés que forme parte de un expediente, lo vinculás por su número en vez de subirlo de nuevo."
+              "text": "Si ya tenés un documento oficial firmado (por ejemplo, una nota) y querés que forme parte de un expediente, lo vinculás por su número en vez de subirlo de nuevo. En corto: copiá el número → en el expediente, \"Acciones\" → \"Vincular Documento Oficial\" → pegá el número → revisá → \"Vincular\" → en Documentos Pendientes, tildalo → \"Incorporar Documentos\"."
             },
             {
-              "type": "text",
-              "text": "Copiá el número del documento oficial. En el expediente: Acciones → Vincular Documento → pegá el número y tocá la lupa. Revisá que sea el correcto → Vincular → Confirmar → Continuar."
+              "type": "step",
+              "number": 1,
+              "explanation": "Abrí la opción de vincular.",
+              "doThis": "Copiá el número del documento oficial. Dentro del expediente, abajo a la derecha: \"Acciones\" → \"Vincular Documento Oficial\".",
+              "lookFor": "Se abre la ventana \"Vincular Documento\".",
+              "image": "vin-menu.jpg",
+              "alt": "Parte de abajo de un expediente con el menú Acciones abierto: Subir nuevo archivo, Agregar documento y Vincular Documento Oficial",
+              "caption": "1: \"Acciones\". 2: \"Vincular Documento Oficial\""
             },
             {
-              "type": "tip",
-              "text": "Queda en \"Documentos pendientes\": tildalo y tocá \"Incorporar Documentos\". No te va a pedir que lo firmes de nuevo, porque ya está firmado."
+              "type": "step",
+              "number": 2,
+              "explanation": "Pegá el número y revisá.",
+              "doThis": "Pegá el número completo en \"Número del documento\" y buscalo. Revisá la referencia, el nombre y el usuario iniciador → \"Vincular\".",
+              "lookFor": "El documento queda en \"Documentos Pendientes\".",
+              "image": "vin-numero.jpg",
+              "alt": "Ventana Vincular Documento con el número pegado, los datos del documento encontrado y el botón Vincular",
+              "caption": "1: el número del documento. 2: lo que encontró TIMBÓ (revisá que sea el correcto). 3: \"Vincular\""
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Incorporalo.",
+              "doThis": "En \"Documentos Pendientes\", tildalo y tocá \"Incorporar Documentos\" (o dejalo como informativo).",
+              "lookFor": "No te va a pedir que lo firmes de nuevo: entra con la firma de quien lo hizo."
             },
             {
               "type": "tip",
               "text": "Una resolución firmada en TIMBÓ también es un documento oficial: se vincula igual, pegando su número completo."
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/qVf-yyXoE0k",
+              "title": "Capacitación en Gestión de Expedientes Electrónicos y Documentos Oficiales (vincular: min. 14:30)",
+              "minutos": 32
             }
           ],
           "quiz": []
