@@ -5,11 +5,11 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (29/11/2026) — leer primero
 
-Estado (29/11): main deployado en b335596 (auditoría del 28/11 y lecciones en pasos con capturas de los videos
+Estado (29/11): main deployado en ea2bc96 (auditoría del 28/11 y lecciones en pasos con capturas de los videos
 oficiales; método en `scripts/capturas/LEEME.md`, cambios anotados en `timboDocumentacion/VERIFICACION_LECCIONES.md`).
 Todas las lecciones con video propio tienen capturas, incluida «Buscar un expediente» (de la capacitación larga).
 Control mensual de videos nuevos: `python scripts/revisar_fuentes.py` (hoy: todo revisado). Batería del chatbot:
-140 preguntas. Simulador: ejercicio 7 con el expediente por dentro (desde videos oficiales). Pendientes que necesitan a la usuaria:
+140 preguntas. Simulador: ejercicio 7 con el expediente por dentro (desde videos oficiales), deployado. Lecciones sin video oficial (p. ej. vincular y fusionar) siguen sin capturas. Pendientes que necesitan a la usuaria:
 «Adjudicar» ¿Gestor o Supervisor? (mirarlo en TIMBÓ con un proceso preadjudicado) y el material del admin.
 
 Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
