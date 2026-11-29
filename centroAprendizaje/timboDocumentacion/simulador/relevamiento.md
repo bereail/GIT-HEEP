@@ -29,6 +29,10 @@ Fuente: https://tramites.santafe.gob.ar
   los expedientes» (rojo). Resultado: tabla «Nro. de EE | Iniciador | Trámite | Motivo»; vacía: «Aún no has agregado
   ningún registro»; paginado «Anterior [1] Siguiente».
 - Con el usuario de la usuaria (Informática) no apareció ningún expediente (repartición/jerarquía, 01/11 a 25/11).
+  29/11: lo mismo con «Caratulados en mi Repartición» del 01/01/2025 al 29/11/2026, y las 5 pestañas de
+  Expedientes › Gestión y la Gestión de visualización vacías. Expedientes › Gestión tiene «Acciones» › «Gestionar
+  Etiquetas» (igual que Gestión de visualización). Sin un expediente propio o una vista compartida, el expediente por
+  dentro solo se puede relevar de los videos oficiales (entorno de capacitación).
 ### Visibilidad (#/admin_visibilidad_ee)
 - Título «Visibilidad». «Buscar Expediente» + botón lupa.
 ### Gestión de visualización (#/solicitud_vista_expediente)

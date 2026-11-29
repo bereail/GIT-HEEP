@@ -9,8 +9,8 @@ Estado (29/11): main deployado en b335596 (auditoría del 28/11 y lecciones en p
 oficiales; método en `scripts/capturas/LEEME.md`, cambios anotados en `timboDocumentacion/VERIFICACION_LECCIONES.md`).
 Todas las lecciones con video propio tienen capturas, incluida «Buscar un expediente» (de la capacitación larga).
 Control mensual de videos nuevos: `python scripts/revisar_fuentes.py` (hoy: todo revisado). Batería del chatbot:
-140 preguntas. Pendientes que necesitan a la usuaria: «Adjudicar» ¿Gestor o Supervisor? (mirarlo en TIMBÓ con un
-proceso preadjudicado), expediente por dentro para el simulador, material del admin.
+140 preguntas. Simulador: ejercicio 7 con el expediente por dentro (desde videos oficiales). Pendientes que necesitan a la usuaria:
+«Adjudicar» ¿Gestor o Supervisor? (mirarlo en TIMBÓ con un proceso preadjudicado) y el material del admin.
 
 Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
 deploy: «Licencias de personal» pasada a SOLO /admin (`/admin/capacitacion/licencias-de-personal`, botón en
@@ -52,7 +52,11 @@ Seguir desde acá:
   los pasos) se hacen con cualquiera de ellas. Licitación Privada y Pública NO tienen guía (genérica). Truco del navegador: si la pestaña de TIMBÓ queda en
   segundo plano Chrome no la dibuja (las capturas fallan); en la Biblioteca el menú ⋮ necesita clic real y, tras
   cerrar el visor, el primer clic se pierde.
-  **FALTA en el simulador (26/11; no se vio en TIMBÓ, no inventar):** 1) un expediente por dentro (pases, vincular
+  **29/11: el expediente por dentro ya está** (ejercicio 7, «Trabajar un expediente y hacer el pase»): asignar, subir,
+  vincular, incorporar con firma, subsanar, guarda temporal y pase; copiado de los videos oficiales (qVf-yyXoE0k,
+  LW7dfhIkwmQ, chjAuO6mX1c, ZippZTO_onI) porque su usuario real no tiene expedientes (relevado 29/11, todo vacío).
+  «Agregar documento» y la oficina de destino no se simulan (no se ven en los videos).
+  **FALTA en el simulador (26/11; no se vio en TIMBÓ, no inventar):** 1) ~~un expediente por dentro~~ (hecho 29/11; antes: pases, vincular
   documentos, firmas): su usuario no tiene ninguno a la vista, ni compartido; es lo más importante para practicar una
   compra completa (si consigue acceso, aunque sea en modo vista, relevarlo); 2) los campos de un trámite «Externo»
   después de elegir persona física/jurídica; 3) el organigrama de oficinas (solo están las 3 probadas); 4) la guía

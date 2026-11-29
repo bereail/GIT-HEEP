@@ -220,9 +220,14 @@
       (lista.length ? '<div class="tb-tarjetas">' + lista.slice().reverse().map(tarjetaSolicitud).join("") + "</div>" : VACIO);
   }
   function vExpedientes() {
+    if (!EX) EX = nuevoEX();
+    var aca = EX.lugar !== "enviado" && tabDeEX() === tabExp;
     return encabezadoLista("Gestión", false) + pestanas(["Asignados", "Gestión", "Guarda temporal", "Archivo", "Gestión por jerarquía"], tabExp) +
       filtros([{ txt: "Buscar Nro. de Expediente:" }, { dd: "Buscar Etiqueta:" }, { txt: "Buscar Tema:" }, { txt: "Buscar Motivo:" }, { txt: "Buscar Asignado:" }, { chip: "Fecha de creación - Más reciente" }, { fecha: "Desde" }, { fecha: "Hasta" }]) +
-      VACIO + '<p class="sim-nota" style="max-width:640px;margin:20px auto">En el relevamiento esta bandeja estaba vacía, así que todavía no se copió cómo se ve un expediente por dentro (actuaciones, vincular, pase). Se va a sumar con los manuales oficiales.</p>';
+      (aca ? '<div class="tb-tarjetas">' + tarjetaEX() + "</div>" : VACIO) +
+      '<p class="sim-nota" style="max-width:680px;margin:20px auto">Práctica: un expediente de práctica llegó a tu oficina (pestaña «Gestión», con «Todos» en azul). Asignátelo, entrá con ⋮ → «Gestor de Expediente», subí o vinculá documentos, incorporalos y hacé el pase. ' +
+      "La pantalla del expediente por dentro se copió de los videos oficiales de capacitación (tu usuario real no tiene expedientes para relevar). " +
+      (EX.lugar === "enviado" ? '<button type="button" class="tb-link tb-link--naranja" data-ex-reiniciar>Empezar otro expediente de práctica</button>' : "") + "</p>";
   }
   function tarjetaDoc(d) {
     return '<article class="tb-tarjeta"><h3>' + h(d.tipo) + '<span class="tb-tarjeta__sim">simulado</span></h3><div class="tb-tarjeta__num">Número de proceso: ' + h(d.numero) + "</div>" +
@@ -581,7 +586,10 @@
       consigna: "Los pasos están mezclados. Elegí el número de orden de cada uno según la Guía de Proceso." },
     { id: "aprobar-pliego", titulo: "6. Aprobar el pliego, cronograma y nómina", nivel: "Pantallas",
       consigna: "Entrá a «Licitaciones y Concursos» y llevá el proceso de principio a fin: aprobá los 8 formularios del pliego, vinculá el acto que lo aprueba, cargá la nómina de proveedores y el cronograma de fechas, y enviá a publicar.",
-      pistas: ["Si rechazás un formulario, en esta práctica tenés que volver a aprobarlo: qué pasa en TIMBÓ real en ese caso no se relevó en detalle.", "Sin vincular el acto administrativo no se puede avanzar a cronograma ni nómina.", "Un proveedor no registrado se carga activando «Carga Manual»."] }
+      pistas: ["Si rechazás un formulario, en esta práctica tenés que volver a aprobarlo: qué pasa en TIMBÓ real en ese caso no se relevó en detalle.", "Sin vincular el acto administrativo no se puede avanzar a cronograma ni nómina.", "Un proveedor no registrado se carga activando «Carga Manual»."] },
+    { id: "expediente", titulo: "7. Trabajar un expediente y hacer el pase", nivel: "Pantallas",
+      consigna: "Llegó un expediente a tu oficina. En Expedientes › Gestión: asignátelo, entrá al expediente, subí un archivo con su referencia, vinculá un documento oficial que hayas iniciado, incorporá los dos y hacé el pase a la Mesa de Movimientos con una providencia clara.",
+      pistas: ["Llega a la pestaña «Gestión» con «Todos» en azul: tocá «Todos» → «Asignar a mí mismo».", "Lo que subís o vinculás queda en «Documentos Pendientes» hasta que lo incorporás.", "El archivo que subís se firma al incorporarlo; el documento oficial ya viene firmado.", "«Enviar Expediente» está al final de la página. La providencia es obligatoria."] }
   ];
   var ejercicioActivo = null, panelVista = "inicio", quiz = null, plegado = false, quizPendiente = null;
   function nombreGuia(k) { return D.guias[k].titulo; }
@@ -609,6 +617,18 @@
     var pts = checks.filter(function (c) { return c.ok; }).length;
     registrar("cd01", pts, checks.length);
     return { id: "cd01", checks: checks, extra: [], pts: pts, total: checks.length };
+  }
+  function evaluarExpediente() {
+    var x = EX.hizo, checks = [
+      { ok: !!x.asignar, t: "Te asignaste el expediente", f: "Sin asignártelo no podés trabajarlo: «Todos» → «Asignar a mí mismo» (capacitación oficial, min. 9:00)." },
+      { ok: !!x.subir && !!x.incArchivo, t: "Subiste un archivo y lo incorporaste con firma electrónica", f: "Acciones → «Subir nuevo archivo» → Referencia (obligatoria) → Subir; queda en Pendientes hasta «Incorporar Documentos» (min. 11:30–14:00)." },
+      { ok: !!x.vincular && !!x.incDO, t: "Vinculaste un documento oficial y lo incorporaste", f: "Acciones → «Vincular Documento Oficial»: ya viene firmado, no se vuelve a firmar (min. 14:30–15:30)." },
+      { ok: /Mesa de Movimientos/.test(EX.destino || ""), t: "Pase a la Mesa de Movimientos", f: "La consigna pedía esa oficina." },
+      { ok: (x.providencia || "").length >= 15, t: "Providencia clara (no un par de letras)", f: "«Dejarle bien en claro, bien conciso qué es lo que queremos que realice con este expediente» (min. 16:45)." }
+    ];
+    var pts = checks.filter(function (c) { return c.ok; }).length;
+    registrar("expediente", pts, checks.length);
+    return { id: "expediente", checks: checks, extra: [], pts: pts, total: checks.length };
   }
   function mostrarResultado(r) {
     panelVista = { resultado: r };
@@ -710,6 +730,7 @@
     p.innerHTML = o;
   }
   function empezarEjercicio(id) {
+    if (id === "expediente") { EX = nuevoEX(); tabExp = 1; ejercicioActivo = id; panelVista = "ejercicio"; quiz = null; plegado = false; location.hash = "#/expedientes"; pintarPanel(true); return; }
     if (id === "quien" || id === "docs" || id === "orden") { quizPendiente = id; panelVista = "elegirGuia"; ejercicioActivo = null; quiz = null; pintarPanel(true); return; }
     ejercicioActivo = id; panelVista = "ejercicio"; quiz = null; plegado = false;
     location.hash = "#/dashboard";
@@ -920,8 +941,191 @@
     m.innerHTML = items.map(function (it, k) { return '<button type="button" data-flot="' + k + '">' + ico(it[0]) + h(it[1]) + "</button>"; }).join("");
     m._items = items;
     document.body.appendChild(m);
+    if (r.bottom + 4 + m.offsetHeight > window.innerHeight - 8) m.style.top = Math.max(8, r.top - 4 - m.offsetHeight) + "px";
   }
   function cerrarFlotante() { var m = document.getElementById("tb-flotante"); if (m) m.remove(); }
+
+  // ------------------------------------------------------------ Un expediente por dentro (práctica)
+  // El usuario de la usuaria no tiene expedientes (relevado 29/11), así que esta pantalla se copió de los videos
+  // oficiales grabados en el entorno de capacitación: «Capacitación en Gestión de Expedientes Electrónicos y
+  // Documentos Oficiales» (youtu.be/qVf-yyXoE0k, min. 9–17), «Subsanar órdenes» (LW7dfhIkwmQ), «Guarda temporal»
+  // (chjAuO6mX1c) y «Atención Virtual ¿Cómo lo hacemos?» (ZippZTO_onI, incorporar y firmar). Lo que esos videos no
+  // muestran (por ejemplo, qué pasa en la oficina de destino) no se simula.
+  var EX = null;
+  var CARATULA_REF = "Solicitud de [TRÁMITE Nº1] sobre [INSERTE DESCRIPCIÓN].";
+  function nuevoEX() {
+    return { numero: "EE-2026-00000099-APPSF-PE", motivo: "Expediente de práctica", tramite: "Compras y Contrataciones - Gestión Directa - por Monto Menor al Tope",
+      lugar: "gestion", fecha: hoy(),
+      docs: [{ nombre: "Carátula", usuario: D.usuario.nombre, fecha: hoy(), referencia: CARATULA_REF, orden: 1 }],
+      informativos: [], pendientes: [], subsanando: null, log: [], hizo: {} };
+  }
+  function exLog(t) { EX.log.push(hora() + " · " + t); }
+  function tarjetaEX() {
+    var asignado = EX.lugar === "asignados" || EX.lugar === "guarda-asignado";
+    return '<article class="tb-tarjeta"><h3>Expediente Electronico<span class="tb-tarjeta__sim">de práctica</span></h3>' +
+      '<div class="tb-tarjeta__num">Número del expediente: ' + h(EX.numero) + " || Motivo: " + h(EX.motivo) + " || Trámite: " + h(EX.tramite) + "</div>" +
+      '<div class="tb-tarjeta__grilla"><div>' + ico("calendario", "tb-ico--chico") + " " + h(EX.fecha) + "</div><div><b>Iniciador:</b>" + h(D.usuario.nombre) + "</div>" +
+      "<div><b>Oficina Caratuladora:</b>Oficina de práctica</div><div><b>Oficina Actual:</b>Oficina de práctica</div>" +
+      "<div>" + (asignado ? '<span class="tb-link">' + ico("cuenta", "tb-ico--chico") + " " + h(D.usuario.nombre) + "</span>"
+        : '<button type="button" class="tb-link" data-ex-todos>' + ico("cuenta", "tb-ico--chico") + " Todos</button>") + "</div></div>" +
+      '<div class="tb-tarjeta__pie"><span class="tb-estadio">' + (EX.lugar.indexOf("guarda") === 0 ? "Guarda Temporal" : "Cargar documentación") + "</span></div>" +
+      (asignado ? '<button type="button" class="tb-tarjeta__menu" data-ex-menu aria-label="more_vert">' + ico("tresPuntos") + "</button>" : "") + "</article>";
+  }
+  // En qué pestaña de Expedientes › Gestión está el expediente de práctica (0 Asignados, 1 Gestión, 2 Guarda temporal).
+  function tabDeEX() { return { asignados: 0, gestion: 1, guarda: 2, "guarda-asignado": 0 }[EX.lugar]; }
+
+  function filaDoc(d, k, lista) {
+    var marca = d.marca ? ' <span class="tb-marca">' + h(d.marca) + "</span>" : "";
+    return '<div class="tb-doc-fila"><span>' + h(d.nombre) + marca + "</span><span>" + h(d.usuario) + "<br><small>" + h(d.fecha) + "</small></span><span>" + h(d.referencia) +
+      "</span><span>Orden " + d.orden + '</span><button type="button" class="tb-tarjeta__menu tb-tarjeta__menu--fila" data-ex-doc="' + lista + ":" + k + '" aria-label="more_vert">' + ico("tresPuntos") + "</button></div>";
+  }
+  function vExpedienteGestor() {
+    if (!EX || (EX.lugar !== "asignados")) { location.hash = "#/expedientes"; return ""; }
+    var haySel = EX.pendientes.some(function (p) { return p.sel; });
+    return '<div class="tb-form-cab"><button type="button" data-ir="#/expedientes">' + ico("izquierda") + "</button>Gestión Número del expediente: " + h(EX.numero) + " || Motivo: " + h(EX.motivo) +
+      ' || Trámite: ' + h(EX.tramite) + '<span class="tb-estadio" style="margin-left:auto">Cargar documentación</span></div>' +
+      '<div class="tb-form"><h2 class="tb-seccion">Documentos del Expediente</h2><h3 class="tb-subseccion">Documentos Incorporados</h3>' +
+      '<div class="tb-doc-barra"><label class="tb-filtro"><input type="text" placeholder="Buscar">' + ico("buscar", "tb-ico--chico") + '</label><button type="button" class="tb-link tb-link--naranja" data-ex-subsanar>' + ico("doc", "tb-ico--chico") + " Subsanar documentos</button></div>" +
+      '<div class="tb-doc-tabla"><div class="tb-doc-fila tb-doc-fila--cab"><span>Nombre</span><span>Usuario y fecha</span><span>Referencia</span><span>Orden</span><span></span></div>' +
+      EX.docs.map(function (d, k) { return filaDoc(d, k, "docs"); }).join("") + "</div>" +
+      '<h3 class="tb-subseccion">Documentos informativos</h3>' + (EX.informativos.length
+        ? EX.informativos.map(function (p) { return '<div class="tb-pend">' + h(p.nombre) + " — " + h(p.referencia) + "</div>"; }).join("")
+        : '<p class="tb-vacio-linea">No hay documentos informativos en el expediente</p>') +
+      '<h3 class="tb-subseccion">Documentos Pendientes</h3>' + (EX.pendientes.length
+        ? EX.pendientes.map(function (p, k) {
+          return '<label class="tb-pend"><input type="checkbox" data-ex-sel="' + k + '"' + (p.sel ? " checked" : "") + "> " + h(p.nombre) + (p.subsana ? ' <span class="tb-marca">S</span>' : "") +
+            ' <small>' + h(p.referencia) + "</small></label>";
+        }).join("")
+        : '<p class="tb-vacio-linea">No hay documentos pendientes en el expediente</p>') +
+      '<div class="tb-doc-acciones"><button type="button" class="tb-acciones__link" data-ex-acciones>Acciones ' + ico("abajo", "tb-ico--naranja") + "</button>" +
+      '<button type="button" class="tb-btn-borde" data-ex-incorporar' + (haySel ? "" : " disabled") + ">Incorporar Documentos</button>" +
+      '<button type="button" class="tb-btn-borde" data-ex-informativo' + (haySel ? "" : " disabled") + ' title="Dejar como informativo (no forma parte de un orden)">Dejar como informativo</button></div>' +
+      '<div style="text-align:right;margin-top:26px"><button type="button" class="tb-btn" data-ex-enviar>Enviar Expediente</button></div>' +
+      '<p class="sim-nota">«Dejar como informativo» es un atajo del simulador: en el video se dice que un pendiente se incorpora, se elimina o «viaja como informativo», pero no se ve el botón. ' +
+      "Lo que hiciste: " + (EX.log.length ? h(EX.log.join(" · ")) : "nada todavía") + "</p></div>";
+  }
+
+  // Ventanas (modales) del expediente, con el texto de las pantallas de los videos.
+  function exPasos(n, total) {
+    var o = '<div class="tb-pasos">';
+    for (var i = 1; i <= total; i++) o += '<span class="' + (i <= n ? "on" : "") + '"></span>';
+    return o + "</div>";
+  }
+  var EXM = null; // estado de la ventana abierta
+  function exModal() {
+    var m = EXM, o = '<div class="tb-dialogo"><h2>' + h(m.titulo) + "</h2>";
+    if (m.tipo === "subir") {
+      o += '<div class="tb-subir"><p>' + ico("doc", "tb-ico--naranja") + " <b>" + h(m.archivo) + '</b> <small>(archivo simulado)</small></p>' +
+        '<input class="tb-input" data-exm="nombre" placeholder="Nombre" value="' + h(m.nombre) + '">' +
+        '<input class="tb-input ' + (m.intento && !m.ref.trim() ? "invalido" : "") + '" data-exm="ref" placeholder="Referencia *" value="' + h(m.ref) + '" style="margin-top:12px"></div>' +
+        '<p class="sim-nota">Para que forme parte de un orden tiene que ser PDF (lleva firma). Como informativo puede tener otro formato. Máximo 50 MB por documento.</p>' +
+        '<div class="tb-dialogo__botones"><button type="button" class="tb-btn tb-btn--gris" data-exm-cancelar>Cancelar</button><button type="button" class="tb-btn" data-exm-ok>Subir</button></div>';
+    } else if (m.tipo === "vincular") {
+      var enc = m.buscado ? exBuscarDO(m.numero) : null;
+      o += '<span class="tb-label">Número del documento</span><div class="tb-lupa"><input class="tb-input" data-exm="numero" value="' + h(m.numero) + '"><button type="button" class="tb-lupa__btn" data-exm-buscar>' + ico("buscar", "tb-ico--naranja") + "</button></div>" +
+        (m.buscado ? (enc ? "<p>Referencia: " + h(enc.referencia) + "<br>Nombre: " + h(enc.numero) + "<br>Usuario Iniciador: " + h(D.usuario.nombre) + "</p>"
+          : '<p class="tb-error">No se encontró. En el simulador, usá el número de un documento que iniciaste en Documentos oficiales › Gestión (por ejemplo ' + h(exEjemploDO()) + ").</p>") : "") +
+        '<div class="tb-dialogo__botones"><button type="button" class="tb-btn tb-btn--gris" data-exm-cancelar>Cancelar</button><button type="button" class="tb-btn" data-exm-ok' + (enc ? "" : " disabled") + ">Vincular</button></div>";
+    } else if (m.tipo === "incorporar") {
+      if (m.paso === 1) {
+        o += exPasos(1, 3) + '<h3 class="tb-subseccion">Establezca el orden de los documentos</h3>' + m.lista.map(function (p, i) {
+          return '<div class="tb-orden">' + h(p.nombre) + "<b>ORDEN " + (EX.docs.length + i + 1) + "</b></div>"; }).join("") +
+          '<div class="tb-dialogo__botones"><button type="button" class="tb-btn tb-btn--gris" data-exm-cancelar>Cancelar</button><button type="button" class="tb-btn" data-exm-ok>Continuar</button></div>';
+      } else if (m.paso === 2) {
+        o += exPasos(2, 3) + '<div class="tb-aviso-lila"><b>Firmador digital inhabilitado.</b><br>Verifique que el firmador esté activo haciendo doble clic en el acceso directo “Moorea Signer”.</div>' +
+          '<h3 class="tb-subseccion">Documentos a firmar</h3><p>Seleccione el sistema de firma que quiere utilizar.</p>' +
+          '<div class="tb-firmas"><button type="button" class="tb-btn-borde" data-exm-ok>Firma electrónica</button><button type="button" class="tb-btn-borde" disabled>Firma digital</button></div>' +
+          '<div class="tb-dialogo__botones"><button type="button" class="tb-btn tb-btn--gris" data-exm-atras>Volver</button></div>';
+      }
+    } else if (m.tipo === "enviar") {
+      if (m.paso === 0) {
+        o += '<button type="button" class="tb-opcion" data-exm-op="guarda">Enviar a Guarda Temporal ' + ico("derecha") + '</button><button type="button" class="tb-opcion" data-exm-op="pase">Realizar Pase ' + ico("derecha") + "</button>" +
+          '<div class="tb-dialogo__botones"><button type="button" class="tb-btn tb-btn--gris" data-exm-cancelar>Cancelar</button></div>';
+      } else if (m.op === "pase" && m.paso === 1) {
+        var ofs = (D.oficinas_inferiores["MS - Ministerio de Salud - 00.01.19"] || []).map(function (x) { return { v: x.nombre }; });
+        o += exPasos(1, 3) + '<span class="tb-label">Realizar Pase</span><select class="tb-input ' + (m.intento && !m.oficina ? "invalido" : "") + '" data-exm="oficina"><option value="">Oficina</option>' +
+          ofs.map(function (x) { return "<option" + (x.v === m.oficina ? " selected" : "") + ">" + h(x.v) + "</option>"; }).join("") + "</select>" +
+          '<p class="sim-nota">En TIMBÓ se escribe el nombre o el código de la oficina y se elige de la lista.</p>' +
+          (m.oficina ? "<p><b>" + h(m.oficina) + "</b><br>Dirección: (la muestra TIMBÓ)<br>Oficina 2° Nivel: (la muestra TIMBÓ)</p>" : "") +
+          '<div class="tb-dialogo__botones"><button type="button" class="tb-btn" data-exm-ok>Continuar</button></div>';
+      } else if (m.paso === 1 || (m.op === "pase" && m.paso === 2)) {
+        o += exPasos(m.op === "pase" ? 2 : 1, m.op === "pase" ? 3 : 2) + "<p>Ingresá un comentario para acompañar la acción seleccionada.</p>" +
+          '<textarea class="tb-textarea ' + (m.intento && !m.comentario.trim() ? "invalido" : "") + '" data-exm="comentario">' + h(m.comentario) + "</textarea>" +
+          (m.op === "pase" ? '<p class="sim-nota">Es la providencia: dejá bien claro y conciso qué tiene que hacer la oficina de destino con el expediente.</p>' : "") +
+          '<div class="tb-dialogo__botones"><button type="button" class="tb-btn" data-exm-ok>Continuar</button></div>';
+      } else {
+        var accion = m.op === "pase" ? "Realizar Pase" : "Enviar a Guarda Temporal";
+        o += exPasos(3, 3) + "<p>¿Deseas realizar la acción “" + accion + "”?</p><p><small>Esta acción hará que el trámite avance al siguiente estado y podría no estar disponible en tu bandeja.</small></p>" +
+          '<div class="tb-dialogo__botones"><button type="button" class="tb-btn tb-btn--gris" data-exm-atras>Volver</button><button type="button" class="tb-btn" data-exm-ok>Confirmar</button></div>';
+      }
+    } else if (m.tipo === "subsanar") {
+      if (m.paso === 1) {
+        o += '<p class="sim-nota">Solo subsana documentos de este expediente: los de expedientes vinculados se subsanan en cada uno. Las carátulas y las providencias no se pueden subsanar.</p><h3 class="tb-subseccion">Documentos a subsanar</h3>' +
+          EX.docs.map(function (d, k) { return '<label class="tb-pend"><input type="radio" name="exm-subs" data-exm-subs="' + k + '"' + (m.doc === k ? " checked" : "") + (k === 0 ? " disabled" : "") + "> " + h(d.nombre) + " <small>Orden " + d.orden + "</small></label>"; }).join("") +
+          '<div class="tb-dialogo__botones"><button type="button" class="tb-btn tb-btn--gris" data-exm-cancelar>Cancelar</button><button type="button" class="tb-btn" data-exm-ok>Continuar</button></div>';
+      } else {
+        var encS = m.buscado ? exBuscarDO(m.numero) : null;
+        o += '<h3 class="tb-subseccion">Documentos de Subsanación</h3><div class="tb-lupa"><input class="tb-input" data-exm="numero" value="' + h(m.numero) + '"><button type="button" class="tb-lupa__btn" data-exm-buscar>' + ico("buscar", "tb-ico--naranja") + "</button></div>" +
+          (m.buscado ? (encS ? "<p>Referencia: " + h(encS.referencia) + "</p>" : '<p class="tb-error">No se encontró. La subsanación solo se hace con un documento oficial ya generado en TIMBÓ (en el simulador: uno que hayas iniciado, por ejemplo ' + h(exEjemploDO()) + ").</p>") : "") +
+          '<div class="tb-dialogo__botones"><button type="button" class="tb-btn tb-btn--gris" data-exm-cancelar>Cancelar</button><button type="button" class="tb-btn" data-exm-ok' + (encS ? "" : " disabled") + ">Confirmar</button></div>";
+      }
+    }
+    modal(o + "</div>");
+  }
+  function exBuscarDO(num) {
+    var n = sinTildes((num || "").trim());
+    return n ? S.docs.filter(function (d) { return sinTildes(d.numero) === n; }).map(function (d) { return { numero: d.numero, referencia: d.tipo }; })[0] || null : null;
+  }
+  function exEjemploDO() { return S.docs.length ? S.docs[S.docs.length - 1].numero : "SDO-PRACTICA-0001 (primero creá uno en Documentos oficiales › Gestión › «+»)"; }
+  function exAceptar() {
+    var m = EXM;
+    if (m.tipo === "subir") {
+      m.intento = true;
+      if (!m.ref.trim()) { exModal(); return; }
+      EX.pendientes.push({ nombre: m.nombre.trim() || m.archivo, referencia: m.ref.trim(), firma: true, sel: false });
+      EX.hizo.subir = true; exLog("subiste un archivo (queda en Pendientes)"); cerrarModal(); EXM = null; render(); return;
+    }
+    if (m.tipo === "vincular") {
+      var enc = exBuscarDO(m.numero);
+      EX.pendientes.push({ nombre: enc.numero, referencia: enc.referencia, firma: false, sel: false, subsana: false });
+      EX.hizo.vincular = true; exLog("vinculaste un documento oficial (queda en Pendientes)"); cerrarModal(); EXM = null; render(); return;
+    }
+    if (m.tipo === "incorporar") {
+      if (m.paso === 1 && m.lista.some(function (p) { return p.firma; })) { m.paso = 2; exModal(); return; }
+      m.lista.forEach(function (p) {
+        if (p.firma) EX.hizo.incArchivo = true; else EX.hizo.incDO = true;
+        var nuevo = { nombre: p.nombre, usuario: D.usuario.nombre, fecha: hoy(), referencia: p.referencia, orden: EX.docs.length + 1 };
+        if (p.subsana != null && p.subsana !== false) { EX.docs[p.subsana].marca = "SN"; nuevo.referencia += " (subsana el orden " + EX.docs[p.subsana].orden + ")"; }
+        EX.docs.push(nuevo);
+      });
+      EX.pendientes = EX.pendientes.filter(function (p) { return !p.sel; });
+      exLog("incorporaste " + m.lista.length + " documento(s)" + (m.lista.some(function (p) { return p.firma; }) ? " con firma electrónica" : " (los documentos oficiales no se vuelven a firmar)"));
+      cerrarModal(); EXM = null; render();
+      avisoSim("Documento incorporado. TIMBÓ le asigna el número de orden y queda en «Documentos Incorporados»: ya no se puede borrar, solo subsanar.");
+      return;
+    }
+    if (m.tipo === "subsanar") {
+      if (m.paso === 1) { if (m.doc == null) { avisoSim("Elegí el documento que tiene el error."); return; } m.paso = 2; exModal(); return; }
+      var encS = exBuscarDO(m.numero);
+      EX.docs[m.doc].marca = "PS";
+      EX.pendientes.push({ nombre: encS.numero, referencia: encS.referencia, firma: false, sel: false, subsana: m.doc });
+      exLog("pediste subsanar el orden " + EX.docs[m.doc].orden); cerrarModal(); EXM = null; render(); return;
+    }
+    if (m.tipo === "enviar") {
+      if (m.op === "pase" && m.paso === 1) { m.intento = true; if (!m.oficina) { exModal(); return; } m.paso = 2; m.intento = false; exModal(); return; }
+      if ((m.op === "pase" && m.paso === 2) || (m.op === "guarda" && m.paso === 1)) { m.intento = true; if (!m.comentario.trim()) { exModal(); return; } m.paso = m.op === "pase" ? 3 : 2; exModal(); return; }
+      cerrarModal(); EXM = null;
+      if (m.op === "guarda") {
+        EX.lugar = "guarda"; tabExp = 2; exLog("lo enviaste a Guarda Temporal"); location.hash = "#/expedientes";
+        avisoSim("Listo: el expediente pasó a la pestaña «Guarda temporal». Para retomarlo: «Todos» → asignátelo → ⋮ → «Acciones» → «Volver a carga de documentación».");
+      } else {
+        EX.lugar = "enviado"; EX.destino = m.oficina; EX.hizo.pase = true; EX.hizo.providencia = m.comentario.trim(); exLog("hiciste el pase a " + m.oficina); location.hash = "#/expedientes";
+        if (ejercicioActivo === "expediente") { mostrarResultado(evaluarExpediente()); }
+        modal('<div class="tb-confirmar" style="width:440px;text-align:left"><h2>Pase realizado (simulación)</h2><p>El expediente viajó a <b>' + h(m.oficina) + '</b> y ya no está en tu bandeja. Allá llega a la pestaña «Gestión» con «Todos» en azul, hasta que alguien se lo asigne.</p>' +
+          "<p>Lo que hiciste: " + h(EX.log.join(" · ")) + '</p><button type="button" class="tb-btn" style="width:auto" data-ex-reiniciar>Empezar otro expediente</button><button type="button" class="tb-btn tb-btn--gris" data-cerrar-modal>Cerrar</button></div>');
+      }
+    }
+  }
 
   // ------------------------------------------------------------ render
   function render() {
@@ -947,7 +1151,8 @@
         "#/autorregistro/form/1": vAutorregistroForm, "#/entity_attorneys_lookup": vApoderamientos,
         "#/compras_gestion": vComprasGestion, "#/compras_gestion/proceso": vComprasProceso,
         "#/compras_gestion/proceso/acto": vComprasActo, "#/compras_gestion/proceso/nomina": vComprasNomina,
-        "#/compras_gestion/proceso/cronograma": vComprasCronograma
+        "#/compras_gestion/proceso/cronograma": vComprasCronograma,
+        "#/expedientes/gestor": vExpedienteGestor
       };
       if (RUTAS[ruta]) html = RUTAS[ruta]();
       else if (ruta === "#/solicitud_caratulacion") html = vSolicitudes();
@@ -1115,6 +1320,65 @@
       avisoSim("Cronograma guardado (simulación). Volvé a «Acciones»: si ya cargaste la Nómina, se habilita «Enviar a Publicar».");
       return;
     }
+    if (ds.exTodos != null) {
+      modal('<div class="tb-confirmar" style="width:420px"><h2>Asignar Expediente</h2><button type="button" class="tb-btn" style="width:auto" data-ex-asignar>Asignar a mí mismo</button>' +
+        '<p class="sim-nota">Debajo, TIMBÓ muestra un buscador para asignárselo a otra persona de la oficina (solo con permiso de supervisor).</p><button type="button" class="tb-btn tb-btn--gris" data-cerrar-modal>Cancelar</button></div>');
+      return;
+    }
+    if (ds.exAsignar != null) { cerrarModal(); EX.lugar = EX.lugar === "guarda" ? "guarda-asignado" : "asignados"; EX.hizo.asignar = true; tabExp = 0; exLog("te lo asignaste"); render(); return; }
+    if (ds.exMenu != null) {
+      if (EX.lugar === "guarda-asignado") {
+        menuFlotante(b, [["flechas", "Acciones", function () {
+          modal('<div class="tb-dialogo"><h2>Acciones</h2><button type="button" class="tb-opcion" data-ex-volver-carga>Volver a carga de documentación ' + ico("derecha") + '</button><div class="tb-dialogo__botones"><button type="button" class="tb-btn tb-btn--gris" data-cerrar-modal>Cancelar</button></div></div>'); }]]);
+      } else {
+        menuFlotante(b, [["editarDoc", "Gestor de Expediente", function () { location.hash = "#/expedientes/gestor"; }]]);
+      }
+      return;
+    }
+    if (ds.exVolverCarga != null) {
+      modal('<div class="tb-dialogo"><h2>Acciones</h2><p>Ingresá un comentario para acompañar la acción seleccionada.</p><textarea class="tb-textarea" id="ex-vc"></textarea><div class="tb-dialogo__botones"><button type="button" class="tb-btn" data-ex-volver-ok>Confirmar</button></div></div>');
+      return;
+    }
+    if (ds.exVolverOk != null) {
+      if (!$("#ex-vc").value.trim()) { $("#ex-vc").classList.add("invalido"); return; }
+      cerrarModal(); EX.lugar = "asignados"; exLog("lo sacaste de la guarda temporal"); render();
+      avisoSim("El expediente quedó disponible para volver a ser gestionado.");
+      return;
+    }
+    if (ds.exReiniciar != null) { cerrarModal(); EX = nuevoEX(); tabExp = 1; location.hash = "#/expedientes"; render(); return; }
+    if (ds.exAcciones != null) {
+      menuFlotante(b, [["descargar", "Subir nuevo archivo", function () { EXM = { tipo: "subir", titulo: "Subir Archivos", archivo: "documento-de-practica.pdf", nombre: "", ref: "", intento: false }; exModal(); }],
+        ["agregar", "Agregar documento", function () { avisoSim("«Agregar documento» crea un documento oficial desde el expediente; esa pantalla no se ve en los videos. Practicalo en Documentos oficiales › Gestión › «+» y después vinculalo."); }],
+        ["abrir", "Vincular Documento Oficial", function () { EXM = { tipo: "vincular", titulo: "Vincular Documento", numero: "", buscado: false }; exModal(); }]]);
+      return;
+    }
+    if (ds.exIncorporar != null) {
+      var selec = EX.pendientes.filter(function (p) { return p.sel; });
+      if (!selec.length) return;
+      EXM = { tipo: "incorporar", titulo: "Incorporar Documentos", paso: 1, lista: selec }; exModal(); return;
+    }
+    if (ds.exInformativo != null) {
+      EX.pendientes.filter(function (p) { return p.sel; }).forEach(function (p) { EX.informativos.push(p); });
+      EX.pendientes = EX.pendientes.filter(function (p) { return !p.sel; }); exLog("dejaste un documento como informativo"); render(); return;
+    }
+    if (ds.exSubsanar != null) {
+      if (EX.docs.length < 2) { avisoSim("Todavía no hay nada para subsanar: la carátula no se puede subsanar. Incorporá algún documento primero."); return; }
+      EXM = { tipo: "subsanar", titulo: "Subsanar documentos", paso: 1, doc: null, numero: "", buscado: false }; exModal(); return;
+    }
+    if (ds.exEnviar != null) {
+      if (EX.pendientes.length) { avisoSim("Tenés documentos en «Pendientes». Antes de enviar el expediente, incorporalos o dejalos como informativos."); return; }
+      EXM = { tipo: "enviar", titulo: "Acciones", paso: 0, op: null, oficina: "", comentario: "", intento: false }; exModal(); return;
+    }
+    if (ds.exmOp) { EXM.op = ds.exmOp; EXM.paso = 1; exModal(); return; }
+    if (ds.exmBuscar != null) { EXM.buscado = true; exModal(); return; }
+    if (ds.exmOk != null) { exAceptar(); return; }
+    if (ds.exmCancelar != null) { cerrarModal(); EXM = null; return; }
+    if (ds.exmAtras != null) { EXM.paso = Math.max(EXM.tipo === "enviar" ? 0 : 1, EXM.paso - 1); EXM.intento = false; exModal(); return; }
+    if (ds.exDoc) {
+      var exPartes = ds.exDoc.split(":"), exD = EX[exPartes[0]][+exPartes[1]], exItems = [["ojo", "Previsualizar", function () { avisoSim("En TIMBÓ se abre el visor con el documento firmado. En el simulador no hay documentos reales."); }]];
+      if (exD.marca) exItems.push(["historial", "Ver documento de subsanación", function () { avisoSim(exD.marca === "SN" ? "Este orden fue subsanado: el documento que lo corrige está más abajo, con su propio número de orden." : "Pendiente de subsanación («PS»): incorporá el documento que lo corrige desde «Documentos Pendientes»."); }]);
+      menuFlotante(b, exItems); return;
+    }
     if (ds.nada != null) { e.preventDefault(); return; }
     if (ds.ej) { empezarEjercicio(ds.ej); return; }
     if (ds.quizGuia) { if (ds.quizId) quizPendiente = ds.quizId; quiz = nuevoQuiz(quizPendiente, ds.quizGuia); panelVista = "quiz"; pintarPanel(true); $("#sim-panel").scrollTop = 0; return; }
@@ -1134,6 +1398,7 @@
   document.addEventListener("input", function (e) {
     var t = e.target;
     if (t.dataset.selFiltro) { selFiltro = t.value; render(); return; }
+    if (t.dataset.exm && EXM) { EXM[t.dataset.exm] = t.value; if (t.dataset.exm === "numero") EXM.buscado = false; return; }
     if (t.dataset.campo && F) { F[t.dataset.campo] = t.value; F.cambios = true; return; }
     if (t.dataset.g && G) { G.v[t.dataset.g] = t.value; return; }
     if (t.dataset.compraMotivo != null && PC) { PC.motivos[t.dataset.compraMotivo] = t.value; return; }
@@ -1168,6 +1433,13 @@
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { if (!$("#tb-modal").hidden) cerrarModal(); else if (selAbierto) { selAbierto = null; render(); } else cerrarMenu(); }
+  });
+  // Casillas del expediente de práctica (el clic general solo atiende botones y enlaces).
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.dataset.exSel != null && EX) { EX.pendientes[+t.dataset.exSel].sel = t.checked; render(); return; }
+    if (t.dataset.exmSubs != null && EXM) { EXM.doc = +t.dataset.exmSubs; }
+    if (t.dataset.exm === "oficina" && EXM) { EXM.oficina = t.value; exModal(); }
   });
   window.addEventListener("hashchange", function () { cerrarMenu(); selAbierto = null; render(); });
 
