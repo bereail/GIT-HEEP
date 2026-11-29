@@ -206,6 +206,11 @@ Digital de Normativa (SDAEZ_4rjZo) sí se usa desde el 16/11: es la carga en el
 SIN. Los 6 videos privados
 de las listas no se pueden ver.
 
+Ids de los descartados (para que `scripts/revisar_fuentes.py` no los marque como nuevos): SIPREC XyDulXhA2d0,
+Oficios 5fTbgJH5Ru8, Portal de gestiones -8HLRs7d-8w SRAmwgBlpL8 OVIDoRsUMJ4, Kit Digital dALfil_Fk50 0YtYyK4K9kg,
+Interés Cultural RQ_K0el2Zv4, Autonomía para la Igualdad qWhYZ_a2PoM, despapelización 7PYkkeWYbD4, Del papel a la
+IA 6qAZxZIVUdw. El control mensual se corre con `python scripts/revisar_fuentes.py` (29/11/2026).
+
 ---
 
 ## 5. Fuentes oficiales (relevadas el 13/11/2026)

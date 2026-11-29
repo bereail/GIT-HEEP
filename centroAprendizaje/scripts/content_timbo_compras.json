@@ -3384,7 +3384,11 @@
         "como oferto",
         "hacer una oferta",
         "cargar la oferta",
-        "ofertar"
+        "ofertar",
+        "anular oferta",
+        "anulo mi oferta",
+        "anular mi oferta",
+        "me arrepenti de la oferta"
       ],
       "tutorial_categoria_slug": "ofertar",
       "tutorial_slug": "completar-y-presentar"

@@ -262,8 +262,11 @@ Compras `prov-*`):
 - Vincular un documento oficial (qVf-yyXoE0k, 14:30–15:20): el botón es «Vincular Documento Oficial» y en la
   ventana se toca solo «Vincular» (la lección decía «Vincular → Confirmar → Continuar», que el video no muestra).
 - Proveedor (5qcZGh3euOU y fcEjp7lJGUE): ya coincidía; se sumaron 5 capturas. Se tapó el nombre de la empresa.
-- `buscar-expediente` sigue sin capturas: su video (awusWqQR2lE) solo muestra la previsualización de documentos.
-  `vincular-y-fusionar` y las lecciones sin video tampoco tienen.
+- `buscar-expediente`: capturas de la capacitación larga (qVf-yyXoE0k, 20:40–21:30). Se agregaron los tipos de
+  búsqueda que muestra la pantalla («Caratulados en mi Repartición» y «en mi Jerarquía») y el aviso de la pantalla:
+  los expedientes en papel se consultan en santafe.gov.ar/expedientes-web/.
+- Chatbot: 12 preguntas nuevas en la batería (140) y tareas para protocolizar y cadena de firmas.
+- `vincular-y-fusionar` y las lecciones sin video siguen sin capturas (no hay pantalla oficial de dónde sacarlas).
 
 ## Normativa leída el 16/11/2026 (documentos que nunca se habían leído completos)
 

@@ -928,11 +928,39 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Andá a Expedientes → Consulta y elegí cómo buscar: por número de expediente, iniciados por mí, tramitados por mí, entre otros criterios."
+              "text": "Andá a Expedientes → Consulta y elegí cómo buscar. En corto: Expedientes → Consulta → Tipo de búsqueda \"Numero de Expediente\" → escribí el número completo → lupa → ⋮ → Más información."
             },
             {
-              "type": "text",
-              "text": "Si buscás por número, escribilo completo, desde \"EE\" hasta el final → Buscar. Tocá ⋮ → Más información para ver dónde está el expediente ahora y su historial de pases."
+              "type": "step",
+              "number": 1,
+              "explanation": "Entrá a Consulta.",
+              "doThis": "En el menú, Expedientes → \"Consulta\".",
+              "image": "bus-consulta.jpg",
+              "alt": "Menú Expedientes abierto con las opciones Solicitud de caratulación, Gestión, Consulta, Visibilidad y Gestión de visualización",
+              "caption": "\"Consulta\", dentro del menú Expedientes"
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Buscalo por número.",
+              "doThis": "En \"Tipo de búsqueda\" elegí \"Numero de Expediente\". Escribilo completo, desde \"EE\" hasta las últimas letras → lupa. Tocá ⋮ → Más información para ver dónde está ahora y su historial de pases.",
+              "lookFor": "Es la búsqueda más recomendada.",
+              "image": "bus-numero.jpg",
+              "alt": "Pantalla Consulta con Tipo de búsqueda Numero de Expediente, el número completo escrito y la lupa",
+              "caption": "1: \"Numero de Expediente\". 2: el número completo y la lupa"
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Si no tenés el número, usá otro tipo de búsqueda.",
+              "doThis": "En \"Tipo de búsqueda\" también están: iniciados por mí, tramitados por mí, caratulados por mí, caratulados en mi repartición y caratulados en mi jerarquía. Podés filtrar por rangos de fecha.",
+              "image": "bus-opciones.jpg",
+              "alt": "Desplegable Tipo de búsqueda con las opciones Expedientes Tramitados por Mi, Caratulados por Mi, Caratulados en mi Repartición y Caratulados en mi Jerarquía",
+              "caption": "Otros tipos de búsqueda"
+            },
+            {
+              "type": "tip",
+              "text": "Los expedientes en papel no están en TIMBÓ: se consultan en santafe.gov.ar/expedientes-web/ (lo indica la misma pantalla de Consulta)."
             },
             {
               "type": "concepts",
@@ -945,11 +973,7 @@
             },
             {
               "type": "tip",
-              "text": "Además del número, podés buscar los expedientes iniciados por vos, tramitados por vos, caratulados en tu oficina o en tu jerarquía (tu oficina y las de arriba y abajo), filtrando por fechas, tema o motivo. En \"Más información\" ves en qué oficina está y quién lo tiene."
-            },
-            {
-              "type": "tip",
-              "text": "Para buscar necesitás el número completo. Si el expediente no está en tu oficina, la consulta solo muestra dónde se inició y por dónde pasó, no su contenido: para leerlo, pedí una vista."
+              "text": "Si el expediente no está en tu oficina, la consulta solo muestra dónde se inició y por dónde pasó, no su contenido: para leerlo, pedí una vista."
             },
             {
               "type": "tip",
@@ -960,6 +984,12 @@
               "url": "https://youtu.be/awusWqQR2lE",
               "title": "Visualizar documentos de un Expediente",
               "minutos": 1
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/qVf-yyXoE0k",
+              "title": "Capacitación en Gestión de Expedientes Electrónicos y Documentos Oficiales (consultar: min. 20:40)",
+              "minutos": 32
             }
           ],
           "quiz": []
@@ -3948,7 +3978,13 @@
         "responder al ciudadano",
         "certificado",
         "cerrar",
-        "atencion virtual"
+        "atencion virtual",
+        "mando el certificado",
+        "mandar el certificado",
+        "enviar el certificado",
+        "envio el certificado",
+        "resultado al ciudadano",
+        "mandarle el resultado"
       ],
       "tutorial_categoria_slug": "atencion-virtual",
       "tutorial_slug": "trabajar-expediente-av"
@@ -3984,6 +4020,37 @@
       ],
       "tutorial_categoria_slug": "primeros-pasos",
       "tutorial_slug": "que-es-timbo"
+    },
+    {
+      "slug": "protocolizar-resolucion",
+      "pregunta": "¿Cómo protocolizo una resolución y cargo el link del SIN?",
+      "keywords": [
+        "protocolizar",
+        "protocolizo",
+        "protocolizacion",
+        "link del sin",
+        "link a sin",
+        "ingresar link",
+        "cargar el link",
+        "evaluar resolucion"
+      ],
+      "tutorial_categoria_slug": "actos-administrativos",
+      "tutorial_slug": "protocolizar-y-publicar"
+    },
+    {
+      "slug": "armar-cadena-firmas",
+      "pregunta": "¿Cómo armo la cadena de firmas de una resolución?",
+      "keywords": [
+        "cadena de firmas",
+        "armar la cadena",
+        "armo la cadena",
+        "iniciar cadena",
+        "firmantes de la resolucion",
+        "quien firma la resolucion",
+        "obtener"
+      ],
+      "tutorial_categoria_slug": "actos-administrativos",
+      "tutorial_slug": "cadena-de-firmas"
     }
   ],
   "quickstart_steps": [

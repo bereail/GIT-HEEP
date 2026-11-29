@@ -3,9 +3,16 @@
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
-## ▶ PUNTO DE RETOMA (25/11/2026) — leer primero
+## ▶ PUNTO DE RETOMA (29/11/2026) — leer primero
 
-Estado (27/11): **todo commiteado y pusheado; lo último SIN deployar** (la usuaria pidió no deployar). Pendiente de
+Estado (29/11): main deployado en b335596 (auditoría del 28/11 y lecciones en pasos con capturas de los videos
+oficiales; método en `scripts/capturas/LEEME.md`, cambios anotados en `timboDocumentacion/VERIFICACION_LECCIONES.md`).
+Todas las lecciones con video propio tienen capturas, incluida «Buscar un expediente» (de la capacitación larga).
+Control mensual de videos nuevos: `python scripts/revisar_fuentes.py` (hoy: todo revisado). Batería del chatbot:
+140 preguntas. Pendientes que necesitan a la usuaria: «Adjudicar» ¿Gestor o Supervisor? (mirarlo en TIMBÓ con un
+proceso preadjudicado), expediente por dentro para el simulador, material del admin.
+
+Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
 deploy: «Licencias de personal» pasada a SOLO /admin (`/admin/capacitacion/licencias-de-personal`, botón en
 Capacitación, franja «Oculto por ahora»; la ruta pública `/licencias-de-personal` ya no existe, test
 `test_licencias_de_personal_solo_en_admin`). En el servidor nunca estuvo pública. Revisión de material oficial (26/11):

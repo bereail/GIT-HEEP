@@ -156,6 +156,19 @@ PREGUNTAS = [
     (CO, "donde subo el pliego", "gestor"),
     (CO, "como adjunto el informe tecnico", "evaluar las ofertas"),
     (CO, "necesito comprar algo urgente", "urgencia"),
+    # Agregadas el 29/11/2026: lecciones pasadas a pasos con capturas
+    (EX, "como protocolizo una resolucion", "protocolizar"),
+    (EX, "como pego el link del SIN", "protocolizar"),
+    (EX, "como armo la cadena de firmas", "cadena de firmas"),
+    (EX, "como vinculo un documento oficial al expediente", "ya firmado"),
+    (EX, "el ciudadano mando un documento ilegible", "revisar solicitudes"),
+    (EX, "como le mando el certificado al ciudadano", "trabajar el expediente"),
+    (EX, "derivar una atencion virtual a otra oficina", "derivar"),
+    (EX, "donde consulto un expediente en papel", "buscar un expediente"),
+    (EX, "como saco un expediente de guarda temporal", "guarda"),
+    (EX, "responder una vista con un informe", "vistas"),
+    (CO, "como me sumo a una licitacion", "sumarte a un proceso"),
+    (CO, "como anulo mi oferta", "presentar la oferta"),
 ]
 
 
