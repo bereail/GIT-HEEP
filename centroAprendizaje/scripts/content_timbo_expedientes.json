@@ -1380,8 +1380,14 @@
               ]
             },
             {
-              "type": "tip",
-              "text": "Para mandar una: Documentos oficiales → Nuevo documento oficial → tipo \"Comunicaciones oficiales\" (tiene que decir \"comunicable interno\") → Guardar. En Pendientes: ⋮ → Documento oficial → completá y tocá el ícono de destinatarios (tienen que estar cargados en una oficina de TIMBÓ) → Acciones → firmalo o mandalo a firmar."
+              "type": "step",
+              "number": 1,
+              "explanation": "Para mandar una comunicación oficial.",
+              "doThis": "Documentos oficiales → \"Nuevo Documento Oficial\" → usuario productor y tipo \"Comunicaciones oficiales\" (tiene que decir \"comunicable interno\") → Guardar. En Pendientes: ⋮ → \"Documento oficial\" → completá los campos → tocá el ícono de destinatarios y elegilos → \"Acciones\" → firmalo vos o mandalo a firmar.",
+              "lookFor": "Los destinatarios tienen que estar cargados en una oficina de TIMBÓ. Les llega a su bandeja de Comunicaciones oficiales.",
+              "image": "com-destinatarios.jpg",
+              "alt": "Documento comunicable abierto con el ícono de destinatarios, el buscador de destinatarios y el botón Acciones",
+              "caption": "1: el ícono de destinatarios. 2: buscá y tildá a quién se lo mandás. 3: \"Acciones\""
             },
             {
               "type": "tip",
@@ -1464,27 +1470,34 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Sirve para notificar formalmente a una persona fuera de TIMBÓ (no a otro agente). Andá a Documentos oficiales → Gestión → Nuevo documento oficial. Completá usuario productor y, en Tipo de Documento, elegí \"Nota libre comunicable externa\" o \"Nota importada comunicable externa\" según corresponda → Guardar."
+              "text": "Sirve para notificar formalmente a una persona fuera de TIMBÓ (no a otro agente). En corto: Documentos oficiales → Nuevo Documento Oficial → tipo comunicable externo → Guardar → Pendientes → ⋮ → Documento oficial → ícono de comunicación externa → tipo, mensaje, fecha y destinatario → Acciones → Enviar a Firmar."
             },
             {
               "type": "warning",
               "text": "El destinatario tiene que estar registrado en ID Ciudadana. Si no lo está, no vas a poder notificarlo por este medio."
             },
             {
-              "type": "text",
-              "text": "El documento queda en \"Pendientes\". Tocá ⋮ → Documento oficial y completá el formulario: Referencia, y adjuntá documentos si hace falta."
+              "type": "step",
+              "number": 1,
+              "explanation": "Creá el documento.",
+              "doThis": "Documentos oficiales → \"Nuevo Documento Oficial\". Completá el usuario productor y, en Tipo de Documento, elegí \"Nota libre comunicable externa\" o \"Nota importada comunicable externa\" según corresponda → Guardar.",
+              "lookFor": "El documento queda en \"Pendientes\"."
             },
             {
-              "type": "text",
-              "text": "Seleccioná quién va a aprobar el documento y completá sus características. Elegí el tipo de notificación (Aviso o Notificación), escribí el mensaje y definí la fecha y el horario en que el destinatario se va a considerar notificado."
+              "type": "step",
+              "number": 2,
+              "explanation": "Completá la notificación.",
+              "doThis": "En Pendientes: ⋮ → \"Documento oficial\". Completá la referencia (y adjuntos si hacen falta). Tocá el ícono de comunicación externa: elegí el tipo (Aviso o Notificación), escribí el mensaje y la fecha y hora en que se considera notificado. En \"Destinatarios externos\", buscá a la persona (con ID Ciudadana).",
+              "image": "com-externa.jpg",
+              "alt": "Nota Libre Comunicable Externa abierta con el panel Comunicación externa: Tipo de comunicación (Aviso o Notificación) y Destinatarios externos",
+              "caption": "1: ícono de comunicación externa. 2: tipo (Aviso o Notificación). 3: destinatarios externos. 4: \"Acciones\""
             },
             {
-              "type": "text",
-              "text": "Seleccioná el usuario externo (con ID Ciudadana) que va a recibir la notificación → Acciones → Enviar a Firmar."
-            },
-            {
-              "type": "text",
-              "text": "El documento pasa a tu bandeja de Pendientes para que lo evalúes y firmes — igual que cualquier documento oficial. Una vez firmado, queda en Aprobados."
+              "type": "step",
+              "number": 3,
+              "explanation": "Mandalo a firmar.",
+              "doThis": "\"Acciones\" → firmalo vos o \"Enviar a Firmar\" a quien corresponda.",
+              "lookFor": "Una vez firmado queda en \"Aprobados\". Ahí, ⋮ → \"Historial\" muestra los detalles de la notificación."
             },
             {
               "type": "tip",
@@ -1565,15 +1578,37 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Nuevo Trámite → Firma resolución → Iniciar. Completá el formulario: iniciador, organismo de origen, número de expediente completo, tema, año, el PDF de la resolución sin firmar, un resumen ejecutivo y los anexos en PDF → Guardar."
+              "text": "Para iniciar una resolución necesitás el permiso de \"Gestor de resolución\". En corto: Actos administrativos registrables → Resoluciones digitales → \"Nuevo Trámite\" → Firma Resolución → Iniciar → completá el formulario → Guardar → confirmá."
+            },
+            {
+              "type": "step",
+              "number": 1,
+              "explanation": "Completá los datos del expediente.",
+              "doThis": "En \"Iniciador\", los datos del expediente. En \"Organismo de Origen\", la secretaría o dirección que emite la resolución: de ahí se toma la numeración. Después el número de expediente, el tema y el año (los encontrás en el expediente).",
+              "lookFor": "Los campos con * son obligatorios.",
+              "image": "aar-formulario.jpg",
+              "alt": "Formulario Firma de resolución con Iniciador, Organismo de Origen, Nº de Expediente, Tema y Año",
+              "caption": "1: Iniciador. 2: Organismo de Origen (de ahí sale la numeración). 3: número de expediente, tema y año"
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Subí la resolución y los anexos.",
+              "doThis": "En \"Resolución\", \"Examinar\" y elegí el PDF. En \"Resumen Ejecutivo\", de qué trata. Si tiene anexos, \"Agregar anexo\": cada uno en PDF con su referencia → \"Guardar\" → confirmá.",
+              "lookFor": "El trámite aparece en \"En curso\" con el estado \"Iniciar firma de resolución\".",
+              "image": "aar-formulario-guardar.jpg",
+              "alt": "Parte de abajo del formulario: Resumen Ejecutivo, tabla de Anexos de la Resolución y botón Guardar",
+              "caption": "1: Resumen Ejecutivo. 2: Anexos, con su referencia. 3: \"Guardar\""
             },
             {
               "type": "warning",
-              "text": "No subas un archivo ya firmado (electrónicamente o encriptado) como resolución ni como anexo — el sistema no lo permite."
+              "text": "La resolución y los anexos tienen que cumplir el formato requerido. No subas un archivo ya firmado (electrónicamente o encriptado): el sistema no lo permite."
             },
             {
-              "type": "text",
-              "text": "El trámite queda en \"En curso\". Desde ahí, ⋮ → Gestor de Trámite → en Documentos pendientes, ⋮ → Obtener, y previsualizá siempre antes de seguir, para evitar errores u omisiones."
+              "type": "video",
+              "url": "https://youtu.be/htvuudJzMbg",
+              "title": "Actos Administrativos Registrables ¿Cómo lo hacemos?",
+              "minutos": 8
             }
           ],
           "quiz": []
@@ -1586,15 +1621,37 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Desde el Gestor de Trámite: ⋮ → Iniciar cadena de firmas → buscá a los firmantes, ordenalos y elegí \"Firmador electrónico o digital\" → Confirmar."
+              "text": "Con la resolución iniciada, armás la lista de quiénes la firman y en qué orden. En corto: En curso → ⋮ → \"Gestor de Trámite\" → Documentos Pendientes → ⋮ → \"Obtener\" → ⋮ → \"Iniciar cadena de firmas\" → firmantes y tipo de firmador → Confirmar."
             },
             {
-              "type": "tip",
-              "text": "Se recomienda elegir \"Firmador electrónico o digital\" (y no uno solo de los dos) para no cortar la cadena si algún firmante no tiene token."
+              "type": "step",
+              "number": 1,
+              "explanation": "Obtené los documentos y abrí la cadena.",
+              "doThis": "En \"En curso\", ⋮ → \"Gestor de Trámite\". En \"Documentos Pendientes\" aparece \"Firma Resolución\": ⋮ → \"Obtener\" (toma el proyecto y los anexos). Con ⋮ podés previsualizarlos, descargarlos o eliminarlos. Si está todo bien, ⋮ → \"Iniciar cadena de firmas\".",
+              "lookFor": "Previsualizá siempre antes de seguir, para evitar errores u omisiones.",
+              "image": "aar-iniciar-cadena.jpg",
+              "alt": "Gestor del trámite de resolución con el menú de Firma Resolución abierto: Previsualizar, Descargar, Obtener, Iniciar cadena de firmas y Eliminar",
+              "caption": "1: \"Firma Resolución\" en Documentos Pendientes. 2: \"Obtener\". 3: \"Iniciar cadena de firmas\""
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Elegí firmantes y tipo de firma.",
+              "doThis": "Buscá a cada firmante por nombre y apellido (podés elegir varios y ordenarlos). Elegí el sistema de firma → \"Confirmar\".",
+              "lookFor": "Si firman varios, conviene \"Firmador Electrónico o Digital\". Si firma una sola persona: \"Firmador Digital\" si tiene firma digital, o \"Firmador Electrónico\" si tiene firma electrónica.",
+              "image": "aar-firmantes.jpg",
+              "alt": "Ventana Conformar Listado de Usuarios a Firmar con el buscador y las tres opciones de firmador",
+              "caption": "1: buscá a los firmantes. 2: el sistema de firma"
             },
             {
               "type": "warning",
               "text": "Si hay que corregir el documento después de haber iniciado la cadena de firmas, primero hay que eliminar la cadena, después eliminar el documento, y recién ahí cargar la versión corregida. También se puede usar Acciones → Modificar Resolución mientras el trámite está en curso."
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/htvuudJzMbg",
+              "title": "Actos Administrativos Registrables ¿Cómo lo hacemos?",
+              "minutos": 8
             }
           ],
           "quiz": []
@@ -1607,15 +1664,37 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Menú Actos administrativos registrables → Firma de Actos Administrativos → Firmas pendientes. Tocá ⋮ → Evaluar para ver la resolución con sus anexos."
+              "text": "Para firmar necesitás el permiso especial de \"Firma de actos administrativos\". En corto: Actos administrativos registrables → Firma de Actos Administrativos → Firmas pendientes → ⋮ → \"Evaluar\" → \"Acciones\" → Firmar → Continuar → tipo de firma → Confirmar."
             },
             {
-              "type": "text",
-              "text": "Acciones → Firmar (o Rechazar si hay errores) → comentario → Continuar → elegí tu tipo de firma (electrónica o digital, según la que tengas habilitada) → Confirmar."
+              "type": "step",
+              "number": 1,
+              "explanation": "Abrí la resolución.",
+              "doThis": "Firma de Actos Administrativos → pestaña \"Firmas pendientes\" → ⋮ → \"Evaluar\".",
+              "lookFor": "Ves la resolución con sus anexos (a la derecha, \"Documentos a evaluar\").",
+              "image": "aar-evaluar.jpg",
+              "alt": "Firma de Actos Administrativos, pestaña Firmas pendientes, con el menú abierto en Evaluar",
+              "caption": "1: \"Firmas pendientes\". 2: ⋮ de la resolución. 3: \"Evaluar\""
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Firmala (o rechazala).",
+              "doThis": "\"Acciones\" → \"Firmar\" → Continuar → elegí el sistema de firma → Confirmar. Si encontrás un error, \"Rechazar\" y dejá un comentario.",
+              "lookFor": "Después la seguís en la pestaña \"Seguimiento\".",
+              "image": "aar-firmar.jpg",
+              "alt": "Resolución abierta con el botón Acciones y la ventana con Firmar y Rechazar",
+              "caption": "1: \"Acciones\". 2: \"Firmar\". 3: \"Rechazar\", si hay un error"
             },
             {
               "type": "tip",
               "text": "Cada firmante recibe un correo cuando le toca firmar. Si rechazás, hay que iniciar una resolución nueva desde cero."
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/htvuudJzMbg",
+              "title": "Actos Administrativos Registrables ¿Cómo lo hacemos?",
+              "minutos": 8
             }
           ],
           "quiz": []
@@ -1628,11 +1707,27 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Cuando todos firmaron, el trámite pasa a \"Evaluar Resolución\": ⋮ → Acciones → Protocolizar Resolución → comentario opcional → Continuar → Confirmar. El sistema le asigna número correlativo y fecha."
+              "text": "Cuando todos firmaron, el gestor la protocoliza (ahí recibe su número) y después carga el link del SIN. En corto: En curso → estado \"Evaluar resolución\" → ⋮ → \"Gestor de Trámite\" → \"Enviar Trámite\" → \"Protocolizar Resolución\" → Continuar → Confirmar; después ⋮ → \"Acciones\" → link del SIN → Guardar → Confirmar."
             },
             {
-              "type": "text",
-              "text": "Después hay que publicar la resolución en el Sistema de Información Normativa (SIN, un sistema aparte de TIMBÓ) y pegar el link: ⋮ → Acciones → Link de acceso → Guardar → comentario → Continuar → Confirmar. La resolución pasa a \"Finalizados\"."
+              "type": "step",
+              "number": 1,
+              "explanation": "Protocolizala.",
+              "doThis": "En \"En curso\", la resolución firmada aparece como \"Evaluar resolución\": ⋮ → \"Gestor de Trámite\" → revisá el documento → \"Enviar Trámite\" → \"Protocolizar Resolución\" → comentario (opcional) → Continuar → Confirmar.",
+              "lookFor": "En este momento se le pone el número. Sigue en \"En curso\", ya numerada, con el estado \"Ingresar link a SIN\": podés incorporarla al expediente.",
+              "image": "aar-protocolizar.jpg",
+              "alt": "Gestor del trámite con el botón Enviar Trámite y la ventana Acciones con Protocolizar Resolución y Rechazar Resolución",
+              "caption": "1: \"Enviar Trámite\". 2: \"Protocolizar Resolución\" (con \"Rechazar Resolución\" se empieza de nuevo)"
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Cargá el link del SIN.",
+              "doThis": "Publicala en el Sistema de Información Normativa (SIN, aparte de TIMBÓ). Después, en \"En curso\": ⋮ → \"Acciones\" → pegá el \"Link de acceso\" → \"Guardar\" → comentario (opcional) → Confirmar.",
+              "lookFor": "La resolución pasa a \"Finalizados\" con el estado \"Resolución firmada\".",
+              "image": "aar-link-sin.jpg",
+              "alt": "Pantalla Ingresar link a SIN con el campo Link de acceso y el botón Guardar",
+              "caption": "1: el link de la resolución en el SIN. 2: \"Guardar\""
             },
             {
               "type": "tip",
@@ -1641,6 +1736,12 @@
             {
               "type": "warning",
               "text": "Todo acto administrativo registrable firmado se carga en el SIN, y desde el SIN se le manda por correo al Tribunal de Cuentas. Lo gestionan las Direcciones Generales de Despacho (Circular UG TIMBÓ 11/2026)."
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/htvuudJzMbg",
+              "title": "Actos Administrativos Registrables ¿Cómo lo hacemos?",
+              "minutos": 8
             }
           ],
           "quiz": []
@@ -1754,19 +1855,60 @@
           "bloques": [
             {
               "type": "text",
-              "text": "La Atención Virtual es un servicio en línea para que cualquier ciudadano con ID Ciudadana haga trámites sin ir a una oficina. Un agente receptor revisa lo que envía, puede pedirle correcciones, y lo resuelve."
+              "text": "La Atención Virtual es un servicio en línea para que cualquier ciudadano con ID Ciudadana haga trámites sin ir a una oficina. Un agente receptor revisa lo que envía, puede pedirle correcciones, y lo resuelve. En corto: Pendientes de revisión → \"Todos\" → asignátela → Asignadas → ⋮ → \"Chat de Atención\" → revisá cada documento → Aprobar o Rechazar → mensaje → \"Enviar al ciudadano\"."
             },
             {
-              "type": "text",
-              "text": "En la pestaña \"Pendientes de Revisión\", tocá \"Todos\" → \"Asignar a mí mismo\". En \"Asignadas\", tocá ⋮ → Chat de Atención para ver los documentos enviados."
+              "type": "step",
+              "number": 1,
+              "explanation": "Asignate la solicitud.",
+              "doThis": "En Atención Virtual, pestaña \"Pendientes de revisión\", tocá \"Todos\" → \"Asignar a mí mismo\".",
+              "lookFor": "La solicitud pasa a la pestaña \"Asignadas\".",
+              "image": "av-asignar.jpg",
+              "alt": "Atención Virtual, pestaña Pendientes de revisión, con una solicitud y el enlace Todos para asignarla",
+              "caption": "1: pestaña \"Pendientes de revisión\". 2: \"Todos\", para asignártela"
             },
             {
-              "type": "text",
-              "text": "Cada documento con ícono naranja está pendiente de revisión: tocá ⋮ → Revisar y elegí Aprobar, o Rechazar indicando el motivo (no corresponde, ilegible, información incorrecta, dañado, no aplica)."
+              "type": "step",
+              "number": 2,
+              "explanation": "Abrí el chat de atención.",
+              "doThis": "Pestaña \"Asignadas\" → ⋮ de la solicitud → \"Chat de Atención\".",
+              "lookFor": "Ves los datos de la atención y la lista de documentos que mandó el ciudadano.",
+              "image": "av-chat.jpg",
+              "alt": "Pestaña Asignadas con el menú de tres puntos abierto en Chat de Atención",
+              "caption": "1: pestaña \"Asignadas\". 2: ⋮ de la solicitud. 3: \"Chat de Atención\""
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Revisá cada documento.",
+              "doThis": "Los que tienen el ícono naranja son los nuevos, pendientes de revisión. En cada uno: ⋮ → \"Revisar\". Si está bien, \"Aprobar\"; si no es legible o no corresponde, \"Rechazar\".",
+              "lookFor": "Los aprobados pasan a tener el ícono verde.",
+              "image": "av-revisar.jpg",
+              "alt": "Lista de documentos de la atención, con íconos naranjas de pendiente y el menú Revisar abierto",
+              "caption": "1: ícono naranja = pendiente de revisión. 2: ⋮ → \"Revisar\""
+            },
+            {
+              "type": "step",
+              "number": 4,
+              "explanation": "Si lo rechazás, elegí el motivo.",
+              "doThis": "Elegí uno: no corresponde, es ilegible, la información es incorrecta, está dañado o no aplica. Seguí con los demás documentos.",
+              "image": "av-rechazar-motivo.jpg",
+              "alt": "Ventana Rechazar documento con la lista de motivos",
+              "caption": "Los motivos de rechazo que ofrece TIMBÓ"
+            },
+            {
+              "type": "step",
+              "number": 5,
+              "explanation": "Avisale al ciudadano qué falta.",
+              "doThis": "Al final de la página escribí un mensaje explicando qué falta → \"Enviar al ciudadano\".",
+              "lookFor": "Le aparece en su pestaña \"Necesita información\".",
+              "image": "av-enviar-ciudadano.jpg",
+              "alt": "Chat de atención con un documento Rechazado, el mensaje escrito y el botón Enviar al ciudadano",
+              "caption": "1: el documento rechazado. 2: el mensaje (obligatorio). 3: \"Enviar al ciudadano\""
             },
             {
               "type": "warning",
-              "text": "Si rechazás algo, tenés que escribirle un mensaje al ciudadano explicando qué falta (es obligatorio) y tocar \"Enviar al ciudadano\". Mientras esperás su respuesta, no se le pueden enviar más mensajes ni avanzar el trámite."
+              "text": "Si rechazás algo, el mensaje al ciudadano es obligatorio. Mientras esperás su respuesta, no se le pueden enviar más mensajes ni avanzar el trámite (todavía no hay expediente creado)."
             },
             {
               "type": "tip",
@@ -1789,7 +1931,17 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Con toda la documentación aprobada, tocá \"Acciones\" y elegí una de estas tres opciones:"
+              "text": "Con toda la documentación aprobada, elegís cómo sigue el trámite. En corto: Chat de Atención → al final, \"Acciones\" → Finalizar Trámite, Generar Expediente o Realizar Pase a otra Oficina → comentario → Continuar → Confirmar."
+            },
+            {
+              "type": "step",
+              "number": 1,
+              "explanation": "Abrí las acciones.",
+              "doThis": "Con la documentación aprobada, en el Chat de Atención bajá al final de la página → \"Acciones\".",
+              "lookFor": "Aparecen tres opciones. En las tres, el comentario es obligatorio; después \"Continuar\" y \"Confirmar\".",
+              "image": "av-acciones.jpg",
+              "alt": "Ventana Acciones de Atención Virtual con Finalizar Trámite, Generar Expediente y Realizar Pase a otra Oficina",
+              "caption": "1: \"Finalizar Trámite\". 2: \"Generar Expediente\". 3: \"Realizar Pase a otra Oficina\""
             },
             {
               "type": "concepts",
@@ -1837,7 +1989,7 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Un expediente generado desde Atención Virtual se trabaja igual que cualquier otro: subir archivos, agregar documentos o vincular uno existente, y enviarlo con un pase."
+              "text": "Un expediente generado desde Atención Virtual se trabaja igual que cualquier otro: subir archivos, agregar documentos o vincular uno existente, y enviarlo con un pase. En corto: Expedientes → Gestión → asignátelo → ⋮ → \"Gestor de Expediente\"; para cerrarlo, \"Enviar aviso\" con el documento final y \"Enviar a Guarda Temporal\"."
             },
             {
               "type": "concepts",
@@ -1853,20 +2005,46 @@
               ]
             },
             {
+              "type": "step",
+              "number": 1,
+              "explanation": "Si falta algo, pedíselo al ciudadano.",
+              "doThis": "Dentro del expediente, al final de la página: \"Solicitar Información\" → elegí los documentos que necesitás → escribí un comentario → Confirmar.",
+              "lookFor": "Queda \"a la espera de que el ciudadano responda\". Cuando responde, sus documentos aparecen en \"Documentos Pendientes\".",
+              "image": "av-solicitar-info.jpg",
+              "alt": "Final de la página de un expediente con el menú Acciones y el enlace Solicitar Información",
+              "caption": "1: \"Acciones\" (subir archivo, agregar o vincular documentos). 2: \"Solicitar Información\""
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Enviale el resultado.",
+              "doThis": "Subí el documento que acredita el trámite (por ejemplo, un carnet o una declaración): \"Acciones\" → \"Subir archivo\", con su referencia → incorporalo y firmá. Después \"Enviar aviso\" → tildá ese documento → escribí qué le estás enviando → \"Enviar\".",
+              "lookFor": "El mensaje es obligatorio. \"Enviar aviso\" aparece solo si se generó expediente, y se puede usar todas las veces que haga falta.",
+              "image": "av-enviar-aviso.jpg",
+              "alt": "Ventana Enviar aviso al ciudadano con un documento tildado, el mensaje y el botón Enviar",
+              "caption": "1: el documento que le mandás. 2: el mensaje. 3: \"Enviar\""
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Cerralo.",
+              "doThis": "\"Enviar Expediente\" → \"Enviar a Guarda Temporal\" → comentario → Continuar → Confirmar.",
+              "lookFor": "TIMBÓ avisa que la acción se realizó con éxito.",
+              "image": "gua-enviar.jpg",
+              "alt": "Ventana Acciones con Enviar a Guarda Temporal, sobre el botón Enviar Expediente",
+              "caption": "1: \"Enviar Expediente\". 2: \"Enviar a Guarda Temporal\""
+            },
+            {
               "type": "text",
               "text": "El expediente termina cuando se envía a Guarda Temporal (si tenés el permiso) o, si no, con un pase a la oficina que corresponda. El ciudadano puede consultarlo en todo momento desde su propia pantalla de Atención Virtual."
             },
             {
               "type": "tip",
-              "text": "Todo lo que escribís en el chat queda registrado. Usá un lenguaje claro y amable, y pedí solo los datos necesarios — si tu oficina recibe trámites de pacientes, evitá pedir datos de salud que no sean imprescindibles."
-            },
-            {
-              "type": "text",
-              "text": "Para cerrarlo: subí el documento que acredita el resultado (por ejemplo, un certificado) → incorporalo y firmá → \"Enviar aviso\" eligiendo ese documento, con un mensaje (obligatorio) → \"Enviar expediente\" → \"Enviar a guarda temporal\"."
+              "text": "Cuando el ciudadano responde un pedido de información, o manda algo por su cuenta, aparece un ícono y los documentos quedan en \"Documentos pendientes\". Seleccionalos → Incorporar → firmá."
             },
             {
               "type": "tip",
-              "text": "Cuando el ciudadano responde un pedido de información, o manda algo por su cuenta, aparece un ícono y los documentos quedan en \"Documentos pendientes\". Seleccionalos → Incorporar → firmá."
+              "text": "Todo lo que escribís en el chat queda registrado. Usá un lenguaje claro y amable, y pedí solo los datos necesarios — si tu oficina recibe trámites de pacientes, evitá pedir datos de salud que no sean imprescindibles."
             },
             {
               "type": "video",
