@@ -389,6 +389,61 @@
         "estado": "parcial",
         "fecha": "30/11/2026",
         "nota": "Contra el curso «Timbó paso a paso», Módulo 5 (15/09/2025) (ejemplo de la licencia). Sin fuente: el aviso previo al superior y los «niveles superiores» en la cadena."
+      },
+      "que-es-timbo-compras": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Circ. UG TIMBÓ 7/2026, arts. 6, 10, 18, 19 y 21."
+      },
+      "iniciar-proceso-contratacion": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Circ. UG 7/2026, art. 11, y lección verificada con el Paso 01 (Tt2_Z8fOAt8)."
+      },
+      "confeccionar-pliego": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Circ. UG 7/2026, arts. 12 y 13, y Clase 02/Paso 02. Corregido: aprobar los formularios es del Supervisor, no del Gestor."
+      },
+      "aprobar-cronograma-nomina": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Paso 02 (Yq1RArIxk2I), Circ. UG 7/2026 art. 14 y Circ. SCyGB 04/2026. Mismo error de rol corregido."
+      },
+      "evaluar-oferta": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Coincide con la lección verificada con el Paso 03 (7najG5QuTHY) y la Clase 03."
+      },
+      "preadjudicar": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Paso 04 (yUbSYwLQ0aU). Corregido: el cronograma de impugnaciones lo carga el evaluador n.º 1."
+      },
+      "conocer-la-pantalla": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Menú relevado en TIMBÓ (simulador/relevamiento.md) y curso «Timbó paso a paso», Módulos 4 y 5."
+      },
+      "ingresar": {
+        "estado": "parcial",
+        "fecha": "30/11/2026",
+        "nota": "Ingreso (tramites.santafe.gob.ar con el usuario de Intranet) contra el curso «Timbó paso a paso», Módulos 4 y 5. Sin fuente: «la contraseña del recibo de sueldo» y «el correo de cortesía es temporal»."
+      },
+      "firmador-digital-web": {
+        "estado": "revision-general",
+        "fecha": "30/11/2026",
+        "nota": "Corregido: la firma electrónica no reemplaza a la manuscrita (Módulo 2 del curso de Administrador Local). Los pasos dependen del manual del Firmador (la copia bajada el 30/11 está incompleta) y del video."
+      },
+      "documento-importado-y-embebidos": {
+        "estado": "revision-general",
+        "fecha": "30/11/2026",
+        "nota": "Tipos y propiedades coinciden con el Módulo 5; los pasos (Firmar yo mismo, ver embebidos en Acrobat) dependen de videos que no se pudieron bajar el 30/11."
+      },
+      "hacer-tramite-como-ciudadano": {
+        "estado": "revision-general",
+        "fecha": "30/11/2026",
+        "nota": "Lo de «Necesita información» coincide con la guía de Atención Virtual; el resto depende de los 4 videos del ciudadano, no bajados el 30/11."
       }
     }
   },

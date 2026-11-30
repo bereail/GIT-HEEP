@@ -2269,7 +2269,7 @@
             },
             {
               "type": "tip",
-              "text": "La firma electrónica tiene validez en el entorno digital, y para la administración provincial tiene el mismo valor que la firma manuscrita."
+              "text": "La firma electrónica alcanza para firmar documentación oficial de la administración provincial (Circular UG TIMBÓ 4/2025), pero no reemplaza a la firma manuscrita: eso solo lo hace la firma digital con token (curso de Administrador Local, Módulo 2)."
             },
             {
               "type": "video",
@@ -2486,7 +2486,7 @@
                 },
                 {
                   "term": "4 · Garantías",
-                  "def": "Configuración de la garantía de mantenimiento de oferta y de fiel cumplimiento."
+                  "def": "Informativo: porcentajes y tipos de garantía aceptados (impugnación, mantenimiento de oferta y fiel cumplimiento) y datos bancarios."
                 },
                 {
                   "term": "5 · Condiciones del Contrato",
@@ -2508,7 +2508,7 @@
             },
             {
               "type": "text",
-              "text": "Completados los 8 formularios, el supervisor los revisa (Acciones → Aprobar o Rechazar, formulario por formulario; si tenés rol Gestor y vos mismo confeccionaste el pliego, podés aprobarlos todos juntos). Al aprobarse, el sistema asigna el número de proceso definitivo."
+              "text": "Completados los 8 formularios, el supervisor los revisa (Acciones → Aprobar o Rechazar, formulario por formulario; si también armaste vos el pliego, podés ir aprobándolos todos). Al aprobarse, el sistema asigna el número de proceso definitivo."
             },
             {
               "type": "tip",
@@ -2533,7 +2533,7 @@
             },
             {
               "type": "text",
-              "text": "Desde Acciones podés aprobar o rechazar cada formulario. Si rechazás, dejá un breve motivo y podés adjuntar un archivo. Si tenés rol Gestor y vos mismo confeccionaste el pliego, podés aprobar todos los formularios juntos."
+              "text": "Desde Acciones podés aprobar o rechazar cada formulario. Si rechazás, dejá un breve motivo y podés adjuntar un archivo. Si vos mismo armaste el pliego (el Supervisor puede ser la misma persona que el Gestor), podés ir aprobando todos los formularios."
             },
             {
               "type": "text",
@@ -2662,7 +2662,7 @@
             },
             {
               "type": "text",
-              "text": "Cada evaluador siguiente revisa el informe (no puede editarlo) y lo Aprueba o Rechaza. Si lo rechaza, vuelve al primer evaluador con el motivo. El último evaluador que aprueba completa el cronograma de impugnaciones (fecha de publicación y ventana para que el proveedor pueda impugnar)."
+              "text": "Cada evaluador siguiente revisa el informe (no puede editarlo) y lo Aprueba o Rechaza. Si lo rechaza, escribe el motivo y vuelve al primer evaluador. Cuando aprueba el último, el evaluador n.º 1 carga el cronograma de impugnaciones (fecha de publicación de la preadjudicación y ventana para que el proveedor pueda impugnar) → Enviar → Confirmar."
             },
             {
               "type": "warning",

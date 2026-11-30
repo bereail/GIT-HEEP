@@ -312,6 +312,20 @@ crear-documento-oficial, pedir-licencia-sjl, cuidar-mi-cuenta. Correcciones:
   muestra solo «Vincular»; la lección sigue al video. También el ingreso: la guía dice tramites.santafe.gob.ar con el
   usuario de Intranet; la lección dice www.santafe.gob.ar/ms/timbo.
 
+**30/11 (noche): las 11 de Expedientes que quedaban.** Verificadas: las 6 de licitaciones (contra la Circ. UG 7/2026 y
+las lecciones de TIMBÓ Compras ya cotejadas con los Pasos 01 a 04) y conocer-la-pantalla (relevamiento de pantallas).
+Errores corregidos:
+- `confeccionar-pliego` y `aprobar-cronograma-nomina`: decían que «si tenés rol Gestor» podés aprobar todos los
+  formularios; aprobar es del Supervisor (art. 10), que puede ser la misma persona que el Gestor.
+- `preadjudicar`: el cronograma de impugnaciones lo carga el evaluador n.º 1 cuando aprueba el último (Paso 04), no
+  «el último evaluador».
+- `firmador-digital-web`: decía que la firma electrónica «tiene el mismo valor que la firma manuscrita»; el Módulo 2 del
+  curso de Administrador Local dice que no la reemplaza (solo la digital).
+- `confeccionar-pliego`: el formulario Garantías es informativo (porcentajes, tipos y datos bancarios).
+Siguen en revisión general, porque dependen de videos que YouTube no dejó bajar el 30/11: firmador-digital-web,
+documento-importado-y-embebidos y hacer-tramite-como-ciudadano. «Entrar a TIMBÓ» ya tenía el ingreso de la guía
+(tramites.santafe.gob.ar): la discrepancia anotada arriba era solo de «Qué es TIMBÓ».
+
 ## Normativa leída el 16/11/2026 (documentos que nunca se habían leído completos)
 
 Fuente: las páginas oficiales de normativa de TIMBÓ y de Compras, comparadas
