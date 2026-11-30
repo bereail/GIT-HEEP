@@ -1098,6 +1098,20 @@ def simulador_timbo():
     return render_template("admin/simulador_timbo.html", sim=recursos.simulador_timbo())
 
 
+@admin_bp.route("/capacitacion/fichas")
+@admin_bp.route("/capacitacion/fichas/<fp>")
+@requiere_admin
+def fichas_fp(fp=None):
+    datos = recursos.fichas_fp()
+    ficha = None
+    if fp:
+        ficha = next((f for f in datos["fichas"] if f["fp"] == fp), None)
+        if not ficha:
+            abort(404)
+    return render_template("admin/fichas_fp.html", datos=datos, ficha=ficha,
+                           fuente=recursos.documentos_por_id().get(datos["fuente"]))
+
+
 @admin_bp.route("/capacitacion/administrador-local")
 @requiere_admin
 def curso_admin_local():

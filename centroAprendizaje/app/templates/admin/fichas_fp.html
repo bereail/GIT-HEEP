@@ -1,0 +1,97 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}{% if ficha %}{{ ficha.fp }} · {{ ficha.titulo }}{% else %}Fichas de procedimiento{% endif %}{% endblock %}
+{% block shell_clase %}admin-shell--ancho{% endblock %}
+{% block estilos %}
+<style>
+  .fp-lista { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .fp-lista a { display: flex; gap: .75rem; align-items: baseline; padding: .75rem 1rem; border: 1px solid var(--border, #ddd); border-radius: 10px; text-decoration: none; color: inherit; background: var(--surface, #fff); }
+  .fp-lista a:hover { border-color: var(--primary, #2563eb); }
+  .fp-cod { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--primary, #2563eb); white-space: nowrap; }
+  .fp-grupo { margin: 1.25rem 0 .5rem; font-size: 1rem; }
+  .fp-pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .fp-paso { display: grid; grid-template-columns: 2.25rem 1fr; gap: .75rem; padding: .75rem 1rem; border: 1px solid var(--border, #ddd); border-radius: 10px; background: var(--surface, #fff); break-inside: avoid; }
+  .fp-n { font-weight: 700; font-size: 1.1rem; text-align: center; }
+  .fp-paso__cab { display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: baseline; }
+  .fp-area { font-size: .85rem; opacity: .8; }
+  .fp-marca { font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; background: #e0ecff; color: #1e3a8a; white-space: nowrap; }
+  .fp-marca--fuera { background: #fde7d9; color: #7c2d12; }
+  .fp-paso ul { margin: .35rem 0 0; padding-left: 1.1rem; }
+  .fp-nota { font-size: .85rem; font-style: italic; margin: .35rem 0 0; }
+  .fp-fuente { font-size: .85rem; opacity: .85; }
+  .fp-esquema { margin-top: .6rem; border-collapse: collapse; font-size: .85rem; }
+  .fp-esquema caption { text-align: left; font-weight: 600; padding-bottom: .25rem; }
+  .fp-esquema th, .fp-esquema td { border: 1px solid var(--border, #ddd); padding: .25rem .5rem; text-align: left; }
+  @media print {
+    .admin-sidebar, .admin-topbar, .fp-no-imprimir, .rec-borrador { display: none !important; }
+    .fp-paso { border-color: #999; }
+  }
+</style>
+{% endblock %}
+{% block contenido %}
+<div class="callout callout--warning rec-borrador"><span class="callout__icon">🔒</span><div><b>Privado.</b> Solo se ve en el panel; no está publicado.</div></div>
+
+{% if not ficha %}
+<div class="hero">
+  <div class="hero__eyebrow">Capacitación · Compras del hospital</div>
+  <h1>🗂️ Fichas de procedimiento (FP)</h1>
+  <p class="hero__desc">Cada ficha es una guía oficial de la Biblioteca de Procedimientos de TIMBÓ, paso por paso, con quién lo hace y dónde se hace. Se pueden imprimir.</p>
+</div>
+<div class="callout callout--tip"><span class="callout__icon">ℹ️</span><div>Se llaman <b>FP</b> para no confundirlas con los formularios oficiales <b>CD-01 a CD-05</b>. La Licitación y el Concurso, privados y públicos, no tienen guía oficial con paso a paso: por eso no tienen ficha.</div></div>
+{% for grupo in datos.fichas|map(attribute='grupo')|unique %}
+<h2 class="fp-grupo">{{ grupo }}</h2>
+<div class="fp-lista">
+  {% for f in datos.fichas if f.grupo == grupo %}<a href="{{ url_for('admin.fichas_fp', fp=f.fp) }}"><span class="fp-cod">{{ f.fp }}</span><span>{{ f.titulo }}<br><small>{{ f.pasos|length }} pasos</small></span></a>{% endfor %}
+</div>
+{% endfor %}
+{% else %}
+<p class="fp-no-imprimir"><a href="{{ url_for('admin.fichas_fp') }}">← Todas las fichas</a> · <button type="button" class="btn btn--ghost btn--sm" data-imprimir>🖨️ Imprimir</button></p>
+<div class="hero">
+  <div class="hero__eyebrow">{{ ficha.fp }} · {{ ficha.grupo }}</div>
+  <h1>{{ ficha.titulo }}</h1>
+  <p class="hero__desc">Tema de la carátula: «{{ ficha.encabezado }}». Se tramita en el <b>{{ datos.sistema_de_la_guia|lower }}</b> de TIMBÓ.</p>
+</div>
+
+{% if ficha.nota_previa %}<div class="callout callout--warning"><span class="callout__icon">⚠️</span><div>{{ ficha.nota_previa }}</div></div>{% endif %}
+{% if ficha.intro %}
+<details class="card rec-bloque"><summary><b>Antes de empezar</b> (lo que dice la guía)</summary>
+  <ul>{% for t in ficha.intro %}<li>{{ t }}</li>{% endfor %}</ul>
+</details>
+{% endif %}
+
+{% for etapa in ficha.etapas %}
+<section class="rec-bloque">
+  {% if ficha.etapas|length > 1 %}<h2 class="section__title">{{ 'Compra' if etapa == 'compra' else 'Pago' }}</h2>{% endif %}
+  <ol class="fp-pasos">
+    {% for p in ficha.pasos if p.etapa == etapa %}
+    <li class="fp-paso">
+      <span class="fp-n">{{ p.n }}</span>
+      <div>
+        <div class="fp-paso__cab">
+          <b>{{ p.nombre }}</b>
+          <span class="fp-area">👤 {{ p.area }}</span>
+          <span class="fp-marca">📁 {{ datos.sistema_de_la_guia }}</span>
+          {% if p.sipaf %}<span class="fp-marca fp-marca--fuera">↗ También en SIPAF (fuera de TIMBÓ)</span>{% endif %}
+        </div>
+        <div>{{ p.texto }}</div>
+        {% if p['items'] %}<ul>{% for i in p['items'] %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+        {% if p.nota %}<p class="fp-nota">{{ p.nota }}</p>{% endif %}
+        {% if p.n == 3 and ficha.esquema %}
+        <table class="fp-esquema">
+          <caption>Esquema de la guía: cómo queda cargado el expediente</caption>
+          <thead><tr><th>Tipo</th><th>Documento</th><th>Referencia</th></tr></thead>
+          <tbody>{% for fila in ficha.esquema %}<tr>{% for c in fila %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+        </table>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+
+<section class="rec-bloque fp-fuente">
+  <p>📘 <b>De dónde sale:</b> {% if fuente %}{% if fuente.url %}<a href="{{ fuente.url }}" target="_blank" rel="noopener">{{ fuente.titulo }} ↗</a>{% else %}{{ fuente.titulo }}{% endif %}{% endif %} — guía «{{ ficha.encabezado }}». Las marcas de sistema: {{ datos.fuente_sistema }}; «SIPAF» solo donde la guía lo nombra.</p>
+  {% if ficha.contacto %}<p>☎️ {{ ficha.contacto|join(' · ') }}</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

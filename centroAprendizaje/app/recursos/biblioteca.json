@@ -1006,6 +1006,21 @@
       "url": "https://www.santafe.gob.ar/aulavirtual/course/view.php?id=1486",
       "vigencia": "vigente",
       "lectura": "completa: guías PDF del curso (última actualización 24/04/2026)"
+    },
+    {
+      "id": "guias-biblioteca-procedimientos",
+      "categoria": "procedimientos",
+      "titulo": "Guías de proceso de la Biblioteca de Procedimientos de TIMBÓ (Compras y Contrataciones)",
+      "emisor": "Secretaría de Gestión Pública — Unidad de Gestión TIMBÓ",
+      "fecha": "relevadas el 25/11/2026",
+      "tema": "Paso a paso oficial de las gestiones directas, Convenio Marco, locación de inmuebles y certificación de pagos",
+      "contiene": "Doce guías con cada paso, el área que lo hace y la documentación que se incorpora: gestión directa por monto menor al tope, reparación de maquinaria, in situ, exclusividad, especialización y entre organismos; contratación por Convenio Marco; nuevo alquiler y renovación; certificación de pago único, múltiples y mensualizados. Licitación y Concurso Privado y Público solo tienen una guía genérica, sin paso a paso.",
+      "modulos": [
+        "TIMBÓ Compras"
+      ],
+      "url": "https://tramites.santafe.gob.ar",
+      "vigencia": "vigente",
+      "lectura": "texto completo de las 12 guías (dentro de TIMBÓ, Biblioteca de Procedimientos; copia sin marca de agua en timboDocumentacion/simulador/guias/)"
     }
   ],
   "discrepancias": [

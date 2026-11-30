@@ -1,0 +1,20 @@
+{
+  "nota": "Fichas de procedimiento (FP) para Compras del hospital. Cada ficha es una guía oficial de la Biblioteca de Procedimientos de TIMBÓ (texto en simulador_timbo.json → guias). El prefijo FP evita confundirlas con los formularios oficiales CD-01 a CD-05. Licitación y Concurso Privado y Público no tienen guía oficial con paso a paso: no tienen ficha.",
+  "fuente": "guias-biblioteca-procedimientos",
+  "sistema_de_la_guia": "Expediente electrónico",
+  "fuente_sistema": "Biblioteca de Procedimientos de TIMBÓ (tipo «Expediente Electrónico») y Circular UG TIMBÓ 2/2025 (gestiones directas solo en digital)",
+  "fichas": [
+    {"fp": "FP-01", "guia": "gd-monto-menor-tope", "grupo": "Compras directas"},
+    {"fp": "FP-02", "guia": "gd-reparacion-maquinaria", "grupo": "Compras directas"},
+    {"fp": "FP-03", "guia": "gd-in-situ", "grupo": "Compras directas"},
+    {"fp": "FP-04", "guia": "gd-exclusividad", "grupo": "Compras directas"},
+    {"fp": "FP-05", "guia": "gd-especializacion", "grupo": "Compras directas"},
+    {"fp": "FP-06", "guia": "gd-entre-organismos", "grupo": "Compras directas"},
+    {"fp": "FP-07", "guia": "convenio-marco", "grupo": "Convenio Marco"},
+    {"fp": "FP-08", "guia": "alquiler-nuevo", "grupo": "Locación de inmuebles"},
+    {"fp": "FP-09", "guia": "alquiler-renovacion", "grupo": "Locación de inmuebles"},
+    {"fp": "FP-10", "guia": "cert-pago-unico", "grupo": "Certificación de pagos"},
+    {"fp": "FP-11", "guia": "cert-pagos-multiples", "grupo": "Certificación de pagos"},
+    {"fp": "FP-12", "guia": "cert-pagos-mensualizados", "grupo": "Certificación de pagos"}
+  ]
+}

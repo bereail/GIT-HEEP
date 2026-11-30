@@ -723,7 +723,11 @@ falta identificar la norma).
     matriz de responsabilidades (en Roles), "explicame este paso"
     (`/recursos/explicame`) y la evaluación final (simulador, 12 preguntas)
     quedaron hechos el 15/11 y se revisaron con capturas el 30/11 (bien);
-  - las fichas FP y el examen profesional.
+  - ~~las fichas FP~~: tanda 1 hecha el 30/11 (`/admin/capacitacion/fichas`, `app/recursos/fichas_fp.json`,
+    `recursos.fichas_fp()`): FP-01 a FP-12 = las 12 guías oficiales de la Biblioteca de Procedimientos (texto en
+    `simulador_timbo.json` → guias), cada paso con área, marca «Expediente electrónico» y «También en SIPAF» solo donde
+    la guía lo nombra; imprimibles. Licitación/Concurso no tienen guía oficial con paso a paso: sin ficha.
+  - el examen profesional.
   - ~~Leer el art. 116 de la Ley 12.510~~: leído (arts. 114 a 126, ver biblioteca).
 
 ## Pendientes (actualizado 2026-11-14)

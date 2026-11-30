@@ -317,3 +317,20 @@ def test_licencias_de_personal_publico(app, admin_client):
     assert "Licencias de personal" in anonimo.get("/").get_data(as_text=True)
     r = admin_client.get("/admin/capacitacion/licencias-de-personal")
     assert r.status_code == 200 and "mudanza" in r.get_data(as_text=True).lower()
+
+
+def test_fichas_fp_solo_en_admin_y_con_las_guias_oficiales(app, admin_client):
+    anonimo = app.test_client()
+    assert anonimo.get("/admin/capacitacion/fichas").status_code in (302, 401, 403)
+    datos = recursos.fichas_fp()
+    # FP-01 a FP-12, sin repetir, cada una con una guía oficial del simulador.
+    assert [f["fp"] for f in datos["fichas"]] == [f"FP-{n:02d}" for n in range(1, 13)]
+    assert datos["fuente"] in recursos.documentos_por_id()
+    r = admin_client.get("/admin/capacitacion/fichas")
+    assert r.status_code == 200 and "FP-12" in r.get_data(as_text=True)
+    html = admin_client.get("/admin/capacitacion/fichas/FP-01").get_data(as_text=True)
+    assert "Por Monto Menor al Tope" in html and "Registro en SIPAF" in html and "También en SIPAF" in html
+    # SIPAF solo donde la guía lo nombra: la carátula (paso 1) no lo lleva.
+    pasos = datos["fichas"][0]["pasos"]
+    assert not pasos[0]["sipaf"] and pasos[16]["sipaf"]
+    assert admin_client.get("/admin/capacitacion/fichas/FP-99").status_code == 404

@@ -225,6 +225,26 @@ def simulador_timbo():
     return _leer("simulador_timbo.json")
 
 
+def fichas_fp():
+    # Fichas de procedimiento FP-01… (solo en /admin): cada una es una guía
+    # oficial de la Biblioteca de Procedimientos, tomada del simulador. Cada
+    # paso va marcado con el sistema donde ocurre; SIPAF solo cuando la guía lo nombra.
+    datos = _leer("fichas_fp.json")
+    guias = simulador_timbo()["guias"]
+    fichas = []
+    for f in datos["fichas"]:
+        g = guias[f["guia"]]
+        pasos = []
+        for p in g["pasos"]:
+            texto = " ".join([p["nombre"], p["texto"], *p.get("items", [])])
+            pasos.append(dict(p, sipaf="SIPAF" in texto))
+        fichas.append(dict(f, titulo=g["titulo"], encabezado=g["encabezado"], intro=g.get("intro", []),
+                           nota_previa=g.get("nota_previa"), contacto=g.get("contacto", []), pasos=pasos,
+                           esquema=g.get("esquema_paso3", []),
+                           etapas=[e for e in ("compra", "pago") if any(p.get("etapa") == e for p in pasos)]))
+    return dict(datos, fichas=fichas)
+
+
 @lru_cache(maxsize=None)
 def licencias_personal():
     # Trámites de personal para todo el equipo del hospital (no es de TIMBÓ):
