@@ -367,6 +367,23 @@ def inconsistencias(llave, items, respuestas, grupos, buscador):
             filas.append((i["n"], f"{que} · TIMBÓ proponía {i.get('cp', '')} «{(i.get('dn') or '').split(' — ')[-1]}»"))
     agregar("corregido_estan", "Corregidos en «Ya están en TIMBÓ»",
             "El servicio dijo que el código que parecía seguro no corresponde. Confirmalo antes de pedir.", filas)
+
+    # 8. Varios artículos del hospital que van a usar el mismo código de TIMBÓ
+    # (posibles duplicados de la base del hospital). Solo avisa: quién unifica
+    # los códigos internos no está definido.
+    por_codigo = defaultdict(list)
+    for i in items:
+        if grupo_de[i["id"]] != "estan":
+            continue
+        r = respuestas.get(i["id"])
+        codigo = ((r.codigo_correcto or r.codigo_propuesto) if r else "") or i.get("cp", "")
+        if codigo:
+            por_codigo[codigo].append(i)
+    filas = [(lista[0]["n"], f"{codigo}: " + " · ".join(f"cód. {i['id']} «{i['n']}»" for i in lista))
+             for codigo, lista in sorted(por_codigo.items()) if len(lista) > 1]
+    agregar("mismo_codigo", "Varios artículos del hospital con el mismo código de TIMBÓ",
+            "Pueden ser el mismo artículo cargado dos veces o con otro nombre (en TIMBÓ se piden con un solo código). "
+            "Si son cosas distintas, uno está mal: corregilo en «Ya están en TIMBÓ». No se unifica nada solo.", filas)
     return avisos
 
 

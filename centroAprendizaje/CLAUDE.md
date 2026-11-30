@@ -561,6 +561,12 @@ no cambia; solo se actualiza el Catálogo WEB.
   100% (CABLE UTP para un cable UTP de marca). Llave vieja «informatica» reemplazada por «informaica»: BORRADA el 24/11 (copia previa en el servidor:
   instance/antes-de-borrar-llave-informatica-20261124-062116.sqlite3) con
   el script del scratchpad `borrar_llave_informatica.py` (ensayo sin «aplicar»; con «aplicar» hace copia antes).
+- 30/11: aviso 8 de la revisión final automática (`control_altas.inconsistencias`, tipo «mismo_codigo»): varios
+  artículos del hospital en «Ya están en TIMBÓ» con el mismo código a usar = posibles duplicados de la base (determinación
+  3). Solo avisa; quién unifica sigue pendiente. Con la copia del 29/11: IMPRENTA 7 códigos (p. ej. 3 «sobre para CD» en
+  10.1.1.7, pero también «clips N3» y «clips Nº 10» en 10.1.35.5, que parece error) y Bioingeniería 1. Los repetidos
+  dentro de «Hay que cargar» ya los marcaba el control («Posible repetido»), y las necesidades nuevas (determinación 5)
+  ya estaban en la pantalla del servicio.
 - Pendientes ofrecidos (esperan el sí de la usuaria): botón «⬇ Planilla para pedir altas (CAByS)» en
   admin (sin repetidos, rechequeo contra el catálogo, columnas en el orden de la grilla del formulario
   Timbó Compras CAByS, seguimiento por expediente); mail si falla la actualización del catálogo; control

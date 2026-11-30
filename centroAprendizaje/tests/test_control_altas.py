@@ -236,3 +236,20 @@ def test_avisa_lo_corregido_y_lo_ajeno_en_ya_estan():
     assert avisos["corregido_estan"]["filas"][0][0] == "PC DE ESCRITORIO"
     assert avisos["otro_servicio"]["filas"][0][0] == "Tween 20"
     assert ls.clasificar(items[0], respuestas["1"])[0] == "cargar"
+
+
+def test_avisa_varios_articulos_con_el_mismo_codigo_de_timbo():
+    from datetime import datetime as dt
+    def item(id_, n, cp):
+        return {"id": id_, "n": n, "cp": cp, "dn": "X — GUANTE", "ob": None, "s": 3}
+    items = [item("1", "Guante nitrilo M", "38.1.2.3"), item("2", "Guantes de nitrilo talle M", "38.1.2.3"),
+             item("3", "Guante latex M", "38.1.2.4"), item("4", "Barbijo", "38.1.9.1")]
+    # El 4 lo corrigió el servicio al mismo código que el 3: también cuenta.
+    respuestas = {"4": SimpleNamespace(resultado="no_corresponde", decision="codigo", actualizado_en=dt(2026, 11, 30),
+                                       codigo_correcto="38.1.2.4", codigo_propuesto="38.1.9.1")}
+    llave = SimpleNamespace(nombres_bodegas=["ENFERMERIA"])
+    aviso = {a["tipo"]: a for a in ca.inconsistencias(llave, items, respuestas, {"cargar": []}, None)}["mismo_codigo"]
+    detalles = [d for _, d in aviso["filas"]]
+    assert len(detalles) == 2
+    assert detalles[0].startswith("38.1.2.3") and "cód. 1" in detalles[0] and "cód. 2" in detalles[0]
+    assert detalles[1].startswith("38.1.2.4") and "cód. 3" in detalles[1] and "cód. 4" in detalles[1]
