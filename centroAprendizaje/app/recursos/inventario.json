@@ -63,7 +63,7 @@
     "mihospital": {
       "estado": "revision-general",
       "fecha": "",
-      "nota": "Armada con los manuales y videos oficiales de miHospital."
+      "nota": "Armada con el Manual de Usuario de miHospital (relevamiento del sistema, versión 26.5.6, 03/09/2026), que la usuaria aceptó como fuente."
     },
     "timbo-expedientes": {
       "estado": "revision-general",
@@ -444,6 +444,118 @@
         "estado": "revision-general",
         "fecha": "30/11/2026",
         "nota": "Lo de «Necesita información» coincide con la guía de Atención Virtual; el resto depende de los 4 videos del ciudadano, no bajados el 30/11."
+      }
+    },
+    "mihospital": {
+      "ingresar": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "interfaz": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "conceptos-basicos": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "roles-y-permisos": {
+        "estado": "parcial",
+        "fecha": "30/11/2026",
+        "nota": "Coincide con el manual, pero la propia lección avisa que los roles y permisos de miHospital no están documentados del todo."
+      },
+      "buscar-paciente": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "ficha-paciente": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "altas-del-dia": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "turnos-efector": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "profesionales-y-agenda": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "tablero-inicio": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "ocupacion-sala": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "listados-internaciones-diagnosticos": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "nomencladores": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "inicio-alertas": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "lista-espera-turno": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "nueva-cirugia": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "informes": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "configuracion-quirofano": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "que-es-administracion": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "modulos-habilitados": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "rps-pacs-plantillas": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
+      },
+      "acceder-red-salud": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Cotejada el 30/11 contra el Manual de Usuario de miHospital: cada nombre de pantalla, botón y menú, el vocabulario de cada frase y cada cifra (las únicas que no están son datos de ejemplo)."
       }
     }
   },

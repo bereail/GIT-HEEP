@@ -326,6 +326,14 @@ Siguen en revisión general, porque dependen de videos que YouTube no dejó baja
 documento-importado-y-embebidos y hacer-tramite-como-ciudadano. «Entrar a TIMBÓ» ya tenía el ingreso de la guía
 (tramites.santafe.gob.ar): la discrepancia anotada arriba era solo de «Qué es TIMBÓ».
 
+**30/11 (noche): miHospital.** No hay manual ni videos oficiales de miHospital en el repo ni publicados (búsqueda web
+del 30/11 sin resultados); la fuente es `MANUAL_USUARIO_MIHOSPITAL.md`, un relevamiento del sistema (v26.5.6, ambiente
+de pruebas, 03/09/2026) que la usuaria aceptó como fuente el 16/11. Las 22 lecciones se cotejaron con un script contra
+el manual y las notas de relevamiento: los nombres de pantalla entre comillas, el vocabulario de cada frase y cada
+cifra. No apareció ninguna afirmación fuera del manual (las cifras que no están son datos de ejemplo de tablas de
+muestra). 21 verificadas; roles-y-permisos en parcial (ella misma avisa que no está documentado). La nota del tema
+decía «manuales y videos oficiales»: se corrigió.
+
 ## Normativa leída el 16/11/2026 (documentos que nunca se habían leído completos)
 
 Fuente: las páginas oficiales de normativa de TIMBÓ y de Compras, comparadas
