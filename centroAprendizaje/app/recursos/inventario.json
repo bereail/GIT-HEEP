@@ -304,6 +304,26 @@
         "estado": "verificada",
         "fecha": "30/11/2026",
         "nota": "Contra los 6 videos oficiales de Timbó Rendiciones (16/11 y 30/11)."
+      },
+      "firma-electronica-y-digital": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Circ. UG 4/2025, punto 4 (corregido: «misma validez»), y captura oficial del aviso «Firmador digital inhabilitado»."
+      },
+      "requisitos-firma-digital": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Curso de Administrador Local, Módulo 2: preguntas frecuentes 7.9 a 7.21 e instalación (Java 11, Moorea Signer, drivers); iTop: Módulos 1 y 3."
+      },
+      "roles-y-permisos": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Circ. UG 3/2025, arts. 4 y 5 (carátula, varias oficinas, altas por iTop)."
+      },
+      "que-son-los-aar": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Circ. UG 4/2025 y 11/2026; nombres de permisos corregidos con la tabla oficial (curso de Administrador Local, Módulo 6)."
       }
     }
   },

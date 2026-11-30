@@ -963,7 +963,7 @@
               "items": [
                 {
                   "term": "Firma electrónica",
-                  "def": "La usan todos los agentes en los módulos de Expedientes y Documentos Oficiales. Tiene la misma validez legal que la firma digital."
+                  "def": "La usan todos los agentes en los módulos de Expedientes y Documentos Oficiales. Alcanza para firmar cualquier documento oficial; la firma digital queda para decretos y resoluciones de ministros (Circular UG TIMBÓ 4/2025)."
                 },
                 {
                   "term": "Firma digital",

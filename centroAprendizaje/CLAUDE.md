@@ -20,6 +20,11 @@ capacitación, cambiados por Disp. 282/16 y Dec. 652/2020; 4 videos de Timbó Re
 lección); Res. 211/2018 (Convenio Marco) con los flujogramas de los Anexos I y II en la biblioteca y en el
 algoritmo. Lo que queda del inventario: 57 términos del Diccionario sin fuente, 68 lecciones con «revisión general»,
 y URC/Convenio Marco en TIMBÓ (consultas a la SCyGB/UG). Lo de personas: ver «Pendientes (actualizado 2026-11-14)».
+Más tarde (30/11, commits 04ca278 y siguiente): inventario al día con lo verificado el 27-29/11 (lecciones ok: 48 de 96),
+45 términos del Diccionario verificados (quedan 10 sin fuente), lecciones de firma, roles y AAR cotejadas y corregidas;
+detalle en VERIFICACION_LECCIONES.md (30/11). Textos oficiales: se bajan de las URL de biblioteca.json y se pasan con
+`pdftotext -enc UTF-8`. YouTube corta los subtítulos después de ~15 videos seguidos: bajar de a pocos. Falta: 22
+lecciones de miHospital y ~24 de Expedientes en «revisión general».
 
 Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
 deploy: «Licencias de personal» pasada a SOLO /admin (`/admin/capacitacion/licencias-de-personal`, botón en

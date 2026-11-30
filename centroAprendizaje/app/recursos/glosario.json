@@ -996,7 +996,7 @@
       "termino": "Dictamen",
       "categoria": "A. Documentación",
       "sencilla": "Una opinión técnica o jurídica escrita.",
-      "tecnica": "La Circ. UG 8/2026 lo menciona entre los documentos oficiales de la etapa múltiple. En qué casos es obligatorio en el circuito del hospital no está relevado.",
+      "tecnica": "Opinión fundada de un órgano de asesoramiento técnico o jurídico permanente sobre una cuestión que se le consulta. Pedirlo puede ser obligatorio o no, y su contenido vinculante o no, según la norma de cada caso. Se numera como DIC (Circ. UG TIMBÓ 4/2025, punto 1 d).",
       "ejemplo": "—",
       "modulo": "TIMBÓ Compras",
       "etapa": "Según el procedimiento",
@@ -1004,8 +1004,9 @@
       "relacionados": [
         "Simple sobre / etapa múltiple"
       ],
-      "estado": "pendiente",
+      "estado": "confirmado",
       "fuentes": [
+        "circ-ug-4-2025",
         "circ-ug-8-2026"
       ]
     },

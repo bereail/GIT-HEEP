@@ -1593,7 +1593,7 @@
             },
             {
               "type": "text",
-              "text": "Un acto administrativo registrable es una decisión de la administración que debe asentarse en un registro oficial para ser válida — por ejemplo, decretos, resoluciones y disposiciones."
+              "text": "Un acto administrativo registrable es un acto que se numera y se registra, como un decreto o una resolución. Una vez firmado, se carga en el SIN (Circular UG TIMBÓ 11/2026). Desde la Circular UG TIMBÓ 4/2025, los actos de secretarios, subsecretarios y directores provinciales también se llaman Resoluciones."
             },
             {
               "type": "concepts",
@@ -1604,17 +1604,17 @@
                 },
                 {
                   "term": "Firmante",
-                  "def": "Firma el acto (requiere permiso especial de firma de actos administrativos)."
+                  "def": "Firma el acto (permiso «Firmante»)."
                 },
                 {
                   "term": "Seguimiento por organismo",
-                  "def": "Solo consulta el estado de los trámites del organismo."
+                  "def": "Lo usa Despacho para seguir las resoluciones que esperan la firma de su autoridad y se iniciaron en otras áreas."
                 }
               ]
             },
             {
               "type": "tip",
-              "text": "Permisos: para iniciar y protocolizar hace falta el de \"Gestor de resolución\"; para firmar, el de \"Firma de actos administrativos\". Se los pedís al Administrador Local."
+              "text": "Permisos: para iniciar, armar la cadena de firmas y protocolizar hace falta el de \"Gestor de Resoluciones\"; para firmar, el de \"Firmante\". Se los pedís al Administrador Local (tabla oficial de permisos del curso de Administrador Local)."
             },
             {
               "type": "video",
@@ -1633,7 +1633,7 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Para iniciar una resolución necesitás el permiso de \"Gestor de resolución\". En corto: Actos administrativos registrables → Resoluciones digitales → \"Nuevo Trámite\" → Firma Resolución → Iniciar → completá el formulario → Guardar → confirmá."
+              "text": "Para iniciar una resolución necesitás el permiso \"Gestor de Resoluciones\". En corto: Actos administrativos registrables → Resoluciones digitales → \"Nuevo Trámite\" → Firma Resolución → Iniciar → completá el formulario → Guardar → confirmá."
             },
             {
               "type": "step",
@@ -1719,7 +1719,7 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Para firmar necesitás el permiso especial de \"Firma de actos administrativos\". En corto: Actos administrativos registrables → Firma de Actos Administrativos → Firmas pendientes → ⋮ → \"Evaluar\" → \"Acciones\" → Firmar → Continuar → tipo de firma → Confirmar."
+              "text": "Para firmar necesitás el permiso \"Firmante\". En corto: Actos administrativos registrables → Firma de Actos Administrativos → Firmas pendientes → ⋮ → \"Evaluar\" → \"Acciones\" → Firmar → Continuar → tipo de firma → Confirmar."
             },
             {
               "type": "step",
@@ -2141,11 +2141,11 @@
             },
             {
               "type": "text",
-              "text": "Las dos firmas tienen la misma validez dentro de TIMBÓ."
+              "text": "La firma electrónica alcanza para firmar cualquier documento oficial: notas, informes, resoluciones, entre otros. La digital queda para decretos, resoluciones de ministros y las excepciones que fije la UG TIMBÓ (Circular UG TIMBÓ 4/2025, punto 4)."
             },
             {
               "type": "tip",
-              "text": "Si te aparece el mensaje \"Firmador digital inhabilitado\", no es un error: solo significa que no tenés token. Elegí \"Firma electrónica\" y seguí adelante."
+              "text": "Si te aparece el mensaje \"Firmador digital inhabilitado\", no es un error: la firma digital no está disponible en esa computadora (falta activar el firmador \"Moorea Signer\"). Si no firmás con token, elegí \"Firma electrónica\" y seguí adelante."
             }
           ],
           "quiz": []

@@ -268,6 +268,32 @@ Compras `prov-*`):
 - Chatbot: 12 preguntas nuevas en la batería (140) y tareas para protocolizar y cadena de firmas.
 - `vincular-y-fusionar` y las lecciones sin video siguen sin capturas (no hay pantalla oficial de dónde sacarlas).
 
+**30/11: inventario al día y nuevas verificaciones.** Las lecciones cotejadas contra video el 27, 28 y 29/11 se
+pasaron a «verificada» en `app/recursos/inventario.json` (quedaban como «parcial» o «revisión general»). Se cotejaron
+además, con los textos oficiales bajados de nuevo:
+- `firma-electronica-y-digital` contra la Circ. UG 4/2025, punto 4. **Corregido:** decía «las dos firmas tienen la
+  misma validez»; la circular dice que la electrónica alcanza para todo documento oficial y la digital se reserva para
+  decretos, resoluciones de ministros y excepciones (y el Módulo 2 del curso de Administrador Local, que la
+  electrónica no reemplaza a la firma manuscrita). Mismo error corregido en un concepto de TIMBÓ Compras. El aviso
+  «Firmador digital inhabilitado» ahora dice lo que muestra la captura oficial (falta activar Moorea Signer), no «no
+  tenés token».
+- `requisitos-firma-digital` contra las preguntas frecuentes del Módulo 2 (certificado de 2 años que no se renueva,
+  AC-ONTI, Java 11, Moorea Signer, drivers): coincide.
+- `roles-y-permisos` contra la Circ. UG 3/2025, arts. 4 y 5: coincide.
+- `que-son-los-aar` contra la Circ. UG 4/2025, la 11/2026 y la tabla oficial de permisos (Módulo 6). **Corregido:**
+  la definición decía «debe asentarse en un registro para ser válida» y nombraba «disposiciones» (desde la Circ.
+  4/2025 se llaman Resoluciones); los permisos se llaman «Gestor de Resoluciones» y «Firmante» (decía «Gestor de
+  resolución» y «Firma de actos administrativos», también en `iniciar-resolucion` y `firmar-resolucion`), y
+  «Seguimiento por organismo» es para Despacho.
+- Diccionario: 45 términos del portal pasaron al diccionario curado con su fuente (y «Dictamen» y «Convenio marco»).
+  Al verificarlos se sacó lo que la fuente no dice: «se puede eliminar» (documento informativo), «más de 100
+  códigos», «ciertos secretarios» (firma digital), «es opcional por renglón» (mejora de precio) y el «inciso 1» del
+  art. 116 (es el inc. c ap. 1). Quedan sin fuente: Acreditación de representación, Decisorio preventivo y
+  definitivo, IUP, Siglas del tipo de contratación, SIPREC, SJL, Vincular/Fusionar, Visibilidad, Estados del
+  proceso y RUPC (discrepancia).
+- `que-es-un-documento-oficial` NO se pudo cerrar: la referencia de 100 caracteres y la tabla de propiedades no
+  aparecen en los textos oficiales bajados.
+
 ## Normativa leída el 16/11/2026 (documentos que nunca se habían leído completos)
 
 Fuente: las páginas oficiales de normativa de TIMBÓ y de Compras, comparadas
