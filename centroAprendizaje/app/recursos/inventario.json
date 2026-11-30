@@ -174,44 +174,136 @@
         "nota": "Tanda 3: Res. SCyGB 292/2026."
       },
       "gestor-iniciar-proceso": {
-        "estado": "parcial",
-        "fecha": "16/11/2026",
-        "nota": "Tanda 3: falta el detalle de pantalla del video oficial."
+        "estado": "verificada",
+        "fecha": "28/11/2026",
+        "nota": "Tanda 3 + pantalla: Paso 01 (Tt2_Z8fOAt8) y Clase 02 (Kkt7GxVnIHA)."
       },
       "supervisor-aprobar-y-publicar": {
-        "estado": "parcial",
-        "fecha": "16/11/2026",
-        "nota": "Tanda 3: falta el detalle de pantalla del video oficial."
+        "estado": "verificada",
+        "fecha": "27/11/2026",
+        "nota": "Tanda 3 + pantalla: reescrita contra el Paso 02 (Yq1RArIxk2I)."
       },
       "gestor-mientras-esta-publicado": {
         "estado": "parcial",
         "fecha": "16/11/2026",
-        "nota": "Tanda 3: falta el detalle de pantalla del video oficial."
+        "nota": "Tanda 3: normativa cotejada; no se cotejó contra video en la pasada del 28/11."
       },
       "evaluador-evaluar-ofertas": {
-        "estado": "parcial",
-        "fecha": "16/11/2026",
-        "nota": "Tanda 3: falta el detalle de pantalla del video oficial."
+        "estado": "verificada",
+        "fecha": "28/11/2026",
+        "nota": "Tanda 3 + pantalla: Paso 03 (7najG5QuTHY) y Clase 03 (Lnd2-_XiOXI)."
       },
       "evaluador-preadjudicar": {
-        "estado": "parcial",
-        "fecha": "16/11/2026",
-        "nota": "Tanda 3: falta el detalle de pantalla del video oficial."
+        "estado": "verificada",
+        "fecha": "28/11/2026",
+        "nota": "Tanda 3 + pantalla: Paso 04 (yUbSYwLQ0aU) y Clase 03 (Lnd2-_XiOXI)."
       },
       "gestor-adjudicar": {
         "estado": "parcial",
         "fecha": "16/11/2026",
-        "nota": "Tanda 3: falta el detalle de pantalla del video oficial."
+        "nota": "Pasos cotejados con la Clase 03 (28/11). Sin cerrar: la clase muestra «Adjudicar» con el Gestor y la Circ. UG 7/2026 se lo asigna al Supervisor."
       },
       "notificar-proveedor": {
-        "estado": "parcial",
-        "fecha": "16/11/2026",
-        "nota": "Tanda 3: falta el detalle de pantalla del video del documento comunicable externo."
+        "estado": "verificada",
+        "fecha": "28/11/2026",
+        "nota": "Paso por paso contra el video del comunicable externo (6BtJX1bhwbg)."
       },
       "fuentes-oficiales": {
         "estado": "indice",
         "fecha": "",
         "nota": "Enlaces a las páginas oficiales."
+      }
+    },
+    "timbo-expedientes": {
+      "tomar-expediente": {
+        "estado": "verificada",
+        "fecha": "28/11/2026",
+        "nota": "Pasos y capturas contra Capacitación en Gestión de Expedientes (qVf-yyXoE0k), 9:00–9:45."
+      },
+      "subir-archivo": {
+        "estado": "verificada",
+        "fecha": "28/11/2026",
+        "nota": "Pasos y capturas contra Capacitación en Gestión de Expedientes (qVf-yyXoE0k), 11:30–13:00."
+      },
+      "enviar-pase": {
+        "estado": "verificada",
+        "fecha": "28/11/2026",
+        "nota": "Pasos y capturas contra Capacitación en Gestión de Expedientes (qVf-yyXoE0k), 16:00–17:15 (campo «Oficina» y providencia corregidos)."
+      },
+      "vincular-documento-oficial": {
+        "estado": "verificada",
+        "fecha": "29/11/2026",
+        "nota": "Pasos contra Capacitación en Gestión de Expedientes (qVf-yyXoE0k), 14:30–15:20."
+      },
+      "buscar-expediente": {
+        "estado": "verificada",
+        "fecha": "29/11/2026",
+        "nota": "Pasos y capturas contra Capacitación en Gestión de Expedientes (qVf-yyXoE0k), 20:40–21:30."
+      },
+      "subsanar-documento": {
+        "estado": "verificada",
+        "fecha": "28/11/2026",
+        "nota": "Pasos y capturas contra «Trabajando en TIMBÓ» (LW7dfhIkwmQ); corregidas las marcas PS/S/SN."
+      },
+      "guarda-y-archivo": {
+        "estado": "verificada",
+        "fecha": "28/11/2026",
+        "nota": "Pasos y capturas contra «Trabajando en TIMBÓ» (chjAuO6mX1c) y Circ. UG 3/2025, art. 10."
+      },
+      "vistas-de-expediente": {
+        "estado": "verificada",
+        "fecha": "28/11/2026",
+        "nota": "Pasos y capturas contra «Trabajando en TIMBÓ» (cIxZoNUAbHc)."
+      },
+      "revisar-solicitudes-av": {
+        "estado": "verificada",
+        "fecha": "29/11/2026",
+        "nota": "Pasos y capturas contra el video de Atención Virtual (ZippZTO_onI), 0:25–1:20."
+      },
+      "gestionar-tramite-av": {
+        "estado": "verificada",
+        "fecha": "29/11/2026",
+        "nota": "Pasos y capturas contra el video de Atención Virtual (ZippZTO_onI), 2:30."
+      },
+      "trabajar-expediente-av": {
+        "estado": "verificada",
+        "fecha": "29/11/2026",
+        "nota": "Pasos y capturas contra el video de Atención Virtual (ZippZTO_onI), 5:45–7:50."
+      },
+      "iniciar-resolucion": {
+        "estado": "verificada",
+        "fecha": "29/11/2026",
+        "nota": "Pasos y capturas contra el video de resoluciones (htvuudJzMbg), 1:00–2:00."
+      },
+      "cadena-de-firmas": {
+        "estado": "verificada",
+        "fecha": "29/11/2026",
+        "nota": "Pasos y capturas contra el video de resoluciones (htvuudJzMbg), 2:20–3:40."
+      },
+      "firmar-resolucion": {
+        "estado": "verificada",
+        "fecha": "29/11/2026",
+        "nota": "Pasos y capturas contra el video de resoluciones (htvuudJzMbg), 4:00–4:30."
+      },
+      "protocolizar-y-publicar": {
+        "estado": "verificada",
+        "fecha": "29/11/2026",
+        "nota": "Pasos y capturas contra el video de resoluciones (htvuudJzMbg), 4:50–6:30, y Circ. UG 11/2026."
+      },
+      "comunicaciones-oficiales": {
+        "estado": "verificada",
+        "fecha": "29/11/2026",
+        "nota": "Pasos y capturas contra el video de comunicaciones (kb6--2MdL3A) y Circ. UG 6/2026."
+      },
+      "comunicable-externo": {
+        "estado": "verificada",
+        "fecha": "29/11/2026",
+        "nota": "Pasos y capturas contra el video de comunicaciones (kb6--2MdL3A)."
+      },
+      "rendir-un-subsidio": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Contra los 6 videos oficiales de Timbó Rendiciones (16/11 y 30/11)."
       }
     }
   },

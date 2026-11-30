@@ -961,6 +961,36 @@
       "url": "https://www.santafe.gob.ar/ms/compras/wp-content/uploads/sites/87/2025/10/resolucion-N-204-que-aprueba-la-Circular-N-3-.pdf",
       "vigencia": "vigente (el RBPCME que menciona se suprimió: Circ. SCyGB 006/2026)",
       "lectura": "completa (16/11/2026)"
+    },
+    {
+      "id": "videos-timbo-expedientes",
+      "categoria": "expediente",
+      "titulo": "Videos oficiales de TIMBÓ Expedientes (capacitación, «Trabajando en TIMBÓ», Atención Virtual, resoluciones y comunicaciones)",
+      "emisor": "Gobierno de Santa Fe — Unidad de Gestión TIMBÓ",
+      "fecha": "2025-2026",
+      "tema": "Cómo se trabaja un expediente y los documentos oficiales en pantalla",
+      "contiene": "Capacitación en Gestión de Expedientes Electrónicos y Documentos Oficiales (qVf-yyXoE0k): tomar, subir, vincular un documento oficial, pase con providencia y búsqueda. «Trabajando en TIMBÓ»: subsanar (LW7dfhIkwmQ), guarda temporal y archivo (chjAuO6mX1c) y vistas (cIxZoNUAbHc). Atención Virtual (ZippZTO_onI), resoluciones (htvuudJzMbg), comunicaciones (kb6--2MdL3A) e ID Ciudadana (8ba14toewQ8).",
+      "modulos": [
+        "TIMBÓ (Expedientes)"
+      ],
+      "url": "https://youtu.be/qVf-yyXoE0k",
+      "vigencia": "vigente",
+      "lectura": "subtítulos completos y pantallas cotejadas el 28 y 29/11/2026 (ver VERIFICACION_LECCIONES.md)"
+    },
+    {
+      "id": "curso-admin-local",
+      "categoria": "roles-permisos",
+      "titulo": "Curso de Administrador Local de Timbó 2026 (Aula Virtual, curso 1427)",
+      "emisor": "Unidad de Gestión Digital — Secretaría de Tecnologías para la Gestión",
+      "fecha": "2026",
+      "tema": "Oficinas, usuarios, permisos, firma digital y formularios",
+      "contiene": "Módulo 2: preguntas frecuentes de firma digital y tokens vigentes (FIPS 140-2 nivel 2 o superior). Módulo 4: la oficina es la unidad organizativa básica, los expedientes pertenecen a las oficinas, «¿Permite caratular?» y el código identificador (obligatorio solo si la oficina genera actos administrativos). Módulo 6: tabla de permisos (enviar a guarda temporal, enviar a archivo, fusionador). Módulo 7: tipos de documento oficial (libres, importados y formularios).",
+      "modulos": [
+        "TIMBÓ (Expedientes)"
+      ],
+      "url": "https://www.santafe.gob.ar/aulavirtual/course/view.php?id=1427",
+      "vigencia": "vigente",
+      "lectura": "completa: los PDF de los 7 módulos (30/11/2026)"
     }
   ],
   "discrepancias": [

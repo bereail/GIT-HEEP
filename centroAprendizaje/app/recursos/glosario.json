@@ -1136,7 +1136,7 @@
       "relacionados": [
         "Licitación pública"
       ],
-      "estado": "pendiente",
+      "estado": "confirmado",
       "fuentes": [
         "res-211-2018",
         "res-101-2019"
@@ -1572,6 +1572,712 @@
         "res-scygb-228-2018",
         "pliego-unico-2026"
       ]
+    },
+    {
+      "termino": "Acto de apertura",
+      "categoria": "C. Etapas",
+      "sencilla": "El momento en que TIMBÓ Compras abre solo las ofertas, en la fecha y hora del cronograma.",
+      "tecnica": "La apertura es automática; en el mismo momento se generan el acta de apertura y el cuadro comparativo de precios (Circ. UG TIMBÓ 7/2026, art. 19). Solo se abren las ofertas en estado «Presentada».",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-7-2026"
+      ],
+      "etapa": "Apertura",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Actos Administrativos Registrables (AAR)",
+      "categoria": "A. Documentación",
+      "sencilla": "Los actos que se numeran y se registran, como las resoluciones.",
+      "tecnica": "Las oficinas que emiten actos administrativos registrables (resoluciones) deben llevar el nombre de la norma que las crea (Circ. UG 3/2025, art. 3 f). Cada acto firmado se carga en el Sistema de Información Normativa (Circ. UG 11/2026, art. 2).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-3-2025",
+        "circ-ug-11-2026"
+      ],
+      "etapa": "Actos administrativos",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Afectación presupuestaria",
+      "categoria": "A. Documentación",
+      "sencilla": "La reserva del dinero del presupuesto para esa compra.",
+      "tecnica": "El compromiso del gasto implica la afectación preventiva del crédito presupuestario, por un concepto e importe determinado (Ley 12.510, art. 82).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "ley-12510"
+      ],
+      "etapa": "Etapa preparatoria",
+      "sistema": "Expediente electrónico",
+      "relacionados": []
+    },
+    {
+      "termino": "Archivo",
+      "categoria": "C. Etapas",
+      "sencilla": "El destino final del expediente terminado: ya no se trabaja, solo se consulta.",
+      "tecnica": "Los expedientes terminados vuelven al área de origen; la guarda y el archivo definitivo los hacen usuarios habilitados (Circ. UG 3/2025, art. 10). El permiso «Enviar a Archivo» es de Mesa de Entradas (Curso de Administrador Local, Módulo 6).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-3-2025",
+        "curso-admin-local",
+        "videos-timbo-expedientes"
+      ],
+      "etapa": "Cierre",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Circular aclaratoria",
+      "categoria": "A. Documentación",
+      "sencilla": "La respuesta oficial a una consulta o una aclaración del pliego.",
+      "tecnica": "Se emite de oficio o como respuesta a consultas y queda para todos los participantes como parte de la documentación del proceso (Circ. UG TIMBÓ 7/2026, art. 17). Se ve en el formulario de la oferta.",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-7-2026",
+        "videos-proveedores"
+      ],
+      "etapa": "Publicación y ofertas",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Circular modificatoria",
+      "categoria": "A. Documentación",
+      "sencilla": "Un cambio en el pliego.",
+      "tecnica": "Suspende automáticamente el proceso: la oferta pasa a «Pendientes» hasta que se publica el pliego modificado y vuelve a «Asignados» en «Completar formulario» (video oficial de circulares para proveedores).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-7-2026",
+        "videos-proveedores"
+      ],
+      "etapa": "Publicación y ofertas",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Código de trámite (tema)",
+      "categoria": "A. Documentación",
+      "sencilla": "Clasifica el expediente según el tipo de trámite.",
+      "tecnica": "Todo expediente se caratula conforme al Nomenclador de Trámites de la Secretaría de Gestión Pública, con nombre y descripción claros (Circ. UG 3/2025, art. 6).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-3-2025"
+      ],
+      "etapa": "Carátula",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Código identificador de oficina",
+      "categoria": "E. Sistemas y registros",
+      "sencilla": "El código de una oficina en TIMBÓ.",
+      "tecnica": "Por defecto puede quedar vacío; es obligatorio solo si la oficina tiene habilitada la generación de actos administrativos (Curso de Administrador Local, Módulo 4).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "curso-admin-local"
+      ],
+      "etapa": "Administración",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Contratación con la economía social",
+      "categoria": "B. Procedimientos",
+      "sencilla": "Compra directa a emprendedores y efectores de la economía social.",
+      "tecnica": "Ley 12.510, art. 116 inc. c ap. 9 (agregado por la Ley 13.861): inscriptos en el Registro Nacional de Efectores de Desarrollo Local y Economía Social o en el Registro Provincial de Emprendedores (Ley 12.375). Tope por inscripto: 30 % del tope de la licitación privada; la SCyGB pide las cotizaciones (Dec. 667/2019).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "ley-13861-dec-667-2019"
+      ],
+      "etapa": "Encuadre",
+      "sistema": "Expediente electrónico",
+      "relacionados": []
+    },
+    {
+      "termino": "Cuadro comparativo de precios",
+      "categoria": "A. Documentación",
+      "sencilla": "La tabla que compara los precios de las ofertas.",
+      "tecnica": "Lo genera TIMBÓ Compras solo, junto con el acta de apertura, en la apertura automática (Circ. UG TIMBÓ 7/2026, art. 19).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-7-2026",
+        "pliego-unico-2026"
+      ],
+      "etapa": "Apertura",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Documento incorporado",
+      "categoria": "A. Documentación",
+      "sencilla": "Un documento que ya forma parte del expediente, con su número de orden.",
+      "tecnica": "Incorporar genera un orden correlativo permanente e inalterable, sin posibilidad de eliminarlo (Circ. UG 3/2025, art. 7). Si tiene un error, se subsana.",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-3-2025",
+        "videos-timbo-expedientes"
+      ],
+      "etapa": "Trámite",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Documento informativo",
+      "categoria": "A. Documentación",
+      "sencilla": "Material de trabajo que acompaña, pero no forma parte del expediente.",
+      "tecnica": "Papeles de trabajo, borradores, referencias o comunicaciones internas que no son documento oficial: no se incorporan al cuerpo del expediente ni generan orden (Circ. UG 3/2025, art. 8).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-3-2025"
+      ],
+      "etapa": "Trámite",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Documento Oficial (DO)",
+      "categoria": "A. Documentación",
+      "sencilla": "Un documento producido y firmado dentro de TIMBÓ.",
+      "tecnica": "Todos los documentos oficiales se crean, registran, firman y archivan en el módulo Documentos Oficiales (Circ. UG 3/2025, art. 12). Hay tres tipos: libres, importados y formularios (Curso de Administrador Local, Módulo 7).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-3-2025",
+        "curso-admin-local"
+      ],
+      "etapa": "Trámite",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Documento pendiente",
+      "categoria": "A. Documentación",
+      "sencilla": "Un documento que está en el expediente pero todavía no se incorporó.",
+      "tecnica": "Lo subido o vinculado queda en «Documentos Pendientes»; se tilda y se toca «Incorporar Documentos» para que tome su número de orden (videos oficiales de TIMBÓ Expedientes).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "videos-timbo-expedientes"
+      ],
+      "etapa": "Trámite",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Expediente reservado",
+      "categoria": "A. Documentación",
+      "sencilla": "Un expediente con acceso restringido.",
+      "tecnica": "Solo lo pueden marcar usuarios habilitados, de forma fundada y excepcional, mediante providencia fundada (Circ. UG 3/2025, art. 11, con remisión al art. 52 de la Ley 14.256).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-3-2025"
+      ],
+      "etapa": "Carátula",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Firma digital",
+      "categoria": "A. Documentación",
+      "sencilla": "La firma con token, de máximo valor legal.",
+      "tecnica": "Requiere token y se reserva para decretos, resoluciones de ministros y las excepciones que fije la UG TIMBÓ (Circ. UG 4/2025). A diferencia de la firma electrónica, reemplaza a la firma manuscrita (Curso de Administrador Local, Módulo 2).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-4-2025",
+        "curso-admin-local"
+      ],
+      "etapa": "Firma",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Firma electrónica",
+      "categoria": "A. Documentación",
+      "sencilla": "La firma de todos los días en TIMBÓ, sin token.",
+      "tecnica": "La usan el personal y las autoridades en el ejercicio de sus funciones y se valida con el Firmador Digital Web de la Provincia (Circ. UG 4/2025). No reemplaza a la firma manuscrita (Curso de Administrador Local, Módulo 2).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-4-2025",
+        "curso-admin-local"
+      ],
+      "etapa": "Firma",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Garantía de impugnación",
+      "categoria": "A. Documentación",
+      "sencilla": "El depósito que hay que constituir para impugnar.",
+      "tecnica": "La exige el art. 134 de la Ley 12.510; se constituye en las formas de los incisos a) y b) del punto 6 del Dec. 1104/16, y el monto lo fija el pliego particular (Dec. 287/2026).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "ley-12510",
+        "dec-1104-2016",
+        "dec-287-2026"
+      ],
+      "etapa": "Impugnaciones",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Gestión de Visualización",
+      "categoria": "E. Sistemas y registros",
+      "sencilla": "La herramienta de TIMBÓ para compartir un expediente con el Tribunal de Cuentas.",
+      "tecnica": "Los expedientes con efecto hacendal se ponen a disposición del TCP exclusivamente con la Gestión de Visualización del módulo Expedientes (Circ. UG TIMBÓ 9/2026, art. 3).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-9-2026"
+      ],
+      "etapa": "Control",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Gestión Directa por Monto Menor al Tope",
+      "categoria": "B. Procedimientos",
+      "sencilla": "La compra directa porque el monto no supera el tope.",
+      "tecnica": "Ley 12.510, art. 116 inc. c ap. 1. Es uno de los trámites de gestión directa que se hacen solo en digital en el expediente electrónico de TIMBÓ (Circ. UG 2/2025).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "ley-12510",
+        "circ-ug-2-2025"
+      ],
+      "etapa": "Encuadre",
+      "sistema": "Expediente electrónico",
+      "relacionados": []
+    },
+    {
+      "termino": "Guarda temporal",
+      "categoria": "C. Etapas",
+      "sencilla": "Sacar el expediente de la bandeja mientras se espera algo.",
+      "tecnica": "Enviar a guarda y quitar de guarda temporal son permisos de Mesa de Entradas (Curso de Administrador Local, Módulo 6). Para retomarlo, en la pestaña «Guarda temporal» se lo asigna y se vuelve a carga de documentación (videos oficiales).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "curso-admin-local",
+        "videos-timbo-expedientes"
+      ],
+      "etapa": "Trámite",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Mejora de precio",
+      "categoria": "C. Etapas",
+      "sencilla": "El pedido a un oferente para que baje su precio.",
+      "tecnica": "Se puede pedir a las ofertas admisibles mejor colocadas (Dec. 1104/16, art. 133). En TIMBÓ Compras la genera el Evaluador y le llega al proveedor en «Mis ofertas» (Circ. UG TIMBÓ 7/2026, arts. 10 y 21).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "dec-1104-2016",
+        "circ-ug-7-2026"
+      ],
+      "etapa": "Evaluación",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Mis ofertas",
+      "categoria": "E. Sistemas y registros",
+      "sencilla": "La bandeja donde el proveedor trabaja sus ofertas.",
+      "tecnica": "Ahí se hacen las consultas y llegan los pedidos de subsanación, aclaración y mejora (Circ. UG TIMBÓ 7/2026, arts. 17 y 21). Tiene las pestañas Asignados, Pendientes y Finalizados (videos oficiales para proveedores).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-7-2026",
+        "videos-proveedores"
+      ],
+      "etapa": "Publicación y ofertas",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Motivo",
+      "categoria": "A. Documentación",
+      "sencilla": "La descripción del trámite en la carátula.",
+      "tecnica": "Tiene que ser clara y precisa; se evitan denominaciones genéricas como «tramitaciones varias» o «varios» (Circ. UG 3/2025, art. 6).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-3-2025"
+      ],
+      "etapa": "Carátula",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Nómina de oferentes",
+      "categoria": "A. Documentación",
+      "sencilla": "La lista de proveedores a los que se invita a participar.",
+      "tecnica": "La confecciona el Supervisor; TIMBÓ Compras envía invitaciones a los correos de la nómina, como complemento de la publicidad obligatoria (Circ. UG TIMBÓ 7/2026, arts. 10 y 15).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-7-2026"
+      ],
+      "etapa": "Publicación y ofertas",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Notificación (DO)",
+      "categoria": "A. Documentación",
+      "sencilla": "El documento oficial para notificar a una persona.",
+      "tecnica": "Las notificaciones se canalizan al Domicilio Digital del ciudadano con el documento oficial «Notificaciones»; las comunicaciones oficiales van por otro documento (Circ. UG TIMBÓ 6/2026, art. 2).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-6-2026"
+      ],
+      "etapa": "Comunicaciones",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Número de instancia",
+      "categoria": "A. Documentación",
+      "sencilla": "El número provisorio del proceso mientras se arma el pliego.",
+      "tecnica": "Al crear el proceso queda en «Asignados», estado «Gestionar contratación», con un número de instancia; el número definitivo lo da TIMBÓ cuando el Supervisor aprueba el pliego (video oficial Paso 01).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "videos-app-timbocompras"
+      ],
+      "etapa": "Pliego",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Oficina (unidad organizativa)",
+      "categoria": "D. Organismos y roles",
+      "sencilla": "La unidad básica de TIMBÓ: todos trabajan desde una oficina.",
+      "tecnica": "Toda persona pertenece al menos a una oficina y puede estar en varias; los expedientes pertenecen a las oficinas, no a las personas (Curso de Administrador Local, Módulo 4; Circ. UG 3/2025, arts. 3 y 4).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "curso-admin-local",
+        "circ-ug-3-2025"
+      ],
+      "etapa": "Administración",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Oficina caratuladora",
+      "categoria": "D. Organismos y roles",
+      "sencilla": "La oficina que aprueba el pedido de carátula y genera el expediente.",
+      "tecnica": "La solicitud la puede pedir cualquier usuario, pero solo la oficina con «¿Permite caratular?» la aprueba (Curso de Administrador Local, Módulo 4). El permiso de carátula es de Mesas de Entradas y Despachos, entre otros (Circ. UG 3/2025, art. 4 c).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "curso-admin-local",
+        "circ-ug-3-2025"
+      ],
+      "etapa": "Carátula",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Orden de Compra Abierta (OCA)",
+      "categoria": "B. Procedimientos",
+      "sencilla": "Una modalidad para cuando no se sabe de antemano cuánto se va a pedir.",
+      "tecnica": "El adjudicatario provee hasta la cantidad máxima del pliego y el organismo no está obligado a pedir el máximo (Dec. 1104/16). Procedimiento de la SCyGB: Res. 101/2019.",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "dec-1104-2016",
+        "res-101-2019"
+      ],
+      "etapa": "Encuadre",
+      "sistema": "Pendiente",
+      "relacionados": []
+    },
+    {
+      "termino": "Pase",
+      "categoria": "C. Etapas",
+      "sencilla": "Mandar el expediente a otra oficina para que siga el circuito.",
+      "tecnica": "Se elige la oficina, se escribe la providencia (obligatoria) y se confirma «Realizar Pase» (video oficial de capacitación en expedientes).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "videos-timbo-expedientes",
+        "circ-ug-3-2025"
+      ],
+      "etapa": "Trámite",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Pliego de bases y condiciones particulares",
+      "categoria": "A. Documentación",
+      "sencilla": "El documento que dice qué se compra, cómo y con qué requisitos.",
+      "tecnica": "Lo arma el Gestor con los formularios de TIMBÓ Compras, lo revisa la jurisdicción comitente y lo aprueba el Supervisor (Circ. UG TIMBÓ 7/2026, art. 10). Se complementa con el Pliego Único.",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-7-2026",
+        "pliego-unico-2026"
+      ],
+      "etapa": "Pliego",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Portal Ciudadano",
+      "categoria": "E. Sistemas y registros",
+      "sencilla": "El sitio donde se crea la ID Ciudadana y se revisa el domicilio digital.",
+      "tecnica": "www.santafe.gob.ar/portalciudadano (video oficial de ID Ciudadana). Desde el 1/6/2026, el personal recibe las notificaciones en su domicilio digital, con ID Ciudadana nivel 2 (Circ. UG 6/2026).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "videos-timbo-expedientes",
+        "circ-ug-6-2026"
+      ],
+      "etapa": "Acceso",
+      "sistema": "Portal Ciudadano",
+      "relacionados": []
+    },
+    {
+      "termino": "Providencia",
+      "categoria": "A. Documentación",
+      "sencilla": "El texto que acompaña el pase y dice qué hay que hacer.",
+      "tecnica": "Impulsa, ordena o dispone medidas; no lleva informes ni cuadros. Cada providencia genera un documento nuevo que se incorpora solo y no se puede eliminar (Circ. UG 3/2025, art. 9).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-3-2025",
+        "videos-timbo-expedientes"
+      ],
+      "etapa": "Trámite",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "RDAM (deudores alimentarios)",
+      "categoria": "A. Documentación",
+      "sencilla": "El certificado del Registro de Deudores Alimentarios Morosos.",
+      "tecnica": "No se le pide al proveedor: se verifica en el Sistema de Gestión de Proveedores Web que esté vigente en el RUPC; vale un año (Circ. SCyGB 003/2025).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-scygb-3-2025"
+      ],
+      "etapa": "Evaluación",
+      "sistema": "Sistema de Gestión de Proveedores Web",
+      "relacionados": []
+    },
+    {
+      "termino": "Requisitos mínimos",
+      "categoria": "A. Documentación",
+      "sencilla": "El formulario de la oferta donde va la documentación que pide el pliego.",
+      "tecnica": "Las ofertas se presentan completando los formularios de Oferta Técnica y Económica y de Requisitos Mínimos, en PDF (Circ. UG TIMBÓ 7/2026, art. 18).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-7-2026"
+      ],
+      "etapa": "Publicación y ofertas",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Roles de TIMBÓ Compras",
+      "categoria": "D. Organismos y roles",
+      "sencilla": "Quién hace qué en TIMBÓ Compras.",
+      "tecnica": "Gestor (arma el proceso y el pliego, genera circulares), Supervisor (aprueba el pliego, arma cronograma y nómina, carga los actos), Evaluador (evalúa, preadjudica, recibe impugnaciones), Jurisdicción comitente y Oferente (Circ. UG TIMBÓ 7/2026, art. 10).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-7-2026"
+      ],
+      "etapa": "Todo el proceso",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Sistema de Información Normativa (SIN)",
+      "categoria": "E. Sistemas y registros",
+      "sencilla": "El sistema donde se cargan los actos administrativos ya firmados.",
+      "tecnica": "Las Direcciones Generales de Despacho cargan cada acto registrable firmado en el SIN; el Tribunal de Cuentas los consulta ahí (Circ. UG 11/2026, arts. 1 y 2). Se carga después de protocolizar (Circ. UG 2/2024).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-11-2026",
+        "circ-ug-2-2024"
+      ],
+      "etapa": "Actos administrativos",
+      "sistema": "SIN",
+      "relacionados": []
+    },
+    {
+      "termino": "Solicitud de caratulación",
+      "categoria": "C. Etapas",
+      "sencilla": "El pedido para crear un expediente nuevo.",
+      "tecnica": "La puede pedir cualquier usuario; solo la oficina habilitada para caratular la aprueba y la convierte en expediente (Curso de Administrador Local, Módulo 4).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "curso-admin-local",
+        "circ-ug-3-2025"
+      ],
+      "etapa": "Carátula",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Subsanar",
+      "categoria": "C. Etapas",
+      "sencilla": "Corregir un documento ya incorporado sin borrarlo.",
+      "tecnica": "Se sube el documento correcto; al incorporarlo, el original queda marcado «SN» (video oficial «Trabajando en TIMBÓ»). Lo incorporado no se elimina (Circ. UG 3/2025, art. 7).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "videos-timbo-expedientes",
+        "circ-ug-3-2025"
+      ],
+      "etapa": "Trámite",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Token",
+      "categoria": "E. Sistemas y registros",
+      "sencilla": "El dispositivo USB con el certificado de firma digital.",
+      "tecnica": "Un pendrive común no sirve: tiene que cumplir FIPS 140-2 nivel 2 o superior, soportar claves RSA de 2048 bits y estar homologado (Curso de Administrador Local, Módulo 2).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "curso-admin-local"
+      ],
+      "etapa": "Firma",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Una sola vez (principio)",
+      "categoria": "B. Procedimientos",
+      "sencilla": "El Estado no le pide a nadie un dato o documento que ya tiene.",
+      "tecnica": "Principio del art. 26 de la Ley 14.256, citado por la Circ. UG 1/2025 y la Circ. UG 2/2026. Para compras: Circulares UG TIMBÓ 04/2024 y 7/2025.",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "circ-ug-1-2025",
+        "circ-ug-2-2026",
+        "circ-ug-4-2024",
+        "circ-ug-7-2025"
+      ],
+      "etapa": "Todo el proceso",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "UOC",
+      "categoria": "D. Organismos y roles",
+      "sencilla": "Unidad Operativa de Contrataciones: el área que lleva la compra en cada organismo.",
+      "tecnica": "El Dec. 1104/16 y la Circ. UG 8/2026 la nombran como la unidad que tramita el procedimiento (por ejemplo, labra las actas de apertura).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "dec-1104-2016",
+        "circ-ug-8-2026"
+      ],
+      "etapa": "Todo el proceso",
+      "sistema": "Expediente electrónico",
+      "relacionados": []
+    },
+    {
+      "termino": "Variable de adjudicación",
+      "categoria": "C. Etapas",
+      "sencilla": "El margen de ±20 % sobre la cantidad al preadjudicar un renglón.",
+      "tecnica": "Se puede usar al preadjudicar (video oficial Paso 04). El Dec. 1104/16 permite aumentar o disminuir el total adjudicado hasta un 20 %.",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "videos-app-timbocompras",
+        "dec-1104-2016"
+      ],
+      "etapa": "Preadjudicación",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Vista de expediente",
+      "categoria": "C. Etapas",
+      "sencilla": "El permiso para ver un expediente de otra oficina.",
+      "tecnica": "Se pide o se da desde Gestión de visualización; puede demorar unos minutos (video oficial «Trabajando en TIMBÓ»).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "videos-timbo-expedientes"
+      ],
+      "etapa": "Trámite",
+      "sistema": "TIMBÓ",
+      "relacionados": []
     }
   ]
 }
