@@ -12,6 +12,15 @@ Control mensual de videos nuevos: `python scripts/revisar_fuentes.py` (hoy: todo
 140 preguntas. Simulador: ejercicio 7 con el expediente por dentro (desde videos oficiales), deployado. Lecciones sin video oficial (p. ej. vincular y fusionar) siguen sin capturas. Pendientes que necesitan a la usuaria:
 «Adjudicar» ¿Gestor o Supervisor? (mirarlo en TIMBÓ con un proceso preadjudicado) y el material del admin.
 
+30/11 (sin deployar): revisión de pendientes viejos. Base local reimportada (batería 140/140, tests 194/194).
+Ya estaban hechos y el CLAUDE.md seguía como pendientes: el art. 116 de la Ley 12.510 (biblioteca: arts. 114 a 126
+leídos) y el inventario y la trazabilidad (`/admin/inventario`, con fuente oficial por fila y exportación). También las 4
+páginas del 15/11 (sistemas, roles, explicame, evaluación final), que se revisaron con capturas y están bien. Hecho hoy: textos «pendiente de leer» en algoritmo y
+capacitación, cambiados por Disp. 282/16 y Dec. 652/2020; 4 videos de Timbó Rendiciones leídos (coinciden con la
+lección); Res. 211/2018 (Convenio Marco) con los flujogramas de los Anexos I y II en la biblioteca y en el
+algoritmo. Lo que queda del inventario: 57 términos del Diccionario sin fuente, 68 lecciones con «revisión general»,
+y URC/Convenio Marco en TIMBÓ (consultas a la SCyGB/UG). Lo de personas: ver «Pendientes (actualizado 2026-11-14)».
+
 Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
 deploy: «Licencias de personal» pasada a SOLO /admin (`/admin/capacitacion/licencias-de-personal`, botón en
 Capacitación, franja «Oculto por ahora»; la ruta pública `/licencias-de-personal` ya no existe, test
@@ -694,16 +703,13 @@ falta identificar la norma).
 
   `tests/test_recursos.py` valida fuentes y caminos.
 - **Faltan:**
-  - el inventario exhaustivo de documentos y videos;
-  - la matriz de trazabilidad de todo el contenido;
+  - ~~el inventario exhaustivo y la matriz de trazabilidad~~: hechos (`/admin/inventario`, ver 30/11 arriba);
   - capacitación: "qué se hace en cada sistema" (`/recursos/sistemas`), la
     matriz de responsabilidades (en Roles), "explicame este paso"
     (`/recursos/explicame`) y la evaluación final (simulador, 12 preguntas)
-    quedaron hechos el 15/11. Falta revisarlos en un navegador: no se
-    levantó el servidor por falta de memoria en la PC;
+    quedaron hechos el 15/11 y se revisaron con capturas el 30/11 (bien);
   - las fichas FP y el examen profesional.
-  - Para las causales de contratación directa hay que leer el art. 116 de
-    la Ley 12.510 (todavía no se leyó completa).
+  - ~~Leer el art. 116 de la Ley 12.510~~: leído (arts. 114 a 126, ver biblioteca).
 
 ## Pendientes (actualizado 2026-11-14)
 

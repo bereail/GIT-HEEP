@@ -293,6 +293,8 @@ contra todo lo que usa el centro. Los PDF escaneados se leyeron como imagen.
 
 También el 16/11 se leyeron por subtítulos los dos videos de TIMBÓ Rendiciones (DRz21VWXtEQ y FbNpaAiAlnU): la lección "Rendir un subsidio" coincide con ellos.
 
+El 30/11 se leyeron por subtítulos los otros 4 (VXx-cljJIls cambio de destino, VyNJA32-zQI ampliación de monto, IH0EUwbFjt4 devolución, h2G0WThJR88 alta): coinciden las rutas de menú y los adjuntos de la tabla. "Una rendición por cada pago" está bien: el video DRz21VWXtEQ dice "una por cada subsidio" y después aclara "cada rendición corresponde a un único pago".
+
 ## Lo que sigue
 - Identificar el número del decreto de "Territorio 5.0".
 - **Tanda 3:** Gestión interna del hospital (17 lecciones), contra las Circulares UG 7, 8, 9 y 11/2026, SCyGB 01, 03, 04 y 05/2026, el Pliego Único, la Res. 292/2026 y las clases 01 a 03.
