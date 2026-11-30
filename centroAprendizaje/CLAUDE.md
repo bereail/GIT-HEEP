@@ -102,8 +102,10 @@ Seguir desde acá:
   evaluación). SOLO en /admin: `/admin/capacitacion/administrador-local` (botón en Capacitación), datos en
   `app/recursos/curso_admin_local.json`, archivos en `app/recursos/archivos/admin-local/` (solo con sesión de admin;
   la lista blanca sale del JSON, tipos `pdf` y `video`). Deployado en `55da77c` con **módulos 1 a 4** (Introducción,
-  Firma Digital con el video mp4, ITOP, Oficinas) y resúmenes «Lo clave del módulo». **Faltan 5, 6 y 7**: cuando se
-  habiliten, entrar al curso en el Chrome de la usuaria (tiene que tener sesión iniciada), listar los enlaces de cada
+  Firma Digital con el video mp4, ITOP, Oficinas) y resúmenes «Lo clave del módulo». **Los 7 módulos ya están
+  cargados y deployados** (5 Asignación de Usuarios con Autorregistro `e0c06e3` + `b98dbdf`, 6 Gestión de Permisos
+  `0250b37`, 7 Desarrollo de formulario y servicios `79afdd1`; cargados desde la otra PC, incluidos en `ea2bc96`).
+  Si el Aula suma material nuevo: entrar al curso en el Chrome de la usuaria (tiene que tener sesión iniciada), listar los enlaces de cada
   `mod/page/view.php`, pedir permiso de descarga con nombre y tamaño, bajar los «nube/…/s/<token>» con curl
   `/download`, leerlos con `pdftotext` (si es imagen, en el visor de la Nube) y sumarlos al JSON. Enlaces del
   Módulo 2 rotos en la Nube (instalador Windows y driver LM-CryptoID): avisado en la página. NUNCA hacer las
