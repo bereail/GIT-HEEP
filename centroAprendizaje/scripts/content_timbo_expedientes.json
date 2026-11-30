@@ -34,7 +34,7 @@
           "bloques": [
             {
               "type": "text",
-              "text": "La ID Ciudadana es la llave de acceso a todas las herramientas digitales de la Provincia: con ella entrás a TIMBÓ, a Atención Virtual y a cualquier otro sistema que la use. Se crea una sola vez, no por oficina."
+              "text": "La ID Ciudadana es la llave de acceso a todas las herramientas digitales de la Provincia: con ella entrás a TIMBÓ, a Atención Virtual y a cualquier otro sistema que la use. Es única para todo el ecosistema digital de la Provincia: se crea una sola vez (Circular UG TIMBÓ 6/2026)."
             },
             {
               "type": "step",
@@ -57,7 +57,7 @@
             {
               "type": "step",
               "number": 4,
-              "explanation": "Te llega un correo con el asunto \"Solicitud de confirmación de email ciudadana\" (revisá spam si no lo ves).",
+              "explanation": "Te llega un correo con el asunto \"Solicitud de confirmación de ID Ciudadana\" (revisá spam si no lo ves).",
               "doThis": "Tocá \"Confirmar cuenta\" y generá tu contraseña: entre 8 y 20 caracteres, con al menos 2 letras mayúsculas y 2 números."
             },
             {
@@ -120,7 +120,7 @@
             },
             {
               "type": "text",
-              "text": "Fue aprobado por el Decreto 191/2024 (que además discontinúa la plataforma anterior, GDE) y se enmarca en el programa Territorio 5.0, que busca digitalizar la administración pública santafesina. Desde el 1° de julio de 2026 (Decreto 2518/25) queda prohibido iniciar gestiones en papel."
+              "text": "Fue aprobado por el Decreto 191/2024 y se enmarca en el programa Territorio 5.0, que busca digitalizar la administración pública santafesina. Desde el 1° de julio de 2026 (Decreto 2518/25) queda prohibido iniciar gestiones en papel."
             },
             {
               "type": "concepts",
@@ -322,11 +322,11 @@
               "items": [
                 {
                   "term": "Interno / Externo",
-                  "def": "Interno si el trámite está dentro de la administración y se inicia de oficio (es la opción más común); externo cuando lo presenta un ciudadano o alguien ajeno a la administración (esos llegan por Atención Virtual)."
+                  "def": "Interno si el trámite está dentro de la administración y se inicia de oficio (es la opción más común); externo cuando lo presenta un ciudadano, un proveedor o alguien ajeno a la administración."
                 },
                 {
                   "term": "Código del trámite (tema)",
-                  "def": "Clasifica el expediente. Hay más de 100 códigos habilitados: escribí una palabra y elegilo de la lista."
+                  "def": "Clasifica el expediente: elegí el tema del menú desplegable (escribí una palabra y elegilo de la lista). No todas las oficinas caratuladoras reciben cualquier código."
                 },
                 {
                   "term": "Oficina caratuladora",
@@ -455,7 +455,7 @@
             },
             {
               "type": "text",
-              "text": "Para aprobar: Acciones → Firmar → Continuar → Firma electrónica → Confirmar. Para rechazar: Acciones → Rechazar, explicando el motivo (así la persona puede volver a pedirla bien)."
+              "text": "Para aprobar: Acciones → Firmar → Continuar → Firma electrónica → Confirmar. Para rechazar: Acciones → Rechazar. El comentario es opcional, pero conviene explicar el motivo: la persona lo ve en el historial y puede volver a pedirla bien."
             }
           ],
           "quiz": []
@@ -617,7 +617,7 @@
             },
             {
               "type": "tip",
-              "text": "Si aparece el mensaje \"Firmador digital inhabilitado\", no es un error: simplemente usá la firma electrónica en vez de la digital."
+              "text": "Si aparece el mensaje \"Firmador digital inhabilitado\", no es un error: significa que no tenés firma digital (la que requiere token). Usá la firma electrónica."
             },
             {
               "type": "tip",
@@ -1174,11 +1174,11 @@
                   "Requiere firma digital con dispositivo criptográfico"
                 ]
               ],
-              "note": "Ejemplo: \"Nota libre firma conjunta\" sirve para cualquier nota que firmen varios, aunque no sea una \"nota\". Una vez firmado, el documento no se puede modificar ni eliminar."
+              "note": "Ejemplo: \"Nota libre firma conjunta\" sirve para cualquier nota que firmen varios, aunque no sea una \"nota\"."
             },
             {
               "type": "tip",
-              "text": "La referencia es obligatoria (hasta 100 caracteres): tipo de documento y lo que lo diferencia. Bien: \"Rectificación parcial Dictamen 32/2025\". Mal: \"Rectificación\". Si va a un expediente, sumale el número de expediente."
+              "text": "La referencia es obligatoria: tipo de documento y lo que lo diferencia. Bien: \"Rectificación parcial Dictamen 32/2025\". Mal: \"Rectificación\". Si va a un expediente, sumale el número de expediente."
             }
           ],
           "quiz": []
@@ -1310,7 +1310,7 @@
             },
             {
               "type": "tip",
-              "text": "La referencia es el título con el que después se busca el documento: escribila clara y concreta (hasta 100 caracteres). Si le pedís el documento a otra persona, podés mandarle un \"archivo de trabajo\" (por ejemplo, un modelo de nota) como ayuda."
+              "text": "La referencia es el título con el que después se busca el documento: escribila clara y concreta. Si le pedís el documento a otra persona, podés mandarle un \"archivo de trabajo\" (por ejemplo, un modelo de nota) como ayuda."
             },
             {
               "type": "video",
@@ -1465,7 +1465,7 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Las licencias y justificaciones se piden con un documento oficial: \"Justificaciones y licencias\" (SJL). Lo firman vos, tu jefe o jefa y, al final, Recursos Humanos."
+              "text": "Las licencias y justificaciones se piden con un documento oficial: \"Justificación y Licencias\" (SJL). Lo firman vos, tu jefe o jefa y, al final, Recursos Humanos."
             },
             {
               "type": "warning",
@@ -1475,7 +1475,7 @@
               "type": "step",
               "number": 1,
               "explanation": "Creá el documento.",
-              "doThis": "Documentos oficiales → Gestión → \"Nuevo documento oficial\" → Iniciar. Usuario productor: \"Yo mismo\". Tipo de documento: \"Justificaciones y licencias\" (SJL). Guardar."
+              "doThis": "Documentos oficiales → Gestión → \"Nuevo documento oficial\" → Iniciar. Usuario productor: \"Yo mismo\". Tipo de documento: \"Justificación y Licencias\" (SJL). Guardar."
             },
             {
               "type": "step",
@@ -2145,7 +2145,7 @@
             },
             {
               "type": "tip",
-              "text": "Si te aparece el mensaje \"Firmador digital inhabilitado\", no es un error: la firma digital no está disponible en esa computadora (falta activar el firmador \"Moorea Signer\"). Si no firmás con token, elegí \"Firma electrónica\" y seguí adelante."
+              "text": "Si te aparece el mensaje \"Firmador digital inhabilitado\", no es un error: significa que no tenés firma digital (la que requiere token y el firmador \"Moorea Signer\" activo). Si no firmás con token, elegí \"Firma electrónica\" y seguí adelante."
             }
           ],
           "quiz": []
@@ -2987,7 +2987,7 @@
     },
     {
       "termino": "SJL",
-      "definicion": "Documento oficial \"Justificaciones y licencias\": con él se piden licencias y justificaciones. Lo firman el agente, su jefe y Recursos Humanos.",
+      "definicion": "Documento oficial \"Justificación y Licencias\": con él se piden licencias y justificaciones. Lo firman el agente, su jefe y Recursos Humanos.",
       "modulo": "Documentos oficiales"
     },
     {

@@ -991,6 +991,21 @@
       "url": "https://www.santafe.gob.ar/aulavirtual/course/view.php?id=1427",
       "vigencia": "vigente",
       "lectura": "completa: los PDF de los 7 módulos (30/11/2026)"
+    },
+    {
+      "id": "curso-timbo-paso-a-paso",
+      "categoria": "capacitacion",
+      "titulo": "Curso «Timbó, paso a paso» (Aula Virtual, curso 1486): guías «Manos a la obra»",
+      "emisor": "Ministerio de Gobierno e Innovación Pública — Secretaría de Gestión Pública",
+      "fecha": "2026-04-24",
+      "tema": "Expedientes, documentos oficiales, actos registrables, visualización y Atención Virtual",
+      "contiene": "Módulo 4, ¿Cómo gestionar Expedientes Electrónicos?: solicitud de caratulación (interno/externo, código, oficina caratuladora, motivo, visibilidad y responsables), evaluación de carátulas, pestañas de la bandeja, documentos incorporados, informativos (se pueden eliminar) y pendientes, subir y vincular, subsanar (PS, S, SN), pase y providencia, guarda temporal, archivo, vincular (reversible) y fusionar (irreversible). Tipos y clases de documentos oficiales (por ejemplo, SJL). Guías de AAR, visualización y Atención Virtual.",
+      "modulos": [
+        "TIMBÓ (Expedientes)"
+      ],
+      "url": "https://www.santafe.gob.ar/aulavirtual/course/view.php?id=1486",
+      "vigencia": "vigente",
+      "lectura": "completa: guías PDF del curso (última actualización 24/04/2026)"
     }
   ],
   "discrepancias": [

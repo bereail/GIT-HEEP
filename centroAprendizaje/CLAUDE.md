@@ -25,6 +25,8 @@ Más tarde (30/11, commits 04ca278 y siguiente): inventario al día con lo verif
 detalle en VERIFICACION_LECCIONES.md (30/11). Textos oficiales: se bajan de las URL de biblioteca.json y se pasan con
 `pdftotext -enc UTF-8`. YouTube corta los subtítulos después de ~15 videos seguidos: bajar de a pocos. Falta: 22
 lecciones de miHospital y ~24 de Expedientes en «revisión general».
+Fuente clave para Expedientes: las guías del curso «Timbó paso a paso» en app/static/docs/timbo-paso-a-paso/ (pasar
+con pdftotext). Al 30/11 noche: 54 lecciones verificadas, 9 parciales, 33 en revisión (22 miHospital, 11 Expedientes).
 
 Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
 deploy: «Licencias de personal» pasada a SOLO /admin (`/admin/capacitacion/licencias-de-personal`, botón en

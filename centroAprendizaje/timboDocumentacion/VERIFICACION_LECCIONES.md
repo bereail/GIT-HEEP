@@ -294,6 +294,24 @@ además, con los textos oficiales bajados de nuevo:
 - `que-es-un-documento-oficial` NO se pudo cerrar: la referencia de 100 caracteres y la tabla de propiedades no
   aparecen en los textos oficiales bajados.
 
+**30/11 (tarde): contra el curso oficial «Timbó paso a paso»** (`app/static/docs/timbo-paso-a-paso/`, guías del
+Módulo 4 —expedientes, 24/04/2026— y del Módulo 5 —documentos oficiales, 15/09/2025—; entrada `curso-timbo-paso-a-paso`
+en la biblioteca). Verificadas: ver-estado-solicitud, vincular-y-fusionar, que-es-un-documento-oficial,
+buscar-documento-oficial, firmar-documento-oficial, crear-id-ciudadana (video 8ba14toewQ8). En «parcial», con la frase
+sin fuente anotada en el inventario: que-es-timbo, abrir-expediente, evaluar-caratulas, incorporar-documentos,
+crear-documento-oficial, pedir-licencia-sjl, cuidar-mi-cuenta. Correcciones:
+- «Externo» no llega por Atención Virtual (la guía: lo presenta un ciudadano, proveedor o persona externa).
+- Al rechazar una carátula el comentario es opcional.
+- «Firmador digital inhabilitado»: la guía dice que el usuario no tiene firma digital (token); se unificaron los textos.
+- Se sacaron frases sin fuente: «discontinúa GDE», «más de 100 códigos», los «100 caracteres» de la referencia y «una
+  vez firmado no se puede modificar ni eliminar». El tipo de documento se llama «Justificación y Licencias» (SJL).
+- Correo de la ID Ciudadana: el asunto es «Solicitud de confirmación de ID Ciudadana».
+- Diccionario: Vincular/Fusionar, Visibilidad y SJL confirmados; «Documento informativo… se pueden eliminar» repuesto
+  con su fuente (el Módulo 4 lo dice).
+- Discrepancia sin resolver: para vincular un DO la guía dice «Vincular → Confirmar → Continuar» y el video (qVf-yyXoE0k)
+  muestra solo «Vincular»; la lección sigue al video. También el ingreso: la guía dice tramites.santafe.gob.ar con el
+  usuario de Intranet; la lección dice www.santafe.gob.ar/ms/timbo.
+
 ## Normativa leída el 16/11/2026 (documentos que nunca se habían leído completos)
 
 Fuente: las páginas oficiales de normativa de TIMBÓ y de Compras, comparadas

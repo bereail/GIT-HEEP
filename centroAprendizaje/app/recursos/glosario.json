@@ -1750,12 +1750,13 @@
       "termino": "Documento informativo",
       "categoria": "A. Documentación",
       "sencilla": "Material de trabajo que acompaña, pero no forma parte del expediente.",
-      "tecnica": "Papeles de trabajo, borradores, referencias o comunicaciones internas que no son documento oficial: no se incorporan al cuerpo del expediente ni generan orden (Circ. UG 3/2025, art. 8).",
+      "tecnica": "Papeles de trabajo, borradores, referencias o comunicaciones internas que no son documento oficial: no se incorporan al cuerpo del expediente ni generan orden (Circ. UG 3/2025, art. 8). No llevan número de orden y se pueden eliminar (curso «Timbó paso a paso», Módulo 4).",
       "ejemplo": "",
       "modulo": "TIMBÓ (Expedientes)",
       "estado": "confirmado",
       "fuentes": [
-        "circ-ug-3-2025"
+        "circ-ug-3-2025",
+        "curso-timbo-paso-a-paso"
       ],
       "etapa": "Trámite",
       "sistema": "TIMBÓ",
@@ -1781,11 +1782,12 @@
       "termino": "Documento pendiente",
       "categoria": "A. Documentación",
       "sencilla": "Un documento que está en el expediente pero todavía no se incorporó.",
-      "tecnica": "Lo subido o vinculado queda en «Documentos Pendientes»; se tilda y se toca «Incorporar Documentos» para que tome su número de orden (videos oficiales de TIMBÓ Expedientes).",
+      "tecnica": "Está en una instancia preparatoria y después pasa a incorporado o informativo; mientras está pendiente se puede eliminar (curso «Timbó paso a paso», Módulo 4). Se tilda y se toca «Incorporar Documentos».",
       "ejemplo": "",
       "modulo": "TIMBÓ (Expedientes)",
       "estado": "confirmado",
       "fuentes": [
+        "curso-timbo-paso-a-paso",
         "videos-timbo-expedientes"
       ],
       "etapa": "Trámite",
@@ -2277,6 +2279,53 @@
         "videos-timbo-expedientes"
       ],
       "etapa": "Trámite",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Vincular / Fusionar",
+      "categoria": "C. Etapas",
+      "sencilla": "Vincular relaciona expedientes para consulta; fusionar los junta en uno.",
+      "tecnica": "Vincular relaciona uno o más expedientes solo como consulta, sin modificarlos, y se puede revertir. Fusionar (con permiso especial) agrupa uno o más en un expediente cabecera, que es el que se tramita; hay que escribir el motivo y no se puede revertir (curso «Timbó paso a paso», Módulo 4; permiso «Fusionador», curso de Administrador Local).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "curso-timbo-paso-a-paso",
+        "curso-admin-local"
+      ],
+      "etapa": "Trámite",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "Visibilidad (público / reservado)",
+      "categoria": "A. Documentación",
+      "sencilla": "Quién puede ver el expediente.",
+      "tecnica": "Por defecto es público. «Reservado» se usa en casos especiales para mantener la privacidad, y entonces hay que agregar responsables que puedan ver el movimiento del expediente (curso «Timbó paso a paso», Módulo 4). Solo lo asignan usuarios habilitados, con providencia fundada (Circ. UG 3/2025, art. 11).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "curso-timbo-paso-a-paso",
+        "circ-ug-3-2025"
+      ],
+      "etapa": "Carátula",
+      "sistema": "TIMBÓ",
+      "relacionados": []
+    },
+    {
+      "termino": "SJL",
+      "categoria": "A. Documentación",
+      "sencilla": "El documento oficial «Justificación y Licencias».",
+      "tecnica": "Formulario o plantilla para pedir certificaciones y licencias personales, con firma conjunta y aviso de firma. La cadena de firmas es: quien la pide («Yo mismo»), su jefe inmediato y quien la recibe en Personal (RRHH) (curso «Timbó paso a paso», Módulo 5 y tipos y clases de documentos oficiales).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ (Expedientes)",
+      "estado": "confirmado",
+      "fuentes": [
+        "curso-timbo-paso-a-paso"
+      ],
+      "etapa": "Recursos Humanos",
       "sistema": "TIMBÓ",
       "relacionados": []
     }

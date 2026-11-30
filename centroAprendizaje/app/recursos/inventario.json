@@ -324,6 +324,71 @@
         "estado": "verificada",
         "fecha": "30/11/2026",
         "nota": "Circ. UG 4/2025 y 11/2026; nombres de permisos corregidos con la tabla oficial (curso de Administrador Local, Módulo 6)."
+      },
+      "crear-id-ciudadana": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Contra el video oficial de ID Ciudadana (8ba14toewQ8); corregido el asunto del correo."
+      },
+      "que-es-timbo": {
+        "estado": "parcial",
+        "fecha": "30/11/2026",
+        "nota": "Circ. UG 3/2025 (art. 2), 4/2025 y 6/2026 (Dec. 191/24 y 2518/25); se sacó «discontinúa GDE» (sin fuente). Falta fuente para el dato de ingreso (URL, IUP, clave)."
+      },
+      "ver-estado-solicitud": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Frase por frase contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026)."
+      },
+      "abrir-expediente": {
+        "estado": "parcial",
+        "fecha": "30/11/2026",
+        "nota": "Pasos y campos contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026) y capturas de TIMBÓ. Sin fuente: «más de 150 trámites» y sus grupos, el límite de 200 caracteres, «sin abreviaturas» y «urgente solo si te lo indicaron». Corregido: «externo» no llega por Atención Virtual."
+      },
+      "evaluar-caratulas": {
+        "estado": "parcial",
+        "fecha": "30/11/2026",
+        "nota": "Pasos contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026). Sin fuente: el ejemplo de la bonificación por título y los bidones. Corregido: el comentario al rechazar es opcional."
+      },
+      "incorporar-documentos": {
+        "estado": "parcial",
+        "fecha": "30/11/2026",
+        "nota": "Contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026). Sin fuente: que un informativo incorporado después entra en el último orden y queda firmado por quien lo incorpora."
+      },
+      "vincular-y-fusionar": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Frase por frase contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026)."
+      },
+      "cuidar-mi-cuenta": {
+        "estado": "parcial",
+        "fecha": "30/11/2026",
+        "nota": "Intransferibilidad de la clave: Circ. UG 3/2025, art. 2 c. Sin fuente oficial: la lista de datos personales, phishing y los consejos de contraseña."
+      },
+      "que-es-un-documento-oficial": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Contra el curso «Timbó paso a paso», Módulo 5 (15/09/2025) y los 129 tipos relevados en TIMBÓ. Se sacaron el límite de 100 caracteres y «no se puede modificar ni eliminar» (sin fuente)."
+      },
+      "buscar-documento-oficial": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Contra el curso «Timbó paso a paso», Módulo 5 (15/09/2025), punto 6."
+      },
+      "firmar-documento-oficial": {
+        "estado": "verificada",
+        "fecha": "30/11/2026",
+        "nota": "Contra el curso «Timbó paso a paso», Módulo 5 (15/09/2025), punto 5, y captura oficial del aviso del firmador."
+      },
+      "crear-documento-oficial": {
+        "estado": "parcial",
+        "fecha": "30/11/2026",
+        "nota": "Pasos, referencia, plantillas y cadena de firmas contra el curso «Timbó paso a paso», Módulo 5 (15/09/2025). Sin fuente: que el aprobado vuelve a «Aprobados» de quien lo pidió."
+      },
+      "pedir-licencia-sjl": {
+        "estado": "parcial",
+        "fecha": "30/11/2026",
+        "nota": "Contra el curso «Timbó paso a paso», Módulo 5 (15/09/2025) (ejemplo de la licencia). Sin fuente: el aviso previo al superior y los «niveles superiores» en la cadena."
       }
     }
   },
