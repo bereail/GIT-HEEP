@@ -334,3 +334,23 @@ def test_fichas_fp_solo_en_admin_y_con_las_guias_oficiales(app, admin_client):
     pasos = datos["fichas"][0]["pasos"]
     assert not pasos[0]["sipaf"] and pasos[16]["sipaf"]
     assert admin_client.get("/admin/capacitacion/fichas/FP-99").status_code == 404
+
+
+def test_examen_profesional_solo_en_admin_y_con_fuentes(app, admin_client):
+    anonimo = app.test_client()
+    assert anonimo.get("/admin/capacitacion/examen-profesional").status_code in (302, 401, 403)
+    datos = recursos.examen_profesional()
+    docs = recursos.documentos_por_id()
+    areas = {a["id"] for a in datos["areas"]}
+    ids = [c["id"] for c in datos["casos"]]
+    assert len(ids) == len(set(ids)) >= 20
+    for c in datos["casos"]:
+        # Cada caso: un área conocida, una sola correcta, cita y fuentes de la biblioteca.
+        assert c["area"] in areas, c["id"]
+        assert sum(o["correcta"] for o in c["opciones"]) == 1, c["id"]
+        assert all(o["explicacion"] for o in c["opciones"]), c["id"]
+        assert c["cita"] and c["fuentes"] and all(f in docs for f in c["fuentes"]), c["id"]
+    assert all(any(c["area"] == a for c in datos["casos"]) for a in areas)
+    html = admin_client.get("/admin/capacitacion/examen-profesional").get_data(as_text=True)
+    assert "Examen profesional" in html and "ex-datos" in html
+    assert "examen-profesional" in admin_client.get("/admin/capacitacion").get_data(as_text=True)

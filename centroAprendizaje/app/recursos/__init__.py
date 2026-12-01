@@ -246,6 +246,13 @@ def fichas_fp():
 
 
 @lru_cache(maxsize=None)
+def examen_profesional():
+    # Examen con casos de Compras de un hospital (solo en /admin). Cada caso
+    # se armó con lo confirmado y cita el punto exacto de la norma.
+    return _leer("examen_profesional.json")
+
+
+@lru_cache(maxsize=None)
 def licencias_personal():
     # Trámites de personal para todo el equipo del hospital (no es de TIMBÓ):
     # normativa de la Ley 8525 y su Decreto reglamentario 1919/89.

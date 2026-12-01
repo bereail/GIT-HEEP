@@ -1,0 +1,33 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}Examen profesional de Compras{% endblock %}
+{% block shell_clase %}admin-shell--ancho{% endblock %}
+{% block estilos %}
+<style>
+  .sim-opcion.ex-opcion--elegida { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .ex-situacion { font-size: 15px; margin: 0 0 10px; }
+  .ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-top: 14px; }
+  .ex-areas { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 14px; }
+  .ex-areas th, .ex-areas td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+  .ex-areas td:last-child, .ex-areas th:last-child { text-align: right; white-space: nowrap; }
+  .ex-correccion { display: grid; gap: 10px; }
+  .ex-correccion details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--surface); }
+  .ex-correccion summary { cursor: pointer; }
+  .ex-correccion p { margin: 6px 0 0; font-size: 14px; }
+  .ex-elegir { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .ex-elegir button { text-align: left; }
+  .ex-cita { font-size: 13px; opacity: .85; }
+  @media print { .admin-sidebar, .admin-topbar, .ex-no-imprimir, .rec-borrador { display: none !important; } .ex-correccion details { break-inside: avoid; } }
+</style>
+{% endblock %}
+{% block contenido %}
+<div class="callout callout--warning rec-borrador"><span class="callout__icon">🔒</span><div><b>Privado.</b> Solo se ve en el panel; no está publicado.</div></div>
+<div id="ex">
+  <h1 style="margin:8px 0 4px">📝 {{ examen.titulo }}</h1>
+  <p class="text-muted" style="margin:0 0 6px">Casos de Compras de un hospital. Respondés todo y recién al entregar ves la corrección, con la explicación y la norma de cada caso.</p>
+  <p class="text-muted" style="margin:0 0 16px;font-size:13px">ℹ️ {{ examen.aviso }}</p>
+  <div id="ex-vista" aria-live="polite"></div>
+</div>
+<script type="application/json" id="ex-datos">{{ examen | tojson }}</script>
+<script type="application/json" id="ex-docs">{{ docs_min | tojson }}</script>
+{% endblock %}
+{% block script_pagina %}<script src="{{ url_for('static', filename='js/examen.js') }}"></script>{% endblock %}

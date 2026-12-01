@@ -1112,6 +1112,13 @@ def fichas_fp(fp=None):
                            fuente=recursos.documentos_por_id().get(datos["fuente"]))
 
 
+@admin_bp.route("/capacitacion/examen-profesional")
+@requiere_admin
+def examen_profesional():
+    return render_template("admin/examen_profesional.html", examen=recursos.examen_profesional(),
+                           docs_min=recursos.docs_minimos())
+
+
 @admin_bp.route("/capacitacion/administrador-local")
 @requiere_admin
 def curso_admin_local():

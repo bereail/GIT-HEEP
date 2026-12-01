@@ -727,7 +727,11 @@ falta identificar la norma).
     `recursos.fichas_fp()`): FP-01 a FP-12 = las 12 guías oficiales de la Biblioteca de Procedimientos (texto en
     `simulador_timbo.json` → guias), cada paso con área, marca «Expediente electrónico» y «También en SIPAF» solo donde
     la guía lo nombra; imprimibles. Licitación/Concurso no tienen guía oficial con paso a paso: sin ficha.
-  - el examen profesional.
+  - ~~el examen profesional~~: hecho el 30/11 (`/admin/capacitacion/examen-profesional`,
+    `app/recursos/examen_profesional.json`, `static/js/examen.js`): 28 casos de un hospital en 7 áreas, cada uno con
+    la cita exacta (Circ. UG 7/2026, 2/2026, 8/2026, 1/2026, 3/2025, 9/2026; Circ. SCyGB 3, 4 y 6/2026; Res. 110/2026;
+    Res. ME 73/2026), cotejados contra el texto oficial. Examen completo o por área, casos y opciones al azar,
+    corrección recién al entregar, resultado por área e imprimible. Sin nota de aprobación (no hay una oficial).
   - ~~Leer el art. 116 de la Ley 12.510~~: leído (arts. 114 a 126, ver biblioteca).
 
 ## Pendientes (actualizado 2026-11-14)

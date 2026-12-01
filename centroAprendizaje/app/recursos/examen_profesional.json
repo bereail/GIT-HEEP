@@ -1,0 +1,324 @@
+{
+  "nota": "Examen profesional de Compras (solo en /admin). Cada caso se armó únicamente con lo confirmado en la sección 3 de INVESTIGACION_SEGUNDA_ETAPA.md y cotejado el 30/11/2026 contra el texto oficial de cada documento (scratchpad/normas). Las situaciones son ejemplos didácticos; la respuesta correcta y su explicación salen del texto citado en «cita».",
+  "titulo": "Examen profesional de Compras",
+  "aviso": "Las situaciones son ejemplos de un hospital, inventados para practicar. Lo que es correcto o incorrecto sale solo de la normativa oficial citada en cada caso.",
+  "areas": [
+    {"id": "roles", "nombre": "Roles de TIMBÓ Compras"},
+    {"id": "sistemas", "nombre": "Qué se hace en cada sistema"},
+    {"id": "ofertas", "nombre": "Plazos, ofertas, apertura y evaluación"},
+    {"id": "proveedores", "nombre": "Proveedores y RUPC"},
+    {"id": "controles", "nombre": "URC, publicación y Tribunal de Cuentas"},
+    {"id": "usuarios", "nombre": "Usuarios, claves y contingencias"},
+    {"id": "excepciones", "nombre": "Urgencia, desierto y etapa múltiple"}
+  ],
+  "casos": [
+    {
+      "id": "e01", "area": "roles",
+      "situacion": "Terminó la evaluación de una licitación del hospital. Uno de los evaluadores, que firmó el informe de preadjudicación, quiere cargar él mismo en TIMBÓ Compras el acto administrativo de adjudicación para «terminar más rápido».",
+      "pregunta": "¿Qué le respondés?",
+      "opciones": [
+        {"texto": "Que puede, porque fue quien preadjudicó", "correcta": false, "explicacion": "Preadjudicar sí es una función del Evaluador, pero cargar el acto de adjudicación no lo es."},
+        {"texto": "Que no le corresponde: cargar el acto de adjudicación es una función del rol Supervisor", "correcta": true, "explicacion": "La circular le da al Supervisor la carga de los actos administrativos que aprueban el pliego y autorizan el llamado, los sin efecto y la adjudicación. El Evaluador evalúa, preadjudica, carga el cronograma de impugnaciones y recibe las impugnaciones."},
+        {"texto": "Que lo tiene que cargar la Jurisdicción comitente", "correcta": false, "explicacion": "La Jurisdicción comitente revisa los pliegos de bases y condiciones particulares; no carga actos."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, punto 10 (Roles)"
+    },
+    {
+      "id": "e02", "area": "roles",
+      "situacion": "Se está armando el pliego de una compra compleja de equipamiento. La jefa avisa que uno de los tres evaluadores previstos va a estar de licencia justo durante la evaluación de las ofertas.",
+      "pregunta": "¿Qué prevé la normativa para el formulario «Evaluadores»?",
+      "opciones": [
+        {"texto": "Que se evalúe con dos y se deje constancia de la ausencia", "correcta": false, "explicacion": "El mínimo es de tres evaluadores designados."},
+        {"texto": "Que el Supervisor firme en lugar del evaluador ausente", "correcta": false, "explicacion": "La circular no prevé eso; el informe lo firman los evaluadores designados."},
+        {"texto": "Designar al menos tres y, si hace falta, más, justamente para resolver la falta de alguno durante la evaluación", "correcta": true, "explicacion": "Se designan al menos tres evaluadores y se puede asignar un número mayor por la complejidad y cuantía de la contratación o para resolver la falta de alguno de ellos durante la etapa de evaluación."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, punto 13 (Comisión de evaluación)"
+    },
+    {
+      "id": "e03", "area": "roles",
+      "situacion": "Los evaluadores ya terminaron de analizar las ofertas y hay que firmar el informe de preadjudicación. Discuten quién firma primero.",
+      "pregunta": "¿Qué dice la circular?",
+      "opciones": [
+        {"texto": "Firman los evaluadores designados, en el orden del formulario «Ordenar evaluadores»", "correcta": true, "explicacion": "Sobre el informe de preadjudicación actúan y firman los evaluadores designados en el orden del formulario «Ordenar evaluadores»."},
+        {"texto": "Firma primero el de mayor jerarquía y después el resto, en cualquier orden", "correcta": false, "explicacion": "El orden lo da el formulario «Ordenar evaluadores», no la jerarquía."},
+        {"texto": "Lo firma solo el Supervisor, en nombre de la comisión", "correcta": false, "explicacion": "El informe lo firman los evaluadores designados."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, punto 22 (Informe de preadjudicación)"
+    },
+    {
+      "id": "e04", "area": "sistemas",
+      "situacion": "Un servicio necesita con urgencia una compra y pide que el Gestor empiece ya a cargar el pliego en TIMBÓ Compras. Todavía no se inició ningún expediente: el pedido llegó por correo.",
+      "pregunta": "¿Se puede empezar el proceso en TIMBÓ Compras?",
+      "opciones": [
+        {"texto": "Sí; el expediente se crea después, al adjudicar", "correcta": false, "explicacion": "El orden es el inverso: el expediente va antes."},
+        {"texto": "No: para iniciar el proceso hace falta un número de expediente electrónico de TIMBÓ, y la etapa preparatoria se resuelve en ese expediente", "correcta": true, "explicacion": "Para iniciar un proceso de contratación se debe contar con un número de expediente electrónico de TIMBÓ. La etapa preparatoria se resuelve por expediente electrónico; TIMBÓ Compras empieza con el pliego."},
+        {"texto": "Sí, si el Supervisor lo autoriza por correo", "correcta": false, "explicacion": "Un correo no reemplaza el expediente electrónico que exige la circular."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, puntos 6 y 11"
+    },
+    {
+      "id": "e05", "area": "sistemas",
+      "situacion": "El proceso ya está preadjudicado y pasó el período de impugnaciones. Una compañera nueva pregunta en qué sistema se hace ahora la adjudicación y después el contrato.",
+      "pregunta": "¿Qué le contestás?",
+      "opciones": [
+        {"texto": "En TIMBÓ Compras, que tiene todo el circuito hasta la orden de compra", "correcta": false, "explicacion": "TIMBÓ Compras comprende desde el pliego hasta el informe de preadjudicación."},
+        {"texto": "Fuera de TIMBÓ, en papel", "correcta": false, "explicacion": "Se resuelve dentro de TIMBÓ, en el expediente electrónico."},
+        {"texto": "En el expediente electrónico de TIMBÓ", "correcta": true, "explicacion": "La adjudicación y la etapa contractual se resuelven por expediente electrónico de TIMBÓ. TIMBÓ Compras va desde el pliego hasta el informe de preadjudicación."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, punto 6 y glosario («TIMBÓ COMPRAS»)"
+    },
+    {
+      "id": "e06", "area": "sistemas",
+      "situacion": "Salió publicado el aviso de la licitación en un diario. TIMBÓ Compras no genera esa constancia.",
+      "pregunta": "¿Qué se hace con la constancia de publicación?",
+      "opciones": [
+        {"texto": "Se incorpora al expediente electrónico relacionado al proceso", "correcta": true, "explicacion": "La documentación de respaldo que TIMBÓ Compras no puede generar automáticamente (la circular pone de ejemplo la constancia de publicidad en diarios) se incorpora al expediente electrónico relacionado al proceso."},
+        {"texto": "Se archiva en papel en la oficina de Compras", "correcta": false, "explicacion": "Va al expediente electrónico."},
+        {"texto": "Nada: el sistema la agrega solo", "correcta": false, "explicacion": "Justamente es documentación que el sistema no genera; hay que incorporarla."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, punto 8 (Documentación no generada del proceso)"
+    },
+    {
+      "id": "e07", "area": "ofertas",
+      "situacion": "Pasada la hora de apertura, llama un proveedor: cargó toda su oferta, pero quedó en borrador porque no llegó a confirmarla. Pide que el hospital «la pase a presentada».",
+      "pregunta": "¿Qué corresponde?",
+      "opciones": [
+        {"texto": "El Evaluador puede cambiarle el estado si el proveedor manda la oferta por mail", "correcta": false, "explicacion": "No hay forma prevista de convalidar una oferta que no llegó a presentarse."},
+        {"texto": "Se acepta, porque la documentación estaba cargada antes de la apertura", "correcta": false, "explicacion": "Estar cargada no alcanza: tiene que estar en estado «Oferta presentada»."},
+        {"texto": "No es válida: solo cuentan en la apertura las ofertas en estado «Oferta presentada», el que se adquiere cuando el proveedor la confirma y envía antes de la hora de apertura", "correcta": true, "explicacion": "Solo las ofertas en estado «Oferta presentada» son válidas en la apertura electrónica. Ese estado se adquiere cuando el proveedor confirma y envía la oferta antes de la hora de apertura del cronograma."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, punto 18 y glosario («Estado oferta presentada»)"
+    },
+    {
+      "id": "e08", "area": "ofertas",
+      "situacion": "Un proveedor reclama: según el reloj de su computadora presentó la oferta a las 9:59 y la apertura era a las 10:00, pero el sistema no se la tomó.",
+      "pregunta": "¿Qué hora vale?",
+      "opciones": [
+        {"texto": "La de la computadora del proveedor, si lo puede probar", "correcta": false, "explicacion": "Los plazos no se rigen por relojes externos."},
+        {"texto": "La fecha y hora del servidor de TIMBÓ Compras", "correcta": true, "explicacion": "Todos los plazos de los formularios de TIMBÓ Compras se rigen por la fecha y hora del servidor de TIMBÓ Compras."},
+        {"texto": "La del reloj de la oficina de Compras", "correcta": false, "explicacion": "Rige la hora del servidor."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, punto 4 (Cómputo de plazos)"
+    },
+    {
+      "id": "e09", "area": "ofertas",
+      "situacion": "Llegó la hora de apertura de una licitación. Un compañero pregunta quién tiene que labrar el acta y armar el cuadro comparativo de precios.",
+      "pregunta": "¿Qué le decís?",
+      "opciones": [
+        {"texto": "El Evaluador n.º 1, al día siguiente de la apertura", "correcta": false, "explicacion": "No los arma una persona: los genera el sistema."},
+        {"texto": "La oficina de Compras, en un documento del expediente", "correcta": false, "explicacion": "En TIMBÓ Compras la apertura y sus documentos son automáticos."},
+        {"texto": "Nadie: la apertura es automática y el sistema genera el acta de apertura y el cuadro comparativo", "correcta": true, "explicacion": "La apertura se hace automáticamente en TIMBÓ Compras en la fecha y hora del cronograma, y en forma electrónica y automática se generan el acta de apertura y el cuadro comparativo de precios."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, punto 19 (Apertura de ofertas)"
+    },
+    {
+      "id": "e10", "area": "ofertas",
+      "situacion": "Durante la evaluación se le pidió a un oferente una subsanación con fecha y hora límite. El plazo venció y el proveedor no respondió.",
+      "pregunta": "¿Qué pasa con ese subtrámite?",
+      "opciones": [
+        {"texto": "Pasa a estado «descartado» y se incorpora automáticamente al expediente electrónico", "correcta": true, "explicacion": "Vencida la fecha y hora límite fijada por el evaluador, el subtrámite pasa a estado «descartado». Los subtrámites respondidos o descartados se incorporan automáticamente al expediente electrónico."},
+        {"texto": "Queda abierto hasta que el proveedor conteste", "correcta": false, "explicacion": "El plazo lo fija el evaluador y, vencido, el subtrámite se descarta."},
+        {"texto": "El Evaluador lo tiene que cerrar a mano y subirlo al expediente", "correcta": false, "explicacion": "El cambio de estado y la incorporación al expediente son automáticos."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, punto 21 (Subsanación, aclaración y/o mejora)"
+    },
+    {
+      "id": "e11", "area": "ofertas",
+      "situacion": "Un proveedor hizo una consulta sobre el pliego y se respondió con una circular aclaratoria. Otro proveedor quiere saber quién hizo la consulta.",
+      "pregunta": "¿Qué es correcto?",
+      "opciones": [
+        {"texto": "Se le informa, porque las consultas son públicas", "correcta": false, "explicacion": "La circular está disponible para todos los participantes, pero la consulta no indica su autor."},
+        {"texto": "Las consultas no indican quién las hizo, y la circular queda disponible para todos los participantes como parte de la documentación del proceso", "correcta": true, "explicacion": "Las consultas enviadas no indican el autor. Las circulares aclaratorias o modificatorias, de oficio o como respuesta a consultas, quedan disponibles para todos los participantes. Para consultar, el proveedor tiene que haber participado del proceso."},
+        {"texto": "La circular solo la ve quien hizo la consulta", "correcta": false, "explicacion": "La circular es para todos los participantes."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, punto 17 (Consultas)"
+    },
+    {
+      "id": "e12", "area": "ofertas",
+      "situacion": "El Supervisor dice que no se enteró de que el proceso cambió de estado porque nunca le llegó el correo de aviso, y que por eso el plazo para él no empezó a correr.",
+      "pregunta": "¿Tiene razón?",
+      "opciones": [
+        {"texto": "Sí: sin correo no hay notificación", "correcta": false, "explicacion": "Para el personal, el correo es solo de cortesía."},
+        {"texto": "No: para el personal de la administración el correo es «de cortesía» y la notificación válida es el evento del sistema (cambio de estado, envío de trámite u otro)", "correcta": true, "explicacion": "Las comunicaciones a los usuarios de la administración se hacen por correos de cortesía, que no son notificación fehaciente. El momento de la notificación válida lo determina el evento del sistema. Además, todos los usuarios tienen que revisar periódicamente su bandeja de trabajo."},
+        {"texto": "Solo si el correo fue a la carpeta de spam", "correcta": false, "explicacion": "El correo no cambia el momento de la notificación válida."}
+      ],
+      "fuentes": ["circ-ug-7-2026"], "cita": "Circ. UG TIMBÓ 7/2026, punto 5 y glosario («Correo de cortesía»)"
+    },
+    {
+      "id": "e13", "area": "proveedores",
+      "situacion": "En la evaluación aparece la oferta de un proveedor que no está inscripto en el RUPC. Ofrece el mejor precio.",
+      "pregunta": "¿Qué corresponde según la normativa?",
+      "opciones": [
+        {"texto": "Se adjudica y se le pide que se inscriba antes de cobrar", "correcta": false, "explicacion": "La inscripción no se puede postergar hasta el pago: es requisito para presentar ofertas."},
+        {"texto": "La inscripción en el RUPC es requisito indispensable para presentar ofertas, y lo verifica el hospital durante la evaluación", "correcta": true, "explicacion": "La inscripción en el RUPC es un requisito indispensable para presentar ofertas. Esa verificación la hace la jurisdicción contratante durante la evaluación. La inscripción se tramita en el Sistema de Gestión de Proveedores Web, no en TIMBÓ."},
+        {"texto": "Se lo inscribe desde TIMBÓ Compras en ese momento", "correcta": false, "explicacion": "La inscripción no se hace en TIMBÓ: es en el Sistema de Gestión de Proveedores Web (www.santafe.gov.ar/proveedores)."}
+      ],
+      "fuentes": ["circ-ug-2-2026", "res-scygb-110-2026"], "cita": "Circ. UG TIMBÓ 2/2026, punto 1.B; Res. SCyGB 110/2026"
+    },
+    {
+      "id": "e14", "area": "proveedores",
+      "situacion": "Una empresa inscripta en el RUPC ofertó en una compra de insumos médicos, pero su objeto social es solo la venta de artículos de librería.",
+      "pregunta": "¿Qué consecuencia prevé la normativa?",
+      "opciones": [
+        {"texto": "Ninguna: basta con estar inscripta en el RUPC", "correcta": false, "explicacion": "La inscripción es un requisito, pero no el único: también tiene que haber concordancia del objeto."},
+        {"texto": "Se le pide una nota explicando el cambio de rubro", "correcta": false, "explicacion": "La normativa no prevé esa salida."},
+        {"texto": "La falta de concordancia entre el objeto social y lo que se contrata impide adjudicarle", "correcta": true, "explicacion": "El objeto social, o la actividad declarada si es persona humana, tiene que guardar relación directa con el objeto de la contratación. La falta de concordancia impide la adjudicación a ese proveedor."}
+      ],
+      "fuentes": ["circ-ug-2-2026"], "cita": "Circ. UG TIMBÓ 2/2026, punto 1.B (Concordancia del objeto)"
+    },
+    {
+      "id": "e15", "area": "proveedores",
+      "situacion": "Un proveedor empezó su inscripción en el RUPC y recibió una notificación porque le faltaba un documento. Pregunta cuánto tiempo tiene.",
+      "pregunta": "¿Qué dice la resolución?",
+      "opciones": [
+        {"texto": "30 días corridos desde la notificación; si no presenta lo que falta, el trámite se da de baja automáticamente", "correcta": true, "explicacion": "El interesado tiene 30 días corridos desde la notificación para presentar lo omitido. Pasado ese plazo, el trámite se da de baja automáticamente."},
+        {"texto": "10 días hábiles, prorrogables", "correcta": false, "explicacion": "Son 30 días corridos."},
+        {"texto": "No hay plazo: la inscripción no vence", "correcta": false, "explicacion": "Lo que no caduca es la inscripción ya otorgada. El trámite incompleto sí tiene plazo."}
+      ],
+      "fuentes": ["res-scygb-110-2026"], "cita": "Res. SCyGB 110/2026, anexo I (Plazos)"
+    },
+    {
+      "id": "e16", "area": "proveedores",
+      "situacion": "Terminó el contrato de mantenimiento con un proveedor. El servicio estuvo conforme con algunas demoras.",
+      "pregunta": "¿Qué tiene que hacer el hospital respecto del RUPC?",
+      "opciones": [
+        {"texto": "Nada: el RUPC solo registra inscripciones", "correcta": false, "explicacion": "El RUPC arma un legajo digital con antecedentes y desempeño."},
+        {"texto": "Remitir al RUPC un informe de desempeño del proveedor, para su legajo digital", "correcta": true, "explicacion": "Al extinguirse la relación o concluir el contrato, la jurisdicción contratante tiene que remitir al Registro un informe de desempeño para el legajo. También cuando haya hechos relevantes durante la selección o la ejecución."},
+        {"texto": "Solo informar si hubo sanciones", "correcta": false, "explicacion": "El informe de desempeño se manda al concluir el contrato, haya habido sanciones o no."}
+      ],
+      "fuentes": ["circ-ug-2-2026"], "cita": "Circ. UG TIMBÓ 2/2026, punto 4 (Legajo digital de antecedentes y desempeño)"
+    },
+    {
+      "id": "e17", "area": "proveedores",
+      "situacion": "El hospital tiene que hacerle un pago a un beneficiario de un programa especial; no es un pago que surja de una contratación. Alguien propone pedirle que se inscriba en el RUPC.",
+      "pregunta": "¿Qué corresponde?",
+      "opciones": [
+        {"texto": "Inscribirlo en el Registro de Beneficiarios de Pagos para Compras Menores", "correcta": false, "explicacion": "Ese registro (RBPCME) se suprimió: solo queda el RUPC."},
+        {"texto": "Inscribirlo en el RUPC, como a cualquier proveedor", "correcta": false, "explicacion": "No corresponde pedir inscripción en el RUPC a beneficiarios no alcanzados por el art. 142."},
+        {"texto": "Gestionar el alta de beneficiario de pago en el SIPAF, a través de la jurisdicción", "correcta": true, "explicacion": "A los beneficiarios no alcanzados por el art. 142 de la Ley 12.510 (subsidios, planes, programas especiales, pagos no originados en contrataciones públicas) no se les pide el RUPC. Se gestiona el alta de beneficiario de pago en el SIPAF a través de la jurisdicción."}
+      ],
+      "fuentes": ["circ-scygb-6-2026"], "cita": "Circ. SCyGB 006/2026"
+    },
+    {
+      "id": "e18", "area": "controles",
+      "situacion": "Licitación pública alcanzada por la Res. ME 73/2026. El Supervisor ya aprobó los formularios del pliego y el proceso está en «Aprobar contratación». Quieren emitir el acto que aprueba la contratación y publicar, pero todavía no hay informe de la URC.",
+      "pregunta": "¿Qué corresponde?",
+      "opciones": [
+        {"texto": "Se puede publicar y pedir el control de la URC en paralelo", "correcta": false, "explicacion": "El proceso no puede aprobarse ni publicarse sin el informe de la URC."},
+        {"texto": "Remitir el expediente electrónico, con el pliego en PDF incorporado, a la Dirección General de Contrataciones; sin el informe de control de la URC en el expediente el proceso no puede aprobarse ni publicarse", "correcta": true, "explicacion": "En el estado «Aprobar contratación», antes del acto que aprueba la contratación y autoriza el llamado, se remite el expediente con el PBCP en PDF para el control de pliegos. Sin el informe de control de la URC, incorporado como orden o documento informativo, el proceso no puede aprobarse ni publicarse. Si estos controles alcanzan a los hospitales está pendiente de confirmar: la norma se dirige a la Administración Pública Central."},
+        {"texto": "Se manda el pliego por correo a la mesa de ayuda para que lo revise", "correcta": false, "explicacion": "El control se pide remitiendo el expediente electrónico a la Dirección General de Contrataciones y Gestión de Bienes."}
+      ],
+      "fuentes": ["circ-scygb-3-2026", "res-me-73-2026"], "cita": "Circ. SCyGB 03/2026 (estado «Aprobar contratación»); Res. ME 73/2026, art. 2"
+    },
+    {
+      "id": "e19", "area": "controles",
+      "situacion": "En la misma licitación, la comisión ya resolvió la preadjudicación y el proceso está en «Cronograma de impugnación». El Evaluador quiere completar ya el formulario de cronograma.",
+      "pregunta": "¿Qué falta antes?",
+      "opciones": [
+        {"texto": "Nada: el cronograma de impugnación es lo último del Evaluador", "correcta": false, "explicacion": "Antes de completarlo se pide el control de la URC."},
+        {"texto": "La firma del acto de adjudicación", "correcta": false, "explicacion": "La adjudicación viene después, por expediente electrónico."},
+        {"texto": "Remitir el expediente para el control de lo resuelto por la comisión; sin el informe de la URC el proceso no puede pasar a «preadjudicado»", "correcta": true, "explicacion": "Antes de completar el formulario de cronograma de impugnación, que publica y notifica lo actuado en la evaluación, se remite el expediente para el control de lo resuelto por la comisión. Sin ese informe de la URC en el expediente, el proceso no puede avanzar a «preadjudicado»."}
+      ],
+      "fuentes": ["circ-scygb-3-2026", "res-me-73-2026"], "cita": "Circ. SCyGB 03/2026 (estado «Cronograma de impugnación»)"
+    },
+    {
+      "id": "e20", "area": "controles",
+      "situacion": "Se cargó la gestión en el portal web de compras de la Provincia, pero los proveedores avisan que en la publicación no les aparece el botón OFERTAR.",
+      "pregunta": "¿Cuál es la causa más probable según la circular de publicación?",
+      "opciones": [
+        {"texto": "En la pestaña Expedientes no se marcó «Marcar para que se genere enlace con TIMBO» ni se lo marcó como expediente principal", "correcta": true, "explicacion": "La circular advierte que, si no se seleccionan «Marcar para que se genere enlace con TIMBO» y expediente principal, al proveedor no le aparece el botón OFERTAR en la publicación web."},
+        {"texto": "No se completó la fecha y hora límite de presentación", "correcta": false, "explicacion": "Ese campo, según la circular, debe dejarse vacío."},
+        {"texto": "No se cargó el valor del pliego", "correcta": false, "explicacion": "Según la circular, el valor del pliego «no corresponde»."}
+      ],
+      "fuentes": ["circ-scygb-4-2026"], "cita": "Circ. SCyGB 04/2026, anexo I"
+    },
+    {
+      "id": "e21", "area": "controles",
+      "situacion": "Hay que pedir la publicación del aviso oficial de una licitación pública a la Secretaría de Comunicación.",
+      "pregunta": "¿Cómo se pide?",
+      "opciones": [
+        {"texto": "Desde TIMBÓ Compras, que la envía sola al publicar", "correcta": false, "explicacion": "TIMBÓ Compras manda invitaciones a la nómina de proveedores, pero el aviso oficial se pide aparte, por correo."},
+        {"texto": "Por mail a avisosoficiales@santafe.gob.ar, con la nota en formato editable y en PDF firmada electrónicamente, con al menos tres días de antelación", "correcta": true, "explicacion": "Se manda un mail a avisosoficiales@santafe.gob.ar con la nota en formato editable (.doc, .odt, .docx) y la misma nota en PDF firmada electrónicamente, con al menos tres días de antelación."},
+        {"texto": "Por iTop, adjuntando el pliego", "correcta": false, "explicacion": "iTop es el canal técnico para usuarios y permisos, no para avisos oficiales."}
+      ],
+      "fuentes": ["circ-scygb-4-2026"], "cita": "Circ. SCyGB 04/2026, anexo II"
+    },
+    {
+      "id": "e22", "area": "controles",
+      "situacion": "Un expediente con efecto hacendal está sujeto al control preventivo de legalidad del Tribunal de Cuentas. Alguien propone mandarle al TCP el PDF del expediente por correo.",
+      "pregunta": "¿Cómo se pone a disposición del TCP?",
+      "opciones": [
+        {"texto": "Exclusivamente con la herramienta «Gestión de Visualización» del módulo Expedientes de TIMBÓ", "correcta": true, "explicacion": "Los expedientes con efecto hacendal sujetos al control preventivo de legalidad se ponen a disposición del TCP exclusivamente mediante la Gestión de Visualización del módulo Expedientes. La administran las áreas con funciones de Despacho o responsables de los actos registrables."},
+        {"texto": "Por correo electrónico, con el PDF exportado", "correcta": false, "explicacion": "La circular dice «exclusivamente» con la Gestión de Visualización. El correo por el SIN es para comunicar actos administrativos (Circ. UG 11/2026), no para remitir el expediente."},
+        {"texto": "Con un pase del expediente a una oficina del TCP", "correcta": false, "explicacion": "Se usa la Gestión de Visualización, no un pase."}
+      ],
+      "fuentes": ["circ-ug-9-2026", "circ-ug-11-2026"], "cita": "Circ. UG TIMBÓ 9/2026, arts. 3 y 4 (vigencia por Circ. UG 10/2026)"
+    },
+    {
+      "id": "e23", "area": "usuarios",
+      "situacion": "La Supervisora está de licencia y hay un acto para cargar. Una compañera propone usar su usuario y clave, «total ella está de acuerdo».",
+      "pregunta": "¿Qué dice el reglamento?",
+      "opciones": [
+        {"texto": "Se puede, si la titular lo autoriza por escrito", "correcta": false, "explicacion": "La cesión o el préstamo de las credenciales está prohibido, con o sin autorización."},
+        {"texto": "Las credenciales son personales e intransferibles; prestarlas está prohibido y lo hecho con esa clave se presume hecho por su titular", "correcta": true, "explicacion": "Las credenciales de TIMBÓ son estrictamente personales e intransferibles; su cesión, préstamo o uso por terceros está prohibido. Lo hecho o firmado con la clave personal se presume hecho por el titular. Lo que corresponde es que otra persona tenga el rol asignado."},
+        {"texto": "Se puede, si se deja constancia en el expediente", "correcta": false, "explicacion": "Dejar constancia no lo vuelve válido: está prohibido."}
+      ],
+      "fuentes": ["circ-ug-3-2025"], "cita": "Circ. UG TIMBÓ 3/2025 (RGGDITIM), art. 2.c"
+    },
+    {
+      "id": "e24", "area": "usuarios",
+      "situacion": "Entra una persona nueva a la oficina de Compras y necesita usuario en TIMBÓ.",
+      "pregunta": "¿Quién puede pedir el alta y por dónde?",
+      "opciones": [
+        {"texto": "La misma persona, desde su ID Ciudadana", "correcta": false, "explicacion": "El alta en oficinas de TIMBÓ no la pide el propio usuario."},
+        {"texto": "Cualquier compañero, por correo a la UG TIMBÓ", "correcta": false, "explicacion": "La pide un funcionario político o una jefatura no inferior a departamento, por iTop."},
+        {"texto": "Un funcionario político o personal de planta con jerarquía no inferior a jefatura de departamento, por iTop; la gestiona la Sectorial de Informática", "correcta": true, "explicacion": "El alta y la baja de usuarios en oficinas las gestiona la Sectorial de Informática, a pedido de funcionarios políticos o personal de planta con jerarquía no inferior a jefatura de departamento, por el canal técnico iTop. Los roles de TIMBÓ Compras (Gestor, Supervisor, Evaluador) se tramitan ante el administrador local de la jurisdicción (Circ. UG 1/2026, punto 4)."}
+      ],
+      "fuentes": ["circ-ug-3-2025", "circ-ug-1-2026"], "cita": "Circ. UG TIMBÓ 3/2025, art. 5.C; Circ. UG TIMBÓ 1/2026, punto 4"
+    },
+    {
+      "id": "e25", "area": "usuarios",
+      "situacion": "TIMBÓ Compras tiene una falla técnica insalvable, debidamente acreditada, que impide tramitar un proceso urgente.",
+      "pregunta": "¿Qué prevé la normativa?",
+      "opciones": [
+        {"texto": "Que la UG TIMBÓ, como autoridad de aplicación, puede autorizar en forma excepcional y fundada vías alternativas de gestión", "correcta": true, "explicacion": "Ante una imposibilidad técnica insalvable del sistema, debidamente acreditada, la Unidad de Gestión TIMBÓ puede autorizar con carácter excepcional y fundado vías alternativas, para garantizar la continuidad del servicio."},
+        {"texto": "Que cada hospital decide seguir en papel y lo digitaliza después", "correcta": false, "explicacion": "No lo decide cada hospital: lo autoriza la UG TIMBÓ."},
+        {"texto": "Que el proceso se suspende hasta que el sistema vuelva", "correcta": false, "explicacion": "La circular prevé la autorización de vías alternativas justamente para no paralizar la actividad esencial."}
+      ],
+      "fuentes": ["circ-ug-1-2026"], "cita": "Circ. UG TIMBÓ 1/2026, punto 7 (Contingencia técnica)"
+    },
+    {
+      "id": "e26", "area": "excepciones",
+      "situacion": "Se tramita una contratación directa por urgencia en TIMBÓ Compras. Hay que cargar las invitaciones.",
+      "pregunta": "¿Cuál es la carga mínima de proveedores invitados?",
+      "opciones": [
+        {"texto": "Uno: en la urgencia se invita directamente al que tiene el producto", "correcta": false, "explicacion": "La circular fija un mínimo de tres."},
+        {"texto": "Tres proveedores cargados en el sistema", "correcta": true, "explicacion": "En las directas por urgencia y por desierto, la carga mínima de invitaciones es de tres proveedores en el sistema. En la urgencia, además, las garantías y los plazos regulares de mantenimiento de oferta son optativos, y se exige como mínimo acreditar personería jurídica o representación."},
+        {"texto": "Cinco, por tratarse de una excepción", "correcta": false, "explicacion": "El mínimo es tres."}
+      ],
+      "fuentes": ["circ-ug-8-2026"], "cita": "Circ. UG TIMBÓ 8/2026, art. 4, incs. c y d"
+    },
+    {
+      "id": "e27", "area": "excepciones",
+      "situacion": "Una licitación quedó desierta y se va a contratar en forma directa por ese motivo. El servicio propone aprovechar para cambiar algunas condiciones del pliego.",
+      "pregunta": "¿Se puede?",
+      "opciones": [
+        {"texto": "Sí, porque es una contratación nueva", "correcta": false, "explicacion": "En la directa por desierto rigen las condiciones del llamado original."},
+        {"texto": "Solo si las cambia el Supervisor", "correcta": false, "explicacion": "No es una cuestión de rol: las condiciones no se pueden cambiar."},
+        {"texto": "No: en los procesos desiertos rigen estrictamente las condiciones del llamado original", "correcta": true, "explicacion": "En las contrataciones directas por procedimiento desierto rigen estrictamente las condiciones del llamado original."}
+      ],
+      "fuentes": ["circ-ug-8-2026", "ley-12510"], "cita": "Circ. UG TIMBÓ 8/2026, art. 4.c; Ley 12.510, art. 116, inc. c, ap. 3"
+    },
+    {
+      "id": "e28", "area": "excepciones",
+      "situacion": "Hay que hacer una licitación de etapa múltiple (fase técnica y fase económica por separado).",
+      "pregunta": "¿Cómo se tramita hoy?",
+      "opciones": [
+        {"texto": "Como cualquier licitación, en TIMBÓ Compras", "correcta": false, "explicacion": "TIMBÓ Compras todavía no tiene la funcionalidad de etapa múltiple."},
+        {"texto": "Por expediente electrónico y documentos oficiales, sin el módulo de compras, con las ofertas en sobres físicos cerrados", "correcta": true, "explicacion": "Hasta que TIMBÓ Compras incorpore esa funcionalidad, la etapa múltiple se tramita íntegramente por los módulos de Expediente Electrónico y Documentos Oficiales. Las ofertas (fase técnica y económica) se entregan en sobres físicos cerrados, y el papel prevalece sobre una eventual copia en pendrive."},
+        {"texto": "Totalmente en papel, fuera de TIMBÓ", "correcta": false, "explicacion": "Las actuaciones se hacen como documentos oficiales nativos digitales en TIMBÓ; solo las ofertas se presentan en papel."}
+      ],
+      "fuentes": ["circ-ug-8-2026"], "cita": "Circ. UG TIMBÓ 8/2026, arts. 5 a 8"
+    }
+  ]
+}
