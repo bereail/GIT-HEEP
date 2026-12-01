@@ -334,6 +334,30 @@ cifra. No apareció ninguna afirmación fuera del manual (las cifras que no est�
 muestra). 21 verificadas; roles-y-permisos en parcial (ella misma avisa que no está documentado). La nota del tema
 decía «manuales y videos oficiales»: se corrigió.
 
+**01/12: las 8 parciales de Expedientes y 3 términos del Diccionario.** Las frases sin fuente se buscaron en las guías
+del curso «Timbó paso a paso», las circulares UG, el material del curso (Módulos 2 y 3 y la evaluación, en
+`app/recursos/curso_timbo.json`) y las 8 guías para proveedores (compras.santafe.gob.ar/tutoriales, bajadas el 01/12).
+Pasaron a verificadas: que-es-timbo, ingresar, abrir-expediente, evaluar-caratulas, incorporar-documentos,
+crear-documento-oficial, pedir-licencia-sjl y cuidar-mi-cuenta.
+- Con fuente (se dejan o se reponen): CUIL, IUP o correo y la clave del recibo de sueldo (evaluación del curso); el
+  correo de cortesía es solo un aviso, no notificación válida (Circ. UG 7/2026, punto 5 y glosario); phishing,
+  ingeniería social y no guardar contraseñas en el navegador (Módulo 3); presunción de autoría y responsabilidad por
+  las credenciales (Circ. UG 3/2025, art. 2 c); cadena SJL Yo mismo → jefe inmediato superior → Personal y rechazo
+  con aviso por correo (guía de Documentos Oficiales, pp. 17 y 23); al terminar la firma, fecha y número se notifican
+  a quien inició el trámite (p. 23).
+- Sacado (sin fuente): «más de 150 trámites» y sus grupos, el límite de 200 caracteres del motivo, «sin abreviaturas»,
+  «urgente solo si te lo indicaron», el ejemplo de la bonificación por título y los bidones, que un informativo
+  incorporado después entra en el último orden (la guía lo dice solo de la subsanación), que el aprobado vuelve a
+  «Aprobados» de quien lo pidió, el aviso previo al superior (y su pregunta del quiz, reemplazada por una sobre el
+  rechazo), los «niveles superiores», el «correo de cortesía es temporal», la lista de datos personales, vishing y los
+  consejos de contraseña (largo, cambio cada 1 o 2 meses).
+- Diccionario: Acreditación de representación (Pliego Único 3.2.5 c y guía «¿Quiénes pueden ingresar?»), Siglas del
+  tipo de contratación (guía «Cómo visualizar documentos embebidos») e IUP (evaluación del curso) pasaron al curado.
+  Siguen sin fuente (solo en /admin): Decisorio preventivo y Decisorio definitivo (no aparecen en ninguna norma
+  bajada; sí el «control preventivo de legalidad» del TCP, Circ. UG 9/2026) y SIPREC (trámite que no es del hospital).
+- YouTube sigue sin dejar bajar subtítulos (01/12: «This video is not available»), así que siguen igual
+  gestor-mientras-esta-publicado, gestor-adjudicar y las 3 en revisión general.
+
 ## Normativa leída el 16/11/2026 (documentos que nunca se habían leído completos)
 
 Fuente: las páginas oficiales de normativa de TIMBÓ y de Compras, comparadas

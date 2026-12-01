@@ -331,9 +331,9 @@
         "nota": "Contra el video oficial de ID Ciudadana (8ba14toewQ8); corregido el asunto del correo."
       },
       "que-es-timbo": {
-        "estado": "parcial",
-        "fecha": "30/11/2026",
-        "nota": "Circ. UG 3/2025 (art. 2), 4/2025 y 6/2026 (Dec. 191/24 y 2518/25); se sacó «discontinúa GDE» (sin fuente). Falta fuente para el dato de ingreso (URL, IUP, clave)."
+        "estado": "verificada",
+        "fecha": "01/12/2026",
+        "nota": "Circ. UG 3/2025 (art. 2), 4/2025 y 6/2026 (Dec. 191/24 y 2518/25). Ingreso: tramites.santafe.gob.ar con el usuario de Intranet (guía del Módulo 4) y CUIL, IUP o correo con la clave del recibo de sueldo (curso «Timbó paso a paso», Módulo 2 y evaluación final)."
       },
       "ver-estado-solicitud": {
         "estado": "verificada",
@@ -341,19 +341,19 @@
         "nota": "Frase por frase contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026)."
       },
       "abrir-expediente": {
-        "estado": "parcial",
-        "fecha": "30/11/2026",
-        "nota": "Pasos y campos contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026) y capturas de TIMBÓ. Sin fuente: «más de 150 trámites» y sus grupos, el límite de 200 caracteres, «sin abreviaturas» y «urgente solo si te lo indicaron». Corregido: «externo» no llega por Atención Virtual."
+        "estado": "verificada",
+        "fecha": "01/12/2026",
+        "nota": "Pasos y campos contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026), la Circ. UG 3/2025 (art. 6) y capturas de TIMBÓ. Se sacaron (sin fuente): «más de 150 trámites» y sus grupos, el límite de 200 caracteres, «sin abreviaturas» y «urgente solo si te lo indicaron»."
       },
       "evaluar-caratulas": {
-        "estado": "parcial",
-        "fecha": "30/11/2026",
-        "nota": "Pasos contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026). Sin fuente: el ejemplo de la bonificación por título y los bidones. Corregido: el comentario al rechazar es opcional."
+        "estado": "verificada",
+        "fecha": "01/12/2026",
+        "nota": "Pasos contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026). Se sacó el ejemplo de la bonificación por título y los bidones (no está en el material bajado)."
       },
       "incorporar-documentos": {
-        "estado": "parcial",
-        "fecha": "30/11/2026",
-        "nota": "Contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026). Sin fuente: que un informativo incorporado después entra en el último orden y queda firmado por quien lo incorpora."
+        "estado": "verificada",
+        "fecha": "01/12/2026",
+        "nota": "Contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026) y la Circ. UG 3/2025 (arts. 7 y 8). Se sacó que un informativo incorporado después entra en el último orden (la guía lo dice solo de la subsanación)."
       },
       "vincular-y-fusionar": {
         "estado": "verificada",
@@ -361,9 +361,9 @@
         "nota": "Frase por frase contra el curso «Timbó paso a paso», Módulo 4 (24/04/2026)."
       },
       "cuidar-mi-cuenta": {
-        "estado": "parcial",
-        "fecha": "30/11/2026",
-        "nota": "Intransferibilidad de la clave: Circ. UG 3/2025, art. 2 c. Sin fuente oficial: la lista de datos personales, phishing y los consejos de contraseña."
+        "estado": "verificada",
+        "fecha": "01/12/2026",
+        "nota": "Circ. UG 3/2025, art. 2 c (autoría e intransferibilidad) y e (datos personales), Circ. UG 1/2025 (Leyes 25.326 y 14.256) y Módulo 3 del curso «Timbó paso a paso» (ingeniería social, phishing, contraseñas en el navegador). Se sacaron la lista de datos personales, vishing y los consejos de contraseña sin fuente."
       },
       "que-es-un-documento-oficial": {
         "estado": "verificada",
@@ -381,14 +381,14 @@
         "nota": "Contra el curso «Timbó paso a paso», Módulo 5 (15/09/2025), punto 5, y captura oficial del aviso del firmador."
       },
       "crear-documento-oficial": {
-        "estado": "parcial",
-        "fecha": "30/11/2026",
-        "nota": "Pasos, referencia, plantillas y cadena de firmas contra el curso «Timbó paso a paso», Módulo 5 (15/09/2025). Sin fuente: que el aprobado vuelve a «Aprobados» de quien lo pidió."
+        "estado": "verificada",
+        "fecha": "01/12/2026",
+        "nota": "Pasos, referencia, plantillas y cadena de firmas contra el curso «Timbó paso a paso», Módulo 5 (15/09/2025). Fecha y número se notifican a quien inició el trámite (guía, p. 23); se sacó lo de la bandeja «Aprobados» de quien lo pidió."
       },
       "pedir-licencia-sjl": {
-        "estado": "parcial",
-        "fecha": "30/11/2026",
-        "nota": "Contra el curso «Timbó paso a paso», Módulo 5 (15/09/2025) (ejemplo de la licencia). Sin fuente: el aviso previo al superior y los «niveles superiores» en la cadena."
+        "estado": "verificada",
+        "fecha": "01/12/2026",
+        "nota": "Contra el curso «Timbó paso a paso», Módulo 5 (15/09/2025): cadena Yo mismo → jefe inmediato superior → Personal (RRHH) y rechazo con aviso por correo. Se sacaron el aviso previo al superior y los «niveles superiores»."
       },
       "que-es-timbo-compras": {
         "estado": "verificada",
@@ -426,9 +426,9 @@
         "nota": "Menú relevado en TIMBÓ (simulador/relevamiento.md) y curso «Timbó paso a paso», Módulos 4 y 5."
       },
       "ingresar": {
-        "estado": "parcial",
-        "fecha": "30/11/2026",
-        "nota": "Ingreso (tramites.santafe.gob.ar con el usuario de Intranet) contra el curso «Timbó paso a paso», Módulos 4 y 5. Sin fuente: «la contraseña del recibo de sueldo» y «el correo de cortesía es temporal»."
+        "estado": "verificada",
+        "fecha": "01/12/2026",
+        "nota": "Ingreso contra el curso «Timbó paso a paso» (guías de los Módulos 4 y 5; CUIL, IUP o correo y la clave del recibo de sueldo: Módulo 2 y evaluación final). Correo de cortesía: Circ. UG 7/2026, punto 5 y glosario (se sacó «es temporal», sin fuente)."
       },
       "firmador-digital-web": {
         "estado": "revision-general",

@@ -2890,7 +2890,7 @@
     },
     {
       "termino": "Acreditación de representación",
-      "definicion": "Documento que prueba que la persona física que oferta tiene facultades para representar a la empresa: contrato social (si es parte del directorio) o un poder especial. Obligatorio porque Santa Fe no tiene identificación digital de personas jurídicas.",
+      "definicion": "Acreditación, de acuerdo a derecho, de la representación o personería de quienes firman la oferta (Pliego Único, 3.2.5 c). Las personas jurídicas y las UT participan a través de sus representantes autorizados.",
       "modulo": "Primeros pasos"
     },
     {
@@ -2900,7 +2900,7 @@
     },
     {
       "termino": "Siglas del tipo de contratación",
-      "definicion": "LPR = Licitación Privada, LPU = Licitación Pública, CPU = Concurso Público, CPR = Concurso Privado, CD = Contrataciones Directas. Aparecen en el nombre del pliego con anexos.",
+      "definicion": "LPR = Licitación Privada, LPU = Licitación Pública, CPU = Concurso Público, CPR = Concurso Privado, CD = Contrataciones Directas. El pliego que contiene los anexos lleva la sigla según el tipo de contratación.",
       "modulo": "Ofertar"
     },
     {

@@ -2328,6 +2328,54 @@
       "etapa": "Recursos Humanos",
       "sistema": "TIMBÓ",
       "relacionados": []
+    },
+    {
+      "termino": "Acreditación de representación",
+      "categoria": "A. Documentación",
+      "sencilla": "El papel que prueba que quien firma la oferta puede representar al oferente.",
+      "tecnica": "Integra la oferta: acreditación, de acuerdo a derecho, de la representación o personería de los firmantes (Pliego Único, punto 3.2.5 c). Las personas jurídicas y las UT participan en TIMBÓ Compras a través de sus representantes autorizados (guía «¿Quiénes pueden ingresar a Timbó Compras?»).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "pliego-unico-2026",
+        "guias-proveedor"
+      ],
+      "etapa": "Oferta",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "Siglas del tipo de contratación",
+      "categoria": "B. Procedimientos",
+      "sencilla": "Las letras que dicen qué tipo de compra es.",
+      "tecnica": "LPR = Licitación Privada, LPU = Licitación Pública, CPU = Concurso Público, CPR = Concurso Privado y CD = Contrataciones Directas. El pliego que contiene los anexos lleva la sigla según el tipo de contratación (guía «Cómo visualizar documentos embebidos»).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "confirmado",
+      "fuentes": [
+        "guias-proveedor"
+      ],
+      "etapa": "Pliego",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
+    },
+    {
+      "termino": "IUP",
+      "categoria": "E. Sistemas y registros",
+      "sencilla": "Uno de los datos con los que podés iniciar sesión, en lugar del CUIL o el correo.",
+      "tecnica": "Para iniciar sesión en TIMBÓ se usa el CUIL, el IUP o el correo electrónico, con la misma clave con la que se ve el recibo de sueldo (curso oficial «Timbó paso a paso», evaluación final).",
+      "ejemplo": "",
+      "modulo": "TIMBÓ",
+      "estado": "confirmado",
+      "fuentes": [
+        "curso-timbo-paso-a-paso"
+      ],
+      "etapa": "Para entrar a los sistemas",
+      "sistema": "ID Ciudadana",
+      "relacionados": [
+        "ID Ciudadana"
+      ]
     }
   ]
 }

@@ -141,7 +141,7 @@
             },
             {
               "type": "tip",
-              "text": "Para entrar: www.santafe.gob.ar/ms/timbo → \"Ingresar\". Usuario: tu CUIL, IUP o email (el de intranet); clave: la misma con la que ves tu recibo de sueldo. Si no ves un módulo en el menú, es porque todavía no te cargaron en una oficina o no te dieron el permiso."
+              "text": "Para entrar: tramites.santafe.gob.ar (también desde santafe.gob.ar/ms/timbo → \"Ingresar\"). Usuario: tu CUIL, IUP o correo electrónico; clave: la misma con la que ves tu recibo de sueldo (es el usuario de Intranet). Si no ves un módulo en el menú, es porque todavía no te cargaron en una oficina o no te dieron el permiso."
             },
             {
               "type": "video",
@@ -167,7 +167,7 @@
             {
               "type": "prereq",
               "items": [
-                "Tu usuario de ID Ciudadana / Intranet (CUIL, IUP o email) y la contraseña que usás para ver el recibo de sueldo.",
+                "Tu CUIL, IUP o correo electrónico y la misma clave con la que ves el recibo de sueldo (es el usuario y la contraseña de Intranet).",
                 "Estar cargado/a en una oficina de TIMBÓ y tener los permisos correspondientes (lo gestiona tu jefe/a con Informática)."
               ]
             },
@@ -185,7 +185,7 @@
             },
             {
               "type": "tip",
-              "text": "TIMBÓ no te avisa siempre: el correo de cortesía cuando te llega algo es temporal. Abrí TIMBÓ todos los días como tu escritorio de trabajo y revisá las bandejas."
+              "text": "En TIMBÓ Compras, el correo de cortesía es solo un aviso: no es una notificación válida (esa la marca el evento del sistema en cada etapa). Revisá tu bandeja de trabajo periódicamente (Circular UG TIMBÓ 7/2026, punto 5)."
             }
           ],
           "quiz": []
@@ -315,7 +315,7 @@
               "doThis": "Interno o externo, si es urgente, el código del trámite y la oficina caratuladora.",
               "image": "car-interno-codigo.jpg",
               "alt": "Formulario Solicitud de Caratulación con Interno o Externo, Es urgente, Código del Trámite y Oficina caratuladora marcados",
-              "caption": "1: interno o externo. 2: urgente (solo si te lo indicaron). 3: el código del trámite. 4: la oficina caratuladora"
+              "caption": "1: interno o externo. 2: urgente. 3: el código del trámite. 4: la oficina caratuladora"
             },
             {
               "type": "concepts",
@@ -334,7 +334,7 @@
                 },
                 {
                   "term": "Motivo",
-                  "def": "Qué es el trámite, explicado con claridad: sirve para encontrar el expediente después. No uses \"varios\" ni abreviaturas."
+                  "def": "Obligatorio. El detalle del trámite, claro y preciso: sirve como referencia rápida para encontrar el expediente en una búsqueda. No uses \"varios\" ni \"tramitaciones varias\"."
                 },
                 {
                   "term": "Visibilidad",
@@ -373,18 +373,6 @@
             {
               "type": "tip",
               "text": "La carátula sigue el Nomenclador de Trámites. Evitá nombres genéricos como \"Varios\" o \"Tramitaciones varias\": la normativa lo prohíbe expresamente (Circular UG TIMBÓ 3/2025)."
-            },
-            {
-              "type": "tip",
-              "text": "En \"Solicitud de caratulación\" ya hay más de 150 trámites digitales, agrupados en Recursos Humanos, Presupuesto, Compras y Contrataciones, Convenios, Programas y Proyectos, y Normativa. Buscá el tuyo antes de usar uno genérico."
-            },
-            {
-              "type": "tip",
-              "text": "Marcá el trámite como urgente solo si te lo indicaron. Y en el motivo, evitá abreviaturas: poné nombre completo, DNI o CUIL, o el número de un expediente anterior, para que después se pueda encontrar."
-            },
-            {
-              "type": "tip",
-              "text": "El motivo es obligatorio y admite hasta 200 caracteres. Lo escribe quien pide la carátula, no la Mesa de Entradas: un resumen del tema con los datos que lo identifican (detalle, beneficiario, monto)."
             },
             {
               "type": "video",
@@ -448,10 +436,6 @@
             {
               "type": "text",
               "text": "En la pestaña \"Pendientes de Evaluación\", en cada solicitud tocá ⋮ → Evaluar: ahí podés ver, descargar y analizar el pedido. Lo principal es controlar que el código de trámite y el motivo tengan coherencia entre sí."
-            },
-            {
-              "type": "practice",
-              "text": "Ejemplo del material oficial: si alguien pide una \"bonificación por título\" pero en el motivo escribe \"compra de bidones de agua\", la solicitud se rechaza porque el código y el motivo no se relacionan."
             },
             {
               "type": "text",
@@ -618,10 +602,6 @@
             {
               "type": "tip",
               "text": "Si aparece el mensaje \"Firmador digital inhabilitado\", no es un error: significa que no tenés firma digital (la que requiere token). Usá la firma electrónica."
-            },
-            {
-              "type": "tip",
-              "text": "Un documento informativo se puede incorporar más adelante, pero entra en el último orden (no en el lugar donde estaba) y queda firmado por quien lo incorpora."
             }
           ],
           "quiz": []
@@ -1302,11 +1282,7 @@
             },
             {
               "type": "text",
-              "text": "Ejemplo de cadena de firmas para una licencia: primero vos (\"Yo mismo\"), después tu jefe/a inmediato/a, y por último quien la recibe en Personal (RRHH). Cuando firma la última persona, el documento recibe su número — con ese número lo podés agregar a un expediente."
-            },
-            {
-              "type": "tip",
-              "text": "Cuando todos firman, el documento aprobado (ya con número) vuelve a la bandeja \"Aprobados\" de quien lo pidió, no de quien lo hizo. Si lo produjiste para otra persona, buscalo en Consulta por su número."
+              "text": "Ejemplo de cadena de firmas para una licencia: primero vos (\"Yo mismo\"), después tu jefe/a inmediato/a, y por último quien la recibe en Personal (RRHH). Cuando firma la última persona, TIMBÓ le asigna fecha y número al documento y se los notifica a quien inició el trámite. Con ese número lo podés agregar a un expediente."
             },
             {
               "type": "tip",
@@ -1468,10 +1444,6 @@
               "text": "Las licencias y justificaciones se piden con un documento oficial: \"Justificación y Licencias\" (SJL). Lo firman vos, tu jefe o jefa y, al final, Recursos Humanos."
             },
             {
-              "type": "warning",
-              "text": "Esto no reemplaza el aviso previo a tu superior directo (en persona, por teléfono o por correo)."
-            },
-            {
               "type": "step",
               "number": 1,
               "explanation": "Creá el documento.",
@@ -1488,7 +1460,7 @@
               "type": "step",
               "number": 3,
               "explanation": "Armá la cadena de firmas.",
-              "doThis": "En \"Firma conjunta\": primero vos, después tu jefe o jefa directo, luego los niveles superiores que correspondan, y al final alguien de Recursos Humanos."
+              "doThis": "En \"Firma conjunta\": primero vos (\"Yo mismo\"), después tu jefe o jefa inmediato superior y, por último, la persona que recibe la solicitud en Personal (RRHH)."
             },
             {
               "type": "step",
@@ -1511,9 +1483,9 @@
           "quiz": [
             {
               "type": "true-false",
-              "question": "Si pido la licencia por TIMBÓ, ya no hace falta avisarle a mi jefe.",
-              "answer": false,
-              "explanation": "El documento SJL no reemplaza el aviso previo a tu superior directo."
+              "question": "Si mi jefe o Personal rechaza la firma de la licencia, tengo que hacer una solicitud nueva.",
+              "answer": true,
+              "explanation": "Sí: te llega un aviso de rechazo por correo, con el motivo, y tenés que generar una nueva solicitud (guía «¿Cómo gestionar Documentos Oficiales?», del curso «Timbó paso a paso»)."
             }
           ]
         },
@@ -2158,28 +2130,32 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Tu clave es tuya: todo lo que se hace con tu usuario queda a tu nombre, y prestarla está prohibido por normativa (principio de intransferibilidad de las credenciales)."
+              "text": "Tu clave es tuya: lo que se hace o se firma con tu usuario se presume hecho por vos, con plena validez. Las credenciales de TIMBÓ son personales e intransferibles, y prestarlas o cederlas está expresamente prohibido (Circular UG TIMBÓ 3/2025, art. 2 c)."
+            },
+            {
+              "type": "warning",
+              "text": "Sos responsable por el uso indebido, negligente o inadecuado de tu identidad digital, y tenés que tomar todas las medidas razonables para cuidar la confidencialidad y la seguridad de tus datos de acceso (Circular UG TIMBÓ 3/2025, art. 2 c)."
             },
             {
               "type": "concepts",
               "items": [
                 {
-                  "term": "Datos personales",
-                  "def": "Los que identifican a una persona: nombre, DNI, domicilio, teléfono, datos biométricos y datos de salud. Compartilos solo con quien corresponde."
+                  "term": "Ingeniería social",
+                  "def": "Técnicas de manipulación que usan los ciberdelincuentes para obtener información privada y confidencial de los usuarios."
                 },
                 {
-                  "term": "Phishing / vishing",
-                  "def": "Correos o llamadas falsas que buscan que entregues tu clave u otros datos. Ningún organismo te la va a pedir por esos medios."
+                  "term": "Phishing",
+                  "def": "Una técnica de ingeniería social para obtener información sensible. Ejemplo común: un correo electrónico fraudulento que simula ser de un banco para pedirte tus datos."
+                },
+                {
+                  "term": "Datos personales",
+                  "def": "Los datos que genera tu actividad en TIMBÓ se tratan con confidencialidad, de forma agregada o anonimizada, conforme a la Ley Nacional 25.326 y la Ley Provincial 14.256 (Circular UG TIMBÓ 3/2025, art. 2 e, y Circular UG TIMBÓ 1/2025)."
                 }
               ]
             },
             {
-              "type": "warning",
-              "text": "No envíes tu contraseña por WhatsApp, correo ni chat, ni la digas en voz alta, aunque sea a alguien de confianza. No la guardes en el navegador ni anotada a la vista."
-            },
-            {
-              "type": "practice",
-              "text": "Usá contraseñas largas, con letras, números y símbolos, y cambiala cada 1 o 2 meses. Cerrá sesión o bloqueá la pantalla cada vez que te levantás de la computadora, sobre todo en equipos compartidos."
+              "type": "tip",
+              "text": "No guardes tus contraseñas en el navegador: si un ciberdelincuente accede a tu equipo, podría verlas y entrar a tus cuentas (curso oficial «Timbó paso a paso», Módulo 3: Seguridad de la información)."
             }
           ],
           "quiz": []
@@ -2962,7 +2938,7 @@
     },
     {
       "termino": "IUP",
-      "definicion": "Identificador de usuario alternativo al CUIL o al email para entrar con la ID Ciudadana a Atención Virtual.",
+      "definicion": "Uno de los datos para iniciar sesión, junto con el CUIL o el correo electrónico (con la misma clave del recibo de sueldo).",
       "modulo": "General"
     },
     {

@@ -29,6 +29,11 @@ Fuente clave para Expedientes: las guías del curso «Timbó paso a paso» en ap
 con pdftotext). Al 30/11 noche: 82 lecciones verificadas, 11 parciales, 3 en revisión (las de Expedientes que dependen de videos:
 firmador-digital-web, documento-importado-y-embebidos, hacer-tramite-como-ciudadano). miHospital: cotejada contra su
 manual relevado (no hay manual oficial publicado).
+01/12: las 8 parciales de Expedientes pasaron a verificadas (frases sin fuente sacadas o repuestas con el curso «Timbó paso
+a paso»: Módulos 2 y 3 y evaluación) y 3 términos más al Diccionario (Acreditación de representación, Siglas, IUP).
+Quedan: 90 verificadas, 3 parciales (gestor-mientras-esta-publicado y gestor-adjudicar, que dependen del video, y
+mihospital/roles-y-permisos), 3 en revisión; sin fuente en el Diccionario: Decisorio preventivo y definitivo, SIPREC.
+Detalle en VERIFICACION_LECCIONES.md (01/12).
 
 Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
 deploy: «Licencias de personal» pasada a SOLO /admin (`/admin/capacitacion/licencias-de-personal`, botón en
