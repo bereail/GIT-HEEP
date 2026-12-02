@@ -28,6 +28,9 @@
     <label for="uso">¿Dónde se usa / aparece?</label>
     <textarea class="input" id="uso" name="uso">{{ entrada.uso if entrada else '' }}</textarea>
   </div>
+  <div class="admin-field">
+    <label class="admin-check"><input type="checkbox" name="verificado" {{ 'checked' if (entrada.verificado if entrada else true) else '' }} /> Esta definición está verificada contra una fuente oficial</label>
+  </div>
   <div><button type="submit" class="btn btn--primary">{{ 'Guardar cambios' if entrada else 'Agregar término' }}</button></div>
 </form>
 {% endblock %}

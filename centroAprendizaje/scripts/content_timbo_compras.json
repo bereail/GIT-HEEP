@@ -2961,12 +2961,14 @@
     {
       "termino": "Decisorio preventivo",
       "definicion": "Decisorio con la afectación presupuestaria que se manda al Tribunal de Cuentas antes de seguir.",
-      "modulo": "Gestión interna"
+      "modulo": "Gestión interna",
+      "verificado": false
     },
     {
       "termino": "Decisorio definitivo",
       "definicion": "El decisorio que se sube al expediente y a TIMBÓ Compras después de la vista del Tribunal de Cuentas.",
-      "modulo": "Gestión interna"
+      "modulo": "Gestión interna",
+      "verificado": false
     },
     {
       "termino": "TCP",

@@ -14,6 +14,15 @@
   {% endif %}
 </div>
 
+<section class="card equiv-servicios" aria-labelledby="equiv-faltante-titulo">
+  <p class="equiv-howto__title" id="equiv-faltante-titulo">📨 ¿No encontrás un artículo? Pedí que lo agreguen</p>
+  <p>1) Buscalo en el <a href="https://www.santafe.gob.ar/gestionesdecompras/site/index.php?a=catalogo.index" target="_blank" rel="noopener">Catálogo WEB</a> con otro nombre o sinónimo, por las dudas. 2) Si es un medicamento o descartable, lo pide la Dirección Provincial de Farmacia. 3) Si es un artículo general, se completa el Formulario «Timbó Compras: Alta de bienes y servicios CAByS» (Documentos oficiales → Gestión) y se envía a firmar.</p>
+  <p class="equiv-controls" style="margin-top:12px">
+    <a class="btn btn--primary" href="{{ url_for('static', filename='descargas/guia_solicitud_articulos_faltantes_nomenclador.pdf') }}" target="_blank" rel="noopener">📄 Ver la guía paso a paso</a>
+    <a class="btn btn--ghost" href="{{ url_for('static', filename='descargas/modelo_solicitud_articulos_faltantes_nomenclador.xlsx') }}">⬇ Descargar la planilla para completar</a>
+  </p>
+</section>
+
 {% if bodegas_revision %}
 <section class="card equiv-servicios" aria-labelledby="equiv-servicios-titulo">
   <p class="equiv-howto__title" id="equiv-servicios-titulo">🏥 Servicios: revisión de artículos por servicio</p>

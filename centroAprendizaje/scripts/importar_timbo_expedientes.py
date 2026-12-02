@@ -97,6 +97,7 @@ def importar(ruta_json=RUTA_JSON, orden_tema=1):
             definicion=termino["definicion"],
             modulo=termino.get("modulo"),
             uso=termino.get("uso"),
+            verificado=termino.get("verificado", True),
         ))
 
     situacion_id_por_slug = {}

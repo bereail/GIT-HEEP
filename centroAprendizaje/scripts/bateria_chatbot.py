@@ -91,7 +91,7 @@ PREGUNTAS = [
     (CO, "compra directa", "compra directa"),
     (CO, "cómo hago el CD-01", "generar el formulario"),
     (CO, "formulario cd01", "cd-01"),
-    (CO, "decisorio preventivo", "decisorio"),
+    (CO, "decisorio preventivo", "aprueba el pliego"),
     (CO, "correr vista al tribunal de cuentas", "tribunal"),
     (CO, "publicar en el portal", "publicar"),
     (CO, "qué procedimiento corresponde según el monto", "monto"),

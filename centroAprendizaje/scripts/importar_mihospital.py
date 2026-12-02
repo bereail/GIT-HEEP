@@ -96,6 +96,7 @@ def importar():
             definicion=termino["definition"],
             modulo=termino.get("module"),
             uso=termino.get("usage"),
+            verificado=termino.get("verificado", True),
         ))
 
     situacion_id_por_slug = {}

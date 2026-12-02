@@ -585,6 +585,7 @@ def glosario_nueva(tema_slug):
             definicion=request.form["definicion"],
             modulo=request.form.get("modulo"),
             uso=request.form.get("uso"),
+            verificado=bool(request.form.get("verificado")),
         )
         db.session.add(entrada)
         db.session.commit()
@@ -603,6 +604,7 @@ def glosario_editar(tema_slug, entrada_id):
         entrada.definicion = request.form["definicion"]
         entrada.modulo = request.form.get("modulo")
         entrada.uso = request.form.get("uso")
+        entrada.verificado = bool(request.form.get("verificado"))
         db.session.commit()
         flash("Término actualizado.", "ok")
         return redirect(url_for("admin.tema_detalle", tema_slug=tema.slug))

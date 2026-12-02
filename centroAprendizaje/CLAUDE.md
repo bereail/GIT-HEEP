@@ -35,6 +35,18 @@ Quedan: 90 verificadas, 3 parciales (gestor-mientras-esta-publicado y gestor-adj
 mihospital/roles-y-permisos), 3 en revisión; sin fuente en el Diccionario: Decisorio preventivo y definitivo, SIPREC.
 Detalle en VERIFICACION_LECCIONES.md (01/12).
 
+02/12 (sin deployar, sin commit): cerrada la grieta del glosario por tema (ver VERIFICACION_LECCIONES.md 02/12):
+campo `verificado` en `EntradaGlosario` + migración `d6d2aadf50e3`, 3 términos ocultados del buscador/chatbot
+(Decisorio preventivo, Decisorio definitivo, SIPREC) y corregido «AAR» que tenía una frase ya descartada. 198 tests,
+140/140 batería. Guía oficial del CABYS (Procedimiento Digital de Catalogación, solicitud de artículos faltantes al
+Nomenclador) sumada a la Biblioteca y a la página pública de Equivalencias de cada tema (tarjeta «📨 ¿No encontrás un
+artículo?», con la guía y la planilla modelo para descargar desde `static/descargas/`). Planilla de 271 artículos de
+Laboratorio (LC HEEP, expediente FORM-2026-00140797) pasada al formato de la planilla modelo:
+`timboDocumentacion/nomenclador/Solicitud_Articulos_Faltantes_LC-HEEP_16-11-2026.xlsx` (columna `art_desc` vacía:
+falta el código interno del hospital). Pendiente: transcribir y volcar al Centro la reunión del 01/12 sobre el
+proceso de incorporación al Nomenclador (75 min, audio en
+`%TEMP%\claude\video_nomenclador\`, reunión con Carolina — no es un tutorial de pantalla).
+
 Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
 deploy: «Licencias de personal» pasada a SOLO /admin (`/admin/capacitacion/licencias-de-personal`, botón en
 Capacitación, franja «Oculto por ahora»; la ruta pública `/licencias-de-personal` ya no existe, test

@@ -948,6 +948,21 @@
       "lectura": "completa (16/11/2026)"
     },
     {
+      "id": "procedimiento-catalogacion-cabys",
+      "categoria": "compras-normativa",
+      "titulo": "Procedimiento Digital de Catalogación — Solicitud de artículos faltantes al Nomenclador (CAByS)",
+      "emisor": "Unidad Rectora Central de Contrataciones y Gestión de Bienes",
+      "fecha": "2026",
+      "tema": "Qué hacer cuando un artículo no está en el Catálogo WEB",
+      "contiene": "Verificación previa obligatoria en el Catálogo WEB. Medicamentos y descartables: los pide la Dirección Provincial de Farmacia (sistema SUFYD). Artículos generales: Formulario \"Timbó Compras: Alta de bienes y servicios CAByS\" (Documentos oficiales → Gestión), con los datos de cabecera, la grilla de bienes y servicios (Rubro/Especie, Subrubro/familia, Elemento, Nombre o descripción, Objeto del gasto) y, si corresponde, los lugares de entrega. Para hospitales, el código interno del artículo va obligatoriamente en el campo \"Nombre o descripción\". Se envía a firmar y lo recibe la Unidad Rectora Central, que asigna el código en el catálogo SIPAF.",
+      "modulos": [
+        "TIMBÓ Compras"
+      ],
+      "url": "https://www.santafe.gov.ar/normativa/item.php?id=369305&cod=72930e70e764e81edafb5c3c72169792",
+      "vigencia": "vigente",
+      "lectura": "completa (guía oficial con capturas de pantalla, 01/12/2026)"
+    },
+    {
       "id": "circ-scygb-3-2025",
       "categoria": "proveedores",
       "titulo": "Circular SCyGB N° 003/2025 (Res. 204/2025) — Certificado de deudores alimentarios (RDAM)",

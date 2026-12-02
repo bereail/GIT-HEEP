@@ -148,6 +148,8 @@ def construir_indice(tema, con_nomenclador=True):
             })
 
     for termino in tema.entradas_glosario:
+        if not termino.verificado:
+            continue  # sin confirmar con una fuente oficial: no se publica
         entradas.append({
             "kind": "Glosario",
             "title": termino.termino,

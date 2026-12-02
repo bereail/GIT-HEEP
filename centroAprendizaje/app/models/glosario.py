@@ -10,3 +10,4 @@ class EntradaGlosario(db.Model):
     definicion = db.Column(db.Text, nullable=False)
     modulo = db.Column(db.String(150))
     uso = db.Column(db.Text)
+    verificado = db.Column(db.Boolean, nullable=False, default=True)

@@ -198,6 +198,27 @@ def test_sitio_publico_solo_muestra_lo_verificado(app):
     assert cliente.get("/recursos/modelos").status_code == 200
 
 
+def test_glosario_por_tema_sin_verificar_no_sale_en_el_buscador(app):
+    # El glosario de cada tema (EntradaGlosario) no pasaba por ningún control de
+    # fuente oficial y se indexaba igual en el buscador global y el chatbot.
+    from app.extensions import db
+    from app.models import EntradaGlosario, Tema
+
+    with app.app_context():
+        tema = Tema.query.filter_by(slug="demo").first()
+        db.session.add_all([
+            EntradaGlosario(tema_id=tema.id, termino="Zanja de prueba", definicion="Con fuente.", verificado=True),
+            EntradaGlosario(tema_id=tema.id, termino="Zorro de prueba", definicion="Sin fuente.", verificado=False),
+        ])
+        db.session.commit()
+
+    cliente = app.test_client()
+    titulos = {r["title"] for r in cliente.get("/buscar.json?q=zanja de prueba").get_json()}
+    assert "Zanja de prueba" in titulos
+    titulos = {r["title"] for r in cliente.get("/buscar.json?q=zorro de prueba").get_json()}
+    assert "Zorro de prueba" not in titulos
+
+
 def test_flujos_paso_a_paso_en_el_panel(app, admin_client):
     html = admin_client.get("/admin/recursos/flujos").get_data(as_text=True)
     for texto in ("Gestión directa por monto", "Licitación o concurso público", "Control del pliego (URC)", "flujo-c-privada"):

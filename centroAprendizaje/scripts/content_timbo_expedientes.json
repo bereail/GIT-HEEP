@@ -2902,7 +2902,7 @@
     },
     {
       "termino": "Actos Administrativos Registrables (AAR)",
-      "definicion": "Decisiones de la administración que deben asentarse en un registro oficial para ser válidas: decretos, resoluciones y disposiciones.",
+      "definicion": "Acto que se numera y se registra, como un decreto o una resolución. Una vez firmado se carga en el SIN (Circular UG TIMBÓ 11/2026). Desde la Circular UG TIMBÓ 4/2025, los actos de secretarios, subsecretarios y directores provinciales también se llaman Resoluciones.",
       "modulo": "Actos administrativos",
       "uso": "Se gestionan desde el menú Actos administrativos registrables → Resoluciones digitales."
     },
@@ -2944,7 +2944,8 @@
     {
       "termino": "SIPREC",
       "definicion": "Sistema Provincial de Capturas, Secuestros y Paraderos. Uno de los trámites que se gestionan por Atención Virtual.",
-      "modulo": "Atención Virtual"
+      "modulo": "Atención Virtual",
+      "verificado": false
     },
     {
       "termino": "Expediente reservado",

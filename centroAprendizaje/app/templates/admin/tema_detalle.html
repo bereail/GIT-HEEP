@@ -40,6 +40,7 @@
   <div class="admin-list-item">
     <a class="admin-list-item__title" href="{{ url_for('admin.glosario_editar', tema_slug=tema.slug, entrada_id=entrada.id) }}">{{ entrada.termino }}</a>
     <span class="admin-list-item__meta">{{ entrada.modulo }}</span>
+    <span class="badge badge--{{ 'verified' if entrada.verificado else 'unverified' }}">{{ '✓' if entrada.verificado else '🟡' }}</span>
     <span class="admin-list-item__actions">
       <form method="post" action="{{ url_for('admin.glosario_eliminar', tema_slug=tema.slug, entrada_id=entrada.id) }}" data-confirmar="¿Eliminar este término del glosario?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}" /><button class="btn btn--subtle btn--sm" type="submit">Eliminar</button></form>
     </span>

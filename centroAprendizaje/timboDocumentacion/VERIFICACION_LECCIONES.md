@@ -358,6 +358,21 @@ crear-documento-oficial, pedir-licencia-sjl y cuidar-mi-cuenta.
 - YouTube sigue sin dejar bajar subtítulos (01/12: «This video is not available»), así que siguen igual
   gestor-mientras-esta-publicado, gestor-adjudicar y las 3 en revisión general.
 
+**02/12: grieta encontrada en el glosario por tema (`EntradaGlosario`, no el Diccionario curado).** Los ~83
+términos del glosario de cada tema (`content_timbo_expedientes.json` / `content_timbo_compras.json`) nunca pasaron
+por ningún control de fuente: se indexaban igual en el buscador global y el chatbot (`app/services/buscador.py`),
+aunque estuvieran marcados como «sin fuente, solo en /admin» en este documento. Se agregó el campo `verificado`
+(migración `d6d2aadf50e3`, default `True` para no ocultar de golpe lo que ya estaba público) a `EntradaGlosario`,
+con checkbox en el admin (`glosario_form.html`) y filtro en `buscador.py` (igual que ya hacían las `Situacion`).
+Se marcaron `verificado: false` los 3 términos ya identificados como sin fuente: Decisorio preventivo, Decisorio
+definitivo y SIPREC. Se corrigió además «Actos Administrativos Registrables (AAR)» en el glosario de Expedientes:
+seguía con la frase «deben asentarse en un registro oficial para ser válidas», ya descartada en la lección
+`que-son-los-aar` (16/11); ahora cita la Circ. UG TIMBÓ 11/2026 igual que la lección. Test de regresión:
+`test_glosario_por_tema_sin_verificar_no_sale_en_el_buscador`. Batería del chatbot: 1 pregunta («decisorio
+preventivo») esperaba el match por el término del glosario ya oculto; se corrigió la palabra clave esperada
+(«aprueba el pliego», que sí está en el título de la lección `circuito-decisorio`). 198 tests y 140/140 de la
+batería, todo verde.
+
 ## Normativa leída el 16/11/2026 (documentos que nunca se habían leído completos)
 
 Fuente: las páginas oficiales de normativa de TIMBÓ y de Compras, comparadas
