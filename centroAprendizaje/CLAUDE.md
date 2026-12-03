@@ -41,11 +41,15 @@ campo `verificado` en `EntradaGlosario` + migración `d6d2aadf50e3`, 3 términos
 140/140 batería. Guía oficial del CABYS (Procedimiento Digital de Catalogación, solicitud de artículos faltantes al
 Nomenclador) sumada a la Biblioteca y a la página pública de Equivalencias de cada tema (tarjeta «📨 ¿No encontrás un
 artículo?», con la guía y la planilla modelo para descargar desde `static/descargas/`). Planilla de 271 artículos de
-Laboratorio (LC HEEP, expediente FORM-2026-00140797) pasada al formato de la planilla modelo:
-`timboDocumentacion/nomenclador/Solicitud_Articulos_Faltantes_LC-HEEP_16-11-2026.xlsx` (columna `art_desc` vacía:
-falta el código interno del hospital). Pendiente: transcribir y volcar al Centro la reunión del 01/12 sobre el
-proceso de incorporación al Nomenclador (75 min, audio en
+Laboratorio (LC HEEP, expediente FORM-2026-00140797, solo medicamentos y productos médicos) pasada al formato de
+la planilla modelo: `timboDocumentacion/nomenclador/Solicitud_Articulos_Faltantes_LC-HEEP_03-12-2026.xlsx` (columna
+`art_desc` vacía: falta el código interno del hospital). Pendiente: transcribir y volcar al Centro la reunión del
+01/12 sobre el proceso de incorporación al Nomenclador (75 min, audio en
 `%TEMP%\claude\video_nomenclador\`, reunión con Carolina — no es un tutorial de pantalla).
+03/12: reimportada la misma lista desde el Google Sheet fuente (mismas 271 filas) y corregidos 2 errores de tipeo
+del sheet original: fila 1 tenía el texto del encabezado pegado al nombre («ítem específico 17-OH PROGESTERONA...»)
+y la fila 156 (FACTOR V COAGULOMETRICO 2) tenía Inciso en 0 en vez de 2 (las otras 270 filas usan 2.5.1.0). Archivo
+viejo del 16/11 reemplazado por el del 03/12 (mismo contenido + estas 2 correcciones).
 
 Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
 deploy: «Licencias de personal» pasada a SOLO /admin (`/admin/capacitacion/licencias-de-personal`, botón en
