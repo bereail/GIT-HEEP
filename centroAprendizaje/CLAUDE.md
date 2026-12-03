@@ -90,6 +90,20 @@ de cultivo, 1 corrección: fila 24 «BLISTER IMIPENEM 10 UG» tenía la Partida 
 número 0). Las 3 solicitudes del día (Lab Central, Biología Molecular, Microbiología) están en
 `C:\Users\bsolohaga\Downloads\enviarTimbo\` con el nombre de cada servicio; de esas, solo la de Lab Central también
 quedó en el repo (ver arriba).
+03/12: transcripta la reunión del 01/12 con Carolina (75 min, audio en `%TEMP%\claude\video_nomenclador\completo.wav`,
+con faster-whisper modelo "small" porque no había whisper.cpp instalado en esta PC). Texto completo en
+`timboDocumentacion/transcripciones/reunion_nomenclador_01-12-2026.txt` (gitignored, nombra participantes).
+Confirma varias cosas del método que venimos usando: el Excel de carga masiva (10-15+ artículos) lleva exactamente
+las columnas de la planilla modelo (especie, familia, elemento, ítem específico en blanco, objeto del gasto) más
+una columna de «código externo» que **solo se completa para artículos de Farmacia bajados de SUFYD** — para
+Laboratorio/Microbiología/Biología Molecular NO corresponde completarla (confirma que dejar `art_desc` vacía en
+esas 3 solicitudes está bien); mayúsculas sí importan, tildes no rompen nada; nace de la Resolución 2/92 (2020) de
+la Subsecretaría (a confirmar el número exacto, se escuchó poco claro). **Punto abierto importante, sin cerrar al
+01/12**: el circuito de validación interna para servicios que NO dependen de Farmacia (Laboratorio, Microbiología,
+Hemoterapia, Biología Molecular) todavía no estaba definido — se habló de que probablemente tenga que intervenir
+la dirección de Bioquímica antes de que el Excel llegue a Carolina, para evitar duplicados y normalizar cómo pide
+cada servicio. Si ese circuito ya se definió después del 01/12, confirmar a quién hay que mandarle realmente el
+Excel de estas 3 solicitudes antes de enviarlo (puede no ser directo a Carolina).
 
 Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
 deploy: «Licencias de personal» pasada a SOLO /admin (`/admin/capacitacion/licencias-de-personal`, botón en
