@@ -50,6 +50,15 @@ la planilla modelo: `timboDocumentacion/nomenclador/Solicitud_Articulos_Faltante
 del sheet original: fila 1 tenía el texto del encabezado pegado al nombre («ítem específico 17-OH PROGESTERONA...»)
 y la fila 156 (FACTOR V COAGULOMETRICO 2) tenía Inciso en 0 en vez de 2 (las otras 270 filas usan 2.5.1.0). Archivo
 viejo del 16/11 reemplazado por el del 03/12 (mismo contenido + estas 2 correcciones).
+03/12 (misma tanda): 2 solicitudes más de otros servicios, mismo método (Google Sheet del servicio → formato de la
+planilla modelo, validación fila por fila: encabezados, especie/familia/elemento consistentes, sin huecos ni
+duplicados, clasificador único, art_desc vacía) — **solo locales, NO en el repo**: Biología Molecular (expediente
+FORM-2026-00140789, 79 filas de reactivos de PCR, sin errores en el sheet de origen — ítem N° 60 «qPCR BCRA 1/2» a
+confirmar con el servicio, puede ser «BRCA 1/2») y Microbiología (expediente FORM-2026-00141635, 75 filas de medios
+de cultivo, 1 corrección: fila 24 «BLISTER IMIPENEM 10 UG» tenía la Partida Subparcial como la letra «O» en vez del
+número 0). Las 3 solicitudes del día (Lab Central, Biología Molecular, Microbiología) están en
+`C:\Users\bsolohaga\Downloads\enviarTimbo\` con el nombre de cada servicio; de esas, solo la de Lab Central también
+quedó en el repo (ver arriba).
 
 Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
 deploy: «Licencias de personal» pasada a SOLO /admin (`/admin/capacitacion/licencias-de-personal`, botón en
