@@ -3,9 +3,17 @@
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
-## ▶ PUNTO DE RETOMA (06/12/2026) — leer primero
+## ▶ PUNTO DE RETOMA (07/12/2026) — leer primero
 
-06/12 (rama `nomenclador-capacitacion`, sin deployar; `main` y servidor siguen en `c2e404e`): «terminar todo».
+07/12: lo del 06/12 quedó deployado (`4e78779`, migración `d6d2aadf50e3` aplicada en el servidor, batería 147/147).
+Después, por indicación de la usuaria: **medicamentos y productos médicos** (rubros 37/38, incluidos reactivos y
+prótesis) se piden cargando la planilla modelo (`static/descargas/modelo_solicitud_articulos_faltantes_nomenclador.xlsx`,
+idéntica a la que ella pasó) y mandándola por mail a **nomencladorms@santafe.gov.ar**; lo demás, formulario CAByS.
+Cambiado en la página del Nomenclador, la lección `pedir-alta-articulo` (cuadro, quiz) y 2 situaciones. La guía
+oficial de 4 pasos y la reunión del 01/12 decían «por el Servicio de Farmacia»; la Biblioteca sigue describiendo esos
+documentos tal cual. Con esto queda resuelto el pendiente del circuito de reactivos/prótesis.
+
+06/12 (rama `nomenclador-capacitacion`): «terminar todo».
 - **Videos:** el control mensual no miraba la pestaña de transmisiones en vivo: había 20 videos de TIMBÓ sin leer.
   Leídos todos (lista y descartados en FAQ_SOPORTE_TIMBO.md 4.2). `revisar_fuentes.py` ahora mira /streams, /shorts y
   3 listas más: da «Todo revisado». YouTube: si `web_embedded` da «Only images are available», usar `player_client=ios`.
@@ -22,9 +30,8 @@ en `README.md`; acá va lo que no se deduce del código.
   `gestor-adjudicar` (contradicción de roles) y `mihospital/roles-y-permisos`.
 - Base local: migración `d6d2aadf50e3` aplicada (copia `instance/antes-de-reimportar-20261206.sqlite3`). 198 tests,
   batería 147/147. El venv del proyecto está en `D:\Bere\GIT\GIT-HEEP\.venv` (no en centroAprendizaje).
-- **Falta (necesita personas):** «Adjudicar» y «dejar sin efecto» ¿Gestor o Supervisor? (mirarlo en TIMBÓ); circuito de
-  alta para reactivos/prótesis que no pasan por Farmacia (lo define el Ministerio con la Sectorial); oferta presentada
-  después de la apertura y pagaré físico (preguntar en el grupo); `art_desc` de las planillas de Laboratorio, Biología
+- **Falta (necesita personas):** «Adjudicar» y «dejar sin efecto» ¿Gestor o Supervisor? (mirarlo en TIMBÓ); oferta
+  presentada después de la apertura y pagaré físico (preguntar en el grupo); `art_desc` de las planillas de Laboratorio, Biología
   Molecular y Microbiología (código interno del hospital) y el ítem 60 «BCRA/BRCA» de Biología Molecular.
 
 ## Punto de retoma anterior (29/11/2026)

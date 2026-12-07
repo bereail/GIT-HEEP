@@ -295,8 +295,9 @@ SITUACIONES_TIMBO_COMPRAS = [
         "situacion": "El artículo que necesito no aparece en el nomenclador",
         "descripcion": "Buscás un artículo para el pedido y no lo encontrás.",
         "solucion": (
-            "Primero buscalo en el catálogo web con palabras clave y sinónimos. Si no está: los medicamentos y descartables "
-            "del área Farmacia, a través del Servicio de Farmacia del hospital; el resto, con el Documento Oficial "
+            "Primero buscalo en el catálogo web con palabras clave y sinónimos. Si no está: los medicamentos y productos médicos "
+            "se cargan en la planilla modelo (Nomenclador de artículos) y se mandan por mail a nomencladorms@santafe.gov.ar; "
+            "el resto, con el Documento Oficial "
             "\"Timbó Compras: Alta de bienes y servicios CAByS\" (Res. SCyGB 292/2026)."
         ),
         "notas_adicionales": 'Guía oficial: "¿No encontrás un artículo en TIMBÓ? Resolvelo en 4 pasos" (Ministerio de Salud), en la lección "Pedir el alta de un artículo".',

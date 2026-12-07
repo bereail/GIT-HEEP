@@ -2727,7 +2727,7 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Si el bien o el servicio que necesitás no está en el catálogo, se pide el alta. El camino depende de qué sea: los medicamentos (rubro 37) y los productos médicos (rubro 38) van por una planilla Excel que no manda el hospital directamente; todo lo demás, con el formulario CAByS."
+              "text": "Si el bien o el servicio que necesitás no está en el catálogo, se pide el alta. El camino depende de qué sea: los medicamentos (rubro 37) y los productos médicos (rubro 38) se cargan en una planilla Excel modelo y se mandan por mail a nomencladorms@santafe.gov.ar; todo lo demás, con el formulario CAByS."
             },
             {
               "type": "diagram",
@@ -2739,12 +2739,8 @@
               ],
               "rows": [
                 [
-                  "Medicamentos y productos del área Farmacia",
-                  "El Servicio de Farmacia del hospital lo pide a la Dirección de Farmacia, que lo crea en SUFYD; la Sectorial de Salud lo manda en Excel a la Subsecretaría para el alta en SIPAF. Ya se hacía así y sigue igual."
-                ],
-                [
-                  "Otros productos médicos y reactivos que no pasan por Farmacia (laboratorio, prótesis, marcapasos…)",
-                  "También por Excel, enviado por el Ministerio de Salud (no por el hospital). El circuito para estos se estaba definiendo el 01/12/2026: consultalo con la Sectorial antes de mandar nada."
+                  "Medicamentos y productos médicos (rubros 37 y 38: también reactivos, prótesis, descartables…)",
+                  "Se completa la planilla modelo (una fila por artículo: especie, familia, elemento, ítem específico, art_desc —el código interno del hospital— y clasificador de gastos) y se manda por mail a nomencladorms@santafe.gov.ar. La planilla se baja desde «Nomenclador de artículos» → «Planilla para medicamentos y productos médicos»."
                 ],
                 [
                   "Artículos generales, servicios y lugares de entrega",
@@ -2870,12 +2866,12 @@
               "type": "multiple-choice",
               "question": "Falta un medicamento en el catálogo. ¿Cómo se pide?",
               "options": [
-                "A través del Servicio de Farmacia del hospital",
+                "Con la planilla modelo, por mail a nomencladorms@santafe.gov.ar",
                 "Con el formulario CAByS",
                 "Por mail a la mesa de ayuda"
               ],
               "correctIndex": 0,
-              "explanation": "Los medicamentos los pide el Servicio de Farmacia a la Dirección de Farmacia (SUFYD); no van por el formulario CAByS."
+              "explanation": "Los medicamentos y productos médicos se cargan en la planilla modelo y se mandan a nomencladorms@santafe.gov.ar; no van por el formulario CAByS."
             },
             {
               "type": "true-false",
@@ -3527,8 +3523,8 @@
       "slug": "reactivos-protesis-alta-articulo",
       "situacion": "¿Cómo pido el alta de reactivos de laboratorio, prótesis u otros productos médicos que no maneja Farmacia?",
       "descripcion": "No pasan por el Servicio de Farmacia, pero son productos médicos (rubro 38).",
-      "solucion": "Los medicamentos y productos médicos van por Excel, enviado por el Ministerio de Salud, no por el hospital ni con el formulario CAByS. Para los que no pasan por Farmacia, el circuito se estaba definiendo en la reunión del 01/12/2026: antes de mandar nada, consultalo con la Sectorial de Salud.",
-      "notas_adicionales": "Reunión de la Subsecretaría de Contrataciones y Gestión de Bienes con la Sectorial de Salud sobre el alta de bienes en el Nomenclador (01/12/2026).",
+      "solucion": "Como cualquier medicamento o producto médico: no van por el formulario CAByS. Se completa la planilla modelo (una fila por artículo: especie, familia, elemento, ítem específico, art_desc —el código interno del hospital— y clasificador de gastos) y se manda por mail a nomencladorms@santafe.gov.ar. La planilla se baja desde «Nomenclador de artículos» → «Planilla para medicamentos y productos médicos».",
+      "notas_adicionales": "Planilla modelo y correo nomencladorms@santafe.gov.ar: indicado por el área de Compras del hospital (07/12/2026).",
       "categoria_libre": "Artículos y disponibilidad",
       "verificado": true,
       "tutorial_categoria_slug": "gestion-interna",
