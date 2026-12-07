@@ -169,6 +169,13 @@ PREGUNTAS = [
     (EX, "responder una vista con un informe", "vistas"),
     (CO, "como me sumo a una licitacion", "sumarte a un proceso"),
     (CO, "como anulo mi oferta", "presentar la oferta"),
+    (EX, "llego un pronto despacho por atencion virtual", "mesa de entradas"),
+    (EX, "que hago con un sobre cerrado", "mesa de entradas"),
+    (EX, "puedo corregir un documento firmado", "documento oficial"),
+    (CO, "como consigo usuario para publicar en el portal", "usuario"),
+    (CO, "la gestion sigue en tramite en el portal", "en trámite"),
+    (CO, "que es el objeto del gasto", "objeto del gasto"),
+    (CO, "el formulario cabys dice aprobado pero no tengo el codigo", "aprobado"),
 ]
 
 

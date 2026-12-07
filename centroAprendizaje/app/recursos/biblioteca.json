@@ -316,15 +316,30 @@
       "categoria": "compras-normativa",
       "titulo": "Circular SCyGB N° 04/2025 — Registración de las contrataciones en el portal",
       "emisor": "Subsecretaría de Contrataciones y Gestión de Bienes",
-      "fecha": "2025",
+      "fecha": "2025-07-01",
       "tema": "Pasar la gestión a \"Concluida\"",
-      "contiene": "Actualizar el estado en el portal en 2 días hábiles; si no, se bloquean publicaciones nuevas.",
+      "contiene": "Recuerda la Resolución SCyGB 081/25: publicar en el portal los pliegos, circulares, acta de apertura, informe de preadjudicación y acto de adjudicación; pasar la gestión a \"Concluida\" dentro de los 2 días hábiles del acto; si no, no se pueden publicar gestiones nuevas (art. 4).",
       "modulos": [
         "TIMBÓ Compras"
       ],
       "url": "https://compras.santafe.gob.ar/wp-content/uploads/sites/87/2026/05/CIRCULAR-4-2025-S.C.-y-G.B.-.-1.pdf",
       "vigencia": "vigente",
       "lectura": "completa"
+    },
+    {
+      "id": "video-cartelera-contrataciones",
+      "categoria": "compras-normativa",
+      "titulo": "Capacitación «Procedimiento de carga en la Cartelera de Contrataciones» (SCyGB, 64 min)",
+      "emisor": "Subsecretaría de Contrataciones y Gestión de Bienes y Subsecretaría de Innovación Pública",
+      "fecha": "2025-11-06",
+      "tema": "Cómo publicar y concluir una gestión en el portal de compras",
+      "contiene": "Usuario del portal (gestioncontrataciones@santafe.gob.ar), documentos mínimos (Res. 081/25), numeración por tipo y año, objeto, rubros y boletín, anexos tipo «Pliego», Administrar/Concluir/Desconcluir gestiones, reportes de descargas del pliego, pliegos en elaboración y preguntas de hospitales.",
+      "modulos": [
+        "TIMBÓ Compras"
+      ],
+      "url": "https://youtu.be/w6KwEmN_Glo",
+      "vigencia": "vigente",
+      "lectura": "subtítulos completos leídos el 06/12/2026"
     },
     {
       "id": "circ-scygb-5-2026",
@@ -984,13 +999,13 @@
       "emisor": "Gobierno de Santa Fe — Unidad de Gestión TIMBÓ",
       "fecha": "2025-2026",
       "tema": "Cómo se trabaja un expediente y los documentos oficiales en pantalla",
-      "contiene": "Capacitación en Gestión de Expedientes Electrónicos y Documentos Oficiales (qVf-yyXoE0k): tomar, subir, vincular un documento oficial, pase con providencia y búsqueda. «Trabajando en TIMBÓ»: subsanar (LW7dfhIkwmQ), guarda temporal y archivo (chjAuO6mX1c) y vistas (cIxZoNUAbHc). Atención Virtual (ZippZTO_onI), resoluciones (htvuudJzMbg), comunicaciones (kb6--2MdL3A) e ID Ciudadana (8ba14toewQ8).",
+      "contiene": "Capacitación en Gestión de Expedientes Electrónicos y Documentos Oficiales (qVf-yyXoE0k): tomar, subir, vincular un documento oficial, pase con providencia y búsqueda. «Trabajando en TIMBÓ»: subsanar (LW7dfhIkwmQ), guarda temporal y archivo (chjAuO6mX1c) y vistas (cIxZoNUAbHc). Atención Virtual (ZippZTO_onI), resoluciones (htvuudJzMbg), comunicaciones (kb6--2MdL3A) e ID Ciudadana (8ba14toewQ8). Capacitaciones en vivo leídas el 06/12/2026 (preguntas y respuestas): EE y DO 79ctBzbS4sM (07/2026), VhLNIFx6vGc (06/2025), abUzxMDshPU (04/2025), o5JmzdLsxZ8 (05/2025) y \"Capacitación Timbó\" pHdJczkJo4Q; Comunicaciones y Notificaciones VUabd4kBjkg y QsH4qVKrkTo (05/2026); \"Cómo firmar documento conjunto\" 13jhoq8VvuA; Mesas de entrada en clave digital ig99koSf1uk (11/2026).",
       "modulos": [
         "TIMBÓ (Expedientes)"
       ],
       "url": "https://youtu.be/qVf-yyXoE0k",
       "vigencia": "vigente",
-      "lectura": "subtítulos completos y pantallas cotejadas el 28 y 29/11/2026 (ver VERIFICACION_LECCIONES.md)"
+      "lectura": "subtítulos completos y pantallas cotejadas el 28 y 29/11/2026 (ver VERIFICACION_LECCIONES.md); capacitaciones en vivo leídas el 06/12/2026"
     },
     {
       "id": "curso-admin-local",

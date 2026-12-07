@@ -3,7 +3,31 @@
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
-## ▶ PUNTO DE RETOMA (29/11/2026) — leer primero
+## ▶ PUNTO DE RETOMA (06/12/2026) — leer primero
+
+06/12 (rama `nomenclador-capacitacion`, sin deployar; `main` y servidor siguen en `c2e404e`): «terminar todo».
+- **Videos:** el control mensual no miraba la pestaña de transmisiones en vivo: había 20 videos de TIMBÓ sin leer.
+  Leídos todos (lista y descartados en FAQ_SOPORTE_TIMBO.md 4.2). `revisar_fuentes.py` ahora mira /streams, /shorts y
+  3 listas más: da «Todo revisado». YouTube: si `web_embedded` da «Only images are available», usar `player_client=ios`.
+- **Contenido nuevo:** lección `mesa-de-entradas-presentaciones` (guía de Mesas de entrada, SGP 11/2026);
+  `publicar-en-portal` ampliada con la capacitación de la Cartelera (SCyGB) + Res. SCyGB 081/25 (vía Circ. SCyGB
+  04/2025); `pedir-alta-articulo` rehecha con la **reunión del 01/12** (SCyGB + Sectorial de Salud; video en el Drive de
+  la usuaria, transcripto con faster-whisper «small» int8 en esta PC: anda, ~15 s por minuto; resumen en
+  `timboDocumentacion/nomenclador/REUNION_NOMENCLADOR_01-12-2026.md`); ~32 situaciones nuevas con su fuente.
+- **Chat «Compras H E Eva Perón»** (export hasta el 03/12, copia en `historialWp/`): lo que responde la referente de
+  implementación de TIMBÓ cuenta como confirmado (pedido de la usuaria). Pasaron a `verificado: True` en
+  `importar_faq_chats.py` y hay 4 nuevas; 3 quedaron sin respuesta (solo /admin).
+- **Lecciones:** verificadas `gestor-mientras-esta-publicado`, `firmador-digital-web`, `documento-importado-y-embebidos`
+  y `hacer-tramite-como-ciudadano` (con correcciones, ver VERIFICACION_LECCIONES.md 06/12). Quedan parciales solo
+  `gestor-adjudicar` (contradicción de roles) y `mihospital/roles-y-permisos`.
+- Base local: migración `d6d2aadf50e3` aplicada (copia `instance/antes-de-reimportar-20261206.sqlite3`). 198 tests,
+  batería 147/147. El venv del proyecto está en `D:\Bere\GIT\GIT-HEEP\.venv` (no en centroAprendizaje).
+- **Falta (necesita personas):** «Adjudicar» y «dejar sin efecto» ¿Gestor o Supervisor? (mirarlo en TIMBÓ); circuito de
+  alta para reactivos/prótesis que no pasan por Farmacia (lo define el Ministerio con la Sectorial); oferta presentada
+  después de la apertura y pagaré físico (preguntar en el grupo); `art_desc` de las planillas de Laboratorio, Biología
+  Molecular y Microbiología (código interno del hospital) y el ítem 60 «BCRA/BRCA» de Biología Molecular.
+
+## Punto de retoma anterior (29/11/2026)
 
 Estado (29/11): main deployado en ea2bc96 (auditoría del 28/11 y lecciones en pasos con capturas de los videos
 oficiales; método en `scripts/capturas/LEEME.md`, cambios anotados en `timboDocumentacion/VERIFICACION_LECCIONES.md`).

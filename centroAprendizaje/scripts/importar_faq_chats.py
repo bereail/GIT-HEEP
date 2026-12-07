@@ -84,15 +84,14 @@ SITUACIONES_TIMBO_EXPEDIENTES = [
         "slug": "decisorio-preventivo-vs-definitivo",
         "situacion": "¿Qué decisorio corresponde: preventivo o definitivo, y qué hay que vincular en Timbó Compras?",
         "descripcion": "No queda claro cuándo usar el decisorio preventivo y cuándo el definitivo, ni qué hay que vincular en Timbó Compras.",
-        "causa": "El circuito de aprobación de compras pasa dos veces por un decisorio: uno antes de la intervención del Tribunal de Cuentas y otro después.",
+        "causa": "En el hospital se arma un decisorio «preventivo» (el que va antes al Tribunal de Cuentas, con la afectación) y después el definitivo.",
         "solucion": (
-            "Para correr vista al Tribunal de Cuentas se envía el pliego, el expediente, el pedido, las notas y el decisorio "
-            "preventivo (con la afectación presupuestaria) — se llama \"preventivo\" porque se manda previamente. "
-            "En Timbó Compras hay que vincular el Documento Oficial que aprueba el pliego para poder pasar a la siguiente etapa del circuito. "
-            "Una vez que el Tribunal de Cuentas aprueba, corresponde subir el decisorio definitivo al expediente y a Timbó Compras."
+            "Al expediente y a Timbó Compras se sube el decisorio definitivo. "
+            "En Timbó Compras hay que vincular el Documento Oficial que aprueba el pliego: eso es lo que permite pasar a la siguiente etapa."
         ),
+        "notas_adicionales": "Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (10/11/2026).",
         "categoria_libre": "Documentos oficiales y decisorios",
-        "verificado": False,
+        "verificado": True,
         "tutorial": ("expedientes", "vincular-documento-oficial"),
     },
     {
@@ -108,11 +107,11 @@ SITUACIONES_TIMBO_EXPEDIENTES = [
         "situacion": "¿Dónde consigo el link para publicar la gestión en el portal de compras?",
         "descripcion": "No se sabe qué link hay que buscar para publicar una gestión de contratación en el portal.",
         "solucion": (
-            "No hay que buscar un link aparte: es el mismo link que lleva a la gestión en Timbó. "
-            "La publicación se hace a través de Timbó, por correo electrónico, y además se carga en el sistema SIN, "
-            "según el procedimiento que establece la Circular N° 04/2026 de la Subsecretaría de Contrataciones y Gestión de Bienes."
+            "No hay que copiar ningún link a mano. La publicación en el portal la cargan ustedes, siguiendo la Circular N° 04/2026 "
+            "de la Subsecretaría de Contrataciones y Gestión de Bienes: en el portal web, pestaña \"Expedientes\", se carga el número "
+            "de expediente de Timbó y se marca \"Marcar para que se genere enlace con TIMBO\" y \"expediente principal\"; así se genera el botón OFERTAR."
         ),
-        "notas_adicionales": "Circular N° 04/2026 (procedimiento para publicar gestiones de contrataciones): https://compras.santafe.gob.ar/wp-content/uploads/sites/87/2026/05/CIRCULAR-004-26.pdf",
+        "notas_adicionales": "Circular N° 04/2026 (procedimiento para publicar gestiones de contrataciones): https://compras.santafe.gob.ar/wp-content/uploads/sites/87/2026/05/CIRCULAR-004-26.pdf. Que la carga en el portal la hace el organismo lo confirmó el equipo de implementación de TIMBÓ en el grupo de soporte (12/11/2026).",
         "categoria_libre": "Publicación en el portal de compras",
         "verificado": True,
     },
@@ -132,8 +131,9 @@ SITUACIONES_TIMBO_EXPEDIENTES = [
         "descripcion": "Al hacer clic en el link de acceso al SIN, la página no carga.",
         "causa": "El acceso al SIN es exclusivo de los usuarios habilitados específicamente, y además requiere entrar desde una computadora conectada a la red institucional — no funciona desde cualquier dispositivo o red.",
         "solucion": "Confirmá que tu usuario esté habilitado para el SIN y que estés conectado desde una computadora de la red del hospital (no desde una red externa o un celular).",
+        "notas_adicionales": "Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (11/11/2026).",
         "categoria_libre": "Sistema SIN y Tribunal de Cuentas",
-        "verificado": False,
+        "verificado": True,
         "tutorial": ("actos-administrativos", "protocolizar-y-publicar"),
     },
     {
@@ -142,12 +142,13 @@ SITUACIONES_TIMBO_EXPEDIENTES = [
         "descripcion": "Pocas personas están habilitadas para cargar en el SIN y hace falta sumar más usuarios.",
         "solucion": (
             "Hay que completar una planilla con los datos de los usuarios responsables de la carga de actos administrativos "
-            "(indicando si alguno no tiene correo oficial) y enviarla al área de Contrataciones y Gestión de Bienes / "
-            "Secretaría de Tecnologías para la Gestión. Con esa información se genera un ticket interno para crear los usuarios en el SIN."
+            "(indicando si alguno no tiene correo oficial, para que se lo creen) y enviarla por correo al equipo de implementación "
+            "de TIMBÓ de la Subsecretaría de Contrataciones y Gestión de Bienes. Con esa información generan un ticket en iTop "
+            "a la Secretaría de Tecnologías para la Gestión (STG), que crea los usuarios en el SIN."
         ),
-        "notas_adicionales": "El trámite puede demorar varios días. Mientras se gestiona el alta, conviene seguir usando los usuarios ya habilitados para no perder el plazo de la vista al Tribunal de Cuentas.",
+        "notas_adicionales": "El trámite suele demorar unos días. Mientras tanto, carguen con los usuarios ya habilitados para no perder el plazo de la vista al Tribunal de Cuentas. Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte (11/11/2026).",
         "categoria_libre": "Sistema SIN y Tribunal de Cuentas",
-        "verificado": False,
+        "verificado": True,
         "tutorial": ("actos-administrativos", "protocolizar-y-publicar"),
     },
     {
@@ -170,9 +171,9 @@ SITUACIONES_TIMBO_EXPEDIENTES = [
             "Ministerio de Salud, bajo Subsecretaría Legal y Técnica → Dirección Provincial Legal y Técnico → "
             "Dirección General Despacho."
         ),
-        "notas_adicionales": "Respuesta dada por chat de soporte: todavía no hay una circular escrita que confirme este circuito — conviene pedir que lo dejen por escrito antes de tomarlo como procedimiento fijo.",
+        "notas_adicionales": "Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (27/11/2026).",
         "categoria_libre": "Pases y circuitos",
-        "verificado": False,
+        "verificado": True,
         "tutorial": ("expedientes", "enviar-pase"),
     },
     {
@@ -196,8 +197,9 @@ SITUACIONES_TIMBO_EXPEDIENTES = [
         "descripcion": "Se previsualiza un documento ajeno solo para consultarlo, y la hoja sale con el nombre de quien lo mira.",
         "causa": "Es el comportamiento normal del sistema: cada vez que se previsualiza un documento, TIMBÓ le superpone una marca de agua con los datos de quien lo está mirando en ese momento.",
         "solucion": "No es un error ni significa que el documento se modificó: es una marca de agua de trazabilidad que se agrega solo a la vista previa, nunca al documento original.",
+        "notas_adicionales": "Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (26/11/2026).",
         "categoria_libre": "Documentos y consultas",
-        "verificado": False,
+        "verificado": True,
         "tutorial": ("expedientes", "buscar-expediente"),
     },
 ]
@@ -207,21 +209,22 @@ SITUACIONES_TIMBO_COMPRAS = [
         "slug": "decisorio-preventivo-vs-definitivo",
         "situacion": "¿Qué decisorio corresponde: preventivo o definitivo, y qué hay que vincular en Timbó Compras?",
         "descripcion": "No queda claro cuándo usar el decisorio preventivo y cuándo el definitivo, ni qué hay que vincular en Timbó Compras.",
-        "causa": "El circuito de aprobación de compras pasa dos veces por un decisorio: uno antes de la intervención del Tribunal de Cuentas y otro después.",
+        "causa": "En el hospital se arma un decisorio «preventivo» (el que va antes al Tribunal de Cuentas, con la afectación) y después el definitivo.",
         "solucion": (
-            "Antes del Tribunal de Cuentas va el preventivo (con la afectación), junto con el pliego, el expediente, el pedido y las notas. "
-            "En Timbó Compras se vincula el Documento Oficial que aprueba el pliego para pasar a la etapa siguiente. "
-            "Después de la vista, se sube el decisorio definitivo al expediente y a Timbó Compras."
+            "Al expediente y a Timbó Compras se sube el decisorio definitivo. "
+            "En Timbó Compras se vincula el Documento Oficial que aprueba el pliego: eso permite pasar a la etapa siguiente."
         ),
+        "notas_adicionales": "Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (10/11/2026).",
         "categoria_libre": "Decisorios y Tribunal de Cuentas",
-        "verificado": False,
+        "verificado": True,
         "tutorial": ("gestion-interna", "circuito-decisorio"),
     },
     {
         "slug": "quien-corre-vista-tcp",
         "situacion": "¿La vista al Tribunal de Cuentas la corremos desde Compras o la hace Mesa de Entradas?",
         "descripcion": "No está claro qué área tiene que correr la vista del expediente.",
-        "solucion": "La visualización del expediente la administran las áreas con funciones de Despacho o responsables de los actos administrativos registrables (Circular UG TIMBÓ 9/2026, art. 4). La carga del acto en el SIN está encomendada a las Direcciones Generales de Despacho (Circular UG TIMBÓ 11/2026, art. 2).",
+        "solucion": "La visualización del expediente la administran las áreas con funciones de Despacho o responsables de los actos administrativos registrables (Circular UG TIMBÓ 9/2026, art. 4). La carga del acto en el SIN está encomendada a las Direcciones Generales de Despacho (Circular UG TIMBÓ 11/2026, art. 2). Dentro del hospital lo decide el propio hospital: puede correrla Compras o Mesa de Entradas.",
+        "notas_adicionales": "La vista al Tribunal de Cuentas del decisorio se hace por TIMBÓ, por correo electrónico y además se carga el acto en el SIN. Esto y lo de Compras o Mesa de Entradas: Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (11/11/2026).",
         "categoria_libre": "Decisorios y Tribunal de Cuentas",
         "verificado": True,
         "tutorial": ("gestion-interna", "vista-tribunal-de-cuentas"),
@@ -243,8 +246,9 @@ SITUACIONES_TIMBO_COMPRAS = [
         "descripcion": "Al hacer clic en el link de acceso al SIN, la página no carga.",
         "causa": "El SIN solo funciona para usuarios habilitados y desde una computadora conectada a la red institucional.",
         "solucion": "Confirmá que tu usuario esté habilitado y que estés en una computadora de la red del hospital (no desde el celular ni desde otra red).",
+        "notas_adicionales": "Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (11/11/2026).",
         "categoria_libre": "Sistema SIN",
-        "verificado": False,
+        "verificado": True,
         "tutorial": ("gestion-interna", "vista-tribunal-de-cuentas"),
     },
     {
@@ -253,11 +257,11 @@ SITUACIONES_TIMBO_COMPRAS = [
         "descripcion": "Pocas personas están habilitadas para cargar en el SIN y hace falta sumar más usuarios.",
         "solucion": (
             "Completá la planilla de datos con las personas que van a cargar actos administrativos (indicá si alguien no tiene correo oficial) "
-            "y enviala por correo a la Subsecretaría de Contrataciones y Gestión de Bienes. Ellos piden el alta por iTop a la STG."
+            "y enviala por correo al equipo de implementación de TIMBÓ de la Subsecretaría de Contrataciones y Gestión de Bienes. Ellos piden el alta por iTop a la STG."
         ),
-        "notas_adicionales": "Tarda varios días. Mientras tanto, usá los usuarios ya habilitados para no perder el plazo de la vista al Tribunal de Cuentas.",
+        "notas_adicionales": "Suele tardar unos días. Mientras tanto, carguen con los usuarios ya habilitados para no perder el plazo de la vista al Tribunal de Cuentas. Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (11/11/2026).",
         "categoria_libre": "Sistema SIN",
-        "verificado": False,
+        "verificado": True,
         "tutorial": ("gestion-interna", "vista-tribunal-de-cuentas"),
     },
     {
@@ -320,9 +324,9 @@ SITUACIONES_TIMBO_COMPRAS = [
             "Ministerio de Salud, bajo Subsecretaría Legal y Técnica → Dirección Provincial Legal y Técnico → "
             "Dirección General Despacho."
         ),
-        "notas_adicionales": "Respuesta dada por chat de soporte: todavía no hay una circular escrita que confirme este circuito — conviene pedir que lo dejen por escrito antes de tomarlo como procedimiento fijo.",
+        "notas_adicionales": "Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (27/11/2026).",
         "categoria_libre": "Pases y circuitos",
-        "verificado": False,
+        "verificado": True,
         "tutorial": ("compras-directas", "armar-expediente-y-pase"),
     },
     {
@@ -330,9 +334,10 @@ SITUACIONES_TIMBO_COMPRAS = [
         "situacion": "Dos procesos de la misma oficina muestran una jurisdicción contratante con nombre distinto — ¿cambió algo?",
         "descripcion": "Al revisar un proceso vuelve a aparecer el nombre de la oficina de otra forma, aunque el número de oficina es el mismo de siempre.",
         "causa": 'Tras una actualización de TIMBÓ se necesitó agregar un código adicional en las oficinas que son "jurisdicción contratante", para que el Supervisor pudiera seguir aprobando el pliego. Un proceso iniciado antes de ese cambio puede figurar con el nombre viejo.',
-        "solucion": "No es un error: la oficina es la misma, solo cambió cómo queda identificada después de agregarle ese código. Si un proceso se traba al aprobar todos los formularios del pliego por este motivo, hay que avisar a la Secretaría de Gestión Pública (Unidad de Gestión TIMBÓ).",
+        "solucion": "No es un error: la oficina es la misma, solo cambió cómo queda identificada después de agregarle ese código. Si un proceso se traba al aprobar todos los formularios del pliego por este motivo, hay que avisar al equipo de implementación de TIMBÓ.",
+        "notas_adicionales": "Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (16/11/2026).",
         "categoria_libre": "Pliego y aprobación",
-        "verificado": False,
+        "verificado": True,
         "tutorial": ("gestion-interna", "supervisor-aprobar-y-publicar"),
     },
     {
@@ -348,6 +353,74 @@ SITUACIONES_TIMBO_COMPRAS = [
         "categoria_libre": "Artículos y disponibilidad",
         "verificado": True,
         "tutorial": ("gestion-interna", "pedir-alta-articulo"),
+    },
+    {
+        "slug": "publicar-licitacion-portal-a-mano",
+        "situacion": "TIMBÓ ya publicó la licitación: ¿igual la tenemos que cargar en el portal?",
+        "descripcion": "El instructivo dice que se publica sola, pero la Circular 04/2026 dice que la carga el organismo.",
+        "solucion": "Sí: la cargan ustedes en el portal, como venían haciendo, siguiendo la Circular SCyGB 04/2026.",
+        "notas_adicionales": "El instructivo escrito es una desgrabación de las capacitaciones y algunas cosas se fueron actualizando: conviene seguirlo con el video al lado, que es más específico. Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (12/11/2026).",
+        "categoria_libre": "Publicación en el portal",
+        "verificado": True,
+        "tutorial": ("gestion-interna", "publicar-en-portal"),
+    },
+    {
+        "slug": "donde-agrego-constancias-tcp-prensa",
+        "situacion": "¿Dónde agrego la notificación al Tribunal de Cuentas, las notas de prensa y las constancias de publicación?",
+        "descripcion": "En el proceso de contratación ni en el documento oficial deja agregar nada.",
+        "solucion": (
+            "En el expediente electrónico de la gestión (el que pidieron para la compra, donde están los pedidos y al que se va "
+            "incorporando solo todo lo que genera el proceso de contratación). Su número figura en el proceso de contratación: "
+            "copialo y buscalo en ☰ → Expedientes → Gestión."
+        ),
+        "notas_adicionales": "Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (27/11/2026).",
+        "categoria_libre": "Expediente de la compra",
+        "verificado": True,
+        "tutorial": ("gestion-interna", "hacer-una-compra"),
+    },
+    {
+        "slug": "acta-de-apertura-escaneada",
+        "situacion": "El acta de apertura (o cualquier documento que armamos), ¿la podemos escanear?",
+        "descripcion": "Dudas sobre si se puede subir un acta firmada en papel y escaneada.",
+        "solucion": "No: todo documento que generen durante la compra tiene que ser nativo digital (por ejemplo, un Word pasado a PDF). Está prohibido subir documentos escaneados.",
+        "notas_adicionales": "Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (27/11/2026).",
+        "categoria_libre": "Expediente de la compra",
+        "verificado": True,
+        "tutorial": ("gestion-interna", "evaluador-evaluar-ofertas"),
+    },
+    {
+        "slug": "apertura-no-aparece-nada",
+        "situacion": "Es la hora de la apertura y no nos aparece nada",
+        "descripcion": "Llegó la hora de apertura y no ven las ofertas.",
+        "solucion": "Las ofertas les aparecen a los evaluadores designados para ese proceso, en su bandeja «Asignados».",
+        "notas_adicionales": "Confirmado por el equipo de implementación de TIMBÓ en el grupo de soporte del hospital (27/11/2026).",
+        "categoria_libre": "Evaluación",
+        "verificado": True,
+        "tutorial": ("gestion-interna", "evaluador-evaluar-ofertas"),
+    },
+    {
+        "slug": "oferta-presentada-despues-de-la-apertura",
+        "situacion": "¿Qué pasa si una oferta figura presentada después de la hora de apertura?",
+        "descripcion": "Consulta del hospital: si habría que desestimarla.",
+        "solucion": "Sin respuesta confirmada todavía.",
+        "categoria_libre": "Evaluación",
+        "verificado": False,
+    },
+    {
+        "slug": "pagare-fisico-en-la-evaluacion",
+        "situacion": "¿Dónde dejo constancia, al evaluar, de que se presentó un pagaré físico con el sellado?",
+        "descripcion": "Consulta del hospital durante la evaluación de una oferta.",
+        "solucion": "Sin respuesta confirmada todavía.",
+        "categoria_libre": "Evaluación",
+        "verificado": False,
+    },
+    {
+        "slug": "formularios-del-pliego-no-se-guardan",
+        "situacion": "Completamos los formularios del pliego y no se guardan (requisitos económicos y financieros)",
+        "descripcion": "Pasó tres veces seguidas al armar otra licitación.",
+        "solucion": "Sin causa confirmada. Como prueba: recargar con Ctrl + F5, cerrar y volver a iniciar sesión, o entrar en una ventana de incógnito; si sigue, mandar una captura de la pantalla entera a la mesa de ayuda.",
+        "categoria_libre": "Pliego y aprobación",
+        "verificado": False,
     },
 ]
 

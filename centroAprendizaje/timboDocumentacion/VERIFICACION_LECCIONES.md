@@ -373,6 +373,53 @@ preventivo») esperaba el match por el término del glosario ya oculto; se corri
 («aprueba el pliego», que sí está en el título de la lección `circuito-decisorio`). 198 tests y 140/140 de la
 batería, todo verde.
 
+**06/12: YouTube volvió a dejar bajar subtítulos (`player_client=ios` o `web_embedded`) y se cerró todo lo que
+dependía de videos.**
+- `gestor-mientras-esta-publicado` → verificada contra la Clase 02 (Kkt7GxVnIHA, min. 1:00–1:05): grilla de ofertas
+  con estados «Participar del proceso» / «Oferta presentada» y descargable; consulta → aviso al Gestor y al Supervisor;
+  circulares aclaratorias, de oficio y modificatorias (fecha de apertura, cambio sustancial); «Ver flujo» con el camino
+  en verde; el expediente tiene vida propia. Sacado (sin fuente): «Historial» y «vuelve a una etapa anterior».
+  🔴 Misma contradicción que con «Adjudicar»: la Clase 02 (marzo de 2026) muestra «dejar sin efecto» en las acciones
+  del Gestor; la Circ. UG 7/2026 (mayo) se lo da al Supervisor. La lección sigue a la circular.
+- `firmador-digital-web` → verificada contra ETjXfXTyaBg. Corregido: el video dice que la firma electrónica es
+  gratuita, solo vale en el entorno digital y para la APP tiene la misma eficacia y valor probatorio que la
+  manuscrita (la lección decía que no la reemplaza; ahora dice las dos cosas, con su alcance).
+- `documento-importado-y-embebidos` → verificada contra WfMIejZNniU y hZvrxPtLjYQ. Sacado el ejemplo «nota
+  escaneada» (los documentos tienen que ser nativos digitales).
+- `hacer-tramite-como-ciudadano` → verificada contra n0qxSRoAFaM, BwsDF4xZMmQ, gV_qoxpmAjE, M2AUtzccRyI y
+  8ba14toewQ8. Corregido: «más visitados» y «agrupados» son del Portal de Gestiones Ciudadanas, no de Atención
+  Virtual; el orden real es «Iniciar trámite» → formulario (Guardar) → documentación → «Enviar». Sacado «sin tener
+  que pedir vista» (deducción).
+- Queda parcial solo `gestor-adjudicar` (contradicción de roles: se resuelve mirando TIMBÓ con un proceso
+  preadjudicado) y `mihospital/roles-y-permisos` (no hay documentación).
+
+**06/12: videos del canal que nunca se habían revisado.** El control mensual solo miraba /videos y dos listas: en la
+pestaña de transmisiones en vivo y en otras listas había 20 videos de TIMBÓ sin leer. Se leyeron todos (detalle y
+descartados en FAQ_SOPORTE_TIMBO.md 4.2; `scripts/revisar_fuentes.py` ahora mira también /streams, /shorts y las
+listas Timboteca, Timbó para la Reforma y Gestión de Expedientes):
+- Cartelera de Contrataciones (w6KwEmN_Glo, SCyGB, 11/2025) → lección `publicar-en-portal` ampliada (usuario,
+  campos, anexos tipo «Pliego», Administrar/Concluir gestión, reportes, pliegos en elaboración) y 5 situaciones.
+  Respaldo escrito: Circ. SCyGB 04/2025 (bajada y leída), que cita la Res. SCyGB 081/25 (documentos obligatorios,
+  2 días hábiles para concluir, art. 4: si no, no se publican gestiones nuevas).
+- Mesas de entrada en clave digital (ig99koSf1uk, SGP, 11/2026) → lección nueva `mesa-de-entradas-presentaciones`.
+- Comunicaciones y Notificaciones (VUabd4kBjkg, QsH4qVKrkTo, 05/2026) → tips en `comunicable-externo` y 4
+  situaciones. Coincide con la Circ. UG 6/2026 (bajada: punto 2, documento «Notificaciones»; 3.a personal desde el
+  1/6/2026; 3.b expedientes en papel).
+- Capacitaciones en vivo de EE y DO (79ctBzbS4sM, VhLNIFx6vGc, abUzxMDshPU, o5JmzdLsxZ8, jYSjZgEBqv4, N8tBhDHV-Jc,
+  RyC9XpTfIjw, JOtz0um3h_U, pHdJczkJo4Q) → se leyeron las preguntas del público: 17 situaciones nuevas, cada una con
+  el video como fuente. Se tomó siempre la respuesta más nueva cuando dos capacitaciones dicen cosas distintas (ej.
+  aviso por mail: 2025 «al correo de Intranet», 2026 «un mail general a la oficina, si está configurado»).
+- Firmar documento conjunto (13jhoq8VvuA), Firma electrónica para Municipios y Comunas (EM83MJ7a6rE) → tips.
+
+**06/12: chat «Compras H E Eva Perón» (export de WhatsApp hasta el 03/12, copia en `historialWp/`, no se sube).**
+La usuaria indicó que lo que responde la referente de implementación de TIMBÓ en ese grupo es respuesta confirmada.
+Pasaron a verificadas en `scripts/importar_faq_chats.py`: decisorio definitivo (y el término del glosario), SIN (no
+abre / alta de usuarios), Mesa de Movimientos, marca de agua, código de jurisdicción contratante, quién corre la vista.
+Nuevas: publicar en el portal a mano (Circ. 04/2026), dónde van las constancias (expediente de la gestión), acta
+nativa digital, nada a la hora de apertura (bandeja «Asignados» de los evaluadores). Sin respuesta (solo /admin):
+oferta presentada después de la apertura, pagaré físico en la evaluación, formularios que no se guardan. Corregido
+el texto de `link-publicacion-portal-compras` (Expedientes): mezclaba la publicación con la vista al TCP.
+
 ## Normativa leída el 16/11/2026 (documentos que nunca se habían leído completos)
 
 Fuente: las páginas oficiales de normativa de TIMBÓ y de Compras, comparadas

@@ -23,6 +23,12 @@ FUENTES = {
     "Canal Secretaría de Gestión Pública": "https://www.youtube.com/@SecretariadeGestionPublica/videos",
     "Lista Timbó Compras (proveedores)": "https://www.youtube.com/playlist?list=PLJKcMr5XTsSc5jJV-Uszw7OXCzG3LwG76",
     "Lista APP-TimboCompras (organismos)": "https://www.youtube.com/playlist?list=PLJKcMr5XTsSe33vph6nNpxnZpu8D3RsBE",
+    # Las capacitaciones en vivo no aparecen en /videos (se encontraron 20 sin revisar el 06/12/2026).
+    "Transmisiones en vivo del canal": "https://www.youtube.com/@SecretariadeGestionPublica/streams",
+    "Cortos del canal": "https://www.youtube.com/@SecretariadeGestionPublica/shorts",
+    "Lista Timboteca": "https://www.youtube.com/playlist?list=PLJKcMr5XTsSdd4pMVucLqmNkxroLsCOCc",
+    "Lista Timbó para la Reforma": "https://www.youtube.com/playlist?list=PLJKcMr5XTsSfixVTVAyKaFSB-tU5tWo69",
+    "Lista Gestión de Expedientes Electrónicos y Documentos Oficiales": "https://www.youtube.com/playlist?list=PLJKcMr5XTsSeas_KR19amw5rOqlBKD7__",
 }
 
 

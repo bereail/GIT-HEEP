@@ -1200,12 +1200,19 @@
         {
           "slug": "publicar-en-portal",
           "titulo": "Publicar la gestión en el portal de compras",
-          "minutos": 4,
+          "minutos": 7,
           "dificultad": "intermedio",
           "bloques": [
             {
               "type": "text",
               "text": "Una vez aprobado el pliego en TIMBÓ, la publicación tiene dos partes: cargar la gestión en el portal web y pedir el aviso oficial. Así lo indica la Circular SCyGB 04/2026, dirigida a las jurisdicciones de la Administración Pública Central."
+            },
+            {
+              "type": "prereq",
+              "items": [
+                "Usuario del portal: pedilo a gestioncontrataciones@santafe.gob.ar con nombre, apellido, DNI, si sos de planta o contratado/a y un correo personal. Es personal e intransferible.",
+                "Para entrar: santafe.gob.ar → Licitaciones → Búsqueda → \"Ingresar\" → Gestiones de compra → \"Nueva gestión\"."
+              ]
             },
             {
               "type": "step",
@@ -1273,6 +1280,92 @@
             {
               "type": "tip",
               "text": "Circular 04/2026: compras.santafe.gob.ar/wp-content/uploads/sites/87/2026/05/CIRCULAR-004-26.pdf"
+            },
+            {
+              "type": "diagram",
+              "variant": "table",
+              "title": "Otros campos de \"Nueva gestión\" (capacitación oficial de la SCyGB)",
+              "columns": [
+                "Campo",
+                "Qué poner"
+              ],
+              "rows": [
+                [
+                  "Tipo de gestión",
+                  "El que corresponda (licitación pública o privada, contratación directa…). No existe el tipo \"otros\"."
+                ],
+                [
+                  "Modalidad",
+                  "\"Sin modalidad\", casi siempre."
+                ],
+                [
+                  "Número",
+                  "Correlativo por tipo de gestión y por año: cada tipo empieza en 1 y vuelve a 1 cada año. Es único: el sistema no deja repetirlo."
+                ],
+                [
+                  "Objeto",
+                  "\"Adquisición de… / Contratación del servicio de… con destino a…\". Sirve para que la encuentren en el buscador."
+                ],
+                [
+                  "Fecha y hora de publicación",
+                  "Viene con la de hoy. Si la movés sin querer, la gestión no aparece publicada."
+                ],
+                [
+                  "Fecha de la gestión",
+                  "En los hospitales, la fecha del decisorio que aprueba el llamado."
+                ],
+                [
+                  "Moneda",
+                  "Pesos: el presupuesto oficial se publica siempre en pesos."
+                ],
+                [
+                  "Organismo",
+                  "El propio hospital (es a la vez licitante y comitente)."
+                ],
+                [
+                  "Rubros y subrubros",
+                  "A todos los proveedores inscriptos en esos rubros les llega la invitación por el boletín."
+                ]
+              ]
+            },
+            {
+              "type": "step",
+              "number": 4,
+              "explanation": "Cargá los archivos del llamado.",
+              "doThis": "\"Agregar anexo\" → tipo \"Pliego\" → el PDF. Van como \"Pliego\" el Pliego Único (en todas las gestiones, también en las directas), el pliego particular y, antes de la apertura, las circulares, rectificatorias y prórrogas.",
+              "lookFor": "Siempre en PDF. Si usás otros tipos de anexo, el portal los ordena al final y se mezclan con los de etapas posteriores."
+            },
+            {
+              "type": "step",
+              "number": 5,
+              "explanation": "A medida que avanza: \"Administrar gestiones\".",
+              "doThis": "Buscá la gestión y agregá el acta de apertura, el informe de preadjudicación y el acto de adjudicación (en el hospital, el decisorio con proveedores y montos; lo ideal es sumar también la orden de compra).",
+              "lookFor": "Son documentos obligatorios (Resolución SCyGB 081/25). Si cambiás la fecha de apertura con \"Editar gestión\", el portal agrega solo la leyenda \"Nueva fecha de apertura\"."
+            },
+            {
+              "type": "step",
+              "number": 6,
+              "explanation": "Al terminar: \"Concluir gestión\".",
+              "doThis": "Dentro de los 2 días hábiles desde el acto de adjudicación (o el que la deja sin efecto o desierta): \"Concluir gestión\" y en Observaciones el acto con que se concluye.",
+              "lookFor": "Si no se concluye, el organismo no puede publicar gestiones nuevas hasta corregirlo (Res. 081/25, art. 4; Circular SCyGB 04/2025). El estado \"En trámite\" lo pone solo el sistema al día siguiente de la apertura. Si te equivocás, existe \"Desconcluir gestión\"."
+            },
+            {
+              "type": "tip",
+              "text": "Publicá en el mismo momento en que se aprueba la gestión, no días antes de la apertura: el boletín avisa a los proveedores recién cuando publicás. En una contratación directa, dales por lo menos 5 días para cotizar."
+            },
+            {
+              "type": "tip",
+              "text": "En \"Reportes\" ves qué proveedores descargaron el pliego (el portal pide el CUIT para descargarlo). \"Pliegos en elaboración\" es otra cosa: un borrador opcional para recibir observaciones (mínimo 3 días hábiles), sin número ni fecha de apertura y sin aviso por boletín."
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/w6KwEmN_Glo",
+              "title": "Procedimiento de carga en la Cartelera de Contrataciones (capacitación de la SCyGB)",
+              "minutos": 64
+            },
+            {
+              "type": "tip",
+              "text": "Circular SCyGB 04/2025 (Res. 081/25): compras.santafe.gob.ar/wp-content/uploads/sites/87/2026/05/CIRCULAR-4-2025-S.C.-y-G.B.-.-1.pdf"
             }
           ],
           "quiz": [
@@ -1281,6 +1374,12 @@
               "question": "En el portal hay que completar la fecha y hora límite de presentación de ofertas.",
               "answer": false,
               "explanation": "La Circular 04/2026 indica dejarla vacía, igual que el lugar de apertura."
+            },
+            {
+              "type": "true-false",
+              "question": "Después de adjudicar, hay que pasar la gestión a \"Concluida\" en el portal dentro de los 2 días hábiles.",
+              "answer": true,
+              "explanation": "Lo fija la Resolución SCyGB 081/25 y lo recuerda la Circular SCyGB 04/2025. Si no se hace, no se pueden publicar gestiones nuevas."
             }
           ]
         },
@@ -2225,15 +2324,15 @@
               "rows": [
                 [
                   "Ver quién se interesó",
-                  "La grilla de ofertas muestra qué proveedores participan y si ya presentaron (no muestra el contenido). Se puede descargar"
+                  "La grilla de ofertas muestra qué proveedores participan (nombre, CUIT y a quién representa) y en qué estado están: «Participar del proceso» u «Oferta presentada». No muestra el contenido de las ofertas. Se puede descargar"
                 ],
                 [
                   "Responder consultas",
-                  "Cuando un proveedor consulta, les llega un aviso al Gestor y al Supervisor. El Gestor responde con una circular desde \"Iniciar circulares\""
+                  "Cuando un proveedor consulta, les llega un aviso al Gestor y al Supervisor. El Gestor responde con una circular aclaratoria desde «Iniciar circulares». También puede emitir circulares de oficio"
                 ],
                 [
                   "Cambiar el pliego",
-                  "Circular modificatoria: vuelve a una etapa anterior y suspende el proceso (por ejemplo, para mover la fecha de apertura)"
+                  "Circular modificatoria: para mover la fecha de apertura o hacer un cambio sustancial del pliego. Mientras tanto, a los proveedores el proceso les figura en edición"
                 ],
                 [
                   "Dejar sin efecto",
@@ -2261,7 +2360,13 @@
             },
             {
               "type": "tip",
-              "text": "\"Ver flujo\" te muestra en qué parte del proceso estás, y \"Historial\", quién hizo qué. Sirven mucho cuando algo volvió para atrás."
+              "text": "«Ver flujo» te muestra en qué parte del proceso estás: el camino recorrido aparece en verde. Sirve mucho cuando algo volvió para atrás."
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/Kkt7GxVnIHA",
+              "title": "Clase 02 – Confección de pliego (el estado «Publicado», desde el min. 1:00)",
+              "minutos": 66
             }
           ],
           "quiz": [
@@ -2617,12 +2722,12 @@
         {
           "slug": "pedir-alta-articulo",
           "titulo": "Pedir el alta de un artículo que falta en el catálogo",
-          "minutos": 4,
+          "minutos": 7,
           "dificultad": "intermedio",
           "bloques": [
             {
               "type": "text",
-              "text": "Si el bien o el servicio que necesitás no está en el catálogo, se pide el alta. El camino depende de qué sea: los medicamentos y descartables del área Farmacia se piden a través del Servicio de Farmacia del hospital; todo lo demás, con el formulario CAByS."
+              "text": "Si el bien o el servicio que necesitás no está en el catálogo, se pide el alta. El camino depende de qué sea: los medicamentos (rubro 37) y los productos médicos (rubro 38) van por una planilla Excel que no manda el hospital directamente; todo lo demás, con el formulario CAByS."
             },
             {
               "type": "diagram",
@@ -2634,12 +2739,16 @@
               ],
               "rows": [
                 [
-                  "Medicamentos y productos descartables (área Farmacia)",
-                  "A través del Servicio de Farmacia de tu hospital (guía oficial del Ministerio de Salud, al final de esta lección)."
+                  "Medicamentos y productos del área Farmacia",
+                  "El Servicio de Farmacia del hospital lo pide a la Dirección de Farmacia, que lo crea en SUFYD; la Sectorial de Salud lo manda en Excel a la Subsecretaría para el alta en SIPAF. Ya se hacía así y sigue igual."
                 ],
                 [
-                  "Artículos generales y lugares de entrega",
-                  "Formulario \"Timbó Compras: Alta de bienes y servicios CAByS\" (los pasos de abajo)."
+                  "Otros productos médicos y reactivos que no pasan por Farmacia (laboratorio, prótesis, marcapasos…)",
+                  "También por Excel, enviado por el Ministerio de Salud (no por el hospital). El circuito para estos se estaba definiendo el 01/12/2026: consultalo con la Sectorial antes de mandar nada."
+                ],
+                [
+                  "Artículos generales, servicios y lugares de entrega",
+                  "Formulario \"Timbó Compras: Alta de bienes y servicios CAByS\" (los pasos de abajo) para hasta 10 o 15 artículos. Si son más, un Excel con el modelo de la Sectorial (especie, familia, elemento, ítem específico en blanco, descripción del artículo y clasificador del gasto), a coordinar con la Sectorial."
                 ]
               ]
             },
@@ -2648,7 +2757,7 @@
               "number": 1,
               "explanation": "Primero, buscalo bien.",
               "doThis": "Buscá en el catálogo web del Portal de Compras (santafe.gov.ar/gestionesdecompras/site/index.php?a=catalogo.index) con palabras clave y sinónimos.",
-              "lookFor": "Solo si no aparece, seguí con el formulario."
+              "lookFor": "Solo si no aparece, seguí con el formulario. El catálogo web es lo mismo que está cargado en SIPAF (los hospitales no tienen acceso a SIPAF). Probá sinónimos (\"mueble\" o \"mobiliario\") y usá el genérico que ya existe: no dupliques bienes."
             },
             {
               "type": "step",
@@ -2661,14 +2770,14 @@
               "type": "step",
               "number": 3,
               "explanation": "Completá el encabezado.",
-              "doThis": "Fecha, Jurisdicción (el nombre completo de tu hospital), Solicitante y Email de contacto institucional. Ahí te llega la respuesta."
+              "doThis": "Fecha, Jurisdicción (el nombre completo de tu hospital), Solicitante, teléfono y Email de contacto institucional. Revisá bien el correo: a esa dirección te responden con el código de alta; si está mal escrito, nunca te llega."
             },
             {
               "type": "step",
               "number": 4,
               "explanation": "Cargá cada bien o servicio.",
-              "doThis": "En \"Bienes y servicios\", tocá \"+ Nueva línea\" y completá rubro, subrubro, elemento (con los códigos del catálogo), la descripción, el objeto del gasto y la unidad de medida. Después, \"Agregar\".",
-              "lookFor": "Para hospitales es obligatorio poner el código externo en el campo \"Nombre o descripción\"."
+              "doThis": "En \"Bienes y servicios\", tocá \"+ Nueva línea\": rubro (especie), subrubro (familia) y elemento con los códigos del catálogo; en ítem específico, las características del bien (dosis, medida, material); el objeto del gasto en sus 4 campos (inciso, partida principal, parcial y subparcial); la unidad de medida (cómo se comercializa); la marca y los adjuntos, si querés. Después, \"Agregar\".",
+              "lookFor": "El ítem específico va en MAYÚSCULAS, sin tildes ni ñ, y sin la unidad de medida (\"por litro\", \"por envase\"): esa va en su campo. Para hospitales es obligatorio poner el código externo en el campo \"Nombre o descripción\" (Res. 292/2026); en los medicamentos que vienen de SUFYD, ese código lo manda la Sectorial."
             },
             {
               "type": "step",
@@ -2681,7 +2790,7 @@
               "type": "step",
               "number": 6,
               "explanation": "Mandalo a firmar.",
-              "doThis": "Completá la referencia, el destinatario que indica la resolución y los adjuntos (fichas técnicas, fotos). Después: Acciones → \"Enviar a Firmar\" → Continuar → Confirmar.",
+              "doThis": "Completá la referencia (algo que identifique el pedido, por ejemplo \"Adquisición de computadoras para el Hospital…\"), el destinatario de la Subsecretaría que indica la resolución y los adjuntos (fichas técnicas, fotos). Después: Acciones → \"Enviar a Firmar\" a un superior que lo controle → comentario (\"para su firma y control\") → Continuar → Confirmar.",
               "lookFor": "Lo firma el responsable del área desde su bandeja de pendientes (\"Evaluar\")."
             },
             {
@@ -2690,7 +2799,55 @@
             },
             {
               "type": "tip",
-              "text": "La Unidad Rectora Central revisa el pedido y, si lo aprueba, le asigna el código en el catálogo y te avisa por correo."
+              "text": "Cuando firma la última persona, el documento le llega a la Subsecretaría por Comunicaciones oficiales. Ahí lo revisan, cargan el bien en SIPAF y te mandan un mail con el código de alta, citando el número del formulario. Recién con ese mail termina el trámite: \"Aprobado\" en tu bandeja solo quiere decir que el documento se firmó. Si el formulario está completo, tarda uno a tres días; si falta el rubro o no está bien elegido, te lo devuelven."
+            },
+            {
+              "type": "diagram",
+              "variant": "table",
+              "title": "El objeto del gasto: el primer número (inciso)",
+              "columns": [
+                "Inciso",
+                "Qué es",
+                "Ejemplo"
+              ],
+              "rows": [
+                [
+                  "2",
+                  "Bienes de consumo",
+                  "Medicamentos, reactivos, artículos de limpieza (2.5.1, 2.5.2…)"
+                ],
+                [
+                  "3",
+                  "Servicios",
+                  "Mantenimiento, limpieza de un inmueble"
+                ],
+                [
+                  "4",
+                  "Bienes de uso",
+                  "Una computadora"
+                ],
+                [
+                  "5",
+                  "Transferencias",
+                  "Los ítems \"para ayuda social\": son de otro ministerio, no los pidas"
+                ]
+              ]
+            },
+            {
+              "type": "tip",
+              "text": "El catálogo se ordena en rubro (especie) → subrubro (familia) → elemento → ítem específico. El código que te dan es el del ítem específico. En TIMBÓ Compras el pliego se arma a nivel de ítem específico: si usás uno demasiado genérico, después cuesta comparar las ofertas en el cuadro comparativo."
+            },
+            {
+              "type": "tip",
+              "text": "El mismo formulario sirve para pedir un lugar de entrega que no esté cargado (por ejemplo, un depósito del hospital): \"Lugares de entrega\" → \"+ Nueva línea\" → denominación, dirección, departamento y teléfono."
+            },
+            {
+              "type": "tip",
+              "text": "Fuente de lo que dice esta lección sobre el circuito y los campos: Reunión de la Subsecretaría de Contrataciones y Gestión de Bienes con la Sectorial de Salud sobre el alta de bienes en el Nomenclador (01/12/2026)."
+            },
+            {
+              "type": "tip",
+              "text": "No esperes a que la compra sea urgente: si ya sabés que vas a licitar algo en unos meses, revisá ahora que los artículos estén en el catálogo y pedí los que falten."
             },
             {
               "type": "tip",
@@ -2718,7 +2875,13 @@
                 "Por mail a la mesa de ayuda"
               ],
               "correctIndex": 0,
-              "explanation": "La guía del Ministerio de Salud indica que los medicamentos y descartables del área Farmacia se piden a través del Servicio de Farmacia del efector. El CAByS es para los demás bienes y servicios."
+              "explanation": "Los medicamentos los pide el Servicio de Farmacia a la Dirección de Farmacia (SUFYD); no van por el formulario CAByS."
+            },
+            {
+              "type": "true-false",
+              "question": "Si el formulario CAByS figura \"Aprobado\" en mi bandeja, el artículo ya está dado de alta.",
+              "answer": false,
+              "explanation": "\"Aprobado\" solo indica que el documento se firmó. El alta termina con el mail de la Subsecretaría que trae el código."
             }
           ]
         }
@@ -2966,9 +3129,9 @@
     },
     {
       "termino": "Decisorio definitivo",
-      "definicion": "El decisorio que se sube al expediente y a TIMBÓ Compras después de la vista del Tribunal de Cuentas.",
+      "definicion": "El decisorio que se sube al expediente y a TIMBÓ Compras. En TIMBÓ Compras, además, se vincula el Documento Oficial que aprueba el pliego para pasar a la etapa siguiente (confirmado por el equipo de implementación de TIMBÓ, 10/11/2026).",
       "modulo": "Gestión interna",
-      "verificado": false
+      "verificado": true
     },
     {
       "termino": "TCP",
@@ -3291,6 +3454,118 @@
       "solucion": "Sí, con la contratación directa del art. 116, inc. c, ap. 9 de la Ley 12.510: a inscriptos en el Registro Provincial de Emprendedores (Ley 12.375) o en el Registro Nacional de Efectores de la Economía Social, hasta el 30 % del tope de la licitación privada por cada uno. La jurisdicción completa el formulario de cotización y lo manda a la SCyGB, que pide las cotizaciones (Ley 13.861 y Decreto 667/2019).",
       "categoria_libre": "Contrataciones directas",
       "verificado": true
+    },
+    {
+      "slug": "usuario-portal-compras",
+      "situacion": "¿Cómo consigo usuario para publicar en el portal de compras?",
+      "descripcion": "Tenés que cargar una gestión en la cartelera de la Provincia y no tenés usuario.",
+      "solucion": "Pedilo por correo a gestioncontrataciones@santafe.gob.ar con nombre, apellido, DNI, si sos de planta o contratado/a y un correo personal (ahí te mandan la clave). Es personal e intransferible.",
+      "notas_adicionales": "Capacitación oficial de la SCyGB sobre la cartelera: https://youtu.be/w6KwEmN_Glo",
+      "categoria_libre": "Publicación en el portal",
+      "verificado": true,
+      "tutorial_categoria_slug": "gestion-interna",
+      "tutorial_slug": "publicar-en-portal"
+    },
+    {
+      "slug": "numeracion-gestiones-portal",
+      "situacion": "¿Cómo se numeran las gestiones en el portal?",
+      "descripcion": "No sabés si seguir la numeración de las directas al cargar una licitación, o si se reinicia cada año.",
+      "solucion": "Correlativa por tipo de gestión y por año: las licitaciones privadas, las públicas y las directas empiezan cada una en 1, y todas vuelven a 1 cuando empieza el año. El número es único para esa gestión: el sistema no deja repetirlo.",
+      "notas_adicionales": "Capacitación oficial de la SCyGB sobre la cartelera: https://youtu.be/w6KwEmN_Glo",
+      "categoria_libre": "Publicación en el portal",
+      "verificado": true,
+      "tutorial_categoria_slug": "gestion-interna",
+      "tutorial_slug": "publicar-en-portal"
+    },
+    {
+      "slug": "que-documentos-publicar-portal",
+      "situacion": "¿Qué documentos hay que subir sí o sí al portal?",
+      "descripcion": "No está claro qué archivos de la gestión son obligatorios en la cartelera.",
+      "solucion": "Los pliegos (Pliego Único, particular, circulares y rectificatorias), el acta de apertura, el informe de preadjudicación y el acto de adjudicación final (o el que la deja sin efecto o desierta). En el hospital alcanza el decisorio con proveedores y montos; lo ideal es sumar la orden de compra.",
+      "notas_adicionales": "Resolución SCyGB 081/25, recordada en la Circular SCyGB 04/2025. Lo del decisorio y la orden de compra lo respondió la SCyGB en su capacitación: https://youtu.be/w6KwEmN_Glo",
+      "categoria_libre": "Publicación en el portal",
+      "verificado": true,
+      "tutorial_categoria_slug": "gestion-interna",
+      "tutorial_slug": "publicar-en-portal"
+    },
+    {
+      "slug": "concluir-gestion-portal",
+      "situacion": "La gestión sigue \"En trámite\" en el portal aunque ya adjudicamos",
+      "descripcion": "Terminó la compra pero en la cartelera sigue figurando en trámite.",
+      "causa": "El paso a \"Concluida\" no es automático: lo tiene que hacer el organismo.",
+      "solucion": "En el panel, \"Concluir gestión\" y en Observaciones el acto con el que se concluye. Hay que hacerlo dentro de los 2 días hábiles desde el acto de adjudicación o el que la deja sin efecto.",
+      "notas_adicionales": "Si no se hace, el organismo no puede publicar gestiones nuevas (Res. SCyGB 081/25, art. 4; Circular SCyGB 04/2025).",
+      "categoria_libre": "Publicación en el portal",
+      "verificado": true,
+      "tutorial_categoria_slug": "gestion-interna",
+      "tutorial_slug": "publicar-en-portal"
+    },
+    {
+      "slug": "directas-tambien-se-publican",
+      "situacion": "¿Las contrataciones directas también se publican en el portal?",
+      "descripcion": "Dudas sobre si una directa va a la cartelera y si lleva el Pliego Único.",
+      "solucion": "Sí: toda gestión de la Ley 12.510 se publica, también las directas, y lleva el Pliego Único como anexo \"Pliego\". Publicala apenas se aprueba y dale al proveedor por lo menos 5 días para cotizar.",
+      "notas_adicionales": "Capacitación oficial de la SCyGB sobre la cartelera: https://youtu.be/w6KwEmN_Glo",
+      "categoria_libre": "Publicación en el portal",
+      "verificado": true,
+      "tutorial_categoria_slug": "gestion-interna",
+      "tutorial_slug": "publicar-en-portal"
+    },
+    {
+      "slug": "formulario-cabys-aprobado-sin-codigo",
+      "situacion": "El formulario CAByS dice \"Aprobado\" pero el artículo no aparece en el catálogo web",
+      "descripcion": "Firmaste el pedido de alta y todavía no está el código.",
+      "causa": "\"Aprobado\" solo indica que el documento oficial se firmó: el alta todavía no se hizo.",
+      "solucion": "El pedido le llega a la Subsecretaría por Comunicaciones oficiales; ahí lo revisan, lo cargan en SIPAF y te responden por mail, al correo que pusiste en el formulario, con el código. Si está completo tarda uno a tres días. Si el correo estaba mal escrito, la respuesta no te llega.",
+      "notas_adicionales": "Reunión de la Subsecretaría de Contrataciones y Gestión de Bienes con la Sectorial de Salud sobre el alta de bienes en el Nomenclador (01/12/2026).",
+      "categoria_libre": "Artículos y disponibilidad",
+      "verificado": true,
+      "tutorial_categoria_slug": "gestion-interna",
+      "tutorial_slug": "pedir-alta-articulo"
+    },
+    {
+      "slug": "reactivos-protesis-alta-articulo",
+      "situacion": "¿Cómo pido el alta de reactivos de laboratorio, prótesis u otros productos médicos que no maneja Farmacia?",
+      "descripcion": "No pasan por el Servicio de Farmacia, pero son productos médicos (rubro 38).",
+      "solucion": "Los medicamentos y productos médicos van por Excel, enviado por el Ministerio de Salud, no por el hospital ni con el formulario CAByS. Para los que no pasan por Farmacia, el circuito se estaba definiendo en la reunión del 01/12/2026: antes de mandar nada, consultalo con la Sectorial de Salud.",
+      "notas_adicionales": "Reunión de la Subsecretaría de Contrataciones y Gestión de Bienes con la Sectorial de Salud sobre el alta de bienes en el Nomenclador (01/12/2026).",
+      "categoria_libre": "Artículos y disponibilidad",
+      "verificado": true,
+      "tutorial_categoria_slug": "gestion-interna",
+      "tutorial_slug": "pedir-alta-articulo"
+    },
+    {
+      "slug": "que-es-el-objeto-del-gasto",
+      "situacion": "¿Qué es el objeto del gasto que pide el formulario?",
+      "descripcion": "No sabés qué número poner.",
+      "solucion": "Es el clasificador presupuestario: dice qué tipo de gasto se imputa. El primer número es el inciso: 2 bienes de consumo, 3 servicios, 4 bienes de uso (por ejemplo, una computadora), 5 transferencias. En el formulario va en 4 campos: inciso, partida principal, parcial y subparcial. Lo ves en el catálogo web junto a cada bien.",
+      "notas_adicionales": "Reunión de la Subsecretaría de Contrataciones y Gestión de Bienes con la Sectorial de Salud sobre el alta de bienes en el Nomenclador (01/12/2026).",
+      "categoria_libre": "Artículos y disponibilidad",
+      "verificado": true,
+      "tutorial_categoria_slug": "gestion-interna",
+      "tutorial_slug": "pedir-alta-articulo"
+    },
+    {
+      "slug": "unidad-de-medida-o-item-especifico",
+      "situacion": "¿Dónde pongo \"por litro\" o \"por envase\" en el formulario CAByS?",
+      "descripcion": "Dudas entre el ítem específico y la unidad de medida.",
+      "solucion": "En el campo \"Unidad de medida\" (cómo se comercializa: unidad, botella, envase). En el ítem específico van solo las características del bien (dosis, medida, material), en MAYÚSCULAS y sin tildes ni ñ.",
+      "notas_adicionales": "Reunión de la Subsecretaría de Contrataciones y Gestión de Bienes con la Sectorial de Salud sobre el alta de bienes en el Nomenclador (01/12/2026).",
+      "categoria_libre": "Artículos y disponibilidad",
+      "verificado": true,
+      "tutorial_categoria_slug": "gestion-interna",
+      "tutorial_slug": "pedir-alta-articulo"
+    },
+    {
+      "slug": "obras-publicas-catalogo",
+      "situacion": "¿Las obras públicas del hospital se piden por el catálogo o por TIMBÓ Compras?",
+      "descripcion": "Una obra en el hospital en la que interviene el Ministerio de Obras Públicas.",
+      "solucion": "No: el catálogo es de bienes y servicios, y por ahora TIMBÓ Compras tampoco se usa para obras públicas.",
+      "notas_adicionales": "Reunión de la Subsecretaría de Contrataciones y Gestión de Bienes con la Sectorial de Salud sobre el alta de bienes en el Nomenclador (01/12/2026).",
+      "categoria_libre": "Artículos y disponibilidad",
+      "verificado": true,
+      "tutorial_categoria_slug": "gestion-interna",
+      "tutorial_slug": "pedir-alta-articulo"
     }
   ],
   "tareas": [

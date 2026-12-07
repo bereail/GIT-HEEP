@@ -184,9 +184,9 @@
         "nota": "Tanda 3 + pantalla: reescrita contra el Paso 02 (Yq1RArIxk2I)."
       },
       "gestor-mientras-esta-publicado": {
-        "estado": "parcial",
-        "fecha": "16/11/2026",
-        "nota": "Tanda 3: normativa cotejada; no se cotejó contra video en la pasada del 28/11."
+        "estado": "verificada",
+        "fecha": "06/12/2026",
+        "nota": "Tanda 3 + pantalla: Clase 02 (Kkt7GxVnIHA, min. 1:00–1:05) y Clase 03 (Lnd2-_XiOXI). Se sacaron «Historial» y «vuelve a una etapa anterior» (sin fuente). La clase muestra «dejar sin efecto» en las acciones del Gestor; la lección sigue a la Circ. UG 7/2026 (Supervisor)."
       },
       "evaluador-evaluar-ofertas": {
         "estado": "verificada",
@@ -431,19 +431,19 @@
         "nota": "Ingreso contra el curso «Timbó paso a paso» (guías de los Módulos 4 y 5; CUIL, IUP o correo y la clave del recibo de sueldo: Módulo 2 y evaluación final). Correo de cortesía: Circ. UG 7/2026, punto 5 y glosario (se sacó «es temporal», sin fuente)."
       },
       "firmador-digital-web": {
-        "estado": "revision-general",
-        "fecha": "30/11/2026",
-        "nota": "Corregido: la firma electrónica no reemplaza a la manuscrita (Módulo 2 del curso de Administrador Local). Los pasos dependen del manual del Firmador (la copia bajada el 30/11 está incompleta) y del video."
+        "estado": "verificada",
+        "fecha": "06/12/2026",
+        "nota": "Pasos cotejados con el video ETjXfXTyaBg (subtítulos). Corregido: la firma electrónica tiene para la APP la misma eficacia que la manuscrita; solo vale en el entorno digital."
       },
       "documento-importado-y-embebidos": {
-        "estado": "revision-general",
-        "fecha": "30/11/2026",
-        "nota": "Tipos y propiedades coinciden con el Módulo 5; los pasos (Firmar yo mismo, ver embebidos en Acrobat) dependen de videos que no se pudieron bajar el 30/11."
+        "estado": "verificada",
+        "fecha": "06/12/2026",
+        "nota": "Pasos cotejados con WfMIejZNniU y hZvrxPtLjYQ (subtítulos): Firmar yo mismo, Aprobar y firmar, embebidos en Acrobat. Sacado el ejemplo «nota escaneada» (los documentos son nativos digitales)."
       },
       "hacer-tramite-como-ciudadano": {
-        "estado": "revision-general",
-        "fecha": "30/11/2026",
-        "nota": "Lo de «Necesita información» coincide con la guía de Atención Virtual; el resto depende de los 4 videos del ciudadano, no bajados el 30/11."
+        "estado": "verificada",
+        "fecha": "06/12/2026",
+        "nota": "Cotejada con n0qxSRoAFaM, BwsDF4xZMmQ, gV_qoxpmAjE, M2AUtzccRyI y 8ba14toewQ8 (subtítulos). Corregido: más visitados/agrupados son del Portal de Gestiones; el orden es Iniciar trámite → formulario → Enviar."
       }
     },
     "mihospital": {

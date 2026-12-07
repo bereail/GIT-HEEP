@@ -1171,7 +1171,7 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Si el documento ya lo tenés en PDF (por ejemplo, una nota escaneada o un certificado), se sube como documento oficial \"importado\". Si además necesitás adjuntarle otros archivos que no se pueden tocar (por ejemplo, algo ya firmado digitalmente), van como embebidos."
+              "text": "Si el documento ya lo tenés en PDF (por ejemplo, una nota armada en Word y pasada a PDF), se sube como documento oficial \"importado\". Si tenés que trabajar sobre algo que ya está firmado digitalmente, va como embebido adentro de un documento nuevo: es obligatorio para no romper esa firma."
             },
             {
               "type": "step",
@@ -1289,6 +1289,20 @@
               "text": "La referencia es el título con el que después se busca el documento: escribila clara y concreta. Si le pedís el documento a otra persona, podés mandarle un \"archivo de trabajo\" (por ejemplo, un modelo de nota) como ayuda."
             },
             {
+              "type": "tip",
+              "text": "Cuando firma la última persona, el documento vuelve a \"Aprobados\" de quien lo pidió (el solicitante), no de quien lo produjo. La referencia admite hasta 100 caracteres."
+            },
+            {
+              "type": "warning",
+              "text": "Un documento firmado no se puede modificar (se rompe la firma). Si ya empezó la cadena y hay un error, alguien que todavía no firmó lo rechaza y se hace de nuevo. \"Enviar a revisar\" sirve antes de la primera firma."
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/VhLNIFx6vGc",
+              "title": "DO y EE en Timbó (capacitación, junio 2025)",
+              "minutos": 78
+            },
+            {
               "type": "video",
               "url": "https://youtu.be/aslFJaruz68",
               "title": "Documentos Oficiales ¿Cómo lo hacemos?",
@@ -1345,6 +1359,16 @@
             {
               "type": "tip",
               "text": "Si hay más firmantes en la cadena, el documento pasa automáticamente al siguiente apenas vos confirmás tu firma."
+            },
+            {
+              "type": "tip",
+              "text": "Después de firmar, el documento ya no está en tus Pendientes: lo encontrás en \"Aprobados\" y, al visualizarlo, se ven todas las firmas."
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/13jhoq8VvuA",
+              "title": "Cómo firmar un documento conjunto",
+              "minutos": 2
             }
           ],
           "quiz": []
@@ -1533,6 +1557,24 @@
             {
               "type": "tip",
               "text": "Si es una notificación formal de un acto (con los requisitos de la Ley 14.428), elegí el tipo \"Notificaciones con plazo\" o \"Notificaciones sin plazo\", con el atributo \"comunicable externo\". A la persona le llega un mail de aviso a la dirección de su ID Ciudadana."
+            },
+            {
+              "type": "tip",
+              "text": "En la capacitación oficial de mayo de 2026 los tipos se llaman \"Notificación\" y \"Notificación reservada\". La reservada no la ve nadie más: agregá a quienes la tengan que ver. Cualquier documento con el atributo comunicable externo llega igual al domicilio digital."
+            },
+            {
+              "type": "tip",
+              "text": "La persona queda notificada en el momento en que se firma: le llega al instante. Desde la administración no se ve si la leyó, y no tiene que responder nada. Los plazos corren según la ley de procedimiento."
+            },
+            {
+              "type": "tip",
+              "text": "El documento no queda en el expediente solo: copiá su número y vinculalo. Si notificás una resolución, pegá el enlace del SIN. Si embebés otro archivo, avisalo en el texto (\"contiene un archivo embebido; descargá la notificación para verlo\")."
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/VUabd4kBjkg",
+              "title": "Comunicaciones y Notificaciones Oficiales (capacitación, mayo 2026)",
+              "minutos": 36
             },
             {
               "type": "video",
@@ -1817,15 +1859,16 @@
             {
               "type": "step",
               "number": 2,
-              "explanation": "Una vez adentro, ahí encuentra los \"Trámites más visitados\" y los \"Trámites agrupados\" (por tema, por organismo o por destinatario). También puede escribir el nombre del trámite en el buscador de \"Nuevo trámite\" — por ejemplo \"SIPREC\" sugiere \"Solicitud de registro en el Sistema Provincial de Capturas, Secuestros y Paraderos\".",
-              "doThis": "Si no encuentra el trámite que busca, puede consultar el catálogo completo en santafe.gob.ar/tramites."
+              "explanation": "Busca el trámite.",
+              "doThis": "En la pestaña \"Trámites\" → \"Nuevo trámite\" aparece el menú de trámites que se pueden hacer online. Si no está en pantalla, usa el buscador (por ejemplo, \"SIPREC\" sugiere \"Solicitud de registro en el Sistema Provincial de Capturas, Secuestros y Paraderos\") → \"Iniciar trámite\".",
+              "lookFor": "Si no encuentra el trámite, está el catálogo completo en santafe.gob.ar/tramites."
             },
             {
               "type": "step",
               "number": 3,
-              "explanation": "Antes de arrancar, el sistema muestra los \"Datos del trámite\": su usuario, email, CUIL y código postal ya cargados, el nombre y la descripción del trámite, y el check de \"He leído y acepto los términos y condiciones\".",
-              "lookFor": "Si algún dato de contacto está mal, el aviso dice que hay que entrar a santafe.gob.ar/idciudadana para corregirlo (ahí se editan los datos; para crear la cuenta por primera vez se usa el Portal Ciudadano).",
-              "doThis": "Completa el formulario pedido, adjunta la documentación que le soliciten y presiona \"Iniciar trámite\"."
+              "explanation": "Confirma los datos y carga lo que se pide.",
+              "doThis": "Revisa los \"Datos del trámite\" y acepta los términos y condiciones. Después completa el formulario de Atención Virtual (→ \"Guardar\"), sube la documentación (lo obligatorio dice \"requerido\"), deja un mensaje si quiere y toca \"Enviar\".",
+              "lookFor": "Si algún dato de contacto está mal, se corrige en santafe.gob.ar/idciudadana (ahí se editan los datos; la cuenta se crea en el Portal Ciudadano)."
             },
             {
               "type": "tip",
@@ -1833,11 +1876,11 @@
             },
             {
               "type": "text",
-              "text": "El trámite enviado se puede seguir en la pestaña \"Trámites\" (bandejas Necesita información / En proceso / Finalizados). Si deriva en un expediente, el ciudadano puede seguirlo desde su propia pantalla de Atención Virtual en cualquier momento (sin tener que pedir vista, como sí hace un agente de otra oficina): en la pestaña \"Expedientes\" ve una tabla con Nombre, Usuario y fecha, Referencia y Orden de cada documento (carátula, formulario, constancias, solicitud), y por separado una sección \"Documentos enviados\" con lo que el propio ciudadano fue adjuntando después (justificaciones, comprobantes de pago, etc.)."
+              "text": "El trámite enviado se sigue en la pestaña \"Trámites\" (En proceso / Necesita información / Finalizados). Si generó un expediente, el ciudadano lo ve en la pestaña \"Expedientes\" (solo los que inició él y tienen número): adentro ve los documentos incorporados (carátula, formulario, constancias) y, aparte, \"Documentos enviados\" con lo que fue adjuntando después."
             },
             {
               "type": "tip",
-              "text": "También se puede arrancar desde santafe.gob.ar/gestionesciudadanas: busca la gestión, lee requisitos y costos, y toca \"Iniciar gestión online\", que lo lleva a Atención Virtual."
+              "text": "También se puede arrancar desde santafe.gob.ar/gestionesciudadanas: ahí están los trámites más visitados y los agrupados por tema, organismo o destinatario. Lee requisitos y costos, y toca \"Iniciar gestión online\", que lo lleva a Atención Virtual."
             },
             {
               "type": "tip",
@@ -2081,6 +2124,129 @@
             }
           ],
           "quiz": []
+        },
+        {
+          "slug": "mesa-de-entradas-presentaciones",
+          "titulo": "Mesa de entradas: qué hacer con cada presentación",
+          "minutos": 6,
+          "dificultad": "intermedio",
+          "bloques": [
+            {
+              "type": "text",
+              "text": "Desde el 1 de julio de 2026 los trámites nuevos son digitales. La Secretaría de Gestión Pública armó una guía para que todas las mesas de entradas respondan igual. Parte de cuatro reglas."
+            },
+            {
+              "type": "diagram",
+              "variant": "table",
+              "title": "Las cuatro reglas",
+              "columns": [
+                "Regla",
+                "Qué quiere decir"
+              ],
+              "rows": [
+                [
+                  "Primero lo digital",
+                  "El canal es Atención Virtual (o el medio digital propio del organismo, si lo tiene)."
+                ],
+                [
+                  "Orientar de forma accesible",
+                  "La falta de acceso digital nunca puede impedir un trámite: se orienta, se asiste y, en último caso, se recibe y se digitaliza."
+                ],
+                [
+                  "No volver atrás",
+                  "Lo que empezó digital sigue digital; lo que empezó en papel sigue en papel hasta terminar."
+                ],
+                [
+                  "Un solo trámite",
+                  "Todo lo de una misma presentación va al expediente que ya existe: nada de expedientes paralelos."
+                ]
+              ]
+            },
+            {
+              "type": "step",
+              "number": 1,
+              "explanation": "Llega por Atención Virtual.",
+              "doThis": "Si necesita expediente, caratulalo con lo que mandó el ciudadano y pasalo al área. Si no, podés remitir la atención virtual, pero solo a otra mesa de entradas (o similar), salvo que antes hayas hablado con la oficina de destino.",
+              "lookFor": "Avisale a la oficina cuando le mandás algo: puede tener plazos corriendo."
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Eligió un trámite equivocado.",
+              "doThis": "Si no corre ningún plazo, podés finalizar la atención virtual indicándole cuál es el trámite correcto (el enlace del portal).",
+              "lookFor": "Nunca finalices ni rechaces recursos, oficios o presentaciones con plazos: se les da ingreso y se derivan."
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Viene una persona a la mesa.",
+              "doThis": "1) Mostrale el trámite digital (los QR del portal ayudan). 2) Si no puede, asistila: crear o recuperar su ID Ciudadana e iniciarlo con su celular o una PC de la oficina. 3) Solo si nada de eso funciona, recibí el papel, digitalizalo, iniciá el expediente digital y pedile un contacto para el seguimiento."
+            },
+            {
+              "type": "step",
+              "number": 4,
+              "explanation": "Llega por correo postal o cadetería.",
+              "doThis": "No se rechaza: incorporalo al expediente digital o caratulá uno nuevo. Si es de un expediente en papel anterior al 1/7, se agrega a ese expediente.",
+              "lookFor": "Conviene avisarle a quien lo mandó que la próxima vez use el canal digital."
+            },
+            {
+              "type": "diagram",
+              "variant": "table",
+              "title": "Situaciones especiales",
+              "columns": [
+                "Caso",
+                "Qué se hace"
+              ],
+              "rows": [
+                [
+                  "Recurso o pronto despacho por Atención Virtual (trámite \"Recursos, impugnaciones, reclamos administrativos y pronto despacho\")",
+                  "No se caratula aparte: se agrega al expediente principal, se le aclara al ciudadano que agregarlo no significa resolverlo y se le comparte la vista externa."
+                ],
+                [
+                  "Presentación del ciudadano dentro de su propio expediente",
+                  "Se acepta. Revisá esa bandeja todos los días."
+                ],
+                [
+                  "Presentación digital sobre un expediente en papel (anterior al 1/7)",
+                  "Se le da ingreso y se deja constancia en el expediente en papel del número de atención virtual."
+                ],
+                [
+                  "Recurso digital sobre un expediente en papel",
+                  "Se caratula un expediente electrónico, se anota en cada uno el número del otro y se manda al área que tiene el de papel, aclarando que es un recurso."
+                ],
+                [
+                  "Cédula u oficio judicial traído por un oficial notificador u organismo público",
+                  "Se recibe en cualquier soporte y se inicia un expediente digital."
+                ],
+                [
+                  "Correspondencia sin trámite (agradecimientos, invitaciones)",
+                  "No se caratula ni se digitaliza: se registra y se entrega al destinatario."
+                ],
+                [
+                  "Sobre cerrado dirigido a una persona",
+                  "No se abre ni se digitaliza: se registra y se deriva."
+                ]
+              ]
+            },
+            {
+              "type": "tip",
+              "text": "Para un caso que la guía no prevé: aplicá las cuatro reglas y consultalo con tu jefe/a o con el Promotor Ministerial de Innovación, que lo lleva a la Unidad de Gestión TIMBÓ."
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/ig99koSf1uk",
+              "title": "Mesas de entrada en clave digital (Secretaría de Gestión Pública)",
+              "minutos": 57
+            }
+          ],
+          "quiz": [
+            {
+              "type": "true-false",
+              "question": "Si un recurso llega por un trámite equivocado de Atención Virtual, se puede finalizar la atención y pedir que lo presenten de nuevo.",
+              "answer": false,
+              "explanation": "Los recursos, oficios y presentaciones con plazos nunca se rechazan: se les da ingreso y se derivan."
+            }
+          ]
         }
       ]
     },
@@ -2245,13 +2411,23 @@
             },
             {
               "type": "tip",
-              "text": "La firma electrónica alcanza para firmar documentación oficial de la administración provincial (Circular UG TIMBÓ 4/2025), pero no reemplaza a la firma manuscrita: eso solo lo hace la firma digital con token (curso de Administrador Local, Módulo 2)."
+              "text": "La firma electrónica es gratuita y solo vale en el entorno digital. Para la administración pública provincial tiene la misma eficacia y valor probatorio que la firma manuscrita (video oficial del Firmador; Circular UG TIMBÓ 4/2025). Fuera de la administración, la que equivale a la manuscrita es la firma digital con token (curso de Administrador Local, Módulo 2)."
             },
             {
               "type": "video",
               "url": "https://youtu.be/ETjXfXTyaBg",
               "title": "Cómo firmar electrónicamente desde el Firmador Digital Web",
               "minutos": 3
+            },
+            {
+              "type": "tip",
+              "text": "Si son varios PDF, unilos antes de firmar: si firmás por separado y después los unís, se rompe la firma. Quien ya tiene firma digital con token no necesita el Firmador Web."
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/EM83MJ7a6rE",
+              "title": "Firma electrónica para rendiciones de Municipios y Comunas (capacitación)",
+              "minutos": 52
             },
             {
               "type": "pdf",
@@ -3268,7 +3444,7 @@
     {
       "slug": "tramites-rrhh-solo-digitales",
       "situacion": "¿Qué trámites de personal ya se hacen solo en TIMBÓ?",
-      "descripcion": "Dudas sobre si un trámite de Recursos Humanos todavía se puede hacer en papel.",
+      "descripcion": "Dudas sobre si un trámite de Recursos Humanos (un traslado, una licencia, un adicional) todavía se puede hacer en papel.",
       "solucion": "Desde el 1 de julio de 2026 no se inicia nada nuevo en papel (Decreto 2518/25). Además, la Circular UG TIMBÓ 2/2025 ya había pasado a digital, para todas las jurisdicciones, el traslado, el cambio de agrupamiento, las licencias sin goce, la promoción automática, el adicional por título, la adscripción, la comisión de servicios, la licencia anual ordinaria y el reintegro de combustible; y para Salud, las designaciones interinas (Dec. 3202/05), la actualización de fichaje CAYA y el cese o renuncia del personal permanente.",
       "notas_adicionales": "Lo que ya empezó en digital sigue en digital: no vuelve al papel (Circular UG TIMBÓ 3/2025, art. 2).",
       "categoria_libre": "Trámites digitales",
@@ -3345,6 +3521,223 @@
       "solucion": "Solo vas a poder crear, modificar o desactivar las oficinas que estén dentro de tu propio ámbito de responsabilidad (el que se definió al otorgarte el rol de Administrador Local). Las demás se ven, pero no se pueden intervenir.",
       "categoria_libre": "Administrador Local",
       "verificado": true
+    },
+    {
+      "slug": "modificar-documento-firmado",
+      "situacion": "¿Se puede corregir un documento oficial que ya está firmado?",
+      "descripcion": "Encontraste un error en un documento que ya se firmó.",
+      "solucion": "No: ningún PDF firmado se puede modificar, porque se rompe la firma. Si la cadena todavía no terminó, que lo rechace alguien que falta firmar y se hace de nuevo. Si ya está firmado e incorporado a un expediente, se corrige con una subsanación.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/VhLNIFx6vGc",
+      "verificado": true,
+      "tutorial_categoria_slug": "documentos-oficiales",
+      "tutorial_slug": "firmar-documento-oficial"
+    },
+    {
+      "slug": "falto-un-firmante",
+      "situacion": "Me olvidé de poner a un firmante en el documento oficial",
+      "descripcion": "El documento volvió aprobado pero le falta una firma.",
+      "solucion": "Hay que generar un documento nuevo con la cadena de firmantes completa. Lo más común es que alguien de la cadena lo rechace al darse cuenta de que falta una firma.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/abUzxMDshPU",
+      "verificado": true,
+      "tutorial_categoria_slug": "documentos-oficiales",
+      "tutorial_slug": "crear-documento-oficial"
+    },
+    {
+      "slug": "necesito-tramitar-la-firma-electronica",
+      "situacion": "¿Tengo que tramitar la firma electrónica para firmar en TIMBÓ?",
+      "descripcion": "No sabés si hay que pedir algo para poder firmar.",
+      "solucion": "No: todo usuario de TIMBÓ ya la tiene habilitada con su ID Ciudadana. Lo que sí hace falta es estar asignado/a a una oficina.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/VhLNIFx6vGc",
+      "verificado": true,
+      "tutorial_categoria_slug": "firma-y-seguridad",
+      "tutorial_slug": "firma-electronica-y-digital"
+    },
+    {
+      "slug": "informativo-en-otro-formato",
+      "situacion": "¿Puedo subir un Word o una imagen a un expediente?",
+      "descripcion": "Querés adjuntar un archivo que no es PDF, por ejemplo un proyecto editable.",
+      "solucion": "Al cuerpo del expediente solo entra PDF, hasta 50 MB. Como documento informativo sí podés subir otros formatos (JPG, .doc…): viaja con el expediente, sin número de orden ni firma.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/abUzxMDshPU",
+      "verificado": true,
+      "tutorial_categoria_slug": "expedientes",
+      "tutorial_slug": "incorporar-documentos"
+    },
+    {
+      "slug": "hacer-pruebas-en-timbo",
+      "situacion": "¿Puedo hacer una prueba en TIMBÓ y después borrarla?",
+      "descripcion": "Querés practicar con un expediente o documento de prueba.",
+      "solucion": "No: TIMBÓ es el sistema real y todo queda registrado. Los errores se corrigen con las herramientas del sistema (por ejemplo, subsanar). Para practicar, usá el curso \"Timbó paso a paso\" y los videos.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/o5JmzdLsxZ8",
+      "verificado": true
+    },
+    {
+      "slug": "buscar-expediente-por-dni",
+      "situacion": "¿Puedo buscar un expediente por el DNI de la persona?",
+      "descripcion": "Querés saber si ya hay un expediente iniciado por alguien, para no duplicarlo.",
+      "solucion": "Por ahora no. En Expedientes → Consulta se busca por número, iniciados o tramitados por vos, caratulados en tu repartición o jerarquía, con fechas, tema o motivo.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/o5JmzdLsxZ8",
+      "verificado": true,
+      "tutorial_categoria_slug": "expedientes",
+      "tutorial_slug": "buscar-expediente"
+    },
+    {
+      "slug": "aviso-por-mail-de-expedientes",
+      "situacion": "¿Me avisan por mail cuando me llega un expediente?",
+      "descripcion": "No sabés si te llega un correo con cada movimiento.",
+      "solucion": "Si la oficina tiene un correo configurado, llega un mail general para toda la oficina, no para cada persona. Lo recomendable es entrar al Tablero de inicio: muestra todo lo pendiente de expedientes, documentos oficiales y Atención Virtual.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/79ctBzbS4sM",
+      "verificado": true,
+      "tutorial_categoria_slug": "primeros-pasos",
+      "tutorial_slug": "conocer-la-pantalla"
+    },
+    {
+      "slug": "cuantos-pdf-por-expediente",
+      "situacion": "¿Hay un límite de PDF por expediente?",
+      "descripcion": "Tenés muchos archivos para cargar en un mismo expediente.",
+      "solucion": "No hay límite. Igual conviene unir los PDF que van juntos: el expediente se lee mejor con pocos archivos que con muchas hojas sueltas.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/79ctBzbS4sM",
+      "verificado": true,
+      "tutorial_categoria_slug": "expedientes",
+      "tutorial_slug": "subir-archivo"
+    },
+    {
+      "slug": "se-borraron-las-etiquetas",
+      "situacion": "Se me borraron las etiquetas de un expediente",
+      "descripcion": "Las etiquetas que le pusiste ya no están.",
+      "causa": "Es el funcionamiento normal del sistema.",
+      "solucion": "Las etiquetas desaparecen cuando el expediente pasa a otra oficina (o cuando otra te lo manda). Las comunicaciones oficiales no tienen etiquetas.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/79ctBzbS4sM",
+      "verificado": true
+    },
+    {
+      "slug": "cuanto-dura-la-guarda-temporal",
+      "situacion": "¿Cuánto tiempo puede quedar un expediente en guarda temporal?",
+      "descripcion": "Mandaste un expediente a guarda temporal y no sabés si vence.",
+      "solucion": "No hay un tiempo máximo. Enviar a guarda es un permiso aparte, que cada oficina define para quién lo tiene.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/79ctBzbS4sM",
+      "verificado": true,
+      "tutorial_categoria_slug": "expedientes",
+      "tutorial_slug": "guarda-y-archivo"
+    },
+    {
+      "slug": "indicacion-al-asignar",
+      "situacion": "¿Puedo dejar una indicación al asignarle un expediente a alguien de la oficina?",
+      "descripcion": "Querés asignar un expediente con instrucciones.",
+      "solucion": "No: la asignación dentro de la oficina solo indica el usuario. La indicación se da por otros medios.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/79ctBzbS4sM",
+      "verificado": true,
+      "tutorial_categoria_slug": "expedientes",
+      "tutorial_slug": "tomar-expediente"
+    },
+    {
+      "slug": "expediente-papel-despues-del-1-julio",
+      "situacion": "Tengo un trámite empezado en papel: ¿sigue en papel?",
+      "descripcion": "Dudas sobre qué pasa con lo que ya estaba en papel y con lo nuevo.",
+      "solucion": "Lo que ya estaba en papel sigue en papel hasta terminar. Desde el 1 de julio de 2026 todo lo nuevo se inicia en expediente digital (Decreto 2518/2025).",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/79ctBzbS4sM",
+      "verificado": true
+    },
+    {
+      "slug": "notificar-a-varias-personas",
+      "situacion": "¿Puedo notificar a varias personas con un mismo documento?",
+      "descripcion": "Tenés que mandar la misma notificación a muchos destinatarios.",
+      "solucion": "Sí, el documento admite varios destinatarios. Pero si la notificación tiene que ser individual (con el nombre de cada uno), hacé un documento por destinatario.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/QsH4qVKrkTo",
+      "categoria_libre": "Notificaciones",
+      "verificado": true,
+      "tutorial_categoria_slug": "documentos-oficiales",
+      "tutorial_slug": "comunicable-externo"
+    },
+    {
+      "slug": "persona-sin-id-ciudadana",
+      "situacion": "¿Cómo notifico a alguien que no tiene ID Ciudadana?",
+      "descripcion": "La persona no aparece al buscarla por CUIT.",
+      "solucion": "Al domicilio digital no se le puede notificar: si al buscarla por CUIT no aparece el nombre, no tiene ID Ciudadana. Se la notifica como hasta ahora (en papel) hasta que la cree.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/QsH4qVKrkTo",
+      "categoria_libre": "Notificaciones",
+      "verificado": true,
+      "tutorial_categoria_slug": "documentos-oficiales",
+      "tutorial_slug": "comunicable-externo"
+    },
+    {
+      "slug": "expediente-papel-domicilio-digital",
+      "situacion": "¿Puedo notificar al domicilio digital en un expediente que va en papel?",
+      "descripcion": "El trámite es en papel pero la persona tiene ID Ciudadana.",
+      "solucion": "Sí, si la persona lo acepta: dejá constancia en el expediente de que aceptó que la notifiquen al domicilio digital (Circular UG TIMBÓ 6/2026, punto 3.b).",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/QsH4qVKrkTo",
+      "categoria_libre": "Notificaciones",
+      "verificado": true,
+      "tutorial_categoria_slug": "documentos-oficiales",
+      "tutorial_slug": "comunicable-externo"
+    },
+    {
+      "slug": "comunicar-cambio-de-oficina",
+      "situacion": "¿Un aviso interno (por ejemplo, un cambio de oficina) necesita la firma de \"notificado\"?",
+      "descripcion": "Antes se hacía firmar a la persona para dejar constancia.",
+      "solucion": "Va como comunicación oficial y ya no hace falta la firma: el sistema registra que la recibió (en Enviadas, ⋮ → Contenido → \"Ver destinatarios\" muestra leídos y no leídos).",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/QsH4qVKrkTo",
+      "categoria_libre": "Comunicaciones",
+      "verificado": true,
+      "tutorial_categoria_slug": "documentos-oficiales",
+      "tutorial_slug": "comunicaciones-oficiales"
+    },
+    {
+      "slug": "referencia-a-expediente-en-papel",
+      "situacion": "Mi expediente digital cita como antecedente un expediente físico",
+      "descripcion": "El antecedente es un expediente físico.",
+      "solucion": "Subí al expediente electrónico un documento que indique el número del expediente en papel. No escanees el expediente físico entero.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/jYSjZgEBqv4",
+      "verificado": true,
+      "tutorial_categoria_slug": "expedientes",
+      "tutorial_slug": "subir-archivo"
+    },
+    {
+      "slug": "ver-todos-los-documentos-juntos",
+      "situacion": "¿Puedo ver todos los documentos del expediente juntos, como en papel?",
+      "descripcion": "Querés leer el expediente de corrido.",
+      "solucion": "No se ven todos juntos: el expediente se trabaja por órdenes. Previsualizás el que quieras o pasás de uno a otro desde la lista de arriba a la izquierda.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/jYSjZgEBqv4",
+      "verificado": true,
+      "tutorial_categoria_slug": "expedientes",
+      "tutorial_slug": "buscar-expediente"
+    },
+    {
+      "slug": "recuperar-documento-rechazado",
+      "situacion": "¿Puedo recuperar un documento oficial que quedó en Rechazados?",
+      "descripcion": "Alguien rechazó el documento y quedó en esa pestaña.",
+      "solucion": "No se puede sacar de Rechazados: hay que empezar de nuevo (solicitud, producción y firma).",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/jYSjZgEBqv4",
+      "verificado": true,
+      "tutorial_categoria_slug": "documentos-oficiales",
+      "tutorial_slug": "crear-documento-oficial"
+    },
+    {
+      "slug": "expediente-duplicado",
+      "situacion": "Dos oficinas iniciaron el mismo expediente",
+      "descripcion": "Se caratularon dos expedientes por lo mismo.",
+      "solucion": "El sistema no avisa si un expediente está duplicado. Uno de los dos se da de baja (guarda temporal o archivo) y se sigue con el otro.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/JOtz0um3h_U",
+      "verificado": true,
+      "tutorial_categoria_slug": "expedientes",
+      "tutorial_slug": "guarda-y-archivo"
+    },
+    {
+      "slug": "expediente-reservado",
+      "situacion": "¿Puedo hacer un expediente reservado?",
+      "descripcion": "Tenés un trámite con datos sensibles.",
+      "solucion": "Existe, pero es excepcional y lo autoriza la Unidad de Gestión TIMBÓ: solo lo ven las personas que se elijan, no la oficina. Un expediente común ya lo ve solo la oficina que lo tiene.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/N8tBhDHV-Jc",
+      "verificado": true
+    },
+    {
+      "slug": "cuanto-tarda-la-caratula",
+      "situacion": "¿Cuánto tarda en aprobarse una carátula?",
+      "descripcion": "Pediste la carátula y todavía no te llegó el expediente.",
+      "solucion": "Depende de la mesa de entradas que la tiene que aprobar: no es automática. Si es urgente, avisale a la mesa de entradas.",
+      "notas_adicionales": "Respondido en una capacitación oficial de TIMBÓ: https://youtu.be/N8tBhDHV-Jc",
+      "verificado": true,
+      "tutorial_categoria_slug": "expedientes",
+      "tutorial_slug": "ver-estado-solicitud"
     }
   ],
   "tareas": [
@@ -4028,6 +4421,36 @@
       ],
       "tutorial_categoria_slug": "actos-administrativos",
       "tutorial_slug": "cadena-de-firmas"
+    },
+    {
+      "slug": "mesa-de-entradas-que-hacer",
+      "pregunta": "¿Qué hago en la mesa de entradas con un recurso, una cédula o algo que llega por correo?",
+      "keywords": [
+        "mesa de entradas",
+        "pronto despacho",
+        "llego un pronto despacho",
+        "recurso por atencion virtual",
+        "expediente remanente",
+        "cedula judicial",
+        "oficio judicial",
+        "sobre cerrado",
+        "correo postal",
+        "llega por correo postal"
+      ],
+      "tutorial_categoria_slug": "atencion-virtual",
+      "tutorial_slug": "mesa-de-entradas-presentaciones"
+    },
+    {
+      "slug": "corregir-documento-firmado",
+      "pregunta": "¿Puedo corregir un documento oficial que ya está firmado?",
+      "keywords": [
+        "corregir un documento firmado",
+        "modificar un documento firmado",
+        "error en un documento firmado",
+        "editar documento firmado"
+      ],
+      "tutorial_categoria_slug": "documentos-oficiales",
+      "tutorial_slug": "crear-documento-oficial"
     }
   ],
   "quickstart_steps": [

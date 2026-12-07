@@ -196,6 +196,13 @@ y buscar cada id en `scripts/content_*.json`.
 | ¿Cómo crear tu ID Ciudadana? (8ba14toewQ8) | Crear tu ID Ciudadana · Compras → Requisitos |
 | Compras Directas (IpayiPYodbU), CD-01 (b76RDFmcV3c, mudo: se miró cuadro por cuadro), Gestión de pago (BzxCGnsajmw) | Compras → Compras Directas |
 | Videos 00 a 06 de proveedores, las dos capacitaciones largas y las clases/pasos de "APP-TimboCompras" | Ver 4 y 4.1 |
+| Procedimiento de carga en la Cartelera de Contrataciones (w6KwEmN_Glo, SCyGB, 64 min) | Compras → Publicar la gestión en el portal + 5 situaciones de publicación |
+| Mesas de entrada en clave digital (ig99koSf1uk, 11/2026) | Expedientes → Mesa de entradas: qué hacer con cada presentación |
+| Comunicaciones y Notificaciones Oficiales (VUabd4kBjkg y QsH4qVKrkTo, 05/2026) | Notificar a una persona (comunicable externo) + 4 situaciones |
+| Capacitaciones en vivo de EE y DO (79ctBzbS4sM 07/2026, VhLNIFx6vGc, abUzxMDshPU, o5JmzdLsxZ8, "Capacitación Timbó" pHdJczkJo4Q) | Crear y firmar documento oficial + 11 situaciones (preguntas del público) |
+| Cómo firmar documento conjunto (13jhoq8VvuA) | Firmar un documento oficial |
+| Firma electrónica para rendiciones de Municipios y Comunas (EM83MJ7a6rE) | Firmador Digital Web (unir antes de firmar; con token no hace falta) |
+| Testimonios Timbó - Compras directas (cg42QFlKqxo) | Sin dato nuevo: testimonio de Cultura (la documentación del proveedor se pide una sola vez, ya en Circ. UG 04/2024) |
 
 No se cargaron porque no son para el hospital: SIPREC y Oficios ante el
 Registro Civil por AV (trámites de otros organismos), Biblioteca Digital de
@@ -210,6 +217,16 @@ Ids de los descartados (para que `scripts/revisar_fuentes.py` no los marque como
 Oficios 5fTbgJH5Ru8, Portal de gestiones -8HLRs7d-8w SRAmwgBlpL8 OVIDoRsUMJ4, Kit Digital dALfil_Fk50 0YtYyK4K9kg,
 Interés Cultural RQ_K0el2Zv4, Autonomía para la Igualdad qWhYZ_a2PoM, despapelización 7PYkkeWYbD4, Del papel a la
 IA 6qAZxZIVUdw. El control mensual se corre con `python scripts/revisar_fuentes.py` (29/11/2026).
+
+Revisión del 06/12/2026 (todas las listas del canal y la pestaña de transmisiones en vivo, que el control no miraba):
+lo que sirve quedó en la tabla de arriba. Descartados por no ser del hospital: Santa Fe Evalúa (O1WnFhFAX_g VmScRQ-VuxY
+GpbBth2a0hA fvNmrK19mR0 cU8ndItGPuQ Q1puGewyxGM OEv1TgAfssU lEwyebiB2rc PHOa2UqPQ6w Lye9BIjIWjo THhTHWFyWG4 LYOxomOKPIQ
+Q7yBKP4v0Ko), 25N violencias de género i6AMnFaMsjI, Edición del micrositio Timbó Compras (lo edita la SCyGB: _gZtT0P8ghQ
+I1TJdr4NU5k s5fEmOcIz3s cDRJGXhm0oY), Enlace Digital y gestores sociales (IzndaVU92co h-gXVbDoDGE OHrkXxhon6s
+hi_JD9KLaFI), Del papel a la IA (-u_GXyOkSzk I5bDrWFLIns P5z0law7uBE Zb_cAiwtFg4 qwHxBrG8e1w), agricultura urbana
+eyFKEEkeF_4, paneles B6ahniNPOvA 5RzIeGfmsMQ, app Mi Santa Fe voiH8BWmB5I. Privados (no se pueden ver): hKD1t9YAgyc
+tFk5Jg0MA3k HGnh1aQMZxw PP8cCZG1TOk 3ud7QK7g1Gg NaHJORUV5mk. Repeticiones de la capacitación básica de EE y DO (2025), bajadas
+con `player_client=ios` y leídas en sus preguntas: jYSjZgEBqv4 N8tBhDHV-Jc RyC9XpTfIjw JOtz0um3h_U (salieron 6 situaciones más).
 
 ---
 
