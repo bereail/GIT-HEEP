@@ -2727,7 +2727,7 @@
           "bloques": [
             {
               "type": "text",
-              "text": "Si el bien o el servicio que necesitás no está en el catálogo, se pide el alta. El camino depende de qué sea: los medicamentos (rubro 37) y los productos médicos (rubro 38) se cargan en una planilla Excel modelo y se le pide a Administración que la envíe al Nomenclador; todo lo demás, con el formulario CAByS."
+              "text": "Si el bien o el servicio que necesitás no está en el catálogo, se pide el alta. El camino depende de qué sea: los medicamentos (rubro 37) y los productos médicos (rubro 38) se cargan en una planilla Excel modelo y se coordina con Informática para que la gestione; todo lo demás, con el formulario CAByS."
             },
             {
               "type": "diagram",
@@ -2740,7 +2740,7 @@
               "rows": [
                 [
                   "Medicamentos y productos médicos (rubros 37 y 38: también reactivos, prótesis, descartables…)",
-                  "Se completa la planilla modelo (una fila por artículo: especie, familia, elemento, ítem específico, art_desc —el código interno del hospital— y clasificador de gastos) y se le pide a Administración que la envíe al Nomenclador. La planilla se baja desde «Nomenclador de artículos» → «Planilla para medicamentos y productos médicos»."
+                  "Se completa la planilla modelo (una fila por artículo: especie, familia, elemento, ítem específico, art_desc —el código interno del hospital— y clasificador de gastos) y se coordina con Informática para que la gestione. La planilla se baja desde «Nomenclador de artículos» → «Planilla para medicamentos y productos médicos»."
                 ],
                 [
                   "Artículos generales, servicios y lugares de entrega",
@@ -2866,12 +2866,12 @@
               "type": "multiple-choice",
               "question": "Falta un medicamento en el catálogo. ¿Cómo se pide?",
               "options": [
-                "Con la planilla modelo, a través de Administración",
+                "Con la planilla modelo, a través de Informática",
                 "Con el formulario CAByS",
                 "Por mail a la mesa de ayuda"
               ],
               "correctIndex": 0,
-              "explanation": "Los medicamentos y productos médicos se cargan en la planilla modelo y se le pide a Administración que la envíe al Nomenclador; no van por el formulario CAByS."
+              "explanation": "Los medicamentos y productos médicos se cargan en la planilla modelo y se coordina con Informática para que la gestione; no van por el formulario CAByS."
             },
             {
               "type": "true-false",
@@ -3523,8 +3523,8 @@
       "slug": "reactivos-protesis-alta-articulo",
       "situacion": "¿Cómo pido el alta de reactivos de laboratorio, prótesis u otros productos médicos que no maneja Farmacia?",
       "descripcion": "No pasan por el Servicio de Farmacia, pero son productos médicos (rubro 38).",
-      "solucion": "Como cualquier medicamento o producto médico: no van por el formulario CAByS. Se completa la planilla modelo (una fila por artículo: especie, familia, elemento, ítem específico, art_desc —el código interno del hospital— y clasificador de gastos) y se le pide a Administración que la envíe al Nomenclador. La planilla se baja desde «Nomenclador de artículos» → «Planilla para medicamentos y productos médicos».",
-      "notas_adicionales": "Planilla modelo, enviada por Administración: indicado por el área de Compras del hospital (07/12/2026).",
+      "solucion": "Como cualquier medicamento o producto médico: no van por el formulario CAByS. Se completa la planilla modelo (una fila por artículo: especie, familia, elemento, ítem específico, art_desc —el código interno del hospital— y clasificador de gastos) y se coordina con Informática para que la gestione. La planilla se baja desde «Nomenclador de artículos» → «Planilla para medicamentos y productos médicos».",
+      "notas_adicionales": "Planilla modelo, gestionada por Informática: indicado por el área de Compras del hospital (07/12/2026).",
       "categoria_libre": "Artículos y disponibilidad",
       "verificado": true,
       "tutorial_categoria_slug": "gestion-interna",

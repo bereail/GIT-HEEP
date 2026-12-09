@@ -5,7 +5,6 @@ from datetime import datetime, timedelta, timezone
 from flask import Blueprint, Response, abort, current_app, flash, jsonify, redirect, render_template, request, url_for
 
 from app import csrf, recursos
-from app.admin.auth import sesion_admin_activa
 from app.extensions import db
 from app.models import Categoria, Consulta, EquivalenciaArticulo, Feedback, MensajeConsulta, Tema, Tutorial
 from app.models.consulta import ESTADOS_CONSULTA, TIPOS_CONSULTA
@@ -618,8 +617,7 @@ def _contexto_recursos():
 def _recursos_ocultos():
     # Los menús del sitio no muestran lo que está oculto; en /admin se ve todo.
     return {"ocultos": recursos.OCULTOS_PUBLICO, "revisado_al": recursos.revisado_al(), "oficial": recursos.es_publico,
-            "topes": recursos.topes(), "enlaces_oficiales": recursos.enlaces_oficiales(),
-            "es_admin": sesion_admin_activa()}
+            "topes": recursos.topes(), "enlaces_oficiales": recursos.enlaces_oficiales()}
 
 
 @ui_bp.route("/recursos")

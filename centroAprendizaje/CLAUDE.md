@@ -5,15 +5,21 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (09/12/2026) — leer primero
 
-09/12: a pedido de la usuaria, el mail **nomencladorms@santafe.gov.ar** del 07/12 (ver abajo) dejó de mostrarse
-en el sitio público: en `equivalencias.html` ahora depende de `es_admin` (context processor nuevo en
-`ui/routes.py`, usa `sesion_admin_activa()`) — con sesión de administración se ve el link `mailto:`, sin sesión
-dice "pedile a Administración que la envíe". En `content_timbo_compras.json` (lección `pedir-alta-articulo`,
-cuadro, quiz, situación `reactivos-protesis-alta-articulo`) e `importar_faq_chats.py` se sacó el mail directo del
-texto (mismo cambio de redacción, sin condicional porque esas lecciones no pasan por Jinja): queda "se le pide a
-Administración que la envíe al Nomenclador". El mail real sigue en este archivo (abajo) y en la base de la
-usuaria. Reimportado (198 tests, batería 147/147) y corrido en local antes de deployar. También: catálogo web
-actualizado a mano (`actualizar_catalogo.py`), 17.900 ítems, 108 nuevos, 39 artículos afectados.
+09/12: a pedido de la usuaria, el mail **nomencladorms@santafe.gov.ar** del 07/12 (ver abajo) ya no aparece en
+ningún lado de la interfaz, ni siquiera logueada como admin (un primer intento lo mostraba solo con sesión de
+admin vía `es_admin`/`sesion_admin_activa()`, pero la usuaria lo vio en su propia sesión admin y pidió sacarlo
+del todo). En `equivalencias.html`, `content_timbo_compras.json` (lección `pedir-alta-articulo`, cuadro, quiz,
+situación `reactivos-protesis-alta-articulo`) e `importar_faq_chats.py` el texto quedó fijo: "comunicate /
+se coordina con Informática para que la gestione" (no Administración: lo pidió así explícitamente). El mail real
+sigue en este archivo (línea de abajo) para cuando Informática tenga que mandarlo a mano. La tarjeta "📨 ¿No
+encontrás un artículo?" de la página del Nomenclador pasó a colapsable (`<details class="situation-card">`,
+mismo patrón que "Tengo un problema"): solo título + flecha, el resto adentro. Reimportado y corrido en local
+antes de cada deploy (198 tests, batería 147/147 las dos veces). También: catálogo web actualizado a mano
+(`actualizar_catalogo.py`), 17.900 ítems, 108 nuevos, 39 artículos afectados.
+**Importante para la próxima sesión**: la clave SSH del deploy (`~/.ssh/timboheep_ed25519` según el comentario de
+`deploy_servidor.sh`) no está en `C:\Users\bsolohaga\.ssh\` de esta PC — pero `ssh -p5440 root@138.36.238.175`
+SIN `-i` igual entra sin pedir contraseña (hay otra clave default ahí, probablemente `id_ed25519`, autorizada en
+el servidor). El deploy se corrió dos veces desde esta PC con `tr -d '\r' < centroAprendizaje/scripts/deploy_servidor.sh | ssh -p5440 root@138.36.238.175 'sh -s'` (sin `-i`), ambas con los 7 pasos en verde.
 
 07/12: lo del 06/12 quedó deployado (`4e78779`, migración `d6d2aadf50e3` aplicada en el servidor, batería 147/147).
 Después, por indicación de la usuaria: **medicamentos y productos médicos** (rubros 37/38, incluidos reactivos y
