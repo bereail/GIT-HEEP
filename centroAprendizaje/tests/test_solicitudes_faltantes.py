@@ -1,0 +1,70 @@
+import io
+from datetime import date
+
+from app.admin.solicitudes_faltantes import crear_solicitud, filas_planilla
+from app.extensions import db
+from app.models import ItemSolicitudFaltante, SolicitudFaltantes
+from app.services import xlsx
+
+ENCABEZADO = ["Tabla.bienServicio.especie", "Tabla.bienServicio.familia", "Tabla.bienServicio.elemento",
+              "Item especifico", "art_desc", "Clasificador de Gastos"]
+
+
+def _planilla(filas):
+    return xlsx.libro([("Hoja1", ENCABEZADO, filas, [10] * 6)])
+
+
+def test_leer_planilla_modelo():
+    filas = filas_planilla(_planilla([["37", "2", "1", "TSH  (ECLIA)", "", "2.5.1.0"], ["", "", "", "", "", ""]]))
+    assert filas == [{"especie": "37", "familia": "2", "elemento": "1", "nombre": "TSH (ECLIA)",
+                      "art_desc": "", "clasificador": "2.5.1.0"}]
+
+
+def _crear(app):
+    with app.app_context():
+        filas = [{"especie": "37", "familia": "2", "elemento": "1", "nombre": "TSH (ECLIA)", "clasificador": "2.5.1.0"},
+                 {"especie": "37", "familia": "2", "elemento": "1", "nombre": "PSA (ECLIA)", "clasificador": "2.5.1.0"}]
+        sol = crear_solicitud("Laboratorio", "FORM-1", date(2026, 12, 3), "x.xlsx", filas,
+                              {"TSH (ECLIA)": ("ya_esta", "37.2.435.1", "TSH.")})
+        db.session.commit()
+        return sol.id
+
+
+def test_carga_y_cuenta(app):
+    sol_id = _crear(app)
+    with app.app_context():
+        sol = db.session.get(SolicitudFaltantes, sol_id)
+        assert sol.cuenta("estado_catalogo") == {"ya_esta": 1, "generico": 0, "revisar": 0, "no_esta": 1}
+        assert all(len(i.eventos) == 1 for i in sol.items)
+
+
+def test_editar_renglon_deja_historial(app, admin_client):
+    sol_id = _crear(app)
+    with app.app_context():
+        item_id = ItemSolicitudFaltante.query.filter_by(nombre="PSA (ECLIA)").one().id
+    r = admin_client.post(f"/admin/solicitudes-faltantes/item/{item_id}", data={
+        "estado_catalogo": "no_esta", "codigos_catalogo": "", "seguimiento": "pedido",
+        "codigo_asignado": "", "nota": ""})
+    assert r.status_code == 302
+    with app.app_context():
+        item = db.session.get(ItemSolicitudFaltante, item_id)
+        assert item.seguimiento == "pedido"
+        assert len(item.eventos) == 2 and "Alta pedida" in item.eventos[0].detalle
+    assert admin_client.get(f"/admin/solicitudes-faltantes/{sol_id}").status_code == 200
+    assert admin_client.get("/admin/solicitudes-faltantes").status_code == 200
+    r = admin_client.get(f"/admin/solicitudes-faltantes/{sol_id}?xlsx=1")
+    assert r.status_code == 200 and xlsx.leer(r.data)[0][1][4] == "TSH (ECLIA)"
+
+
+def test_requiere_admin(client):
+    assert client.get("/admin/solicitudes-faltantes").status_code == 302
+
+
+def test_subir_planilla(app, admin_client):
+    datos = _planilla([["37", "2", "1", "TSH (ECLIA)", "", "2.5.1.0"]])
+    r = admin_client.post("/admin/solicitudes-faltantes/subir", data={
+        "servicio": "Micro", "expediente": "", "enviada_en": "2026-12-03",
+        "planilla": (io.BytesIO(datos), "p.xlsx")}, content_type="multipart/form-data")
+    assert r.status_code == 302
+    with app.app_context():
+        assert SolicitudFaltantes.query.filter_by(servicio="Micro").one().items[0].nombre == "TSH (ECLIA)"

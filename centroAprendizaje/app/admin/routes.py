@@ -1512,3 +1512,6 @@ from app.admin import diagnostico  # noqa: E402,F401
 
 # Comparación final subiendo archivos a mano (solo local): ídem.
 from app.admin import comparar_manual  # noqa: E402,F401
+
+# Trazabilidad de las solicitudes de artículos faltantes al Nomenclador: ídem.
+from app.admin import solicitudes_faltantes  # noqa: E402,F401

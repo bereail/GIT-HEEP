@@ -83,3 +83,45 @@ def libro(hojas):
         for nombre, contenido in partes.items():
             z.writestr(nombre, contenido)
     return salida.getvalue()
+
+
+_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+
+
+def _indice_columna(ref):
+    n = 0
+    for letra in re.match(r"[A-Z]+", ref).group():
+        n = n * 26 + ord(letra) - 64
+    return n - 1
+
+
+def leer(datos):
+    """Lee un .xlsx (bytes) y devuelve una lista de hojas, cada una una lista
+    de filas con los valores como texto. Solo valores: sin formatos ni
+    fórmulas (de una fórmula toma el último resultado guardado)."""
+    import xml.etree.ElementTree as ET
+
+    z = zipfile.ZipFile(io.BytesIO(datos))
+    textos = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).iter(_NS + "si"):
+            textos.append("".join(t.text or "" for t in si.iter(_NS + "t")))
+    nombres = sorted((n for n in z.namelist() if re.match(r"xl/worksheets/sheet\d+\.xml$", n)),
+                     key=lambda n: int(re.search(r"(\d+)\.xml$", n).group(1)))
+    hojas = []
+    for nombre in nombres:
+        filas = []
+        for row in ET.fromstring(z.read(nombre)).iter(_NS + "row"):
+            fila = {}
+            for c in row.iter(_NS + "c"):
+                v, tipo = c.find(_NS + "v"), c.get("t")
+                if tipo == "s" and v is not None:
+                    valor = textos[int(v.text)]
+                elif tipo == "inlineStr":
+                    valor = "".join(t.text or "" for t in c.iter(_NS + "t"))
+                else:
+                    valor = v.text if v is not None and v.text else ""
+                fila[_indice_columna(c.get("r"))] = valor
+            filas.append([fila.get(i, "") for i in range(max(fila) + 1)] if fila else [])
+        hojas.append(filas)
+    return hojas

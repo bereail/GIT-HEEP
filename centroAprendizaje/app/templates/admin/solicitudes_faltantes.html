@@ -1,0 +1,71 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}Solicitudes de artículos faltantes{% endblock %}
+{% block contenido %}
+<div class="admin-section-head">
+  <h1 style="margin:0">📨 Solicitudes de artículos faltantes</h1>
+</div>
+
+<div class="sf-lista">
+{% for s in solicitudes %}{% set c = s.cuenta('estado_catalogo') %}{% set g = s.cuenta('seguimiento') %}{% set total = s.items | length %}
+  <a class="card sf-tarjeta" href="{{ url_for('admin.solicitud_faltantes', sol_id=s.id) }}">
+    <div class="sf-tarjeta__head">
+      <div>
+        <h2 class="sf-tarjeta__titulo">{{ s.servicio }}</h2>
+        <p class="sf-tarjeta__meta">{% if s.expediente %}{{ s.expediente }} · {% endif %}{% if s.enviada_en %}planilla del {{ s.enviada_en.strftime('%d/%m/%Y') }} · {% endif %}{{ total }} renglones</p>
+      </div>
+      <span class="sf-tarjeta__ir">Ver →</span>
+    </div>
+    <div class="sf-barra" role="img" aria-label="Resultado contra el Catálogo WEB">
+      {% for k in orden %}{% if c[k] %}<span class="sf-barra__tramo sf--{{ estados[k][1] }}" style="flex:{{ c[k] }}" title="{{ estados[k][0] }}: {{ c[k] }}"></span>{% endif %}{% endfor %}
+    </div>
+    <div class="sf-chips">
+      {% for k in orden %}<span class="sf-chip sf--{{ estados[k][1] }}"><b>{{ c[k] }}</b> {{ estados[k][0] }}</span>{% endfor %}
+    </div>
+    <p class="sf-tarjeta__meta" style="margin:8px 0 0">Seguimiento:
+      {% for k in orden_seg %}{% if g[k] %}{{ seguimiento[k][0] }} <b>{{ g[k] }}</b>{% if not loop.last %} · {% endif %}{% endif %}{% endfor %}
+      {% if s.catalogo %}<br>{{ s.catalogo }}{% if s.chequeada_en %} · chequeado el {{ s.chequeada_en | hora_ar }}{% endif %}{% endif %}</p>
+  </a>
+{% else %}
+  <p class="card" style="padding:18px">Todavía no hay solicitudes cargadas.</p>
+{% endfor %}
+</div>
+
+<section class="card sf-subir">
+  <h2 class="section__title" style="margin-top:0">Cargar planilla</h2>
+  <form method="post" action="{{ url_for('admin.solicitudes_faltantes_subir') }}" enctype="multipart/form-data" class="sf-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <label>Servicio<input class="input" name="servicio" required placeholder="Ej.: Laboratorio Central" /></label>
+    <label>Expediente<input class="input" name="expediente" placeholder="FORM-2026-…" /></label>
+    <label>Fecha de la planilla<input class="input" type="date" name="enviada_en" /></label>
+    <label>Planilla (.xlsx)<input class="input" type="file" name="planilla" accept=".xlsx" required /></label>
+    <button class="btn btn--primary">Cargar y comparar</button>
+  </form>
+</section>
+
+<style>
+.sf-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin:18px 0 22px;}
+.sf-tarjeta{display:block;padding:16px 18px;color:inherit;text-decoration:none;}
+.sf-tarjeta:hover{border-color:var(--accent);box-shadow:var(--shadow-md, 0 4px 14px rgba(0,0,0,.08));}
+.sf-tarjeta__head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;}
+.sf-tarjeta__titulo{margin:0;font-size:17px;}
+.sf-tarjeta__meta{margin:3px 0 0;font-size:12.5px;color:var(--text-muted);}
+.sf-tarjeta__ir{font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap;}
+.sf-barra{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:14px 0 10px;background:var(--border);}
+.sf-barra__tramo{display:block;height:100%;}
+.sf-barra__tramo.sf--verde{background:#2f9e5f;}
+.sf-barra__tramo.sf--azul{background:#4a7cc4;}
+.sf-barra__tramo.sf--amarillo{background:#d9a800;}
+.sf-barra__tramo.sf--naranja{background:#d9822b;}
+.sf-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.sf-chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;border:1px solid var(--border);}
+.sf-chip b{margin-right:2px;}
+.sf--verde{background:#e8f6ee;border-color:#8fceaa;}
+.sf--azul{background:#eef3fa;border-color:#9db6dc;}
+.sf--amarillo{background:#fff8db;border-color:#e0b100;}
+.sf--naranja{background:#fdf1e2;border-color:#e3a35c;}
+.sf--gris{background:#f0f2f6;}
+.sf-subir{padding:18px;}
+.sf-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end;}
+.sf-form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--text-muted);}
+</style>
+{% endblock %}

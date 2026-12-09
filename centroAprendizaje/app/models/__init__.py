@@ -19,6 +19,7 @@ from app.models.revision_servicio import (
     RevisionArticuloServicio,
     RevisionServicioHistorial,
 )
+from app.models.solicitud_faltantes import EventoSolicitudFaltante, ItemSolicitudFaltante, SolicitudFaltantes
 from app.models.proceso import (
     AuditoriaProceso,
     Circuito,
@@ -61,4 +62,7 @@ __all__ = [
     "RangoMonto",
     "SugerenciaRelevamiento",
     "AuditoriaProceso",
+    "SolicitudFaltantes",
+    "ItemSolicitudFaltante",
+    "EventoSolicitudFaltante",
 ]

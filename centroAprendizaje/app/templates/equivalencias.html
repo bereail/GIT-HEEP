@@ -20,7 +20,7 @@
   </summary>
   <div class="situation-card__body">
     <p>1) Buscalo en el <a href="https://www.santafe.gob.ar/gestionesdecompras/site/index.php?a=catalogo.index" target="_blank" rel="noopener">Catálogo WEB</a> con otro nombre o sinónimo, por las dudas. 2) Si es un <b>medicamento o producto médico</b>, completá la planilla (botón de abajo) y comunicate con Informática para que la gestione. 3) Si es un artículo general, se completa el Formulario «Timbó Compras: Alta de bienes y servicios CAByS» (Documentos oficiales → Gestión) y se envía a firmar.</p>
-    <p class="equiv-controls" style="margin-top:12px">
+    <p class="equiv-controls">
       <a class="btn btn--primary" href="{{ url_for('static', filename='descargas/guia_solicitud_articulos_faltantes_nomenclador.pdf') }}" target="_blank" rel="noopener">📄 Ver la guía paso a paso</a>
       <a class="btn btn--ghost" href="{{ url_for('static', filename='descargas/modelo_solicitud_articulos_faltantes_nomenclador.xlsx') }}">⬇ Planilla para medicamentos y productos médicos</a>
     </p>
@@ -201,6 +201,12 @@
 }
 .equiv-more button:hover{background:var(--accent-soft);}
 
+.equiv-servicios{margin:12px 0 0;}
+section.equiv-servicios{padding:16px 18px 8px;}
+section.equiv-servicios .equiv-howto__title{margin:0 0 8px;}
+.equiv-servicios p{font-size:13.5px;line-height:1.55;color:var(--text-muted);margin:0 0 12px;}
+.equiv-servicios .equiv-controls{margin:0 0 8px;}
+.equiv-servicios .equiv-controls select{flex:1 1 220px;}
 .equiv-howto{padding:20px;margin-top:24px;}
 .equiv-howto__title{font-weight:700;font-size:15px;margin:0 0 14px;}
 .equiv-steps{display:flex;flex-direction:column;gap:12px;}

@@ -1,0 +1,123 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}{{ sol.servicio }} — solicitud de faltantes{% endblock %}
+{% block contenido %}
+{% set c = sol.cuenta('estado_catalogo') %}{% set g = sol.cuenta('seguimiento') %}
+<p style="margin:0 0 6px"><a href="{{ url_for('admin.solicitudes_faltantes') }}">← Solicitudes de faltantes</a></p>
+<div class="admin-section-head">
+  <h1 style="margin:0">📨 {{ sol.servicio }}</h1>
+  <div class="sf-acciones">
+    <form method="post" action="{{ url_for('admin.solicitud_faltantes_rechequear', sol_id=sol.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <button class="btn btn--ghost btn--sm" title="Mira los «No está» contra la última copia del Catálogo WEB">🔄 Rechequear</button>
+    </form>
+    <a class="btn btn--primary btn--sm" href="{{ url_for('admin.solicitud_faltantes', sol_id=sol.id, xlsx=1) }}">⬇ Bajar en Excel</a>
+  </div>
+</div>
+<p class="text-muted" style="margin-top:6px">{% if sol.expediente %}Expediente <b>{{ sol.expediente }}</b> · {% endif %}{% if sol.enviada_en %}planilla del {{ sol.enviada_en.strftime('%d/%m/%Y') }} · {% endif %}{{ sol.items | length }} renglones
+  {% if sol.catalogo %}· {{ sol.catalogo }}{% if sol.chequeada_en %} (chequeado el {{ sol.chequeada_en | hora_ar }}){% endif %}{% endif %}</p>
+
+<section class="card sf-resumen">
+  <div class="sf-grupo">
+    <span class="sf-grupo__titulo">Catálogo WEB</span>
+    <a class="sf-chip {% if not estado %}is-on{% endif %}" href="{{ url_for('admin.solicitud_faltantes', sol_id=sol.id, seguimiento=seg, q=q) }}">Todos <b>{{ sol.items | length }}</b></a>
+    {% for k in orden %}<a class="sf-chip sf--{{ estados[k][1] }} {% if estado == k %}is-on{% endif %}" href="{{ url_for('admin.solicitud_faltantes', sol_id=sol.id, estado=k, seguimiento=seg, q=q) }}">{{ estados[k][0] }} <b>{{ c[k] }}</b></a>{% endfor %}
+  </div>
+  <div class="sf-grupo">
+    <span class="sf-grupo__titulo">Seguimiento</span>
+    <a class="sf-chip {% if not seg %}is-on{% endif %}" href="{{ url_for('admin.solicitud_faltantes', sol_id=sol.id, estado=estado, q=q) }}">Todos</a>
+    {% for k in orden_seg %}<a class="sf-chip sf--{{ seguimiento[k][1] }} {% if seg == k %}is-on{% endif %}" href="{{ url_for('admin.solicitud_faltantes', sol_id=sol.id, estado=estado, seguimiento=k, q=q) }}">{{ seguimiento[k][0] }} <b>{{ g[k] }}</b></a>{% endfor %}
+  </div>
+  <form class="sf-buscar" method="get">
+    <input type="hidden" name="estado" value="{{ estado }}" /><input type="hidden" name="seguimiento" value="{{ seg }}" />
+    <input class="input" name="q" value="{{ q }}" placeholder="Buscar por nombre o código…" />
+    <button class="btn btn--ghost btn--sm">Buscar</button>
+  </form>
+</section>
+
+<p class="text-muted" style="margin:14px 0 8px">Mostrando {{ items | length }} de {{ sol.items | length }}.</p>
+<div class="sf-renglones">
+{% for i in items %}
+  <details class="card sf-renglon sf-borde--{{ estados[i.estado_catalogo][1] }}" id="r{{ i.id }}">
+    <summary class="sf-renglon__head">
+      <span class="sf-renglon__num">{{ i.renglon }}</span>
+      <span class="sf-renglon__cuerpo">
+        <span class="sf-renglon__nombre">{{ i.nombre }}</span>
+        <span class="sf-renglon__nota">{{ i.nota }}</span>
+      </span>
+      <span class="sf-renglon__lado">
+        <span class="sf-chip sf--{{ estados[i.estado_catalogo][1] }}">{{ estados[i.estado_catalogo][0] }}</span>
+        {% if i.codigos_catalogo %}<code class="sf-codigo">{{ i.codigos_catalogo }}</code>{% endif %}
+        <span class="sf-seg sf--{{ seguimiento[i.seguimiento][1] }}">{{ seguimiento[i.seguimiento][0] }}{% if i.codigo_asignado %} · {{ i.codigo_asignado }}{% endif %}</span>
+      </span>
+    </summary>
+    <div class="sf-renglon__body">
+      <p class="sf-meta">Especie {{ i.especie }} · Familia {{ i.familia }} · Elemento {{ i.elemento }} · Clasificador {{ i.clasificador }}{% if i.art_desc %} · art_desc {{ i.art_desc }}{% endif %}</p>
+      <form method="post" action="{{ url_for('admin.solicitud_faltantes_item', item_id=i.id) }}" class="sf-editar">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <input type="hidden" name="volver" value="{{ request.full_path }}" />
+        <label>Catálogo WEB
+          <select class="input" name="estado_catalogo">{% for k in orden %}<option value="{{ k }}" {% if i.estado_catalogo == k %}selected{% endif %}>{{ estados[k][0] }}</option>{% endfor %}</select></label>
+        <label>Códigos del catálogo<input class="input" name="codigos_catalogo" value="{{ i.codigos_catalogo }}" /></label>
+        <label>Seguimiento
+          <select class="input" name="seguimiento">{% for k in orden_seg %}<option value="{{ k }}" {% if i.seguimiento == k %}selected{% endif %}>{{ seguimiento[k][0] }}</option>{% endfor %}</select></label>
+        <label>Código asignado (Unidad Rectora)<input class="input" name="codigo_asignado" value="{{ i.codigo_asignado }}" /></label>
+        <label class="sf-editar__ancho">Nota<textarea class="input" name="nota" rows="2">{{ i.nota }}</textarea></label>
+        <button class="btn btn--primary btn--sm">Guardar</button>
+      </form>
+      <div class="sf-historial">
+        <span class="sf-grupo__titulo">Historial</span>
+        <ul>{% for e in i.eventos %}<li><span class="text-muted">{{ e.en | hora_ar }} · {{ e.quien }}</span> — {{ e.detalle }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </details>
+{% else %}
+  <p class="card" style="padding:16px">No hay renglones con ese filtro.</p>
+{% endfor %}
+</div>
+
+<style>
+.sf-acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.sf-resumen{padding:16px 18px;margin-top:12px;display:flex;flex-direction:column;gap:10px;}
+.sf-grupo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.sf-grupo__titulo{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-faint);min-width:96px;}
+.sf-chip{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;border:1px solid var(--border);color:inherit;text-decoration:none;background:var(--surface);}
+a.sf-chip:hover{border-color:var(--accent);}
+.sf-chip.is-on{box-shadow:0 0 0 2px var(--accent);border-color:var(--accent);}
+.sf-chip b{margin-left:3px;}
+.sf--verde{background:#e8f6ee;border-color:#8fceaa;}
+.sf--azul{background:#eef3fa;border-color:#9db6dc;}
+.sf--amarillo{background:#fff8db;border-color:#e0b100;}
+.sf--naranja{background:#fdf1e2;border-color:#e3a35c;}
+.sf--gris{background:#f0f2f6;}
+.sf-buscar{display:flex;gap:8px;max-width:520px;}
+.sf-ayuda{font-size:12.5px;margin:0;line-height:1.5;}
+.sf-renglones{display:flex;flex-direction:column;gap:8px;}
+.sf-renglon{border-left-width:5px;}
+.sf-borde--verde{border-left-color:#2f9e5f;}
+.sf-borde--azul{border-left-color:#4a7cc4;}
+.sf-borde--amarillo{border-left-color:#d9a800;}
+.sf-borde--naranja{border-left-color:#d9822b;}
+.sf-renglon__head{display:grid;grid-template-columns:36px 1fr minmax(200px,auto);gap:12px;padding:12px 16px;cursor:pointer;list-style:none;align-items:start;}
+.sf-renglon__head::-webkit-details-marker{display:none;}
+.sf-renglon__num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--text-faint);font-size:13px;padding-top:1px;}
+.sf-renglon__cuerpo{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.sf-renglon__nombre{font-weight:600;font-size:14px;line-height:1.35;}
+.sf-renglon__nota{font-size:12.5px;color:var(--text-muted);line-height:1.45;}
+.sf-renglon__lado{display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right;}
+.sf-codigo{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:600;color:var(--accent-hover);background:var(--accent-soft);padding:2px 7px;border-radius:5px;}
+.sf-seg{font-size:11.5px;padding:2px 8px;border-radius:5px;border:1px solid var(--border);}
+.sf-renglon__body{padding:0 16px 14px 64px;border-top:1px solid var(--border);}
+.sf-meta{font-size:12px;color:var(--text-faint);margin:10px 0;}
+.sf-editar{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end;}
+.sf-editar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted);}
+.sf-editar__ancho{grid-column:1/-1;}
+.sf-historial{margin-top:12px;}
+.sf-historial ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5;}
+@media (max-width:720px){
+  .sf-renglon__head{grid-template-columns:28px 1fr;}
+  .sf-renglon__lado{grid-column:2;align-items:flex-start;text-align:left;}
+  .sf-renglon__body{padding:0 14px 14px;}
+  .sf-grupo__titulo{min-width:0;width:100%;}
+}
+</style>
+{% endblock %}
