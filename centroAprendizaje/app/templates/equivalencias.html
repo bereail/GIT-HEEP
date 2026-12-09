@@ -6,11 +6,10 @@
 </nav>
 <div class="hero">
   <h1>Nomenclador de artículos</h1>
-  <p class="hero__desc">¿Con qué nombre pido esto en TIMBÓ? Acá traducimos el nombre libre de cada artículo (como se pide en el sistema interno del hospital) al código del Catálogo WEB oficial de la Provincia.</p>
-  <p class="equiv-actualizado">¿Necesitás el catálogo completo (unos 17.800 ítems)? Bajalo del <a href="https://www.santafe.gob.ar/gestionesdecompras/site/index.php?a=catalogo.index" target="_blank" rel="noopener">Catálogo WEB oficial</a> con el botón «Descargar Excel».</p>
+  <p class="hero__desc">Buscá el artículo y copiá el código con que se pide en TIMBÓ.</p>
+  <p class="equiv-actualizado">{% if actualizado_en %}Actualizado el {{ actualizado_en.strftime('%d/%m/%Y') }}{% if catalogo_al %} · Catálogo WEB verificado el <b>{{ catalogo_al }}</b>{% endif %} · {% endif %}<a href="https://www.santafe.gob.ar/gestionesdecompras/site/index.php?a=catalogo.index" target="_blank" rel="noopener">Catálogo WEB oficial ↗</a></p>
   {% if actualizado_en %}
-  <p class="equiv-actualizado">Equivalencias cargadas el {{ actualizado_en.strftime('%d/%m/%Y') }}{% if catalogo_al %} · Catálogo WEB verificado el <b>{{ catalogo_al }}</b> (se verifica solo todos los días){% endif %}.</p>
-  {% if con_aviso %}<p class="equiv-aviso-total">⚠ <b>{{ con_aviso }}</b> artículos tienen un código que ya no existe o que ahora figura como «NO UTILIZAR» en el Catálogo WEB. Están marcados con ⚠: no los uses sin revisarlos.</p>{% endif %}
+  {% if con_aviso %}<p class="equiv-aviso-total">⚠ <b>{{ con_aviso }}</b> artículos tienen un código dado de baja o «NO UTILIZAR» (marcados con ⚠): revisalos antes de usarlos.</p>{% endif %}
   {% endif %}
 </div>
 
@@ -30,7 +29,7 @@
 {% if bodegas_revision %}
 <section class="card equiv-servicios" aria-labelledby="equiv-servicios-titulo">
   <p class="equiv-howto__title" id="equiv-servicios-titulo">🏥 Servicios: revisión de artículos por servicio</p>
-  <p>Cada servicio puede revisar los artículos de su bodega y dejar documentado su resultado. Elegí la bodega y descargá la planilla: se abre en Chrome, guarda cada respuesta sola y se puede completar en varias sesiones.</p>
+  <p>Elegí la bodega y descargá la planilla para revisar sus artículos (se guarda sola).</p>
   <form class="equiv-controls" method="get" action="{{ url_for('ui.descargar_revision_servicio', tema_slug=tema.slug) }}">
     <select class="input" name="bodega" aria-label="Bodega del servicio" required style="max-width:320px">
       <option value="">Elegí la bodega…</option>
@@ -55,10 +54,6 @@
   <button type="button" class="equiv-tile equiv-tile--pend" data-filtro="sin_match">
     <span class="equiv-tile__num" id="num-sinmatch">—</span>
     <span class="equiv-tile__label">🔴 Hay que pedir que se agreguen</span>
-  </button>
-  <button type="button" class="equiv-tile equiv-tile--pedido" data-filtro="pedido">
-    <span class="equiv-tile__num" id="num-pedido">—</span>
-    <span class="equiv-tile__label">📨 Se pidieron para cargar</span>
   </button>
 </div>
 <div class="equiv-todos-wrap"><button type="button" class="equiv-todos" id="equiv-todos">Mostrar todos</button></div>
@@ -89,7 +84,6 @@
     <option value="alta">🟢 Listos para cargar</option>
     <option value="dudosa">🟡 Confirmar antes de usar</option>
     <option value="sin_match">🔴 No está en el catálogo</option>
-    <option value="pedido">📨 Se pidieron para cargar</option>
   </select>
 </div>
 
@@ -136,7 +130,7 @@
 .equiv-actualizado{font-size:12.5px;color:var(--text-faint);margin:10px 0 0;}
 .equiv-aviso-total{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#fff8db;border:1px solid #e0b100;font-size:13.5px;}
 .equiv-row__aviso{margin-top:6px;padding:4px 8px;border-radius:6px;background:#fff8db;color:#7a5a00;font-size:12.5px;font-weight:600;}
-.equiv-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 6px;}
+.equiv-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px;}
 .equiv-todos-wrap{display:flex;justify-content:flex-end;margin:0 0 10px;}
 .equiv-todos{background:none;border:1px solid var(--border);border-radius:999px;padding:3px 12px;font:inherit;font-size:12.5px;color:var(--text-muted);cursor:pointer;}
 .equiv-todos:hover{color:var(--accent);border-color:var(--accent);}
@@ -232,7 +226,7 @@ section.equiv-servicios .equiv-howto__title{margin:0 0 8px;}
 .equiv-fab-ayuda__icon{font-size:16px;line-height:1;}
 
 @media (max-width:620px){
-  .equiv-summary{gap:6px;grid-template-columns:repeat(2,1fr);}
+  .equiv-summary{gap:6px;grid-template-columns:repeat(3,1fr);}
   .equiv-tile{padding:10px 6px;}
   .equiv-tile__num{font-size:20px;}
   .equiv-tile__label{font-size:11px;}
@@ -388,7 +382,6 @@ section.equiv-servicios .equiv-howto__title{margin:0 0 8px;}
     document.getElementById('num-alta').textContent = porEstado.alta;
     document.getElementById('num-dudosa').textContent = porEstado.dudosa;
     document.getElementById('num-sinmatch').textContent = porEstado.sin_match;
-    document.getElementById('num-pedido').textContent = DATOS.filter(d => d.pedido).length;
   }
 
   document.getElementById('equiv-summary').addEventListener('click', (e) => {

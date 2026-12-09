@@ -3,15 +3,13 @@
 {% block titulo %}Centro de Aprendizaje{% endblock %}
 {% block contenido %}
 <div class="hero">
-  <div class="hero__eyebrow">Centro de Aprendizaje</div>
   <h1>Elegí un sistema</h1>
-  <p class="hero__desc">Escribilo en el buscador de arriba o elegí un sistema más abajo.</p>
 </div>
 
 {% if temas %}
 <div class="card-grid">
   {% for tema in temas %}
-  <a class="card card-link" href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">
+  <a class="card card-link home-card" href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}" title="{{ tema.descripcion }}">
     <span class="home-card__icon">{{ tema.icono }}</span>
     <div class="home-card__title">{{ tema.nombre }}</div>
     <div class="home-card__desc">{{ tema.descripcion }}</div>
@@ -22,7 +20,7 @@
 <details class="rec-desplegable">
   <summary class="rec-desplegable__boton">
     <span class="rec-desplegable__icono">📚</span>
-    <span class="rec-desplegable__texto"><b>Recursos</b><small>Montos 2026, diccionario, roles, nomenclador y más</small></span>
+    <span class="rec-desplegable__texto"><b>Recursos</b><small>Montos, diccionario, roles, nomenclador</small></span>
     <span class="rec-desplegable__flecha" aria-hidden="true">▾</span>
   </summary>
   <div class="rec-desplegable__cuerpo">
@@ -38,13 +36,13 @@
 
 <a class="duda-portal ct-portal" href="{{ url_for('ui.curso_timbo') }}">
   <span class="duda-portal__icono" aria-hidden="true">🎓</span>
-  <span><b>Timbó paso a paso</b><small>El curso oficial del Aula Virtual: material, videos y chequeos de lectura.</small></span>
+  <span><b>Timbó paso a paso</b><small>Curso oficial del Aula Virtual</small></span>
   <span class="duda-portal__ir" aria-hidden="true">→</span>
 </a>
 
 <a class="duda-portal" href="{{ url_for('ui.consulta_nueva', tema_slug='timbo-compras') }}">
   <span class="duda-portal__icono" aria-hidden="true">❓</span>
-  <span><b>¿Tenés una duda?</b><small>Escribila acá y te respondemos. La respuesta la ves en «Mis consultas».</small></span>
+  <span><b>¿Tenés una duda?</b><small>Escribila y te respondemos</small></span>
   <span class="duda-portal__ir" aria-hidden="true">→</span>
 </a>
 {% else %}

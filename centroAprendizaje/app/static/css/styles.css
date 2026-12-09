@@ -2297,3 +2297,33 @@ a:hover .gfx-caja rect, a:focus .gfx-caja rect { stroke-width: 3.5; }
 .al-video { margin: 12px 0; }
 .al-video video { width: 100%; max-width: 720px; border-radius: 10px; background: #000; }
 .al-video figcaption { font-size: .9rem; margin-top: 4px; }
+
+/* ------------------------------------------------------- Pulido UI 12/2026 -- */
+
+body { line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { letter-spacing: -0.01em; }
+.hero { margin-bottom: 22px; }
+.hero h1 { font-size: 28px; line-height: 1.2; margin-bottom: 6px; }
+.hero__desc { font-size: 15px; line-height: 1.5; margin: 0; }
+
+.card-grid { gap: 16px; }
+.card-link { border-color: var(--border); }
+.card-link:hover { transform: translateY(-2px); border-color: var(--accent-soft-border); box-shadow: var(--shadow-md); }
+.home-card { display: flex; flex-direction: column; padding: 20px; }
+.home-card__icon { font-size: 28px; margin-bottom: 12px; }
+.home-card__title { font-size: 16.5px; margin-bottom: 6px; }
+.home-card__desc { line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.btn { border-radius: var(--radius-sm); font-weight: 600; transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.input { transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.situation-card { transition: border-color var(--dur-fast) var(--ease); }
+.situation-card:hover { border-color: var(--border-strong); }
+.duda-portal { transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.duda-portal:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-link:hover, .duda-portal:hover { transform: none; }
+}
