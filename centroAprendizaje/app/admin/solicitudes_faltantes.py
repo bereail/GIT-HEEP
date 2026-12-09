@@ -157,6 +157,7 @@ def solicitud_faltantes(sol_id):
         return _exportar(sol)
     items, est, seg, q = _filtrar(sol)
     return render_template("admin/solicitud_faltantes.html", sol=sol, items=items, estado=est, seg=seg, q=q,
+                           para_enviar=para_enviar,
                            estados=ESTADOS_CATALOGO, orden=ORDEN_CATALOGO, seguimiento=SEGUIMIENTO,
                            orden_seg=ORDEN_SEGUIMIENTO)
 
@@ -327,3 +328,60 @@ def solicitud_faltantes_excel(sol_id):
     sol = db.session.get(SolicitudFaltantes, sol_id) or abort(404)
     nombre = re.sub(r"[^A-Za-z0-9]+", "_", sol.servicio).strip("_")
     return _respuesta_xlsx(libro_usuario([sol]), f"Resultado_{nombre}_{date.today():%d-%m-%Y}.xlsx")
+
+
+# Planilla para mandar al Nomenclador: el mismo formato que la planilla
+# modelo, solo con lo que de verdad falta pedir (sin repetidos).
+ENCABEZADO_MODELO = ["Tabla.bienServicio.especie", "Tabla.bienServicio.familia", "Tabla.bienServicio.elemento",
+                     "Item especifico", "art_desc", "Clasificador de Gastos"]
+NO_ENVIAR = {"usar_existente", "rechazado", "dado_de_alta"}
+
+
+def para_enviar(sol):
+    vistos, salida = set(), []
+    for i in sol.items:
+        clave = re.sub(r"[^a-z0-9]+", " ", i.nombre.lower()).strip()
+        if i.estado_catalogo == "no_esta" and i.seguimiento not in NO_ENVIAR and clave not in vistos:
+            vistos.add(clave)
+            salida.append(i)
+    return salida
+
+
+@admin_bp.route("/solicitudes-faltantes/<int:sol_id>/planilla-envio")
+@requiere_admin
+def solicitud_faltantes_envio(sol_id):
+    sol = db.session.get(SolicitudFaltantes, sol_id) or abort(404)
+    filas = [[i.especie, i.familia, i.elemento, i.nombre, i.art_desc, i.clasificador] for i in para_enviar(sol)]
+    nombre = re.sub(r"[^A-Za-z0-9]+", "_", sol.servicio).strip("_")
+    return _respuesta_xlsx(xlsx.libro([("Hoja1", ENCABEZADO_MODELO, filas, [14, 14, 14, 70, 14, 18])]),
+                           f"Solicitud_Articulos_Faltantes_{nombre}_{date.today():%d-%m-%Y}.xlsx")
+
+
+# Aviso diario: cuando el Catálogo WEB suma ítems, se buscan entre ellos los
+# renglones que todavía esperan el alta. No marca nada como dado de alta: lo
+# pasa a «Revisar» con el código encontrado y lo deja en el historial.
+ESPERAN = {"pendiente", "consultado", "pedido"}
+
+
+def buscar_altas(codigos_nuevos, catalogo_completo, quien="Catálogo diario"):
+    from app.services import control_altas
+
+    nuevos = {c: catalogo_completo[c] for c in codigos_nuevos if c in catalogo_completo}
+    items = ItemSolicitudFaltante.query.filter(ItemSolicitudFaltante.estado_catalogo == "no_esta",
+                                               ItemSolicitudFaltante.seguimiento.in_(ESPERAN)).all()
+    if not nuevos or not items:
+        return []
+    buscador = control_altas.Buscador(nuevos)
+    hallados = []
+    for i in items:
+        candidatos = [h for h in buscador.buscar(i.nombre) or []
+                      if h["pct"] >= 100 * control_altas.UMBRAL and h["misma_medida"]]
+        if candidatos:
+            codigos = ", ".join(h["codigo"] for h in candidatos[:3])
+            textos = "; ".join(f'{h["codigo"]} {" ".join(nuevos[h["codigo"]][6].split())}' for h in candidatos[:3])
+            i.estado_catalogo, i.codigos_catalogo = "revisar", codigos
+            registrar(i, f"Apareció en el Catálogo WEB un ítem nuevo parecido: {textos}. Confirmar si es el alta pedida.",
+                      quien)
+            hallados.append((i.solicitud.servicio, i.renglon, i.nombre, textos))
+    db.session.commit()
+    return hallados

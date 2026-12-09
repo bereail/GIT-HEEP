@@ -78,3 +78,22 @@ def test_excel_para_el_servicio(app, admin_client):
         hojas = xlsx.leer(r.data)
         assert hojas[0][1][:3] == ["Laboratorio", "FORM-1", "2"]
         assert [f[2] for f in hojas[1][1:]] == ["Ya está", "No está"]  # agrupado: primero lo que se usa ya
+
+
+def test_planilla_para_enviar_solo_lo_que_falta(app, admin_client):
+    sol_id = _crear(app)
+    r = admin_client.get(f"/admin/solicitudes-faltantes/{sol_id}/planilla-envio")
+    filas = xlsx.leer(r.data)[0]
+    assert filas[0][3] == "Item especifico" and [f[3] for f in filas[1:]] == ["PSA (ECLIA)"]
+
+
+def test_buscar_altas_entre_items_nuevos(app):
+    from app.admin.solicitudes_faltantes import buscar_altas
+    _crear(app)
+    fila = ("37 - X", "37.2 - X", "37.2.900", "PSA", "2.5.1.0 Prod.", "37.2.900.1", "PSA ECLIA", "")
+    with app.app_context():
+        hallados = buscar_altas(["37.2.900.1"], {"37.2.900.1": fila})
+        assert [h[2] for h in hallados] == ["PSA (ECLIA)"]
+        item = ItemSolicitudFaltante.query.filter_by(nombre="PSA (ECLIA)").one()
+        assert item.estado_catalogo == "revisar" and item.codigos_catalogo == "37.2.900.1"
+        assert "Apareció" in item.eventos[0].detalle

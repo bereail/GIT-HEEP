@@ -5,6 +5,20 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (09/12/2026) — leer primero
 
+09/12 (noche): **/admin/solicitudes-faltantes** (trazabilidad de las planillas de faltantes por mail, rubros 37/38).
+Modelos `SolicitudFaltantes`/`ItemSolicitudFaltante`/`EventoSolicitudFaltante` (migración `b9e4f1a7c3d2`), historial
+que no se borra, Excel claro para el servicio (todas o una), «Planilla para enviar» (formato modelo, solo «No está» sin
+repetidos), «Rechequear», carga de planillas nuevas (lector xlsx propio en `services/xlsx.leer`, sin openpyxl: no está
+en el servidor). `actualizar_catalogo.py` ahora busca entre los ítems NUEVOS del día los renglones que esperan el alta,
+los pasa a «Revisar» y manda mail. Las 3 planillas del 03/12 (LC 271, BM 79, Micro 75) revisadas a mano contra el
+Catálogo WEB del 09/12 (idéntico al CSV que bajó la usuaria): veredicto por renglón en
+`timboDocumentacion/nomenclador/solicitudes_faltantes_03-12-2026.json`, se carga con
+`scripts/cargar_solicitudes_faltantes.py <json>` (idempotente). Resultado: 73 ya están, 86 genérico, 66 revisar, 200 no
+están; **ninguna alta hecha todavía** (de los 108 ítems nuevos desde el 24/11, ninguno es de laboratorio). Criterio:
+«genérico» = ítem sin técnica/clase/medida que cubre el pedido (regla de usar genéricos). UI: menos texto en inicio y
+Nomenclador, sacada la tarjeta «Se pidieron para cargar», tarjeta Servicios alineada, capa «Pulido UI 12/2026» al
+final de styles.css. La usuaria pide **respuestas e interfaz con solo lo justo y necesario**.
+
 09/12: a pedido de la usuaria, el mail **nomencladorms@santafe.gov.ar** del 07/12 (ver abajo) ya no aparece en
 ningún lado de la interfaz, ni siquiera logueada como admin (un primer intento lo mostraba solo con sesión de
 admin vía `es_admin`/`sesion_admin_activa()`, pero la usuaria lo vio en su propia sesión admin y pidió sacarlo
