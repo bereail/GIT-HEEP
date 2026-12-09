@@ -20,6 +20,21 @@ antes de cada deploy (198 tests, batería 147/147 las dos veces). También: cat�
 `deploy_servidor.sh`) no está en `C:\Users\bsolohaga\.ssh\` de esta PC — pero `ssh -p5440 root@138.36.238.175`
 SIN `-i` igual entra sin pedir contraseña (hay otra clave default ahí, probablemente `id_ed25519`, autorizada en
 el servidor). El deploy se corrió dos veces desde esta PC con `tr -d '\r' < centroAprendizaje/scripts/deploy_servidor.sh | ssh -p5440 root@138.36.238.175 'sh -s'` (sin `-i`), ambas con los 7 pasos en verde.
+Catálogo web: además del cron de las 6 de la mañana, se corrió a mano directo en el servidor (`ssh ... "cd
+/var/www/timbo-capacitaciones/centroAprendizaje && sudo -u timbo-capacitaciones -H .venv/bin/python
+scripts/actualizar_catalogo.py"`): 09/12 12:17 (hora que muestra el sitio), 17.900 ítems, 0 nuevos/quitados/cambiados
+desde la mañana, 39 artículos afectados (ver abajo), 3.353 respuestas.
+
+**Pendiente de la usuaria (09/12): 5 artículos de Farmacia por WhatsApp**, buscados contra el Catálogo WEB (no
+cargados en ningún lado, solo research, sin tocar `/revision/` de Farmacia): L30 Fórmula Infatrini 400g →
+`37.16.896.1` (dudosa: la ficha dice "isocalórica", el catálogo "hipercalórica", probablemente error de tipeo
+interno); L6 Leche fluida prematuros x 70ml → `37.16.894.1` (dudosa: el catálogo solo tiene la de 250ml); L27
+Pepti Syneo (hidrolizado extenso, CON lactosa) → **sin match limpio**, los 2 candidatos contradicen algo
+(`37.16.893.1` es parcial no extenso, `37.16.900.7` es extenso pero dice SIN lactosa) — probablemente haya que
+pedir el alta; L16/1 Neocate Syneo 400g → `37.16.891.1` (mayores de 12 meses) o `.2` (menores de 12 meses),
+**falta que la usuaria diga la franja etaria** para elegir; V6234 Suplemento proteico sobres x 1g tipo Nutrilon
+→ `37.16.572.3` FORTIFICADOR DE LECHE MATERNA SOBRES X 1G (match fuerte). Nada de esto se cargó al nomenclador
+todavía, quedó solo como respuesta en el chat.
 
 07/12: lo del 06/12 quedó deployado (`4e78779`, migración `d6d2aadf50e3` aplicada en el servidor, batería 147/147).
 Después, por indicación de la usuaria: **medicamentos y productos médicos** (rubros 37/38, incluidos reactivos y
