@@ -296,7 +296,7 @@ SITUACIONES_TIMBO_COMPRAS = [
         "descripcion": "Buscás un artículo para el pedido y no lo encontrás.",
         "solucion": (
             "Primero buscalo en el catálogo web con palabras clave y sinónimos. Si no está: los medicamentos y productos médicos "
-            "se cargan en la planilla modelo (Nomenclador de artículos) y se mandan por mail a nomencladorms@santafe.gov.ar; "
+            "se cargan en la planilla modelo (Nomenclador de artículos) y se le pide a Administración que la envíe al Nomenclador; "
             "el resto, con el Documento Oficial "
             "\"Timbó Compras: Alta de bienes y servicios CAByS\" (Res. SCyGB 292/2026)."
         ),

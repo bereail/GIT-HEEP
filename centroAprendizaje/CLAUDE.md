@@ -3,7 +3,17 @@
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
-## ▶ PUNTO DE RETOMA (07/12/2026) — leer primero
+## ▶ PUNTO DE RETOMA (09/12/2026) — leer primero
+
+09/12: a pedido de la usuaria, el mail **nomencladorms@santafe.gov.ar** del 07/12 (ver abajo) dejó de mostrarse
+en el sitio público: en `equivalencias.html` ahora depende de `es_admin` (context processor nuevo en
+`ui/routes.py`, usa `sesion_admin_activa()`) — con sesión de administración se ve el link `mailto:`, sin sesión
+dice "pedile a Administración que la envíe". En `content_timbo_compras.json` (lección `pedir-alta-articulo`,
+cuadro, quiz, situación `reactivos-protesis-alta-articulo`) e `importar_faq_chats.py` se sacó el mail directo del
+texto (mismo cambio de redacción, sin condicional porque esas lecciones no pasan por Jinja): queda "se le pide a
+Administración que la envíe al Nomenclador". El mail real sigue en este archivo (abajo) y en la base de la
+usuaria. Reimportado (198 tests, batería 147/147) y corrido en local antes de deployar. También: catálogo web
+actualizado a mano (`actualizar_catalogo.py`), 17.900 ítems, 108 nuevos, 39 artículos afectados.
 
 07/12: lo del 06/12 quedó deployado (`4e78779`, migración `d6d2aadf50e3` aplicada en el servidor, batería 147/147).
 Después, por indicación de la usuaria: **medicamentos y productos médicos** (rubros 37/38, incluidos reactivos y
