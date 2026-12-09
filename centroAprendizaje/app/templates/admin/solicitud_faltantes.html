@@ -10,7 +10,8 @@
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
       <button class="btn btn--ghost btn--sm" title="Mira los «No está» contra la última copia del Catálogo WEB">🔄 Rechequear</button>
     </form>
-    <a class="btn btn--primary btn--sm" href="{{ url_for('admin.solicitud_faltantes', sol_id=sol.id, xlsx=1) }}">⬇ Bajar en Excel</a>
+    <a class="btn btn--ghost btn--sm" href="{{ url_for('admin.solicitud_faltantes', sol_id=sol.id, xlsx=1) }}" title="Con todos los campos y el historial de cada renglón">⬇ Historial</a>
+    <a class="btn btn--primary btn--sm" href="{{ url_for('admin.solicitud_faltantes_excel', sol_id=sol.id) }}">⬇ Excel</a>
   </div>
 </div>
 <p class="text-muted" style="margin-top:6px">{% if sol.expediente %}Expediente <b>{{ sol.expediente }}</b> · {% endif %}{% if sol.enviada_en %}planilla del {{ sol.enviada_en.strftime('%d/%m/%Y') }} · {% endif %}{{ sol.items | length }} renglones

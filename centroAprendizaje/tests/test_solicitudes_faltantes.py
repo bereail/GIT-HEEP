@@ -68,3 +68,13 @@ def test_subir_planilla(app, admin_client):
     assert r.status_code == 302
     with app.app_context():
         assert SolicitudFaltantes.query.filter_by(servicio="Micro").one().items[0].nombre == "TSH (ECLIA)"
+
+
+def test_excel_para_el_servicio(app, admin_client):
+    sol_id = _crear(app)
+    for url in ("/admin/solicitudes-faltantes/excel", f"/admin/solicitudes-faltantes/{sol_id}/excel"):
+        r = admin_client.get(url)
+        assert r.status_code == 200
+        hojas = xlsx.leer(r.data)
+        assert hojas[0][1][:3] == ["Laboratorio", "FORM-1", "2"]
+        assert [f[2] for f in hojas[1][1:]] == ["Ya está", "No está"]  # agrupado: primero lo que se usa ya

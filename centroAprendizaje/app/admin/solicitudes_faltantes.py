@@ -246,3 +246,84 @@ def _exportar(sol):
     return Response(xlsx.libro([("Trazabilidad", encabezados, filas, anchos, colores)]),
                     mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     headers={"Content-Disposition": f'attachment; filename="trazabilidad_{nombre}_{sol.id}.xlsx"'})
+
+
+# Excel para el servicio: claro, sin historial. Una hoja de resumen y una por
+# solicitud, agrupado por resultado (lo que se puede usar ya, primero).
+QUE_HACER = {
+    "ya_esta": "Usar este código. No hace falta pedir el alta.",
+    "generico": "Usar este código genérico y poner el detalle en la especificación del pedido.",
+    "revisar": "Hay algo parecido pero no igual: confirmar con el servicio si sirve.",
+    "no_esta": "Pedir el alta (todavía no figura en el Catálogo WEB).",
+}
+_COLOR_XLSX = {"ya_esta": "verde", "generico": "azul", "revisar": "amarillo", "no_esta": "rojo"}
+
+
+def _nombres_catalogo():
+    from app.services import catalogo_diario, control_altas
+
+    vigente = catalogo_diario.ultima_copia(current_app.instance_path)
+    return control_altas.leer_completo(vigente) if vigente else {}
+
+
+def _como_figura(codigos, catalogo):
+    salida = []
+    for c in re.findall(r"\d+\.\d+\.\d+\.\d+", codigos):
+        if c in catalogo:
+            el, it = " ".join(catalogo[c][3].split()), " ".join(catalogo[c][6].split())
+            mismo = el.lower() in it.lower() or it.lower() in el.lower()
+            salida.append(f"{c}: {it}" if mismo else f"{c}: {el} — {it}")
+    return "\n".join(salida)
+
+
+def libro_usuario(solicitudes):
+    from app.models.revision_nomenclador import hora_ar
+
+    catalogo = _nombres_catalogo()
+    hojas, resumen = [], []
+    for s in solicitudes:
+        items = sorted(s.items, key=lambda i: (ORDEN_CATALOGO.index(i.estado_catalogo), i.renglon))
+        filas, colores = [], []
+        for i in items:
+            nota = "" if i.nota.startswith("No se encontró") else i.nota
+            filas.append([i.renglon, i.nombre, ESTADOS_CATALOGO[i.estado_catalogo][0], i.codigos_catalogo,
+                          _como_figura(i.codigos_catalogo, catalogo), QUE_HACER[i.estado_catalogo],
+                          SEGUIMIENTO[i.seguimiento][0], i.codigo_asignado, nota])
+            colores.append(_COLOR_XLSX[i.estado_catalogo])
+        c = s.cuenta("estado_catalogo")
+        resumen.append([s.servicio, s.expediente, len(s.items)] + [c[k] for k in ORDEN_CATALOGO])
+        hojas.append((s.servicio, ["N° en la planilla", "Artículo pedido", "Resultado", "Código a usar",
+                                   "Cómo figura en el Catálogo WEB", "Qué hacer", "Seguimiento",
+                                   "Código asignado", "Aclaración"],
+                      filas, [10, 48, 12, 18, 50, 42, 18, 16, 60], colores))
+    vacia = [""] * 7
+    total = ["TOTAL", "", sum(r[2] for r in resumen)] + [sum(r[3 + j] for r in resumen) for j in range(4)]
+    chequeo = max((s.chequeada_en for s in solicitudes if s.chequeada_en), default=None)
+    pie = [total, vacia, [f"Catálogo WEB consultado: {hora_ar(chequeo) or '—'}."] + [""] * 6, vacia,
+           ["QUÉ SIGNIFICA CADA RESULTADO"] + [""] * 6]
+    pie += [[ESTADOS_CATALOGO[k][0], QUE_HACER[k]] + [""] * 5 for k in ORDEN_CATALOGO]
+    colores = [None] * (len(resumen) + 5) + [_COLOR_XLSX[k] for k in ORDEN_CATALOGO]
+    hojas.insert(0, ("Resumen", ["Servicio", "Expediente", "Artículos pedidos"]
+                     + [ESTADOS_CATALOGO[k][0] for k in ORDEN_CATALOGO],
+                     resumen + pie, [26, 60, 18, 12, 12, 12, 12], colores))
+    return xlsx.libro(hojas)
+
+
+def _respuesta_xlsx(datos, nombre):
+    return Response(datos, mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="{nombre}"'})
+
+
+@admin_bp.route("/solicitudes-faltantes/excel")
+@requiere_admin
+def solicitudes_faltantes_excel():
+    solicitudes = SolicitudFaltantes.query.order_by(SolicitudFaltantes.enviada_en, SolicitudFaltantes.id).all()
+    return _respuesta_xlsx(libro_usuario(solicitudes), f"Resultado_Solicitudes_Faltantes_{date.today():%d-%m-%Y}.xlsx")
+
+
+@admin_bp.route("/solicitudes-faltantes/<int:sol_id>/excel")
+@requiere_admin
+def solicitud_faltantes_excel(sol_id):
+    sol = db.session.get(SolicitudFaltantes, sol_id) or abort(404)
+    nombre = re.sub(r"[^A-Za-z0-9]+", "_", sol.servicio).strip("_")
+    return _respuesta_xlsx(libro_usuario([sol]), f"Resultado_{nombre}_{date.today():%d-%m-%Y}.xlsx")
