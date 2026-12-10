@@ -5,6 +5,25 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (10/12/2026) — leer primero
 
+10/12 (noche, sin commit — es solo research, no tocó código ni contenido): consulta sobre 19 artículos de
+**Anatomía Patológica/Histología** (reactivos e insumos: Giemsa, Fijador de Bouin, Histokit Grocott/Tricrómica de
+Masson/Reticulina, Parafina Histoplast Wax, Histodecal Nitric/Extra, Deshidratante 100°, Portaobjetos borde
+esmerilado 7102/7105, Navajas descartables S-35, Pathobox, Cloruro de oro, Coloración de PAS, Adhesivo uso
+histológico, Tinta marcadora quirúrgica, Limpiador de parafina R-Wax). **Clasificación: son "medicamentos y
+productos médicos" (rubro 37 reactivos / rubro 38 equipos-insumos de laboratorio), NO "artículos normales"** —
+confirmado cruzando contra el Catálogo WEB real (items análogos ya existentes: "DESHIDRATANTE 90°/60° USO
+HISTOLOGICO" y "BIOCLEAR ACLARANTE USO HISTOLOGICO" en 37.2; "PORTAOBJETOS" en 38.4). Van por el mismo circuito que
+los reactivos de Laboratorio/Microbiología/Biología Molecular: planilla modelo → visado en Informática.
+**Catálogo bajado fresco ese día para el cruce** (no es el de `instance/catalogo/`, que estaba del 09/12): de los 19,
+**13 no tienen NADA parecido en el catálogo** (Navajas S-35, Parafina Histoplast Wax, Histokit Hongos Grocott, Tinta
+marcadora quirúrgica, Giemsa, Pathobox rack y caja, Fijador de Bouin, Adhesivo uso histológico, Coloración de PAS,
+Cloruro de oro, Limpiador de parafina R-Wax, Histokit Tricrómica de Masson, Histokit Reticulina) — van a necesitar
+alta. Los otros 3 tienen un genérico parecido pero no exacto, a confirmar si alcanza o hace falta pedir aparte:
+Deshidratante (existe en 90°/60°, no "100°"), Portaobjetos (existe genérico, no dice "borde esmerilado"), Histodecal
+(existe "DECALINAC PA" 37.2.464.1, nombre distinto, a confirmar si es el mismo producto). Sin avanzar más: falta que
+la usuaria diga si sigue con esto (armar la planilla modelo como se hizo con Lab Central/Biología Molecular/
+Microbiología) o es de otro servicio que todavía no se sumó al circuito.
+
 10/12: repaso de pendientes viejos con la usuaria, uno por uno (sin commit de contenido, solo 2 cambios de código):
 - **Circuito de validación interna definido** (ver la sección del Nomenclador más abajo, reunión del 01/12): medicamentos
   y productos médicos (incluye reactivos de Laboratorio/Microbiología/Biología Molecular) se completan en la planilla
