@@ -49,7 +49,8 @@ def _tutorial_o_404(categoria, tutorial_slug):
 def portal_inicio():
     temas = Tema.query.filter_by(activo=True).order_by(Tema.orden).all()
     tema_nomenclador = next((t for t in temas if t.equivalencias_articulos), None)
-    return render_template("portal_inicio.html", temas=temas, tema_nomenclador=tema_nomenclador)
+    return render_template("portal_inicio.html", temas=temas, tema_nomenclador=tema_nomenclador,
+                           avisos=recursos.novedades_vigentes(datetime.now(timezone(timedelta(hours=-3))).date()))
 
 
 # ------------------------------------------------------------------ tema ----
@@ -697,6 +698,11 @@ def recursos_explicame():
 @ui_bp.route("/recursos/licencias-de-personal")
 def recursos_licencias_personal():
     return render_template("recursos/licencias_personal.html", datos=recursos.licencias_personal(), **_contexto_recursos())
+
+
+@ui_bp.route("/novedades")
+def novedades():
+    return render_template("novedades.html", novedades=recursos.novedades())
 
 
 @ui_bp.route("/timbo-paso-a-paso")

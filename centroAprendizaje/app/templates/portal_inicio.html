@@ -6,6 +6,10 @@
   <h1>Elegí un sistema</h1>
 </div>
 
+{% for n in avisos %}
+<a class="callout callout--warning nov-aviso" href="{{ url_for('ui.novedades') }}#{{ n.slug }}"><span class="callout__icon">📢</span><div><b>{{ n.titulo }}.</b> {{ n.resumen }} <u>Ver detalle</u></div></a>
+{% endfor %}
+
 {% if temas %}
 <div class="card-grid">
   {% for tema in temas %}

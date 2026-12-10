@@ -5,6 +5,7 @@ tests evitan que quede una flecha a una etapa inexistente o una fuente citada
 que no está en la biblioteca.
 """
 
+from datetime import date
 from pathlib import Path
 
 from app import recursos
@@ -375,3 +376,13 @@ def test_examen_profesional_solo_en_admin_y_con_fuentes(app, admin_client):
     html = admin_client.get("/admin/capacitacion/examen-profesional").get_data(as_text=True)
     assert "Examen profesional" in html and "ex-datos" in html
     assert "examen-profesional" in admin_client.get("/admin/capacitacion").get_data(as_text=True)
+
+
+def test_novedades(app):
+    cliente = app.test_client()
+    r = cliente.get("/novedades")
+    assert r.status_code == 200
+    texto = r.get_data(as_text=True)
+    assert "Mantenimiento de TIMBÓ" in texto and "DOC-2026-00326320" in texto
+    assert "/novedades" in cliente.get("/").get_data(as_text=True)
+    assert recursos.novedades_vigentes(date(2026, 12, 16)) and not recursos.novedades_vigentes(date(2026, 12, 17))

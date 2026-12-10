@@ -29,6 +29,15 @@ Parecidos a confirmar con el servicio: Portaobjetos (38.4.60.1), Deshidratante 1
 (37.2.13.2), Histodecal vs DECALINAC PA (37.2.464.1), Adhesivo histológico vs BIND SILANE (37.2.227.1), Pathobox vs
 CAJA PARA PORTAOBJETO (38.4.69.1) / CAJA DE PLASTICO PARA PORTAOBJETOS (37.2.1.398).
 
+10/12 (noche): sección nueva **/novedades «Novedades de TIMBÓ»** (`app/recursos/novedades.json`; menú del portal y
+aviso en el inicio hasta `destacar_hasta`). Primera: mantenimiento 14 y 16/12 (DOC-2026-00326320-APPSF-PE#MGeIP; el PDF
+tiene marca de agua con CUIL: NO se publica, solo el texto). **Después del 16/12, revisar en TIMBÓ la mejora de precios
+nueva (una sola solicitud por proceso) y copiar pliego, y actualizar las lecciones del Evaluador.** Lección
+`pedir-alta-articulo` corregida: art_desc = descripción (no código interno), ítem específico vacío; captura del
+ejemplo de la reunión del 01/12. Planillas de Anatomía Patológica en D:\Bere\Downloads (12 a pedir en 37.2.1,
+7 a confirmar con el servicio). Servidor: las 425 altas marcadas en /admin/solicitudes-faltantes (copia previa en
+copias/antes_marcar_altas_20261210.sqlite3).
+
 10/12 (tarde): **las 3 solicitudes del 03/12 ya están dadas de alta en el Catálogo WEB.** El catálogo del 10/12
 (18.326 ítems) suma 425 ítems nuevos, todos en 37.2.1 REACTIVOS P/LABORATORIO (2.5.1.0), uno por cada renglón de
 Lab Central (271), Biología Molecular (79) y Microbiología (75), con el mismo nombre. Se cargaron también los

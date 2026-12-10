@@ -1,0 +1,37 @@
+{
+  "novedades": [
+    {
+      "slug": "mantenimiento-14-16-diciembre-2026",
+      "fecha": "2026-12-10",
+      "titulo": "Mantenimiento de TIMBÓ: 14 y 16 de diciembre",
+      "resumen": "TIMBÓ va a estar fuera de servicio en dos franjas horarias. Tenelas en cuenta al planificar tus tareas.",
+      "destacar_hasta": "2026-12-16",
+      "cortes": [
+        ["Lunes 14 de diciembre", "14:00 a 21:00", "Actualizan la infraestructura de TIMBÓ."],
+        ["Miércoles 16 de diciembre", "15:00 a 17:00", "Suman funciones nuevas y mejoras."]
+      ],
+      "mejoras_titulo": "Qué cambia desde el 16 de diciembre",
+      "mejoras": [
+        ["🛒", "Compras y Contrataciones", [
+          "Mejora de precios: ahora es una sola solicitud por proceso, con todos los renglones y oferentes a mejorar, y una única fecha y hora de publicación y de apertura.",
+          "Al iniciar un proceso nuevo, vas a poder copiar el pliego particular de un proceso ya finalizado, con los formularios ya cargados."
+        ]],
+        ["📁", "Expedientes electrónicos", [
+          "Vas a poder vincular expedientes que tengan vistas activas y dar vistas nuevas, a todos juntos o de a uno."
+        ]],
+        ["✉️", "Comunicaciones oficiales externas", [
+          "Al enviar, vas a ver qué destinatarios están adheridos a Domicilio Digital.",
+          "Reenviar va a ser más fácil: trae los destinatarios originales y los podés cambiar."
+        ]],
+        ["💻", "Atención Virtual", [
+          "Al terminar una atención, vas a poder vincular un documento oficial directamente, sin bajarlo y volver a subirlo.",
+          "Al iniciar un trámite, los datos del ciudadano se completan solos (el ciudadano los puede actualizar)."
+        ]],
+        ["🤝", "Delegación de permisos", [
+          "Personas humanas y jurídicas van a poder autorizar a otras personas a hacer trámites en su nombre en Atención Virtual."
+        ]]
+      ],
+      "fuente": "Documento oficial DOC-2026-00326320-APPSF-PE#MGeIP, «Timbó - Mantenimiento 14 y 16 dic 26», Unidad de Gestión Digital - Dirección Provincial de Programas y Proyectos (10/12/2026)."
+    }
+  ]
+}

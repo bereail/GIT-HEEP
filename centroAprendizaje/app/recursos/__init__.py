@@ -266,6 +266,18 @@ def curso_timbo():
     return _leer("curso_timbo.json")
 
 
+@lru_cache(maxsize=None)
+def novedades():
+    # Avisos oficiales de TIMBÓ (mantenimientos, funciones nuevas), el más
+    # nuevo primero. Cada uno cita el documento oficial del que sale.
+    return sorted(_leer("novedades.json")["novedades"], key=lambda n: n["fecha"], reverse=True)
+
+
+def novedades_vigentes(hoy):
+    """Las que se destacan en el inicio hasta su fecha `destacar_hasta`."""
+    return [n for n in novedades() if n.get("destacar_hasta", "") >= hoy.isoformat()]
+
+
 def indice_busqueda():
     """Entradas de Recursos para el buscador global del portal: páginas,
     preguntas de "Explicame", términos del diccionario y normativa."""

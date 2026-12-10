@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Novedades de TIMBÓ{% endblock %}
+{% block contenido %}
+<div class="hero">
+  <div class="hero__eyebrow">Avisos oficiales</div>
+  <h1>📢 Novedades de TIMBÓ</h1>
+  <p class="hero__desc">Mantenimientos y funciones nuevas que anuncia la Provincia. Lo más nuevo, arriba.</p>
+</div>
+
+{% for n in novedades %}
+<article class="card nov" id="{{ n.slug }}">
+  <p class="nov__fecha">{{ n.fecha[8:] }}/{{ n.fecha[5:7] }}/{{ n.fecha[:4] }}</p>
+  <h2 class="nov__titulo">{{ n.titulo }}</h2>
+  <p>{{ n.resumen }}</p>
+  {% if n.cortes %}
+  <div class="callout callout--warning"><span class="callout__icon">⏸️</span><div>
+    <b>TIMBÓ no va a funcionar:</b>
+    <ul class="nov__lista">{% for dia, horario, que in n.cortes %}<li><b>{{ dia }}, de {{ horario }} h.</b> {{ que }}</li>{% endfor %}</ul>
+  </div></div>
+  {% endif %}
+  {% if n.mejoras %}
+  <h3 class="nov__subtitulo">{{ n.mejoras_titulo }}</h3>
+  <div class="nov__mejoras">
+    {% for icono, area, puntos in n.mejoras %}
+    <div class="nov__mejora">
+      <h4><span aria-hidden="true">{{ icono }}</span> {{ area }}</h4>
+      <ul class="nov__lista">{% for p in puntos %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <p class="nov__fuente">Fuente: {{ n.fuente }}</p>
+</article>
+{% endfor %}
+{% endblock %}
