@@ -6,9 +6,15 @@ trabaja a las 6 de la mañana de Argentina y una vez por día, sin importar en
 qué zona horaria esté el servidor. A mano (corre siempre):
     .venv/bin/python scripts/actualizar_catalogo.py
 Termina con código 1 si hubo error o alerta (queda registrado en /admin).
+
+Si la corrida diaria termina en error o alerta, manda un mail (`avisar_falla`).
+Además, los lunes manda un resumen semanal (`avisar_resumen_semanal`) con lo
+acumulado en los últimos 7 días, para el control manual que complementa al
+automático diario.
 """
 import os
 import sys
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -16,7 +22,7 @@ from app import create_app  # noqa: E402
 from app.services import catalogo_diario  # noqa: E402
 
 HORA_AR = 6
-
+ZONA_AR = timezone(timedelta(hours=-3))   # Argentina: UTC−3 todo el año
 
 
 def avisar_altas(registro):
@@ -40,20 +46,68 @@ def avisar_altas(registro):
                                "del Nomenclador", cuerpo, "aviso de altas del Nomenclador")
 
 
+def avisar_falla(registro):
+    """Manda un mail cuando la actualización del catálogo termina en error
+    (no se pudo bajar o vino incompleto) o en alerta (bajaron las respuestas
+    guardadas: posible pérdida de datos)."""
+    from app.services import notificaciones
+
+    if registro.estado == "alerta":
+        asunto = "[Centro de Aprendizaje] Catálogo WEB: posible pérdida de datos"
+    else:
+        asunto = "[Centro de Aprendizaje] Catálogo WEB: no se pudo actualizar"
+    cuerpo = f"La actualización del Catálogo WEB terminó en estado «{registro.estado}»:\n\n{registro.mensaje}\n\n" \
+             "Revisar en /admin/servicios."
+    notificaciones._enviar(notificaciones.DESTINATARIO, asunto, cuerpo, f"aviso de fallo del catálogo ({registro.estado})")
+
+
+def avisar_resumen_semanal():
+    """Mail de los lunes con lo acumulado en los últimos 7 días (ítems
+    nuevos/quitados/cambiados/NO UTILIZAR y artículos del hospital a revisar
+    de nuevo), para el control manual semanal además del automático diario."""
+    import json
+
+    from app.models.revision_servicio import ActualizacionCatalogo
+    from app.services import notificaciones
+
+    limite = datetime.now(timezone.utc) - timedelta(days=7)
+    corridas = [c for c in ActualizacionCatalogo.query.filter(ActualizacionCatalogo.estado != "error")
+                .order_by(ActualizacionCatalogo.en.desc()).limit(60).all()
+                if c.en.replace(tzinfo=timezone.utc) >= limite]
+    if not corridas:
+        return
+    corridas.reverse()   # de más vieja a más nueva
+    afectados = {}
+    for c in corridas:
+        for a in json.loads(c.detalle or "{}").get("afectados", []):
+            afectados[(a["codigo"], a["articulo"])] = a["aviso"]
+    cuerpo = (
+        f"Resumen semanal del Catálogo WEB: {len(corridas)} actualizaciones desde el {corridas[0].en:%d/%m}.\n\n"
+        f"- Ítems nuevos: {sum(c.nuevos for c in corridas)}\n"
+        f"- Ítems quitados: {sum(c.quitados for c in corridas)}\n"
+        f"- Ítems con el texto cambiado: {sum(c.cambiados for c in corridas)}\n"
+        f"- Ítems que pasaron a «NO UTILIZAR»: {sum(c.no_utilizar for c in corridas)}\n"
+        f"- Artículos del hospital a revisar de nuevo: {len(afectados)}\n"
+    )
+    if afectados:
+        cuerpo += "\n" + "\n".join(f"- {cod or '(sin código)'}: {art}" for cod, art in sorted(afectados)[:50])
+    cuerpo += "\n\nEste es el control manual semanal: conviene mirar /admin/servicios y confirmar que todo esté bien."
+    notificaciones._enviar(notificaciones.DESTINATARIO, "[Centro de Aprendizaje] Resumen semanal del Catálogo WEB",
+                           cuerpo, "resumen semanal del catálogo")
+
+
 app = create_app()
 with app.app_context():
-    if "--diario" in sys.argv:
-        from datetime import datetime, timedelta, timezone
-
+    es_diario = "--diario" in sys.argv
+    if es_diario:
         from app.models.revision_servicio import ActualizacionCatalogo
 
-        zona = timezone(timedelta(hours=-3))   # Argentina: UTC−3 todo el año (igual que hora_ar)
-        ahora_ar = datetime.now(zona)
+        ahora_ar = datetime.now(ZONA_AR)
         if ahora_ar.hour != HORA_AR:
             sys.exit(0)
         ultima = ActualizacionCatalogo.query.filter(ActualizacionCatalogo.estado != "error") \
             .order_by(ActualizacionCatalogo.en.desc()).first()
-        if ultima and ultima.en.replace(tzinfo=timezone.utc).astimezone(zona).date() == ahora_ar.date():
+        if ultima and ultima.en.replace(tzinfo=timezone.utc).astimezone(ZONA_AR).date() == ahora_ar.date():
             sys.exit(0)   # hoy ya se actualizó
     ruta = app.config["SQLALCHEMY_DATABASE_URI"].replace("sqlite:///", "", 1)
     # «--ya-marcado»: lo lanzó el panel, que ya dejó la marca de «en curso».
@@ -70,6 +124,11 @@ with app.app_context():
             pass
     print(f"{r.en:%Y-%m-%d %H:%M} {r.estado}: {r.mensaje} | ítems {r.items}, nuevos {r.nuevos}, quitados {r.quitados}, "
           f"cambiados {r.cambiados}, NO UTILIZAR {r.no_utilizar}, artículos afectados {r.afectados}, respuestas {r.respuestas}")
-    if r.estado == "ok" and r.nuevos:
-        avisar_altas(r)
+    if r.estado == "ok":
+        if r.nuevos:
+            avisar_altas(r)
+        if es_diario and datetime.now(ZONA_AR).weekday() == 0:   # lunes: control manual semanal
+            avisar_resumen_semanal()
+    else:
+        avisar_falla(r)
     sys.exit(0 if r.estado == "ok" else 1)

@@ -3,7 +3,26 @@
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
-## ▶ PUNTO DE RETOMA (09/12/2026) — leer primero
+## ▶ PUNTO DE RETOMA (10/12/2026) — leer primero
+
+10/12: repaso de pendientes viejos con la usuaria, uno por uno (sin commit de contenido, solo 2 cambios de código):
+- **Circuito de validación interna definido** (ver la sección del Nomenclador más abajo, reunión del 01/12): medicamentos
+  y productos médicos (incluye reactivos de Laboratorio/Microbiología/Biología Molecular) se completan en la planilla
+  modelo y se **visan en Informática**, no en Bioquímica. Habilita a visar las 3 solicitudes del 03/12.
+- **Mail si falla el catálogo + control manual semanal, implementados** en `scripts/actualizar_catalogo.py`:
+  `avisar_falla()` manda un mail si la corrida diaria termina en `error` o `alerta`; `avisar_resumen_semanal()` manda,
+  todos los lunes, lo acumulado de los últimos 7 días (nuevos/quitados/cambiados/NO UTILIZAR + artículos a revisar de
+  nuevo) para el control manual. Misma infraestructura de mail que las consultas (`app/services/notificaciones.py`).
+  Probado aislado (base en memoria, sin tocar `instance/`) y batería completa 206/206. Sin deployar todavía.
+- Quedan pendientes, esperando a alguien (no son de código): los 5 artículos de Farmacia (punto de retoma anterior),
+  «Adjudicar»/«dejar sin efecto» ¿Gestor o Supervisor? (solo se resuelve viéndolo en TIMBÓ), ítem 60 de Biología
+  Molecular (¿BCRA o BRCA?), y 10 términos del Diccionario sin fuente oficial.
+- **Ya no es un pendiente** (estaba en el `CLAUDE.md` con una cifra vieja del 30/11): las «68 lecciones en revisión
+  general» — el inventario real (`app/recursos/inventario.json`) muestra 93 verificadas y solo 2 parciales (la de
+  Adjudicar y `mihospital/roles-y-permisos`, sin manual oficial completo). Para saber qué falta verificar, mirar
+  siempre ese archivo, no una cifra vieja de una nota de avance.
+
+## Punto de retoma anterior (09/12/2026)
 
 09/12 (noche): **/admin/solicitudes-faltantes** (trazabilidad de las planillas de faltantes por mail, rubros 37/38).
 Modelos `SolicitudFaltantes`/`ItemSolicitudFaltante`/`EventoSolicitudFaltante` (migración `b9e4f1a7c3d2`), historial
@@ -143,12 +162,13 @@ las columnas de la planilla modelo (especie, familia, elemento, ítem específic
 una columna de «código externo» que **solo se completa para artículos de Farmacia bajados de SUFYD** — para
 Laboratorio/Microbiología/Biología Molecular NO corresponde completarla (confirma que dejar `art_desc` vacía en
 esas 3 solicitudes está bien); mayúsculas sí importan, tildes no rompen nada; nace de la Resolución 2/92 (2020) de
-la Subsecretaría (a confirmar el número exacto, se escuchó poco claro). **Punto abierto importante, sin cerrar al
-01/12**: el circuito de validación interna para servicios que NO dependen de Farmacia (Laboratorio, Microbiología,
-Hemoterapia, Biología Molecular) todavía no estaba definido — se habló de que probablemente tenga que intervenir
-la dirección de Bioquímica antes de que el Excel llegue a Carolina, para evitar duplicados y normalizar cómo pide
-cada servicio. Si ese circuito ya se definió después del 01/12, confirmar a quién hay que mandarle realmente el
-Excel de estas 3 solicitudes antes de enviarlo (puede no ser directo a Carolina).
+la Subsecretaría (a confirmar el número exacto, se escuchó poco claro).
+
+**Circuito de validación interna, definido (10/12):** medicamentos y productos médicos (incluye los reactivos de
+Laboratorio, Microbiología y Biología Molecular) se completan en la planilla modelo
+(`Modelo_Solic_Artículos_Faltantes_Nomenclador.xlsx`) y después **se visan en Informática** antes de mandarse
+(no interviene Bioquímica, como se especulaba el 01/12). Con esto quedan habilitadas para visarse las 3
+solicitudes del 03/12 (Lab Central, Biología Molecular, Microbiología).
 
 Estado anterior (27/11, ya superado: Licencias de personal es pública desde 766d2e0): pendiente de
 deploy: «Licencias de personal» pasada a SOLO /admin (`/admin/capacitacion/licencias-de-personal`, botón en
