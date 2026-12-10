@@ -21,6 +21,32 @@ en `README.md`; acá va lo que no se deduce del código.
   general» — el inventario real (`app/recursos/inventario.json`) muestra 93 verificadas y solo 2 parciales (la de
   Adjudicar y `mihospital/roles-y-permisos`, sin manual oficial completo). Para saber qué falta verificar, mirar
   siempre ese archivo, no una cifra vieja de una nota de avance.
+- **Diccionario: cerrado el pendiente de los términos sin fuente** (sin commitear hasta confirmar batería). Eran
+  solo 2, no 10 (la cifra vieja estaba desactualizada): `SIPREC` se sacó del glosario de Expedientes (es un trámite
+  real pero de otro ámbito, no del hospital). `Decisorio preventivo` (Compras) se renombró a **`Afectación
+  preventiva`** y pasó a `verificado: true`, citando la Ley 12.510 art. 82 inc. 3 (bajado el PDF oficial y leído
+  directo: "la afectación preventiva del crédito presupuestario") y la Circ. UG TIMBÓ 9/2026 — mismo criterio que ya
+  usaba la lección `circuito-decisorio`. Reimportado en local sin errores.
+- **SDO-202600431824 (alta CAByS de 5 artículos de Informática) fue RECHAZADO por Carolina el 10/12**: estaba mal
+  armado — Carolina había quedado puesta como **Firmante** en vez de como **Destinataria** (por eso quedó 16 días
+  sin firmar: no le correspondía firmarlo a ella). Según la guía oficial: Destinatario = Carolina Retamar y/o
+  Maximiliano Sodero; Firma conjunta = el responsable del área en el HEEP (no está definido quién es — ver
+  `timboDocumentacion/NOMENCLADOR_INVESTIGACION.md`, pregunta abierta sin responder: "¿Quién es el 'responsable del
+  área' que firma el CAByS en el hospital? → Dirección del hospital"). Un documento "Rechazado" en TIMBÓ queda
+  **cerrado para siempre** (sin Editar/Continuar, confirmado mirando los 4 menús de esa fila): no se puede retomar,
+  hay que cargar uno nuevo.
+  **Documento nuevo en curso: `SDO-202600469520`**, mismos 5 artículos (fuente ATX 19024, combo actualización 19681,
+  conector VGA-HDMI 18649, PC MINI 21428, Servicio Mensual CM Digital 22285, mismos rubros/objeto del gasto que la
+  vez pasada). Hecho hasta ahora: Paso 1 (Usuario Productor "Yo mismo", Tipo "Compras: Alta de bienes y servicios
+  CABYS"), Paso 2 (fecha, Hospital Escuela Eva Perón, mail, teléfono), Paso 3 (los 5 artículos cargados), Paso 4
+  parcial: Referencia puesta, **Destinatarios ya guardados** (Carolina Analia Milagros Retamar + Maximiliano Sodero,
+  confirmado recargando la página). **Falta:** Firma conjunta (sin saber a quién poner — pendiente de que la usuaria
+  confirme con la Dirección del HEEP quién es el responsable del área de Informática) y el Paso 5 (Acciones → Enviar
+  a Firmar). Mientras se resuelve quién firma, el formulario queda guardado como borrador en "Pendientes".
+  Ojo: en medio de esto se cortó la sesión de TIMBÓ una vez (volvió a la pantalla de login de ID Ciudadana) y se
+  perdió una selección de destinatario que hubo que volver a cargar — si pasa de nuevo, siempre reconfirmar qué
+  quedó guardado antes de seguir.
+  **Jurisdicción solicitante confirmada en el PDF real: "Hospital Escuela Eva Perón"** — así se expande la sigla HEEP.
 
 ## Punto de retoma anterior (09/12/2026)
 

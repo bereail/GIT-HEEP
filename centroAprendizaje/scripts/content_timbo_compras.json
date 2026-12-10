@@ -3118,10 +3118,10 @@
       "modulo": "Ofertar"
     },
     {
-      "termino": "Decisorio preventivo",
-      "definicion": "Decisorio con la afectación presupuestaria que se manda al Tribunal de Cuentas antes de seguir.",
+      "termino": "Afectación preventiva",
+      "definicion": "El compromiso del gasto implica la afectación preventiva del crédito presupuestario (Ley 12.510, art. 82, inc. 3), antes de que el acto pase por la vista al Tribunal de Cuentas (Circ. UG TIMBÓ 9/2026). \"Decisorio preventivo\" era el nombre que usaba el hospital para esto, pero no es terminología oficial.",
       "modulo": "Gestión interna",
-      "verificado": false
+      "verificado": true
     },
     {
       "termino": "Decisorio definitivo",

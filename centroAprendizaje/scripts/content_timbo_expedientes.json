@@ -3118,12 +3118,6 @@
       "modulo": "General"
     },
     {
-      "termino": "SIPREC",
-      "definicion": "Sistema Provincial de Capturas, Secuestros y Paraderos. Uno de los trámites que se gestionan por Atención Virtual.",
-      "modulo": "Atención Virtual",
-      "verificado": false
-    },
-    {
       "termino": "Expediente reservado",
       "definicion": "Expediente con acceso restringido. Solo lo pueden marcar usuarios habilitados, de forma excepcional y con una providencia fundada (Circular UG TIMBÓ 3/2025).",
       "modulo": "Expedientes"
