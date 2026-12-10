@@ -29,6 +29,13 @@ Parecidos a confirmar con el servicio: Portaobjetos (38.4.60.1), Deshidratante 1
 (37.2.13.2), Histodecal vs DECALINAC PA (37.2.464.1), Adhesivo histológico vs BIND SILANE (37.2.227.1), Pathobox vs
 CAJA PARA PORTAOBJETO (38.4.69.1) / CAJA DE PLASTICO PARA PORTAOBJETOS (37.2.1.398).
 
+10/12 (noche, deployado `619f0dd`): **revisión UX integral, etapas 1-3.** Portada de cada sistema = **Guía rápida**
+(`tema_inicio.html`: resumen y «Para:» de cada categoría + «Ver cómo se hace» con el comienzo de cada lección,
+`en_corto()` en `ui/routes.py`; orden hospital-primero en `app/recursos/guia_rapida.json`, que también ordena «Quiero
+hacer…»). **Capacitación** aparte en `/temas/<tema>/capacitacion` (15 minutos, lecciones, progreso, documentación,
+Timbó paso a paso). Menú lateral en 3 grupos. Recursos en «día a día / entender / profundizar». Pendiente: acortar las
+lecciones más largas (de a una, mostrándolas) y decidir la fecha «Revisado con la normativa oficial al 16/11/2026».
+
 10/12 (noche): sección nueva **/novedades «Novedades de TIMBÓ»** (`app/recursos/novedades.json`; menú del portal y
 aviso en el inicio hasta `destacar_hasta`). Primera: mantenimiento 14 y 16/12 (DOC-2026-00326320-APPSF-PE#MGeIP; el PDF
 tiene marca de agua con CUIL: NO se publica, solo el texto). **Después del 16/12, revisar en TIMBÓ la mejora de precios
