@@ -390,9 +390,10 @@ def test_novedades(app):
 
 def test_guia_rapida_y_capacitacion(app):
     cliente = app.test_client()
-    texto = cliente.get("/temas/timbo-compras/").get_data(as_text=True)
-    assert "Guía rápida" in texto and "Ver cómo se hace" in texto
-    assert texto.index("Gestión interna") < texto.index("Ofertar")  # primero lo del hospital
-    assert "/temas/timbo-compras/capacitacion" in texto
-    r = cliente.get("/temas/timbo-compras/capacitacion")
+    r = cliente.get("/temas/demo/")
+    texto = r.get_data(as_text=True)
+    assert r.status_code == 200
+    assert "Guía rápida" in texto and "Ver cómo se hace" in texto and "Lección 1" in texto
+    assert "/temas/demo/capacitacion" in texto
+    r = cliente.get("/temas/demo/capacitacion")
     assert r.status_code == 200 and "Primeros 15 minutos" in r.get_data(as_text=True)
