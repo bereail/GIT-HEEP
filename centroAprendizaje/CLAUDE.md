@@ -29,6 +29,13 @@ Parecidos a confirmar con el servicio: Portaobjetos (38.4.60.1), Deshidratante 1
 (37.2.13.2), Histodecal vs DECALINAC PA (37.2.464.1), Adhesivo histológico vs BIND SILANE (37.2.227.1), Pathobox vs
 CAJA PARA PORTAOBJETO (38.4.69.1) / CAJA DE PLASTICO PARA PORTAOBJETOS (37.2.1.398).
 
+10/12 (tarde): **las 3 solicitudes del 03/12 ya están dadas de alta en el Catálogo WEB.** El catálogo del 10/12
+(18.326 ítems) suma 425 ítems nuevos, todos en 37.2.1 REACTIVOS P/LABORATORIO (2.5.1.0), uno por cada renglón de
+Lab Central (271), Biología Molecular (79) y Microbiología (75), con el mismo nombre. Se cargaron también los
+renglones que ya existían o tenían genérico (73 + 86), así que esos quedaron con 2 códigos. Detalle renglón por
+renglón en `D:\Bere\Downloads\Altas_Catalogo_Lab_BioMol_Micro_10-12-2026.xlsx`. Falta actualizar el seguimiento en
+/admin/solicitudes-faltantes del servidor (no se tocó).
+
 10/12: repaso de pendientes viejos con la usuaria, uno por uno (sin commit de contenido, solo 2 cambios de código):
 - **Circuito de validación interna definido** (ver la sección del Nomenclador más abajo, reunión del 01/12): medicamentos
   y productos médicos (incluye reactivos de Laboratorio/Microbiología/Biología Molecular) se completan en la planilla
