@@ -2740,13 +2740,31 @@
               "rows": [
                 [
                   "Medicamentos y productos médicos (rubros 37 y 38: también reactivos, prótesis, descartables…)",
-                  "Se completa la planilla modelo (una fila por artículo: especie, familia, elemento, ítem específico, art_desc —el código interno del hospital— y clasificador de gastos) y se coordina con Informática para que la gestione. La planilla se baja desde «Nomenclador de artículos» → «Planilla para medicamentos y productos médicos»."
+                  "Se completa la planilla modelo (una fila por artículo: especie, familia y elemento con los códigos del catálogo; ítem específico vacío; en art_desc, la descripción del artículo; y el clasificador de gastos) y se coordina con Informática para que la gestione. La planilla se baja desde «Nomenclador de artículos» → «Planilla para medicamentos y productos médicos»."
                 ],
                 [
                   "Artículos generales, servicios y lugares de entrega",
                   "Formulario \"Timbó Compras: Alta de bienes y servicios CAByS\" (los pasos de abajo) para hasta 10 o 15 artículos. Si son más, un Excel con el modelo de la Sectorial (especie, familia, elemento, ítem específico en blanco, descripción del artículo y clasificador del gasto), a coordinar con la Sectorial."
                 ]
               ]
+            },
+            {
+              "type": "heading",
+              "text": "Medicamentos y productos médicos: la planilla modelo"
+            },
+            {
+              "type": "step",
+              "number": "📄",
+              "explanation": "Completá una fila por artículo, como en este ejemplo que mostró la Sectorial.",
+              "image": "planilla-modelo-ejemplo.jpg",
+              "alt": "Planilla modelo de ejemplo con las columnas especie, familia, elemento, ítem específico vacío, art_desc con la descripción y clasificador de gastos",
+              "caption": "1 especie, familia y elemento · 2 ítem específico, vacío · 3 art_desc, la descripción · 4 clasificador de gastos",
+              "doThis": "1: los códigos del catálogo donde va el artículo (por ejemplo, 38 · 1 · 378 para catéteres). 2: dejalo vacío: es lo que se pide crear. 3: la descripción del artículo, en MAYÚSCULAS y sin tildes ni ñ. 4: el objeto del gasto (por ejemplo, 2.9.5.0).",
+              "lookFor": "Antes de cargar una fila, buscá el artículo en el catálogo web: si ya está, no lo pidas de nuevo."
+            },
+            {
+              "type": "heading",
+              "text": "Todo lo demás: el formulario CAByS"
             },
             {
               "type": "step",
@@ -3523,7 +3541,7 @@
       "slug": "reactivos-protesis-alta-articulo",
       "situacion": "¿Cómo pido el alta de reactivos de laboratorio, prótesis u otros productos médicos que no maneja Farmacia?",
       "descripcion": "No pasan por el Servicio de Farmacia, pero son productos médicos (rubro 38).",
-      "solucion": "Como cualquier medicamento o producto médico: no van por el formulario CAByS. Se completa la planilla modelo (una fila por artículo: especie, familia, elemento, ítem específico, art_desc —el código interno del hospital— y clasificador de gastos) y se coordina con Informática para que la gestione. La planilla se baja desde «Nomenclador de artículos» → «Planilla para medicamentos y productos médicos».",
+      "solucion": "Como cualquier medicamento o producto médico: no van por el formulario CAByS. Se completa la planilla modelo (una fila por artículo: especie, familia y elemento con los códigos del catálogo; ítem específico vacío; en art_desc, la descripción del artículo; y el clasificador de gastos) y se coordina con Informática para que la gestione. La planilla se baja desde «Nomenclador de artículos» → «Planilla para medicamentos y productos médicos».",
       "notas_adicionales": "Planilla modelo, gestionada por Informática: indicado por el área de Compras del hospital (07/12/2026).",
       "categoria_libre": "Artículos y disponibilidad",
       "verificado": true,
