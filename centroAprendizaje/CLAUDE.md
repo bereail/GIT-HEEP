@@ -23,6 +23,11 @@ Deshidratante (existe en 90°/60°, no "100°"), Portaobjetos (existe genérico,
 (existe "DECALINAC PA" 37.2.464.1, nombre distinto, a confirmar si es el mismo producto). Sin avanzar más: falta que
 la usuaria diga si sigue con esto (armar la planilla modelo como se hizo con Lab Central/Biología Molecular/
 Microbiología) o es de otro servicio que todavía no se sumó al circuito.
+Revisado de nuevo el 10/12 contra el Catálogo WEB de ese día (18.358 ítems) con la planilla del servicio
+(`D:\Bere\Downloads\ARTICULOS PARA AGREGAR A COMPRAS TIMBO.xlsx`, 19 renglones, sin códigos): ninguno está tal cual.
+Parecidos a confirmar con el servicio: Portaobjetos (38.4.60.1), Deshidratante 100° vs ALCOHOL ETILICO ABSOLUTO
+(37.2.13.2), Histodecal vs DECALINAC PA (37.2.464.1), Adhesivo histológico vs BIND SILANE (37.2.227.1), Pathobox vs
+CAJA PARA PORTAOBJETO (38.4.69.1) / CAJA DE PLASTICO PARA PORTAOBJETOS (37.2.1.398).
 
 10/12: repaso de pendientes viejos con la usuaria, uno por uno (sin commit de contenido, solo 2 cambios de código):
 - **Circuito de validación interna definido** (ver la sección del Nomenclador más abajo, reunión del 01/12): medicamentos
