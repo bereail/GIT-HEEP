@@ -1029,10 +1029,314 @@
       "slug": "gestion-interna",
       "titulo": "Gestión interna (Compras del hospital)",
       "icono": "🏥",
-      "resumen": "Decisorio preventivo y definitivo, vista al Tribunal de Cuentas, carga en el SIN y publicación en el portal.",
+      "resumen": "La compra de punta a punta: armar y aprobar el pliego, correr vista al Tribunal de Cuentas, cargar en el SIN, publicar, evaluar y adjudicar.",
       "audiencia": "Personal del área de Compras y Mesa de Entradas del hospital.",
       "dificultad": "intermedio",
       "tutoriales": [
+        {
+          "slug": "hacer-una-compra",
+          "titulo": "Hacer una compra, paso a paso",
+          "minutos": 7,
+          "dificultad": "basico",
+          "bloques": [
+            {
+              "type": "text",
+              "text": "Este es el recorrido completo de una compra en el hospital, desde el pedido hasta la adjudicación. Son 4 etapas. Cada paso dice qué hacer y dónde ver más detalle."
+            },
+            {
+              "type": "tip",
+              "text": "Desde el 1 de abril de 2026, TIMBÓ Compras es obligatorio para toda la administración provincial, incluido el Ministerio de Salud, en licitaciones y concursos de simple sobre (Circular UG TIMBÓ 3/2026). Lo que empezó en papel antes, sigue en papel."
+            },
+            {
+              "type": "diagram",
+              "variant": "list",
+              "title": "El mapa de la compra",
+              "items": [
+                {
+                  "label": "1. Preparar: pedido, expediente y pliego con sus renglones",
+                  "hint": "Pasos 1 a 3",
+                  "tone": "neutral"
+                },
+                {
+                  "label": "2. Aprobar: decisorio, vista al Tribunal de Cuentas y vinculación en TIMBÓ Compras",
+                  "hint": "Pasos 4 a 6",
+                  "tone": "intermedio"
+                },
+                {
+                  "label": "3. Publicar: nómina, fecha, portal web y aviso oficial",
+                  "hint": "Pasos 7 y 8",
+                  "tone": "intermedio"
+                },
+                {
+                  "label": "4. Recibir ofertas, evaluar, adjudicar y cerrar",
+                  "hint": "Pasos 9 a 12",
+                  "tone": "verified"
+                }
+              ]
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/7rIDyLtWlHM",
+              "title": "Clase 01 – ¿Qué es Timbó Compras? (capacitación oficial)",
+              "minutos": 31
+            },
+            {
+              "type": "prereq",
+              "items": [
+                "El pedido del servicio que necesita la compra.",
+                "Usuario de TIMBÓ Compras con el perfil y el rol que corresponde (lo da el Administrador Local de tu jurisdicción).",
+                "Alguien con usuario habilitado en el SIN (para el paso 5)."
+              ]
+            },
+            {
+              "type": "diagram",
+              "variant": "table",
+              "title": "Quién hace qué en TIMBÓ Compras",
+              "columns": [
+                "Rol",
+                "Qué hace"
+              ],
+              "rows": [
+                [
+                  "Gestor",
+                  "Crea el proceso, completa los formularios del pliego y genera las circulares"
+                ],
+                [
+                  "Supervisor",
+                  "Aprueba o rechaza el pliego, arma el cronograma y la nómina, y carga los actos (aprobación, sin efecto, adjudicación)"
+                ],
+                [
+                  "Evaluador",
+                  "Evalúa ofertas, pide subsanaciones, mejoras y aclaraciones, preadjudica y carga el cronograma de impugnaciones"
+                ]
+              ],
+              "note": "Circular UG TIMBÓ 7/2026. Los roles los asigna el Administrador Local. Una misma persona puede tener los tres roles. Existe además el rol Jurisdicción comitente: el área que pidió la compra puede revisar el proyecto de pliego y aprobar o rechazar sus formularios (Clase 01 de la capacitación oficial)."
+            },
+            {
+              "type": "step",
+              "number": 1,
+              "explanation": "Juntá el pedido y abrí el expediente electrónico.",
+              "doThis": "Sumá al expediente el pedido del servicio y las notas que lo acompañan.",
+              "lookFor": "Que el pedido diga qué se compra, cuánto y para qué servicio."
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "explanation": "Armá el proceso y el pliego en TIMBÓ Compras.",
+              "doThis": "Rol Gestor: \"Licitaciones y concursos\" → \"Gestión de compras y contrataciones\" → \"Nuevo trámite\" → \"Proceso de contratación\", con el número de expediente. Completá los 8 formularios del pliego (con al menos 3 evaluadores) y envialo al Supervisor. Ver lección \"Gestor\".",
+              "lookFor": "Si un artículo no está en el catálogo, pedí el alta con el formulario CAByS (lección \"Pedir el alta de un artículo\"). Si no te deja cargar ninguno, puede estar caído SIPAF: esperá y probá más tarde."
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "explanation": "Control del pliego por la Unidad Rectora Central (si corresponde a tu hospital).",
+              "doThis": "El Supervisor aprueba los formularios y TIMBÓ da el número de proceso definitivo. Descargá el pliego desde \"Previsualizar\" y mandá el expediente con el pliego en PDF a la Dirección General de Contrataciones y Gestión de Bienes.",
+              "lookFor": "Sin el informe de control de la URC en el expediente, el proceso no se puede aprobar ni publicar (Circular SCyGB 03/2026). Si este control aplica a los hospitales está pendiente de confirmar: la norma está dirigida a la Administración Pública Central. Consultá con tu referente."
+            },
+            {
+              "type": "step",
+              "number": 4,
+              "explanation": "Firmá el decisorio.",
+              "doThis": "Generá el Documento Oficial del decisorio (con la afectación presupuestaria) que aprueba la contratación, y mandalo a firmar.",
+              "lookFor": "Revisá número y fecha antes de mandarlo: una vez firmado no se puede editar."
+            },
+            {
+              "type": "step",
+              "number": 5,
+              "explanation": "Corré vista al Tribunal de Cuentas.",
+              "doThis": "En TIMBÓ Expedientes, compartí el expediente con el TCP desde \"Gestión de Visualización\". Además, el acto firmado se carga en el SIN, que lo manda por correo al TCP.",
+              "lookFor": "Para el SIN necesitás usuario habilitado y una PC de la red del hospital. Ver lección \"Correr vista al Tribunal de Cuentas\"."
+            },
+            {
+              "type": "step",
+              "number": 6,
+              "explanation": "Vinculá el decisorio en TIMBÓ Compras.",
+              "doThis": "Rol Supervisor: \"Acciones\" → \"Seleccionar documento oficial aprueba pliego\" → número del DO → lupa → \"Guardar\". Después de la vista, subí el decisorio definitivo al expediente.",
+              "lookFor": "Al vincular el DO, se habilita \"Completar cronograma y nómina\"."
+            },
+            {
+              "type": "step",
+              "number": 7,
+              "explanation": "Cargá la nómina de oferentes y la fecha de publicación.",
+              "doThis": "Rol Supervisor: formularios \"Nómina de proveedores\" y \"Cronograma de fechas\" → \"Enviar a publicar\". Ver lección \"Supervisor\".",
+              "lookFor": "TIMBÓ manda invitaciones por correo a los proveedores de la nómina. Los plazos se cuentan con la hora del servidor de TIMBÓ."
+            },
+            {
+              "type": "step",
+              "number": 8,
+              "explanation": "Publicá la compra.",
+              "doThis": "Cargá la gestión en el portal web de compras y pedí el aviso oficial por mail a avisosoficiales@santafe.gob.ar, con 3 días de anticipación como mínimo (Circular 04/2026).",
+              "lookFor": "En el portal, marcá \"Marcar para que se genere enlace con TIMBO\" y el expediente como principal. Si no, al proveedor no le aparece el botón OFERTAR."
+            },
+            {
+              "type": "step",
+              "number": 9,
+              "explanation": "Mientras está publicada, respondé las consultas.",
+              "doThis": "Cada consulta de un proveedor se responde con una circular aclaratoria. Si hay que cambiar el pliego, va una circular modificatoria.",
+              "lookFor": "La circular modificatoria suspende el proceso hasta que se publica el pliego nuevo."
+            },
+            {
+              "type": "step",
+              "number": 10,
+              "explanation": "Apertura de ofertas.",
+              "doThis": "No hay que hacer nada: en la fecha y hora fijadas, TIMBÓ abre solo las ofertas y genera el acta de apertura y el cuadro comparativo de precios.",
+              "lookFor": "Solo se abren las ofertas en estado \"Presentada\". Si un proveedor dice que ofertó y no aparece, es que no la presentó."
+            },
+            {
+              "type": "step",
+              "number": 11,
+              "explanation": "Evaluá, preadjudicá y adjudicá.",
+              "doThis": "Rol Evaluador: evaluación económica, administrativa y técnica de cada oferta; si falta algo, pedí subsanación, mejora de precio o aclaración. Después, selección de renglones, orden de evaluadores e informe de preadjudicación. Ver lecciones \"Evaluador\".",
+              "lookFor": "Antes de completar el \"Cronograma de impugnación\", el expediente vuelve a la URC para controlar la preadjudicación (si ese control aplica a tu hospital: pendiente de confirmar). Después, la autoridad que aprueba resuelve las impugnaciones junto con la adjudicación, por expediente electrónico."
+            },
+            {
+              "type": "step",
+              "number": 12,
+              "explanation": "Cerrá el proceso.",
+              "doThis": "Con el acto de adjudicación firmado, el Supervisor va a \"Acciones\" → \"Adjudicar\" y carga el documento oficial. El proceso pasa a \"Finalizados\".",
+              "lookFor": "Ver lección \"Adjudicar y cerrar el proceso\". El contrato sigue por expediente."
+            },
+            {
+              "type": "tip",
+              "text": "Los nombres de bandejas, botones y estados salen de los videos oficiales \"Paso 01\" a \"Paso 04\" y de las circulares. Si algo no coincide con tu pantalla, avisá desde \"Dejar una consulta\"."
+            },
+            {
+              "type": "diagram",
+              "variant": "table",
+              "title": "¿Dónde pedir asistencia?",
+              "columns": [
+                "Para",
+                "A quién"
+              ],
+              "rows": [
+                [
+                  "Crear o modificar oficinas en TIMBÓ",
+                  "Secretaría de Gestión Pública (Ministerio de Gobierno e Innovación Pública)"
+                ],
+                [
+                  "Permisos y roles (Gestor, Supervisor, Evaluador)",
+                  "Sectorial de Informática de tu jurisdicción"
+                ],
+                [
+                  "Dudas sobre el proceso de compra",
+                  "Subsecretaría de Contrataciones y Gestión de Bienes (Ministerio de Economía)"
+                ],
+                [
+                  "Problemas técnicos del sistema",
+                  "Secretaría de Tecnologías para la Gestión"
+                ]
+              ],
+              "note": "Fuente: Clase 01 de la capacitación oficial \"¿Qué es Timbó Compras?\". Ante un problema técnico, el primer contacto es la Sectorial de Informática de tu jurisdicción (Administrador Local): tiene un canal directo con la Secretaría de Tecnologías para la Gestión."
+            },
+            {
+              "type": "tip",
+              "text": "Mesa de ayuda de TIMBÓ Compras: timbocompras@santafe.gob.ar · Tel. 0342-4506600 / 4506800, internos 39479 y 39480 · WhatsApp +54 9 342 6400792, de 8 a 13 h."
+            },
+            {
+              "type": "tip",
+              "text": "Para ver cómo lo vive el proveedor (cómo oferta, consulta o subsana), mirá el módulo \"Ofertar\"."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "order-steps",
+              "instruction": "Ordená las etapas de una compra:",
+              "steps": [
+                "Armar el pliego con los renglones",
+                "Control del pliego (URC, si corresponde)",
+                "Firmar el decisorio",
+                "Correr vista al Tribunal de Cuentas",
+                "Publicar la compra",
+                "Apertura de ofertas",
+                "Preadjudicar",
+                "Adjudicar y cerrar el proceso"
+              ]
+            },
+            {
+              "type": "true-false",
+              "question": "En la apertura, el hospital tiene que abrir las ofertas una por una.",
+              "answer": false,
+              "explanation": "La apertura es automática, y solo se abren las ofertas en estado \"Presentada\"."
+            },
+            {
+              "type": "multiple-choice",
+              "question": "Publicaste la compra en el portal y el proveedor no ve el botón OFERTAR. ¿Qué faltó?",
+              "options": [
+                "Marcar \"generar enlace con TIMBO\" y el expediente como principal",
+                "Mandar el mail a avisos oficiales",
+                "Cargar el decisorio en el SIN"
+              ],
+              "correctIndex": 0,
+              "explanation": "Sin esas dos marcas en la pestaña Expedientes del portal, no se genera el botón OFERTAR (Circular 04/2026)."
+            }
+          ]
+        },
+        {
+          "slug": "montos-y-procedimientos",
+          "titulo": "¿Qué procedimiento corresponde según el monto? (2026)",
+          "minutos": 2,
+          "dificultad": "basico",
+          "bloques": [
+            {
+              "type": "text",
+              "text": "El tipo de procedimiento y quién lo aprueba dependen del monto estimado de la compra. El tope de las licitaciones y concursos privados lo fija la Ley de Presupuesto (Ley 12.510, art. 116)."
+            },
+            {
+              "type": "diagram",
+              "variant": "table",
+              "title": "Topes 2026 (Ley de Presupuesto 14.424)",
+              "columns": [
+                "Monto estimado",
+                "Procedimiento",
+                "Quién lo aprueba"
+              ],
+              "rows": [
+                [
+                  "Hasta $5.850.000",
+                  "Contratación directa por monto",
+                  "Resolución del Subsecretario de Administración o equivalente"
+                ],
+                [
+                  "Hasta $29.250.000",
+                  "Concurso de precios (solo locación de inmuebles)",
+                  "Resolución"
+                ],
+                [
+                  "Hasta $58.500.000",
+                  "Licitación o concurso privado",
+                  "Hasta $29.250.000: resolución. Más: resolución conjunta con el Ministerio de Economía"
+                ],
+                [
+                  "Más de $58.500.000",
+                  "Licitación o concurso público",
+                  "Decreto"
+                ]
+              ],
+              "note": "Circular SCyGB 01/2026. Son los montos de 2026. Quién aprueba según el porcentaje del tope: Decreto 2233/2016."
+            },
+            {
+              "type": "tip",
+              "text": "Desde 2026 ya no se cobra la tasa retributiva de servicios en licitaciones públicas y privadas. El sellado del pagaré sigue siendo del 0,50 % (código 11086)."
+            },
+            {
+              "type": "tip",
+              "text": "Las contrataciones directas por urgencia o porque un proceso quedó desierto también van por TIMBÓ Compras, con pasos simplificados. Mirá la lección \"Contratación directa por urgencia o porque el proceso quedó desierto\"."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "multiple-choice",
+              "question": "Una compra estimada en $40.000.000, ¿qué procedimiento lleva en 2026?",
+              "options": [
+                "Licitación privada",
+                "Contratación directa",
+                "Licitación pública"
+              ],
+              "correctIndex": 0,
+              "explanation": "Hasta $58.500.000 corresponde licitación o concurso privado."
+            }
+          ]
+        },
         {
           "slug": "circuito-decisorio",
           "titulo": "El acto que aprueba el pliego y la vista al Tribunal de Cuentas",
@@ -1380,310 +1684,6 @@
               "question": "Después de adjudicar, hay que pasar la gestión a \"Concluida\" en el portal dentro de los 2 días hábiles.",
               "answer": true,
               "explanation": "Lo fija la Resolución SCyGB 081/25 y lo recuerda la Circular SCyGB 04/2025. Si no se hace, no se pueden publicar gestiones nuevas."
-            }
-          ]
-        },
-        {
-          "slug": "hacer-una-compra",
-          "titulo": "Hacer una compra, paso a paso",
-          "minutos": 7,
-          "dificultad": "basico",
-          "bloques": [
-            {
-              "type": "text",
-              "text": "Este es el recorrido completo de una compra en el hospital, desde el pedido hasta la adjudicación. Son 4 etapas. Cada paso dice qué hacer y dónde ver más detalle."
-            },
-            {
-              "type": "tip",
-              "text": "Desde el 1 de abril de 2026, TIMBÓ Compras es obligatorio para toda la administración provincial, incluido el Ministerio de Salud, en licitaciones y concursos de simple sobre (Circular UG TIMBÓ 3/2026). Lo que empezó en papel antes, sigue en papel."
-            },
-            {
-              "type": "diagram",
-              "variant": "list",
-              "title": "El mapa de la compra",
-              "items": [
-                {
-                  "label": "1. Preparar: pedido, expediente y pliego con sus renglones",
-                  "hint": "Pasos 1 a 3",
-                  "tone": "neutral"
-                },
-                {
-                  "label": "2. Aprobar: decisorio, vista al Tribunal de Cuentas y vinculación en TIMBÓ Compras",
-                  "hint": "Pasos 4 a 6",
-                  "tone": "intermedio"
-                },
-                {
-                  "label": "3. Publicar: nómina, fecha, portal web y aviso oficial",
-                  "hint": "Pasos 7 y 8",
-                  "tone": "intermedio"
-                },
-                {
-                  "label": "4. Recibir ofertas, evaluar, adjudicar y cerrar",
-                  "hint": "Pasos 9 a 12",
-                  "tone": "verified"
-                }
-              ]
-            },
-            {
-              "type": "video",
-              "url": "https://youtu.be/7rIDyLtWlHM",
-              "title": "Clase 01 – ¿Qué es Timbó Compras? (capacitación oficial)",
-              "minutos": 31
-            },
-            {
-              "type": "prereq",
-              "items": [
-                "El pedido del servicio que necesita la compra.",
-                "Usuario de TIMBÓ Compras con el perfil y el rol que corresponde (lo da el Administrador Local de tu jurisdicción).",
-                "Alguien con usuario habilitado en el SIN (para el paso 5)."
-              ]
-            },
-            {
-              "type": "diagram",
-              "variant": "table",
-              "title": "Quién hace qué en TIMBÓ Compras",
-              "columns": [
-                "Rol",
-                "Qué hace"
-              ],
-              "rows": [
-                [
-                  "Gestor",
-                  "Crea el proceso, completa los formularios del pliego y genera las circulares"
-                ],
-                [
-                  "Supervisor",
-                  "Aprueba o rechaza el pliego, arma el cronograma y la nómina, y carga los actos (aprobación, sin efecto, adjudicación)"
-                ],
-                [
-                  "Evaluador",
-                  "Evalúa ofertas, pide subsanaciones, mejoras y aclaraciones, preadjudica y carga el cronograma de impugnaciones"
-                ]
-              ],
-              "note": "Circular UG TIMBÓ 7/2026. Los roles los asigna el Administrador Local. Una misma persona puede tener los tres roles. Existe además el rol Jurisdicción comitente: el área que pidió la compra puede revisar el proyecto de pliego y aprobar o rechazar sus formularios (Clase 01 de la capacitación oficial)."
-            },
-            {
-              "type": "step",
-              "number": 1,
-              "explanation": "Juntá el pedido y abrí el expediente electrónico.",
-              "doThis": "Sumá al expediente el pedido del servicio y las notas que lo acompañan.",
-              "lookFor": "Que el pedido diga qué se compra, cuánto y para qué servicio."
-            },
-            {
-              "type": "step",
-              "number": 2,
-              "explanation": "Armá el proceso y el pliego en TIMBÓ Compras.",
-              "doThis": "Rol Gestor: \"Licitaciones y concursos\" → \"Gestión de compras y contrataciones\" → \"Nuevo trámite\" → \"Proceso de contratación\", con el número de expediente. Completá los 8 formularios del pliego (con al menos 3 evaluadores) y envialo al Supervisor. Ver lección \"Gestor\".",
-              "lookFor": "Si un artículo no está en el catálogo, pedí el alta con el formulario CAByS (lección \"Pedir el alta de un artículo\"). Si no te deja cargar ninguno, puede estar caído SIPAF: esperá y probá más tarde."
-            },
-            {
-              "type": "step",
-              "number": 3,
-              "explanation": "Control del pliego por la Unidad Rectora Central (si corresponde a tu hospital).",
-              "doThis": "El Supervisor aprueba los formularios y TIMBÓ da el número de proceso definitivo. Descargá el pliego desde \"Previsualizar\" y mandá el expediente con el pliego en PDF a la Dirección General de Contrataciones y Gestión de Bienes.",
-              "lookFor": "Sin el informe de control de la URC en el expediente, el proceso no se puede aprobar ni publicar (Circular SCyGB 03/2026). Si este control aplica a los hospitales está pendiente de confirmar: la norma está dirigida a la Administración Pública Central. Consultá con tu referente."
-            },
-            {
-              "type": "step",
-              "number": 4,
-              "explanation": "Firmá el decisorio.",
-              "doThis": "Generá el Documento Oficial del decisorio (con la afectación presupuestaria) que aprueba la contratación, y mandalo a firmar.",
-              "lookFor": "Revisá número y fecha antes de mandarlo: una vez firmado no se puede editar."
-            },
-            {
-              "type": "step",
-              "number": 5,
-              "explanation": "Corré vista al Tribunal de Cuentas.",
-              "doThis": "En TIMBÓ Expedientes, compartí el expediente con el TCP desde \"Gestión de Visualización\". Además, el acto firmado se carga en el SIN, que lo manda por correo al TCP.",
-              "lookFor": "Para el SIN necesitás usuario habilitado y una PC de la red del hospital. Ver lección \"Correr vista al Tribunal de Cuentas\"."
-            },
-            {
-              "type": "step",
-              "number": 6,
-              "explanation": "Vinculá el decisorio en TIMBÓ Compras.",
-              "doThis": "Rol Supervisor: \"Acciones\" → \"Seleccionar documento oficial aprueba pliego\" → número del DO → lupa → \"Guardar\". Después de la vista, subí el decisorio definitivo al expediente.",
-              "lookFor": "Al vincular el DO, se habilita \"Completar cronograma y nómina\"."
-            },
-            {
-              "type": "step",
-              "number": 7,
-              "explanation": "Cargá la nómina de oferentes y la fecha de publicación.",
-              "doThis": "Rol Supervisor: formularios \"Nómina de proveedores\" y \"Cronograma de fechas\" → \"Enviar a publicar\". Ver lección \"Supervisor\".",
-              "lookFor": "TIMBÓ manda invitaciones por correo a los proveedores de la nómina. Los plazos se cuentan con la hora del servidor de TIMBÓ."
-            },
-            {
-              "type": "step",
-              "number": 8,
-              "explanation": "Publicá la compra.",
-              "doThis": "Cargá la gestión en el portal web de compras y pedí el aviso oficial por mail a avisosoficiales@santafe.gob.ar, con 3 días de anticipación como mínimo (Circular 04/2026).",
-              "lookFor": "En el portal, marcá \"Marcar para que se genere enlace con TIMBO\" y el expediente como principal. Si no, al proveedor no le aparece el botón OFERTAR."
-            },
-            {
-              "type": "step",
-              "number": 9,
-              "explanation": "Mientras está publicada, respondé las consultas.",
-              "doThis": "Cada consulta de un proveedor se responde con una circular aclaratoria. Si hay que cambiar el pliego, va una circular modificatoria.",
-              "lookFor": "La circular modificatoria suspende el proceso hasta que se publica el pliego nuevo."
-            },
-            {
-              "type": "step",
-              "number": 10,
-              "explanation": "Apertura de ofertas.",
-              "doThis": "No hay que hacer nada: en la fecha y hora fijadas, TIMBÓ abre solo las ofertas y genera el acta de apertura y el cuadro comparativo de precios.",
-              "lookFor": "Solo se abren las ofertas en estado \"Presentada\". Si un proveedor dice que ofertó y no aparece, es que no la presentó."
-            },
-            {
-              "type": "step",
-              "number": 11,
-              "explanation": "Evaluá, preadjudicá y adjudicá.",
-              "doThis": "Rol Evaluador: evaluación económica, administrativa y técnica de cada oferta; si falta algo, pedí subsanación, mejora de precio o aclaración. Después, selección de renglones, orden de evaluadores e informe de preadjudicación. Ver lecciones \"Evaluador\".",
-              "lookFor": "Antes de completar el \"Cronograma de impugnación\", el expediente vuelve a la URC para controlar la preadjudicación (si ese control aplica a tu hospital: pendiente de confirmar). Después, la autoridad que aprueba resuelve las impugnaciones junto con la adjudicación, por expediente electrónico."
-            },
-            {
-              "type": "step",
-              "number": 12,
-              "explanation": "Cerrá el proceso.",
-              "doThis": "Con el acto de adjudicación firmado, el Supervisor va a \"Acciones\" → \"Adjudicar\" y carga el documento oficial. El proceso pasa a \"Finalizados\".",
-              "lookFor": "Ver lección \"Adjudicar y cerrar el proceso\". El contrato sigue por expediente."
-            },
-            {
-              "type": "tip",
-              "text": "Los nombres de bandejas, botones y estados salen de los videos oficiales \"Paso 01\" a \"Paso 04\" y de las circulares. Si algo no coincide con tu pantalla, avisá desde \"Dejar una consulta\"."
-            },
-            {
-              "type": "diagram",
-              "variant": "table",
-              "title": "¿Dónde pedir asistencia?",
-              "columns": [
-                "Para",
-                "A quién"
-              ],
-              "rows": [
-                [
-                  "Crear o modificar oficinas en TIMBÓ",
-                  "Secretaría de Gestión Pública (Ministerio de Gobierno e Innovación Pública)"
-                ],
-                [
-                  "Permisos y roles (Gestor, Supervisor, Evaluador)",
-                  "Sectorial de Informática de tu jurisdicción"
-                ],
-                [
-                  "Dudas sobre el proceso de compra",
-                  "Subsecretaría de Contrataciones y Gestión de Bienes (Ministerio de Economía)"
-                ],
-                [
-                  "Problemas técnicos del sistema",
-                  "Secretaría de Tecnologías para la Gestión"
-                ]
-              ],
-              "note": "Fuente: Clase 01 de la capacitación oficial \"¿Qué es Timbó Compras?\". Ante un problema técnico, el primer contacto es la Sectorial de Informática de tu jurisdicción (Administrador Local): tiene un canal directo con la Secretaría de Tecnologías para la Gestión."
-            },
-            {
-              "type": "tip",
-              "text": "Mesa de ayuda de TIMBÓ Compras: timbocompras@santafe.gob.ar · Tel. 0342-4506600 / 4506800, internos 39479 y 39480 · WhatsApp +54 9 342 6400792, de 8 a 13 h."
-            },
-            {
-              "type": "tip",
-              "text": "Para ver cómo lo vive el proveedor (cómo oferta, consulta o subsana), mirá el módulo \"Ofertar\"."
-            }
-          ],
-          "quiz": [
-            {
-              "type": "order-steps",
-              "instruction": "Ordená las etapas de una compra:",
-              "steps": [
-                "Armar el pliego con los renglones",
-                "Control del pliego (URC, si corresponde)",
-                "Firmar el decisorio",
-                "Correr vista al Tribunal de Cuentas",
-                "Publicar la compra",
-                "Apertura de ofertas",
-                "Preadjudicar",
-                "Adjudicar y cerrar el proceso"
-              ]
-            },
-            {
-              "type": "true-false",
-              "question": "En la apertura, el hospital tiene que abrir las ofertas una por una.",
-              "answer": false,
-              "explanation": "La apertura es automática, y solo se abren las ofertas en estado \"Presentada\"."
-            },
-            {
-              "type": "multiple-choice",
-              "question": "Publicaste la compra en el portal y el proveedor no ve el botón OFERTAR. ¿Qué faltó?",
-              "options": [
-                "Marcar \"generar enlace con TIMBO\" y el expediente como principal",
-                "Mandar el mail a avisos oficiales",
-                "Cargar el decisorio en el SIN"
-              ],
-              "correctIndex": 0,
-              "explanation": "Sin esas dos marcas en la pestaña Expedientes del portal, no se genera el botón OFERTAR (Circular 04/2026)."
-            }
-          ]
-        },
-        {
-          "slug": "montos-y-procedimientos",
-          "titulo": "¿Qué procedimiento corresponde según el monto? (2026)",
-          "minutos": 2,
-          "dificultad": "basico",
-          "bloques": [
-            {
-              "type": "text",
-              "text": "El tipo de procedimiento y quién lo aprueba dependen del monto estimado de la compra. El tope de las licitaciones y concursos privados lo fija la Ley de Presupuesto (Ley 12.510, art. 116)."
-            },
-            {
-              "type": "diagram",
-              "variant": "table",
-              "title": "Topes 2026 (Ley de Presupuesto 14.424)",
-              "columns": [
-                "Monto estimado",
-                "Procedimiento",
-                "Quién lo aprueba"
-              ],
-              "rows": [
-                [
-                  "Hasta $5.850.000",
-                  "Contratación directa por monto",
-                  "Resolución del Subsecretario de Administración o equivalente"
-                ],
-                [
-                  "Hasta $29.250.000",
-                  "Concurso de precios (solo locación de inmuebles)",
-                  "Resolución"
-                ],
-                [
-                  "Hasta $58.500.000",
-                  "Licitación o concurso privado",
-                  "Hasta $29.250.000: resolución. Más: resolución conjunta con el Ministerio de Economía"
-                ],
-                [
-                  "Más de $58.500.000",
-                  "Licitación o concurso público",
-                  "Decreto"
-                ]
-              ],
-              "note": "Circular SCyGB 01/2026. Son los montos de 2026. Quién aprueba según el porcentaje del tope: Decreto 2233/2016."
-            },
-            {
-              "type": "tip",
-              "text": "Desde 2026 ya no se cobra la tasa retributiva de servicios en licitaciones públicas y privadas. El sellado del pagaré sigue siendo del 0,50 % (código 11086)."
-            },
-            {
-              "type": "tip",
-              "text": "Las contrataciones directas por urgencia o porque un proceso quedó desierto también van por TIMBÓ Compras, con pasos simplificados. Mirá la lección \"Contratación directa por urgencia o porque el proceso quedó desierto\"."
-            }
-          ],
-          "quiz": [
-            {
-              "type": "multiple-choice",
-              "question": "Una compra estimada en $40.000.000, ¿qué procedimiento lleva en 2026?",
-              "options": [
-                "Licitación privada",
-                "Contratación directa",
-                "Licitación pública"
-              ],
-              "correctIndex": 0,
-              "explanation": "Hasta $58.500.000 corresponde licitación o concurso privado."
             }
           ]
         },
@@ -3149,7 +3149,7 @@
     },
     {
       "termino": "TCP",
-      "definicion": "Tribunal de Cuentas de la Provincia. Se le \"corre vista\" del decisorio preventivo.",
+      "definicion": "Tribunal de Cuentas de la Provincia. Se le \"corre vista\" del acto que aprueba el pliego.",
       "modulo": "Gestión interna"
     },
     {
@@ -3219,7 +3219,7 @@
     },
     {
       "termino": "Afectación presupuestaria",
-      "definicion": "Reserva del dinero para la compra. Va dentro del decisorio preventivo.",
+      "definicion": "Reserva del dinero para la compra. Va dentro del acto que aprueba el pliego.",
       "modulo": "Gestión interna"
     },
     {

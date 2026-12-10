@@ -2,7 +2,7 @@
 {% block titulo %}Dejá tu opinión — {{ tema.nombre }}{% endblock %}
 {% block contenido %}
 <nav class="breadcrumbs" aria-label="Ruta de navegación">
-  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Inicio</a><span class="sep">/</span>Dejá tu opinión
+  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep">/</span>Dejá tu opinión
 </nav>
 <div class="hero">
   <h1>¿Qué te pareció {{ tema.nombre }}?</h1>

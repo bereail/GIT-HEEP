@@ -386,3 +386,13 @@ def test_novedades(app):
     assert "Mantenimiento de TIMBÓ" in texto and "DOC-2026-00326320" in texto
     assert "/novedades" in cliente.get("/").get_data(as_text=True)
     assert recursos.novedades_vigentes(date(2026, 12, 16)) and not recursos.novedades_vigentes(date(2026, 12, 17))
+
+
+def test_guia_rapida_y_capacitacion(app):
+    cliente = app.test_client()
+    texto = cliente.get("/temas/timbo-compras/").get_data(as_text=True)
+    assert "Guía rápida" in texto and "Ver cómo se hace" in texto
+    assert texto.index("Gestión interna") < texto.index("Ofertar")  # primero lo del hospital
+    assert "/temas/timbo-compras/capacitacion" in texto
+    r = cliente.get("/temas/timbo-compras/capacitacion")
+    assert r.status_code == 200 and "Primeros 15 minutos" in r.get_data(as_text=True)

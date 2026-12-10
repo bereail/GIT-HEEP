@@ -32,46 +32,44 @@
     <aside class="sidebar" id="sidebar">
       {% if tema %}
         <div class="sidebar__section-title">{{ tema.nombre }}</div>
-        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_tema' else '' }}" href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}"><span class="nav-link__icon">🏠</span>Inicio</a>
-        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_quickstart' else '' }}" href="{{ url_for('ui.ver_quickstart', tema_slug=tema.slug) }}"><span class="nav-link__icon">🚀</span>Primeros 15 minutos</a>
+        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_tema' else '' }}" href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}"><span class="nav-link__icon">🏠</span>Guía rápida</a>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_tareas' else '' }}" href="{{ url_for('ui.ver_tareas', tema_slug=tema.slug) }}"><span class="nav-link__icon">🔎</span>Quiero hacer...</a>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_problemas' else '' }}" href="{{ url_for('ui.ver_problemas', tema_slug=tema.slug) }}"><span class="nav-link__icon">🩹</span>Tengo un problema</a>
-        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.feedback_nuevo' else '' }}" href="{{ url_for('ui.feedback_nuevo', tema_slug=tema.slug) }}"><span class="nav-link__icon">⭐</span>Dejá tu opinión</a>
-        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.consulta_nueva' else '' }}" href="{{ url_for('ui.consulta_nueva', tema_slug=tema.slug) }}"><span class="nav-link__icon">✉️</span>Hacer una consulta</a>
         <a class="nav-link" href="{{ url_for('ui.recursos_glosario', tema=tema.nombre) }}"><span class="nav-link__icon">📖</span>Glosario</a>
-        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_progreso' else '' }}" href="{{ url_for('ui.ver_progreso', tema_slug=tema.slug) }}"><span class="nav-link__icon">📊</span>Mi progreso</a>
+        {% if tema.equivalencias_articulos %}
+        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_equivalencias' else '' }}" href="{{ url_for('ui.ver_equivalencias', tema_slug=tema.slug) }}"><span class="nav-link__icon">🔄</span>Nomenclador de artículos</a>
+        {% endif %}
+        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.consulta_nueva' else '' }}" href="{{ url_for('ui.consulta_nueva', tema_slug=tema.slug) }}"><span class="nav-link__icon">✉️</span>Hacer una consulta</a>
 
         {% set categorias_modulo = tema.categorias | rejectattr('slug', 'equalto', 'documentacion-oficial') | list %}
         {% set categoria_recursos = tema.categorias | selectattr('slug', 'equalto', 'documentacion-oficial') | first %}
+        {% set en_leccion = request.view_args and request.view_args.get('categoria_slug') %}
 
-        <div class="sidebar__section-title">Módulos</div>
-        {% for categoria in categorias_modulo %}
-        {% set activa = request.view_args and request.view_args.get('categoria_slug') == categoria.slug %}
-        <a class="nav-link {{ 'is-active' if activa else '' }}" href="{{ url_for('ui.ver_categoria', tema_slug=tema.slug, categoria_slug=categoria.slug) }}"
-           data-progreso-categoria='{{ {"slug": categoria.slug, "tutoriales": tutoriales_para_js(categoria)} | tojson }}'>
-          <span class="nav-link__icon">{{ categoria.icono }}</span>{{ categoria.titulo }}
-          <span class="nav-link__progress" data-progreso-label>0%</span>
-        </a>
-        {% endfor %}
-        <div class="sidebar__section-title">Portal</div>
-        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.mis_consultas' else '' }}" href="{{ url_for('ui.mis_consultas') }}"><span class="nav-link__icon">💬</span>Mis consultas</a>
-        <a class="nav-link" href="{{ url_for('ui.portal_inicio') }}"><span class="nav-link__icon">🧭</span>Todas las capacitaciones</a>
-        <a class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('ui.recursos') else '' }}" href="{{ url_for('ui.recursos_inicio') }}"><span class="nav-link__icon">📚</span>Recursos</a>
-
-        {% if categoria_recursos or tema.equivalencias_articulos %}
-        <div class="sidebar__section-title">Recursos</div>
+        <div class="sidebar__section-title">Capacitación</div>
+        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_capacitacion' else '' }}" href="{{ url_for('ui.ver_capacitacion', tema_slug=tema.slug) }}"><span class="nav-link__icon">🎓</span>Capacitación</a>
+        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_quickstart' else '' }}" href="{{ url_for('ui.ver_quickstart', tema_slug=tema.slug) }}"><span class="nav-link__icon">🚀</span>Primeros 15 minutos</a>
+        <details class="nav-grupo" {{ 'open' if en_leccion or request.endpoint == 'ui.ver_categorias' }}>
+          <summary class="nav-link nav-grupo__titulo"><span class="nav-link__icon">📚</span>Lecciones por módulo<span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary>
+          {% for categoria in categorias_modulo %}
+          {% set activa = en_leccion == categoria.slug %}
+          <a class="nav-link {{ 'is-active' if activa else '' }}" href="{{ url_for('ui.ver_categoria', tema_slug=tema.slug, categoria_slug=categoria.slug) }}"
+             data-progreso-categoria='{{ {"slug": categoria.slug, "tutoriales": tutoriales_para_js(categoria)} | tojson }}'>
+            <span class="nav-link__icon">{{ categoria.icono }}</span>{{ categoria.titulo }}
+            <span class="nav-link__progress" data-progreso-label>0%</span>
+          </a>
+          {% endfor %}
+        </details>
+        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_progreso' else '' }}" href="{{ url_for('ui.ver_progreso', tema_slug=tema.slug) }}"><span class="nav-link__icon">📊</span>Mi progreso</a>
         {% if categoria_recursos %}
-        {% set activa_recursos = request.view_args and request.view_args.get('categoria_slug') == categoria_recursos.slug %}
-        <a class="nav-link {{ 'is-active' if activa_recursos else '' }}" href="{{ url_for('ui.ver_categoria', tema_slug=tema.slug, categoria_slug=categoria_recursos.slug) }}">
-          <span class="nav-link__icon">{{ categoria_recursos.icono }}</span>{{ categoria_recursos.titulo }}
-        </a>
+        <a class="nav-link {{ 'is-active' if en_leccion == categoria_recursos.slug else '' }}" href="{{ url_for('ui.ver_categoria', tema_slug=tema.slug, categoria_slug=categoria_recursos.slug) }}"><span class="nav-link__icon">{{ categoria_recursos.icono }}</span>{{ categoria_recursos.titulo }}</a>
         {% endif %}
-        {% if tema.equivalencias_articulos %}
-        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_equivalencias' else '' }}" href="{{ url_for('ui.ver_equivalencias', tema_slug=tema.slug) }}">
-          <span class="nav-link__icon">🔄</span>Nomenclador de artículos
-        </a>
-        {% endif %}
-        {% endif %}
+
+        <div class="sidebar__section-title">Portal</div>
+        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.novedades' else '' }}" href="{{ url_for('ui.novedades') }}"><span class="nav-link__icon">📢</span>Novedades de TIMBÓ</a>
+        <a class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('ui.recursos') else '' }}" href="{{ url_for('ui.recursos_inicio') }}"><span class="nav-link__icon">📚</span>Recursos</a>
+        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.mis_consultas' else '' }}" href="{{ url_for('ui.mis_consultas') }}"><span class="nav-link__icon">💬</span>Mis consultas</a>
+        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.feedback_nuevo' else '' }}" href="{{ url_for('ui.feedback_nuevo', tema_slug=tema.slug) }}"><span class="nav-link__icon">⭐</span>Dejá tu opinión</a>
+        <a class="nav-link" href="{{ url_for('ui.portal_inicio') }}"><span class="nav-link__icon">🧭</span>Todos los sistemas</a>
       {% else %}
         <div class="sidebar__section-title">Centro de Aprendizaje</div>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.portal_inicio' else '' }}" href="{{ url_for('ui.portal_inicio') }}"><span class="nav-link__icon">🏠</span>Inicio</a>

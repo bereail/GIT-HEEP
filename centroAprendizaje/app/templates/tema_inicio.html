@@ -2,8 +2,8 @@
 {% block titulo %}{{ tema.nombre }} — Centro de Aprendizaje{% endblock %}
 {% block contenido %}
 <div class="hero">
-  <div class="hero__eyebrow">{{ tema.nombre }} · Capacitación</div>
-  <h1>{{ tema.nombre_completo or tema.nombre }}</h1>
+  <div class="hero__eyebrow">{{ tema.icono }} {{ tema.nombre }} · Guía rápida</div>
+  <h1>{{ tema.nombre }}</h1>
   <p class="hero__desc">{{ tema.descripcion }}</p>
 </div>
 
@@ -21,57 +21,45 @@
   {% endif %}
 </form>
 
-<div class="section" data-progreso-total='{{ categorias_para_js(tema) | tojson }}'>
-  <div class="progress-bar"><div class="progress-bar__fill" style="width:0%"></div></div>
-  <div class="progress-ring-label" data-progreso-label>Progreso general: 0%</div>
-</div>
-
-<div class="card-grid">
-  <a class="card card-link" href="{{ url_for('ui.ver_quickstart', tema_slug=tema.slug) }}">
-    <span class="home-card__icon">🚀</span>
-    <div class="home-card__title">Empezar desde cero</div>
-    <div class="home-card__desc">Ruta guiada de 15 minutos para conocer lo básico.</div>
-  </a>
-  <a class="card card-link" href="{{ url_for('ui.ver_categorias', tema_slug=tema.slug) }}">
-    <span class="home-card__icon">🧭</span>
-    <div class="home-card__title">Explorar módulos</div>
-    <div class="home-card__desc">Recorré el contenido completo módulo por módulo.</div>
-  </a>
-  <a class="card card-link" href="{{ url_for('ui.ver_tareas', tema_slug=tema.slug) }}">
-    <span class="home-card__icon">🔎</span>
-    <div class="home-card__title">Quiero hacer algo</div>
-    <div class="home-card__desc">Buscá por tarea: "¿Cómo busco...?", "¿Cómo cargo...?".</div>
-  </a>
-  <a class="card card-link" href="{{ url_for('ui.ver_problemas', tema_slug=tema.slug) }}">
-    <span class="home-card__icon">🩹</span>
-    <div class="home-card__title">Tengo un problema</div>
-    <div class="home-card__desc">Situaciones frecuentes y cómo resolverlas.</div>
-  </a>
-  <a class="card card-link" href="{{ url_for('ui.recursos_glosario', tema=tema.nombre) }}">
-    <span class="home-card__icon">📖</span>
-    <div class="home-card__title">Glosario</div>
-    <div class="home-card__desc">Términos del sistema, explicados en simple, en el diccionario único del centro.</div>
-  </a>
-  <a class="card card-link" href="{{ url_for('ui.ver_progreso', tema_slug=tema.slug) }}">
-    <span class="home-card__icon">📊</span>
-    <div class="home-card__title">Mi progreso</div>
-    <div class="home-card__desc">Tutoriales completados y resultados de quizzes.</div>
-  </a>
-  {% if tema.equivalencias_articulos %}
-  <a class="card card-link" href="{{ url_for('ui.ver_equivalencias', tema_slug=tema.slug) }}">
-    <span class="home-card__icon">🔄</span>
-    <div class="home-card__title">Nomenclador de artículos</div>
-    <div class="home-card__desc">¿Qué código uso en TIMBÓ para este artículo? Buscalo acá.</div>
-  </a>
-  {% endif %}
+<div class="gr-atajos">
+  <a class="gr-atajo" href="{{ url_for('ui.ver_tareas', tema_slug=tema.slug) }}"><span aria-hidden="true">🔎</span>Quiero hacer…</a>
+  <a class="gr-atajo" href="{{ url_for('ui.ver_problemas', tema_slug=tema.slug) }}"><span aria-hidden="true">🩹</span>Tengo un problema</a>
+  <a class="gr-atajo" href="{{ url_for('ui.recursos_glosario', tema=tema.nombre) }}"><span aria-hidden="true">📖</span>Qué significa…</a>
+  {% if tema.equivalencias_articulos %}<a class="gr-atajo" href="{{ url_for('ui.ver_equivalencias', tema_slug=tema.slug) }}"><span aria-hidden="true">🔄</span>Nomenclador de artículos</a>{% endif %}
 </div>
 
 {% if tema.recomendaciones %}
-<div class="section">
-  <h2 class="section__title">Antes de empezar</h2>
-  {% for r in tema.recomendaciones %}
-  <div class="callout callout--warning"><span class="callout__icon">⚠️</span><div>{{ r }}</div></div>
+<details class="gr-avisos">
+  <summary><span aria-hidden="true">⚠️</span> Tené en cuenta <span class="gr-cuenta">{{ tema.recomendaciones | length }}</span><span class="gr-flecha" aria-hidden="true">▾</span></summary>
+  <ul>{% for r in tema.recomendaciones %}<li>{{ r }}</li>{% endfor %}</ul>
+</details>
+{% endif %}
+
+<h2 class="section__title gr-titulo">Lo esencial, por tema</h2>
+<div class="gr-modulos">
+  {% for c in modulos %}
+  <section class="card gr-modulo">
+    <h3 class="gr-modulo__titulo"><span aria-hidden="true">{{ c.icono }}</span> {{ c.titulo }}</h3>
+    {% if c.resumen %}<p class="gr-modulo__resumen">{{ c.resumen }}</p>{% endif %}
+    {% if c.audiencia %}<p class="gr-modulo__para"><b>Para:</b> {{ c.audiencia }}</p>{% endif %}
+    <details class="gr-modulo__mas">
+      <summary>Ver cómo se hace <span class="gr-cuenta">{{ c.tutoriales | length }}</span><span class="gr-flecha" aria-hidden="true">▾</span></summary>
+      <ul class="gr-lecciones">
+        {% for t in c.tutoriales %}
+        <li>
+          <a href="{{ url_for('ui.ver_tutorial', tema_slug=tema.slug, categoria_slug=c.slug, tutorial_slug=t.slug) }}">{{ t.titulo }}</a>
+          {% set corto = en_corto(t) %}{% if corto %}<p>{{ corto }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+  </section>
   {% endfor %}
 </div>
-{% endif %}
+
+<a class="card card-link gr-capacitacion" href="{{ url_for('ui.ver_capacitacion', tema_slug=tema.slug) }}">
+  <span class="gr-capacitacion__icono" aria-hidden="true">🎓</span>
+  <span><b>¿Querés aprender más?</b><small>Capacitación: ruta de 15 minutos, todas las lecciones con su cuestionario, tu progreso y la documentación oficial.</small></span>
+  <span aria-hidden="true">→</span>
+</a>
 {% endblock %}

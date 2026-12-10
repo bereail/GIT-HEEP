@@ -461,7 +461,7 @@
       "categoria": "D. Organismos y roles",
       "sencilla": "El órgano que controla los gastos.",
       "tecnica": "Recibe la vista por \"Gestión de Visualización\" y los actos por SIN y correo. Sus pedidos llegan por Atención Virtual a Mesa de Entradas.",
-      "ejemplo": "Se le corre vista con el decisorio preventivo.",
+      "ejemplo": "Se le corre vista del acto que aprueba el pliego.",
       "modulo": "TIMBÓ Compras · Expedientes",
       "estado": "confirmado",
       "fuentes": [

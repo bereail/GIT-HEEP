@@ -2,7 +2,7 @@
 {% block titulo %}{{ tema.quickstart_titulo or 'Primeros 15 minutos' }} — {{ tema.nombre }}{% endblock %}
 {% block contenido %}
 <nav class="breadcrumbs" aria-label="Ruta de navegación">
-  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Inicio</a><span class="sep">/</span>{{ tema.quickstart_titulo or 'Primeros 15 minutos' }}
+  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep">/</span><a href="{{ url_for('ui.ver_capacitacion', tema_slug=tema.slug) }}">Capacitación</a><span class="sep">/</span>{{ tema.quickstart_titulo or 'Primeros 15 minutos' }}
 </nav>
 <div class="hero">
   <div class="hero__eyebrow">Ruta guiada</div>

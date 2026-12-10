@@ -2,7 +2,7 @@
 {% block titulo %}Módulos — {{ tema.nombre }}{% endblock %}
 {% block contenido %}
 <nav class="breadcrumbs" aria-label="Ruta de navegación">
-  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Inicio</a><span class="sep">/</span>Módulos
+  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep">/</span><a href="{{ url_for('ui.ver_capacitacion', tema_slug=tema.slug) }}">Capacitación</a><span class="sep">/</span>Módulos
 </nav>
 <div class="hero"><h1>Módulos</h1><p class="hero__desc">Todo el contenido de {{ tema.nombre }}, organizado como en el sistema real.</p></div>
 

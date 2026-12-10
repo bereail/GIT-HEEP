@@ -2,7 +2,7 @@
 {% block titulo %}Mi progreso — {{ tema.nombre }}{% endblock %}
 {% block contenido %}
 <nav class="breadcrumbs" aria-label="Ruta de navegación">
-  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Inicio</a><span class="sep">/</span>Mi progreso
+  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep">/</span><a href="{{ url_for('ui.ver_capacitacion', tema_slug=tema.slug) }}">Capacitación</a><span class="sep">/</span>Mi progreso
 </nav>
 <div class="hero"><h1>Mi progreso</h1><p class="hero__desc">Guardado en este navegador — no se comparte con nadie más.</p></div>
 

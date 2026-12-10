@@ -1,0 +1,7 @@
+{
+  "_nota": "Orden de los módulos en la guía rápida de cada sistema: primero lo que usa el personal del hospital. Los que no figuran van después, en su orden.",
+  "orden": {
+    "timbo-compras": ["gestion-interna", "compras-directas", "primeros-pasos", "ofertar"],
+    "timbo-expedientes": ["primeros-pasos", "expedientes", "documentos-oficiales", "firma-y-seguridad", "atencion-virtual", "actos-administrativos", "licitaciones-compras", "rendiciones"]
+  }
+}

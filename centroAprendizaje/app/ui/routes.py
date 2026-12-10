@@ -57,8 +57,34 @@ def portal_inicio():
 
 @ui_bp.route("/temas/<tema_slug>/")
 def ver_tema(tema_slug):
+    # Guía rápida: lo esencial de cada módulo, con «Ver cómo se hace» para
+    # desplegar el resumen de cada lección. Lo extenso queda en Capacitación.
     tema = _tema_o_404(tema_slug)
-    return render_template("tema_inicio.html", tema=tema, sugerencias=buscador.sugerencias_iniciales(tema, 6))
+    orden = recursos.guia_rapida()["orden"].get(tema.slug, [])
+    modulos = [c for c in tema.categorias if c.slug != "documentacion-oficial"]
+    modulos.sort(key=lambda c: orden.index(c.slug) if c.slug in orden else len(orden))
+    return render_template("tema_inicio.html", tema=tema, modulos=modulos,
+                           sugerencias=buscador.sugerencias_iniciales(tema, 6))
+
+
+def _en_corto(tutorial, largo=230):
+    """El comienzo de la lección, cortado en un final de oración."""
+    texto = " ".join(buscador.primer_bloque_de_texto(tutorial).split())
+    if len(texto) <= largo:
+        return texto
+    corte = max(texto.rfind(". ", 0, largo), texto.rfind(": ", 0, largo))
+    return texto[:corte + 1] if corte > 60 else texto[:largo].rsplit(" ", 1)[0] + "…"
+
+
+@ui_bp.app_template_global()
+def en_corto(tutorial):
+    return _en_corto(tutorial)
+
+
+@ui_bp.route("/temas/<tema_slug>/capacitacion")
+def ver_capacitacion(tema_slug):
+    tema = _tema_o_404(tema_slug)
+    return render_template("capacitacion.html", tema=tema)
 
 
 @ui_bp.route("/temas/<tema_slug>/quickstart")

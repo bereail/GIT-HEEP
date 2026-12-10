@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}Capacitación — {{ tema.nombre }}{% endblock %}
+{% block contenido %}
+<div class="hero">
+  <div class="hero__eyebrow">{{ tema.icono }} {{ tema.nombre }} · Capacitación</div>
+  <h1>🎓 Capacitación</h1>
+  <p class="hero__desc">Para quien quiere profundizar. Si solo necesitás resolver algo puntual, volvé a la <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">guía rápida</a>.</p>
+</div>
+
+<div class="section" data-progreso-total='{{ categorias_para_js(tema) | tojson }}'>
+  <div class="progress-bar"><div class="progress-bar__fill" style="width:0%"></div></div>
+  <div class="progress-ring-label" data-progreso-label>Progreso general: 0%</div>
+</div>
+
+{% set doc = tema.categorias | selectattr('slug', 'equalto', 'documentacion-oficial') | first %}
+<div class="card-grid">
+  <a class="card card-link" href="{{ url_for('ui.ver_quickstart', tema_slug=tema.slug) }}">
+    <span class="home-card__icon">🚀</span>
+    <div class="home-card__title">Primeros 15 minutos</div>
+    <div class="home-card__desc">Una ruta corta para conocer lo básico.</div>
+  </a>
+  <a class="card card-link" href="{{ url_for('ui.ver_categorias', tema_slug=tema.slug) }}">
+    <span class="home-card__icon">🧭</span>
+    <div class="home-card__title">Todas las lecciones</div>
+    <div class="home-card__desc">Módulo por módulo, con un cuestionario al final de cada lección.</div>
+  </a>
+  <a class="card card-link" href="{{ url_for('ui.ver_progreso', tema_slug=tema.slug) }}">
+    <span class="home-card__icon">📊</span>
+    <div class="home-card__title">Mi progreso</div>
+    <div class="home-card__desc">Lecciones terminadas y resultados de los cuestionarios.</div>
+  </a>
+  {% if doc %}
+  <a class="card card-link" href="{{ url_for('ui.ver_categoria', tema_slug=tema.slug, categoria_slug=doc.slug) }}">
+    <span class="home-card__icon">{{ doc.icono }}</span>
+    <div class="home-card__title">Documentación oficial</div>
+    <div class="home-card__desc">Los instructivos y videos oficiales de la Provincia.</div>
+  </a>
+  {% endif %}
+  {% if tema.slug.startswith('timbo') %}
+  <a class="card card-link" href="{{ url_for('ui.curso_timbo') }}">
+    <span class="home-card__icon">🏅</span>
+    <div class="home-card__title">Timbó paso a paso</div>
+    <div class="home-card__desc">El curso oficial del Aula Virtual, para repasar.</div>
+  </a>
+  {% endif %}
+</div>
+{% endblock %}

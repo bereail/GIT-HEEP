@@ -3,8 +3,7 @@
 {% block contenido %}
 {% from "_bloques.html" import badge_dificultad, bloque %}
 <nav class="breadcrumbs" aria-label="Ruta de navegación">
-  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Inicio</a><span class="sep">/</span>
-  <a href="{{ url_for('ui.ver_categorias', tema_slug=tema.slug) }}">Módulos</a><span class="sep">/</span>
+  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep">/</span>
   <a href="{{ url_for('ui.ver_categoria', tema_slug=tema.slug, categoria_slug=categoria.slug) }}">{{ categoria.titulo }}</a><span class="sep">/</span>
   {{ tutorial.titulo }}
 </nav>

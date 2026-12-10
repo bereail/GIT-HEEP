@@ -267,6 +267,11 @@ def curso_timbo():
 
 
 @lru_cache(maxsize=None)
+def guia_rapida():
+    return _leer("guia_rapida.json")
+
+
+@lru_cache(maxsize=None)
 def novedades():
     # Avisos oficiales de TIMBÓ (mantenimientos, funciones nuevas), el más
     # nuevo primero. Cada uno cita el documento oficial del que sale.
