@@ -2375,3 +2375,5 @@ details[open] > summary .gr-flecha { transform: rotate(180deg); }
   .gr-atajos { display: grid; grid-template-columns: 1fr 1fr; }
   .gr-atajo { justify-content: center; text-align: center; border-radius: 12px; }
 }
+.leccion-mas { background: var(--surface, #fff); border-color: var(--border); margin-top: 18px; }
+.leccion-mas[open] > summary { margin-bottom: 12px; }

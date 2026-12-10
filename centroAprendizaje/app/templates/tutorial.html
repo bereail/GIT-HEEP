@@ -16,15 +16,28 @@
 <div class="section" id="bloques-tutorial">
   {% set img_base = url_for('static', filename='img/' + tema.slug) %}
   {% set pdf_base = url_for('static', filename='docs/' + tema.slug) %}
+  {# Lo esencial primero: hasta el último paso. Lo que viene después (consejos,
+     tablas de ayuda, contactos, documentos) queda plegado en «Más información». #}
+  {% set ns = namespace(ultimo=-1) %}
+  {% for b in tutorial.bloques %}{% if b.type == 'step' %}{% set ns.ultimo = loop.index0 %}{% endif %}{% endfor %}
+  {% set despues = tutorial.bloques[ns.ultimo + 1:] if ns.ultimo >= 0 else [] %}
+  {% if despues | length >= 2 %}
+  {% for b in tutorial.bloques[:ns.ultimo + 1] %}{{ bloque(b, img_base, pdf_base) }}{% endfor %}
+  <details class="gr-avisos leccion-mas">
+    <summary><span aria-hidden="true">➕</span> Más información, ayuda y fuentes <span class="gr-cuenta">{{ despues | length }}</span><span class="gr-flecha" aria-hidden="true">▾</span></summary>
+    {% for b in despues %}{{ bloque(b, img_base, pdf_base) }}{% endfor %}
+  </details>
+  {% else %}
   {% for b in tutorial.bloques %}{{ bloque(b, img_base, pdf_base) }}{% endfor %}
+  {% endif %}
 </div>
 
 {% set preguntas_evaluables = tutorial.quiz | selectattr('type', 'ne', 'checklist') | list %}
 {% if tutorial.quiz %}
-<div class="section">
-  <h2 class="section__title">✅ Comprobá lo aprendido</h2>
+<details class="gr-avisos leccion-mas leccion-quiz">
+  <summary><span aria-hidden="true">✅</span> Comprobá lo aprendido (opcional) <span class="gr-cuenta">{{ tutorial.quiz | length }}</span><span class="gr-flecha" aria-hidden="true">▾</span></summary>
   <div class="quiz-panel" id="quiz-mount"></div>
-</div>
+</details>
 {% endif %}
 
 <div class="lesson-complete-bar">

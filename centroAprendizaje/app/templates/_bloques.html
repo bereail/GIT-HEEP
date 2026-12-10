@@ -125,8 +125,8 @@
           {{ diagrama(b.diagram) }}
         {% endif %}
         <div class="step__meta">
-          {% if b.lookFor %}<div class="step__meta-row"><b>Qué mirar:</b> {{ b.lookFor }}</div>{% endif %}
           {% if b.doThis %}<div class="step__meta-row"><b>Qué hacer:</b> {{ b.doThis }}</div>{% endif %}
+          {% if b.lookFor %}<div class="step__meta-row"><b>Qué mirar:</b> {{ b.lookFor }}</div>{% endif %}
         </div>
       </div>
     </div>
