@@ -148,7 +148,13 @@ def ver_tutorial(tema_slug, categoria_slug, tutorial_slug):
 @ui_bp.route("/temas/<tema_slug>/tareas")
 def ver_tareas(tema_slug):
     tema = _tema_o_404(tema_slug)
-    return render_template("tareas.html", tema=tema)
+    orden = recursos.guia_rapida()["orden"].get(tema.slug, [])
+    grupos = {}
+    for tarea in tema.tareas:
+        grupos.setdefault(tarea.tutorial.categoria, []).append(tarea)
+    grupos = sorted(grupos.items(), key=lambda g: (orden.index(g[0].slug) if g[0].slug in orden else len(orden),
+                                                    g[0].orden))
+    return render_template("tareas.html", tema=tema, grupos=grupos)
 
 
 @ui_bp.route("/temas/<tema_slug>/problemas")

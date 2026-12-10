@@ -1,14 +1,24 @@
 {% extends layout %}
 {% from "recursos/_comun.html" import subnav, leyenda, cinco_roles, estado, fuentes with context %}
-{% block titulo %}Recursos — Panel de administración{% endblock %}
+{% block titulo %}Recursos — Centro de Aprendizaje{% endblock %}
 {% block shell_clase %}admin-shell--ancho{% endblock %}
 {% block contenido %}
 {{ subnav('inicio') }}
 <h1 style="margin:8px 0 4px">Recursos de consulta</h1>
-<p class="text-muted" style="margin:0 0 18px">Roles y alcances, glosario de todos los temas, nomenclador de artículos y normativa oficial, con la fuente oficial de cada dato. Consultado el {{ biblioteca.consultado }}.</p>
+<p class="text-muted" style="margin:0 0 18px">Lo que se consulta en el día a día, con la fuente oficial de cada dato.</p>
 
-{{ cinco_roles(roles) }}
+<h2 class="section__title">Para el día a día</h2>
+<div class="card-grid">
+  <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='montos') }}"><span class="home-card__icon">💲</span><div class="home-card__title">Montos y topes 2026</div><div class="home-card__desc">Qué procedimiento va según el monto y quién aprueba, según la Circular SCyGB 01/2026.</div></a>
+  <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='a-quien-preguntar') }}"><span class="home-card__icon">🧭</span><div class="home-card__title">¿A quién le pregunto?</div><div class="home-card__desc">Según el problema: mesa de ayuda, iTop, administrador local, RUPC, Farmacia.</div></a>
+  <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='plazos') }}"><span class="home-card__icon">🗓️</span><div class="home-card__title">Calendario de plazos</div><div class="home-card__desc">Cuántos días tiene cada etapa: aviso, apertura, impugnación, cierre.</div></a>
+  <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='estados') }}"><span class="home-card__icon">🚦</span><div class="home-card__title">Estados del proceso</div><div class="home-card__desc">Qué significa cada estado que aparece en TIMBÓ Compras.</div></a>
+  <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='sistemas') }}"><span class="home-card__icon">🔀</span><div class="home-card__title">¿Qué se hace en cada sistema?</div><div class="home-card__desc">Expediente, TIMBÓ Compras y lo que va por fuera, con un ejemplo.</div></a>
+  {% if prefijo == 'admin.' or 'modelos' not in ocultos %}<a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='modelos') }}"><span class="home-card__icon">✉️</span><div class="home-card__title">Modelos de mensajes</div><div class="home-card__desc">Plantillas para copiar: consulta, reporte de error, pedido de rol.</div></a>{% endif %}
+  {% if prefijo == 'admin.' or 'checklists' not in ocultos %}<a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='checklists') }}"><span class="home-card__icon">✅</span><div class="home-card__title">Checklists</div><div class="home-card__desc">Antes del pliego, de publicar, de la apertura, de preadjudicar y después de adjudicar.</div></a>{% endif %}
+</div>
 
+<h2 class="section__title">Para entender</h2>
 <div class="card-grid">
   <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_roles') }}">
     <span class="home-card__icon">🔐</span>
@@ -33,21 +43,19 @@
   <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_proveedores') }}"><span class="home-card__icon">🏢</span><div class="home-card__title">Para proveedores</div><div class="home-card__desc">Requisitos, inscripción en el RUPC y paso a paso para ofertar, con los links oficiales. Se puede copiar y enviar.</div></a>
 </div>
 
-<h2 class="section__title">Herramientas prácticas</h2>
+<h2 class="section__title">Para profundizar</h2>
 <div class="card-grid">
   {% if prefijo == 'admin.' %}<a class="card card-link" href="{{ url_for('admin.recursos_flujos') }}"><span class="home-card__icon">🔀</span><div class="home-card__title">Flujos paso a paso</div><div class="home-card__desc">Todas las bifurcaciones y cada camino con sus pasos, en una sola página. Solo en el panel.</div></a>{% endif %}
   {% if prefijo == 'admin.' %}<a class="card card-link" href="{{ url_for('admin.recursos_grafico') }}"><span class="home-card__icon">🗺️</span><div class="home-card__title">Gráfico de flujo</div><div class="home-card__desc">El diagrama de qué camino sigue una compra y sus bifurcaciones. Solo en el panel.</div></a>{% endif %}
   <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_algoritmo') }}"><span class="home-card__icon">🧭</span><div class="home-card__title">¿Qué camino sigue una compra?</div><div class="home-card__desc">Diagrama interactivo con las ramas de cada procedimiento.</div></a>
   <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_explicame') }}"><span class="home-card__icon">💡</span><div class="home-card__title">Explicame este paso</div><div class="home-card__desc">Buscá tu pregunta o elegí una etapa: explicación simple, técnica y su fuente.</div></a>
-  <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='sistemas') }}"><span class="home-card__icon">🔀</span><div class="home-card__title">¿Qué se hace en cada sistema?</div><div class="home-card__desc">Expediente, TIMBÓ Compras y lo que va por fuera, con un ejemplo.</div></a>
   {% if prefijo == 'admin.' or 'simulador' not in ocultos %}<a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_simulador') }}"><span class="home-card__icon">🎯</span><div class="home-card__title">Simulador de Compras</div><div class="home-card__desc">Seis casos del hospital para decidir paso a paso, con puntaje.</div></a>{% endif %}
-  <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='montos') }}"><span class="home-card__icon">💲</span><div class="home-card__title">Montos y topes 2026</div><div class="home-card__desc">Qué procedimiento va según el monto y quién aprueba, según la Circular SCyGB 01/2026.</div></a>
-  <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='plazos') }}"><span class="home-card__icon">🗓️</span><div class="home-card__title">Calendario de plazos</div><div class="home-card__desc">Cuántos días tiene cada etapa: aviso, apertura, impugnación, cierre.</div></a>
-  <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='a-quien-preguntar') }}"><span class="home-card__icon">🧭</span><div class="home-card__title">¿A quién le pregunto?</div><div class="home-card__desc">Según el problema: mesa de ayuda, iTop, administrador local, RUPC, Farmacia.</div></a>
-  {% if prefijo == 'admin.' or 'modelos' not in ocultos %}<a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='modelos') }}"><span class="home-card__icon">✉️</span><div class="home-card__title">Modelos de mensajes</div><div class="home-card__desc">Plantillas para copiar: consulta, reporte de error, pedido de rol.</div></a>{% endif %}
-  {% if prefijo == 'admin.' or 'checklists' not in ocultos %}<a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='checklists') }}"><span class="home-card__icon">✅</span><div class="home-card__title">Checklists</div><div class="home-card__desc">Antes del pliego, de publicar, de la apertura, de preadjudicar y después de adjudicar.</div></a>{% endif %}
-  <a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='estados') }}"><span class="home-card__icon">🚦</span><div class="home-card__title">Estados del proceso</div><div class="home-card__desc">Qué significa cada estado que aparece en TIMBÓ Compras.</div></a>
 </div>
+
+<details class="gr-avisos rec-roles-plegados">
+  <summary><span aria-hidden="true">🔐</span> Los cinco roles de TIMBÓ Compras, de un vistazo<span class="gr-flecha" aria-hidden="true">▾</span></summary>
+  {{ cinco_roles(roles) }}
+</details>
 
 {% if prefijo == 'admin.' %}
 <h2 class="section__title">Cómo leer los estados</h2>

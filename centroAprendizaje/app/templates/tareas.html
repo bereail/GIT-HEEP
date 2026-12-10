@@ -11,12 +11,11 @@
   <input class="input" id="filtro-tareas" type="search" aria-label="Filtrar tareas" placeholder="Filtrar tareas..." />
 </div>
 <div id="lista-tareas">
-  {% for grupo in tema.tareas | groupby('tutorial.categoria.orden') %}
-  {% set categoria = grupo.list[0].tutorial.categoria %}
+  {% for categoria, lista in grupos %}
   <section class="task-group">
   <h2 class="task-group__title">{{ categoria.icono }} {{ categoria.titulo }}</h2>
   <div class="lesson-list">
-  {% for tarea in grupo.list %}
+  {% for tarea in lista %}
   <a class="lesson-row" href="{{ url_for('ui.ver_tutorial', tema_slug=tema.slug, categoria_slug=tarea.tutorial.categoria.slug, tutorial_slug=tarea.tutorial.slug) }}"
      data-filtro="{{ (tarea.pregunta ~ ' ' ~ (tarea.keywords | join(' '))) | lower }}">
     <span class="lesson-row__title">{{ tarea.pregunta }}</span>

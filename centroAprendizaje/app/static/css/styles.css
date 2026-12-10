@@ -2369,3 +2369,4 @@ details[open] > summary .gr-flecha { transform: rotate(180deg); }
 .gr-capacitacion__icono { font-size: 28px; }
 .gr-capacitacion > span:last-child { margin-left: auto; font-size: 20px; }
 @media (max-width: 640px) { .gr-modulos { grid-template-columns: 1fr; } }
+.rec-roles-plegados { background: var(--surface, #fff); border-color: var(--border); margin-top: 22px; }
