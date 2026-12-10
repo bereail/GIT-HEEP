@@ -35,17 +35,18 @@ en `README.md`; acá va lo que no se deduce del código.
   área' que firma el CAByS en el hospital? → Dirección del hospital"). Un documento "Rechazado" en TIMBÓ queda
   **cerrado para siempre** (sin Editar/Continuar, confirmado mirando los 4 menús de esa fila): no se puede retomar,
   hay que cargar uno nuevo.
-  **Documento nuevo en curso: `SDO-202600469520`**, mismos 5 artículos (fuente ATX 19024, combo actualización 19681,
-  conector VGA-HDMI 18649, PC MINI 21428, Servicio Mensual CM Digital 22285, mismos rubros/objeto del gasto que la
-  vez pasada). Hecho hasta ahora: Paso 1 (Usuario Productor "Yo mismo", Tipo "Compras: Alta de bienes y servicios
-  CABYS"), Paso 2 (fecha, Hospital Escuela Eva Perón, mail, teléfono), Paso 3 (los 5 artículos cargados), Paso 4
-  parcial: Referencia puesta, **Destinatarios ya guardados** (Carolina Analia Milagros Retamar + Maximiliano Sodero,
-  confirmado recargando la página). **Falta:** Firma conjunta (sin saber a quién poner — pendiente de que la usuaria
-  confirme con la Dirección del HEEP quién es el responsable del área de Informática) y el Paso 5 (Acciones → Enviar
-  a Firmar). Mientras se resuelve quién firma, el formulario queda guardado como borrador en "Pendientes".
-  Ojo: en medio de esto se cortó la sesión de TIMBÓ una vez (volvió a la pantalla de login de ID Ciudadana) y se
-  perdió una selección de destinatario que hubo que volver a cargar — si pasa de nuevo, siempre reconfirmar qué
-  quedó guardado antes de seguir.
+  **Documento nuevo: `SDO-202600469520`, ya ENVIADO A FIRMAR (10/12, estado "Firmar Documento Oficial")**, mismos 5
+  artículos (fuente ATX 19024, combo actualización 19681, conector VGA-HDMI 18649, PC MINI 21428, Servicio Mensual CM
+  Digital 22285, mismos rubros/objeto del gasto que la vez pasada). Armado completo y correcto: Destinatarios =
+  Carolina Analia Milagros Retamar + Maximiliano Sodero; **Firma conjunta = Vanesa Seguezzo** (CUIL 27307574603,
+  Secretaría Financiera / Compras - Hospital Escuela "Eva Perón" — la usuaria confirmó que es el responsable del área
+  correcto, cierra la pregunta abierta de `NOMENCLADOR_INVESTIGACION.md`). El propio formulario de TIMBÓ trae una nota
+  "Atención" que confirma el armado: "Este documento debe ser firmado por el responsable del área" + "En Destinatario
+  seleccionar a Carolina Analia Milagros Retamar". **Queda esperando que Vanesa lo firme** — avisar si pasan varios
+  días sin novedad, igual que pasó con el SDO rechazado.
+  Ojo para la próxima vez que se arme un CAByS: en medio de esto se cortó la sesión de TIMBÓ una vez (volvió a la
+  pantalla de login de ID Ciudadana) y se perdió una selección de destinatario que hubo que volver a cargar — siempre
+  reconfirmar qué quedó guardado después de un corte de sesión, antes de seguir.
   **Jurisdicción solicitante confirmada en el PDF real: "Hospital Escuela Eva Perón"** — así se expande la sigla HEEP.
 
 ## Punto de retoma anterior (09/12/2026)
