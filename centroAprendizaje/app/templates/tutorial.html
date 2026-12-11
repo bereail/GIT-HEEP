@@ -17,9 +17,15 @@
   {% set img_base = url_for('static', filename='img/' + tema.slug) %}
   {% set pdf_base = url_for('static', filename='docs/' + tema.slug) %}
   {# Lo esencial primero: hasta el último paso. Lo que viene después (consejos,
-     tablas de ayuda, contactos, documentos) queda plegado en «Más información». #}
+     tablas de ayuda, contactos, documentos) queda plegado en «Más información».
+     Si la lección no tiene pasos (es explicación + fuentes, no un paso a paso),
+     se pliega igual desde el primer video o PDF: ahí termina la explicación y
+     empieza la referencia. #}
   {% set ns = namespace(ultimo=-1) %}
   {% for b in tutorial.bloques %}{% if b.type == 'step' %}{% set ns.ultimo = loop.index0 %}{% endif %}{% endfor %}
+  {% if ns.ultimo == -1 %}
+    {% for b in tutorial.bloques %}{% if ns.ultimo == -1 and b.type in ('video', 'pdf') and loop.index0 > 0 %}{% set ns.ultimo = loop.index0 - 1 %}{% endif %}{% endfor %}
+  {% endif %}
   {% set despues = tutorial.bloques[ns.ultimo + 1:] if ns.ultimo >= 0 else [] %}
   {% if despues | length >= 2 %}
   {% for b in tutorial.bloques[:ns.ultimo + 1] %}{{ bloque(b, img_base, pdf_base) }}{% endfor %}
