@@ -16,6 +16,29 @@ diagramas/tablas reales, sin video ni PDF) queda igual a propósito: no hay nada
 Probado visualmente en local (las 4 lecciones + `hacer-una-compra` como control de que no se rompió el caso
 con pasos) y con la batería completa (208/208) antes de subir.
 
+11/12 (más tarde, sin deployar — es solo una planilla, no toca código): armada
+`timboDocumentacion/nomenclador/Solicitud_Articulos_Faltantes_AnatPatologica_HEEP_11-12-2026.xlsx` con los 19
+artículos de Anatomía Patológica (mismo método que Lab Central/Biología Molecular/Microbiología: planilla modelo,
+art_desc vacía). Clasificación cruzada contra el Catálogo WEB del 11/12 (bajado fresco por la usuaria,
+18.358 ítems) artículo por artículo, no por el genérico `37.2.1` de entrada. 16 de 19 con categoría específica
+encontrada (no genérica): Portaobjetos borde esmerilado → **38.4.60 PORTAOBJETOS**; Adhesivo uso histológico →
+**37.2.227 BIND SILANE**; Histodecal Nitric/Extra → **37.2.464 DECALINAC PA**; Deshidratante 100° → **37.2.13
+ALCOHOL ETILICO** (100% = absoluto, no el "Deshidratante 90°/60°" de otro elemento: es la misma familia que ya
+tiene ítems por el 96°/70°/absoluto); Histokit Grocott/Tricrómica de Masson/Reticulina y Coloración de PAS →
+**38.4.230 SET DE COLORACION PARA TEJIDOS** (existe esa categoría puntual, mejor que el genérico de reactivos);
+Pathobox rack contenedor → **37.2.424 GRILLAS O CASSETTES**. Quedaron 3 sin match real; la usuaria le consultó a
+Cin (Anatomía Patológica) por WhatsApp el mismo 11/12 y las 3 se resolvieron (2 confirmadas, 1 a criterio):
+- **Navajas descartables S-35**: Cin confirmó que pueden estar como "hojas descartables" — en el catálogo existe
+  `38.6.14 HOJAS DE BISTURI` (ítems por número: 15, 24, 11, 20, 21, 22, 23), mismo tipo de insumo, sin el modelo
+  S-35. Actualizado en la planilla: especie 38 / familia 6 / elemento 14, gasto `2.9.5.0`.
+- **Parafina Histoplast Wax**: Cin confirmó que NO está con otro nombre. Queda en el genérico
+  `37.2.1 REACTIVOS P/LABORATORIO` — ya no es una suposición sin chequear, es la mejor opción confirmada.
+- **Pathobox caja de archivo (400 tacos/1760 vidrios)**: ni Cin lo pudo definir ("son cajas bastante específicas,
+  según el tamaño de tacos o vidrios"). Queda `38.4.69 CAJA PARA PORTAOBJETO` como decisión final a falta de algo
+  mejor — no es un error de carga, es el límite real de lo que se puede saber desde el catálogo.
+Copia también en Downloads para que la usuaria la envíe. **Lista para enviar** (pendiente solo sincronizar la
+copia de Downloads: quedó abierta en Excel durante la sesión).
+
 ## Punto de retoma anterior (10/12/2026)
 
 10/12 (noche, sin commit — es solo research, no tocó código ni contenido): consulta sobre 19 artículos de
