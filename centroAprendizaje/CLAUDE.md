@@ -3,7 +3,20 @@
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
-## ▶ PUNTO DE RETOMA (10/12/2026) — leer primero
+## ▶ PUNTO DE RETOMA (11/12/2026) — leer primero
+
+11/12: **deployado `70c7e21`** (servidor y `main` al día, batería 147/147, controles en verde). Cierra el
+pendiente de "acortar las lecciones más largas": el plegado de "Más información" (`96d436a`, 10/12) solo
+funcionaba en lecciones con pasos (pliega todo lo que viene después del último paso). Las lecciones sin pasos
+—son explicación + fuentes, no un paso a paso— se quedaban sin plegar nada. Se extendió la misma lógica en
+`templates/tutorial.html`: si no hay bloques `step`, pliega desde el primer `video`/`pdf` (ahí termina la
+explicación y empieza la referencia). Afectó 3 lecciones de TIMBÓ Compras: `fuentes-oficiales` (24 bloques →
+quedan 2 visibles), `requisitos` (13 → 9) e `impugnaciones` (8 → 6). `pliego-modelo` (8 bloques, todos
+diagramas/tablas reales, sin video ni PDF) queda igual a propósito: no hay nada de referencia para esconder.
+Probado visualmente en local (las 4 lecciones + `hacer-una-compra` como control de que no se rompió el caso
+con pasos) y con la batería completa (208/208) antes de subir.
+
+## Punto de retoma anterior (10/12/2026)
 
 10/12 (noche, sin commit — es solo research, no tocó código ni contenido): consulta sobre 19 artículos de
 **Anatomía Patológica/Histología** (reactivos e insumos: Giemsa, Fijador de Bouin, Histokit Grocott/Tricrómica de
@@ -33,8 +46,9 @@ CAJA PARA PORTAOBJETO (38.4.69.1) / CAJA DE PLASTICO PARA PORTAOBJETOS (37.2.1.3
 (`tema_inicio.html`: resumen y «Para:» de cada categoría + «Ver cómo se hace» con el comienzo de cada lección,
 `en_corto()` en `ui/routes.py`; orden hospital-primero en `app/recursos/guia_rapida.json`, que también ordena «Quiero
 hacer…»). **Capacitación** aparte en `/temas/<tema>/capacitacion` (15 minutos, lecciones, progreso, documentación,
-Timbó paso a paso). Menú lateral en 3 grupos. Recursos en «día a día / entender / profundizar». Pendiente: acortar las
-lecciones más largas (de a una, mostrándolas) y decidir la fecha «Revisado con la normativa oficial al 16/11/2026».
+Timbó paso a paso). Menú lateral en 3 grupos. Recursos en «día a día / entender / profundizar». ~~Pendiente: acortar
+las lecciones más largas~~ — resuelto el 11/12 (ver punto de retoma de arriba). Sigue pendiente decidir la fecha
+«Revisado con la normativa oficial al 16/11/2026».
 
 10/12 (noche): sección nueva **/novedades «Novedades de TIMBÓ»** (`app/recursos/novedades.json`; menú del portal y
 aviso en el inicio hasta `destacar_hasta`). Primera: mantenimiento 14 y 16/12 (DOC-2026-00326320-APPSF-PE#MGeIP; el PDF
