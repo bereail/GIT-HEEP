@@ -34,10 +34,21 @@ Cin (Anatomía Patológica) por WhatsApp el mismo 11/12 y las 3 se resolvieron (
 - **Parafina Histoplast Wax**: Cin confirmó que NO está con otro nombre. Queda en el genérico
   `37.2.1 REACTIVOS P/LABORATORIO` — ya no es una suposición sin chequear, es la mejor opción confirmada.
 - **Pathobox caja de archivo (400 tacos/1760 vidrios)**: ni Cin lo pudo definir ("son cajas bastante específicas,
-  según el tamaño de tacos o vidrios"). Queda `38.4.69 CAJA PARA PORTAOBJETO` como decisión final a falta de algo
-  mejor — no es un error de carga, es el límite real de lo que se puede saber desde el catálogo.
-Copia también en Downloads para que la usuaria la envíe. **Lista para enviar** (pendiente solo sincronizar la
-copia de Downloads: quedó abierta en Excel durante la sesión).
+  según el tamaño de tacos o vidrios"). **Resuelto después por Alfredo Marinelli** (Informática, el referente al
+  que Anatomía Patológica derivó la consulta): mandó una captura del Catálogo WEB mostrando que ambos Pathobox
+  (rack y caja de archivo) van juntos en `37.2.424 GRILLAS O CASSETTES` — se cambió de `38.4.69` a ese elemento.
+Repasada la planilla completa uno por uno con la usuaria (las 19 filas, con la razón de cada clasificación);
+Giemsa se dejó a propósito en el genérico `37.2.1` (la pidió como "solución", no como kit, a diferencia de los
+4 Histokit/PAS que sí son `38.4.230 SET DE COLORACION PARA TEJIDOS`). Formato prolijo aplicado (fuente más grande,
+columnas anchas, encabezado fijo) en la copia del escritorio. **Lista para enviar.**
+
+11/12 (más tarde): sumada la situación `articulo-generico-con-especificacion` a TIMBÓ Compras (`pedir-alta-articulo`,
+28 situaciones ahora) a partir de una consulta real de Intendencia por WhatsApp: el formulario de TIMBÓ tiene
+"Detalle" (el ítem del Nomenclador) y "Especificación" como campos separados por renglón — confirmado en el
+paso 3 del tutorial `generar-formulario-cd01` ("Cantidad, Detalle, Especificación y Costo Estimado"). Conviene
+dejar artículos genéricos en el Nomenclador (ej. "HILO DE ALGODÓN") y usar "Especificación" para lo que cambia
+por pedido (color, etc.), en vez de pedir el alta de una variante por cada una. Reimportado (los 5 importadores)
+y batería 147/147 antes de subir.
 
 ## Punto de retoma anterior (10/12/2026)
 

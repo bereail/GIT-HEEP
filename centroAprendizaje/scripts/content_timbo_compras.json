@@ -3580,6 +3580,17 @@
       "verificado": true,
       "tutorial_categoria_slug": "gestion-interna",
       "tutorial_slug": "pedir-alta-articulo"
+    },
+    {
+      "slug": "articulo-generico-con-especificacion",
+      "situacion": "¿Podemos pedir un artículo genérico y poner el color (u otro detalle) en cada pedido?",
+      "descripcion": "Un mismo artículo con varias variantes (ej. hilo de algodón de distintos colores) que antes tenían un código separado por variante.",
+      "solucion": "Sí. En el formulario de TIMBÓ cada renglón tiene \"Detalle\" (el artículo del Nomenclador) y \"Especificación\" como campos separados. Convenía dejar el artículo genérico en el Nomenclador (ej. \"HILO DE ALGODÓN\") y usar el campo \"Especificación\" de cada pedido para el color u otro dato que cambie — así se evita pedir el alta de un artículo nuevo por cada variante.",
+      "notas_adicionales": "Consulta de Intendencia por WhatsApp (11/12/2026), con el ejemplo del hilo de algodón.",
+      "categoria_libre": "Artículos y disponibilidad",
+      "verificado": true,
+      "tutorial_categoria_slug": "gestion-interna",
+      "tutorial_slug": "pedir-alta-articulo"
     }
   ],
   "tareas": [
