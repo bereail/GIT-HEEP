@@ -3,7 +3,38 @@
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
-## ▶ PUNTO DE RETOMA (11/12/2026) — leer primero
+## ▶ PUNTO DE RETOMA (14/12/2026) — leer primero
+
+14/12: **las 3 solicitudes del 03/12 (Lab Central 271, Biología Molecular 79, Microbiología 75 — 425
+renglones) se verificaron de nuevo, esta vez bajando el Catálogo WEB real del día** (18.331 ítems) y cruzando
+cada nombre: **los 425 están, con el nombre exacto, en `37.2.1 REACTIVOS P/LABORATORIO` (gasto 2.5.1.0/2.5.2.0)**
+— confirma lo que ya se había visto el 10/12 y descarta que algo se haya caído o pasado a NO UTILIZAR en estos
+4 días. Cargadas en **`/admin/solicitudes-faltantes`** (la tabla estaba vacía: nunca se había corrido
+`cargar_solicitudes_faltantes.py` con el JSON del 09/12) como **«Dado de alta»**, con el código real asignado
+por renglón. Local: `scripts/cargar_altas_lab_biomol_micro.py` + datos en
+`timboDocumentacion/nomenclador/altas_lab_biomol_micro_14-12-2026.json` (autocontenido, no depende de los
+Excel de Downloads), probado idempotente. **Pendiente: correrlo en el servidor** — la usuaria probó el comando
+sin el wrapper `ssh` y no entró; falta reintentar con
+`ssh -p5440 root@138.36.238.175 "cd /var/www/timbo-capacitaciones/centroAprendizaje && git pull && sudo -u timbo-capacitaciones -H .venv/bin/python scripts/cargar_altas_lab_biomol_micro.py"`.
+No toca código de la app ni hace falta migración ni reiniciar el servicio.
+
+14/12 (mismo día): **Nomenclador de artículos (`equivalencias_articulos.csv`, 27.626 filas) re-cruzado contra
+el Catálogo WEB de hoy** (la vez anterior fue el 16-17/11, casi un mes). Mismo método 100 % automático de
+`scripts/matching_nomenclador_heep.py` (no se revisa fila por fila a esta escala, como ya aclara el propio
+script), solo cambiando el catálogo de referencia a `nomencladorDb/Catalogo_WEB_al_14122026.csv` (la fuente
+interna `totalarticulos (1).csv` no cambió). Resultado: **987→1.071 alta, 25.039→24.975 dudosa, 1.600→1.580
+sin match** (264 pasaron de sin_match a dudosa, 58 de dudosa a alta; 233 bajaron de dudosa a sin_match —
+artículos cuyo candidato de noviembre ya no está o cambió). Reimportado en local y verificado: pytest 208/208,
+batería del chatbot 146/147 (la única falla —"cómo hago un pase en timbo" deriva a Compras Directas en vez de
+Expedientes— ya estaba igual con el CSV viejo: no es una regresión de este cambio, es un empate de contenido
+real entre dos lecciones legítimas que mencionan "pase"). Confirmado en `app/ui/routes.py` (`_buscar_en_otros_temas`,
+con `con_nomenclador=False`): el Nomenclador explícitamente no entra en la comparación entre temas, así que estos
+cambios no pueden afectar a qué tema deriva el chatbot. Commiteado y pusheado a `main`. **Pendiente: correr
+`importar_equivalencias.py` en el servidor** para que la página pública `/temas/timbo-compras/equivalencias`
+quede al día (no hace falta migración ni reiniciar el servicio; si se hace en el mismo `git pull` que lo de
+arriba, un solo comando alcanza para las dos cosas).
+
+## Punto de retoma anterior (11/12/2026)
 
 11/12: **deployado `70c7e21`** (servidor y `main` al día, batería 147/147, controles en verde). Cierra el
 pendiente de "acortar las lecciones más largas": el plegado de "Más información" (`96d436a`, 10/12) solo

@@ -34,7 +34,7 @@ from difflib import SequenceMatcher
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA_FUENTES = os.path.join(os.path.dirname(RAIZ), "nomencladorDb")
 ARCHIVO_INTERNO = os.path.join(CARPETA_FUENTES, "totalarticulos (1).csv")
-ARCHIVO_CATALOGO = os.path.join(CARPETA_FUENTES, "Catalogo_WEB_al_17112026.csv")
+ARCHIVO_CATALOGO = os.path.join(CARPETA_FUENTES, "Catalogo_WEB_al_14122026.csv")
 ARCHIVO_SALIDA = os.path.join(RAIZ, "scripts", "equivalencias_articulos.csv")
 
 STOPWORDS = {
