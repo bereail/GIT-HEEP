@@ -60,6 +60,24 @@ def test_requiere_admin(client):
     assert client.get("/admin/solicitudes-faltantes").status_code == 302
 
 
+def test_checklist_por_servicio(app, admin_client):
+    _crear(app)
+    with app.app_context():
+        item = ItemSolicitudFaltante.query.filter_by(nombre="PSA (ECLIA)").one()
+        item.seguimiento = "dado_de_alta"
+        db.session.commit()
+    html = admin_client.get("/admin/solicitudes-faltantes").get_data(as_text=True)
+    assert "Checklist por servicio" in html
+    # TSH ya estaba "ya_esta" con seguimiento default "pendiente": falta 1 de 2 → Pendiente.
+    assert "⏳ Pendiente" in html and "1/2 dado de alta" in html
+    with app.app_context():
+        otro = ItemSolicitudFaltante.query.filter_by(nombre="TSH (ECLIA)").one()
+        otro.seguimiento = "dado_de_alta"
+        db.session.commit()
+    html = admin_client.get("/admin/solicitudes-faltantes").get_data(as_text=True)
+    assert "✅ Completo" in html and "2/2 dado de alta" in html
+
+
 def test_subir_planilla(app, admin_client):
     datos = _planilla([["37", "2", "1", "TSH (ECLIA)", "", "2.5.1.0"]])
     r = admin_client.post("/admin/solicitudes-faltantes/subir", data={
