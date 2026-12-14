@@ -13,10 +13,10 @@ cada nombre: **los 425 están, con el nombre exacto, en `37.2.1 REACTIVOS P/LABO
 `cargar_solicitudes_faltantes.py` con el JSON del 09/12) como **«Dado de alta»**, con el código real asignado
 por renglón. Local: `scripts/cargar_altas_lab_biomol_micro.py` + datos en
 `timboDocumentacion/nomenclador/altas_lab_biomol_micro_14-12-2026.json` (autocontenido, no depende de los
-Excel de Downloads), probado idempotente. **Pendiente: correrlo en el servidor** — la usuaria probó el comando
-sin el wrapper `ssh` y no entró; falta reintentar con
-`ssh -p5440 root@138.36.238.175 "cd /var/www/timbo-capacitaciones/centroAprendizaje && git pull && sudo -u timbo-capacitaciones -H .venv/bin/python scripts/cargar_altas_lab_biomol_micro.py"`.
-No toca código de la app ni hace falta migración ni reiniciar el servicio.
+Excel de Downloads), probado idempotente. **Corrido en el servidor (14/12): ya estaban.** El script detectó
+que las 3 ya existían ahí —con catálogo «del 10/12/2026» y los 425 renglones ya en «Dado de alta»/«Ya está»—,
+no documentado en su momento en esta bitácora; las salteó sin duplicar (así está pensado). O sea: el
+seguimiento del servidor ya estaba resuelto desde el 10/12, y ahora el local quedó igual.
 
 14/12 (mismo día): **Nomenclador de artículos (`equivalencias_articulos.csv`, 27.626 filas) re-cruzado contra
 el Catálogo WEB de hoy** (la vez anterior fue el 16-17/11, casi un mes). Mismo método 100 % automático de
@@ -29,10 +29,9 @@ batería del chatbot 146/147 (la única falla —"cómo hago un pase en timbo" d
 Expedientes— ya estaba igual con el CSV viejo: no es una regresión de este cambio, es un empate de contenido
 real entre dos lecciones legítimas que mencionan "pase"). Confirmado en `app/ui/routes.py` (`_buscar_en_otros_temas`,
 con `con_nomenclador=False`): el Nomenclador explícitamente no entra en la comparación entre temas, así que estos
-cambios no pueden afectar a qué tema deriva el chatbot. Commiteado y pusheado a `main`. **Pendiente: correr
-`importar_equivalencias.py` en el servidor** para que la página pública `/temas/timbo-compras/equivalencias`
-quede al día (no hace falta migración ni reiniciar el servicio; si se hace en el mismo `git pull` que lo de
-arriba, un solo comando alcanza para las dos cosas).
+cambios no pueden afectar a qué tema deriva el chatbot. Commiteado, pusheado a `main` y **ya corrido en el
+servidor (14/12)**: `importar_equivalencias.py` repobló las 27.626 filas; `/temas/timbo-compras/equivalencias`
+está al día con el Catálogo WEB de hoy. No hizo falta migración ni reiniciar el servicio.
 
 ## Punto de retoma anterior (11/12/2026)
 
