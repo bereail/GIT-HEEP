@@ -33,6 +33,33 @@ cambios no pueden afectar a qué tema deriva el chatbot. Commiteado, pusheado a 
 servidor (14/12)**: `importar_equivalencias.py` repobló las 27.626 filas; `/temas/timbo-compras/equivalencias`
 está al día con el Catálogo WEB de hoy. No hizo falta migración ni reiniciar el servicio.
 
+14/12 (más tarde, sin commit de contenido todavía — queda como pendiente a continuar):
+**mail real de Secretaría Financiera/Compras del HEEP pidiendo los códigos del Nomenclador WEB
+para el Servicio de Oxígeno**, porque la Orden de Provisión vigente (Prórroga de Licitación
+Acelerada N° 07/2025, Ley 14.241, Decr. 219/24, prorrogada por Decr. 2962/24 y Ley 14.412, Expte.
+30015) **venció el 30/11/2026** y en Compras todavía no entró nota/pedido/formularios para
+renovarla. Si no hay código en el Nomenclador para algún renglón, piden que el servicio informe
+cómo sigue la prestación con los proveedores de la prórroga. Adjuntaron de nuevo las 2 últimas
+Órdenes de Provisión (período junio–noviembre 2026, ya vencido), que quedaron solo en
+`C:\Users\bsolohaga\Downloads\` (no se suben al repo, no tienen dato personal pero no hace falta
+versionar PDFs de proveedores):
+- **OP 1090/2026 — Air Liquide Argentina S.A.**: Rg.4 alquiler mensual de concentrador de oxígeno
+  (0,25 a 5 l/min, vaso humidificador y descartables, tubo de 6 m³ de respaldo por corte de luz,
+  caudalímetro, tubo para transporte); Rg.5 alquiler mensual de tanque madre de oxígeno líquido de
+  32 l/min + mochila portátil de oxígeno líquido (0,5 a 1,2 l/min, vaso humidificador, caudalímetro
+  0,25 a 7 l/min, material descartable).
+- **OP 1091/2026 — Praxair Argentina S.R.L.**: Rg.1 alquiler mensual de sistema respiratorio BPAP
+  (máscara, tubuladura, descartables); Rg.2 ídem CPAP; Rg.3 alquiler mensual de tubo de oxígeno
+  gaseoso de 6 m³ con sistema regulador y caudalímetro 0-15 l/min, vaso humidificador y descartable.
+
+**Pendiente para la próxima sesión (en cualquier PC): buscar estos 5 ítems contra
+`nomencladorDb/Catalogo_WEB_al_14122026.csv`** (método ya probado: `scripts/matching_nomenclador_heep.py`
+o búsqueda manual si no calzan con el genérico). Ojo: esto es un **servicio** (alquiler + prestación
+domiciliaria), no un medicamento/insumo de farmacia — Farmacia ya avisó de palabra que acá NO
+interviene la Red Provincial de Farmacia (SUFYD) — así que el rubro esperable es más parecido al de
+«ALQUILER DE SOFTWARE, SOPORTE Y SUSCRIPCIÓN» (503.x, ver ejemplo del 10/12 con CM Digital) que al
+37/38 de reactivos. Nada cargado ni confirmado todavía, es solo el pedido recibido hoy.
+
 ## Punto de retoma anterior (11/12/2026)
 
 11/12: **deployado `70c7e21`** (servidor y `main` al día, batería 147/147, controles en verde). Cierra el
