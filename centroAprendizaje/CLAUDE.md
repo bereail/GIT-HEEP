@@ -60,6 +60,24 @@ interviene la Red Provincial de Farmacia (SUFYD) — así que el rubro esperable
 «ALQUILER DE SOFTWARE, SOPORTE Y SUSCRIPCIÓN» (503.x, ver ejemplo del 10/12 con CM Digital) que al
 37/38 de reactivos. Nada cargado ni confirmado todavía, es solo el pedido recibido hoy.
 
+**Búsqueda hecha (14/12, PC Administrador) — PROPUESTA, sin confirmar.** Se buscó en
+`D:\Bere\Downloads\Catalogo_WEB_al_09122026.csv` (el del 14/12 está solo en la otra PC: repetir allá
+antes de mandar). El rubro correcto NO es 503 sino **501.2 ALQUILER DE MAQUINARIAS Y EQUIPOS**
+(objeto 3.2.x); los 38.1.x/42.1.x que existen son de **compra** (objeto 4.3.3.0 / 2.5.1.0), no sirven
+para un alquiler. Los artículos internos del HEEP ya existen (bodega AUDITORIA, de la OP anterior) y el
+matching automático les puso códigos equivocados (503.4.25.2 = abono de software, etc.):
+
+| Renglón | Art. interno HEEP | Código propuesto | Calce |
+|---|---|---|---|
+| OP1091 Rg.3 tubo O2 6 m³ | 22154 ALQMENTUBOXI | 501.2.28.1 ALQUILER TUBO DE OXIGENO | exacto |
+| OP1091 Rg.2 CPAP | 22016 CPAP2 | 501.2.35.1 CUOTA ALQUILER EQUIPO HUMIDIFICADOR CPAP | bueno (cód. ext. 3055) |
+| OP1090 Rg.5 tanque madre + mochila O2 líquido | 22156 ALQMENTANQMOCH | 501.2.28.1 + Especificación | aproximado |
+| OP1090 Rg.4 concentrador + tubo respaldo | 22155 ALQMENTANQUEMADRE (¡nombre de código cruzado!) | sin alquiler específico → 501.2.28.1 + Especificación, o pedir alta | falta |
+| OP1091 Rg.1 BPAP | 22017 BPAP2 | sin alquiler de BPAP (501.2.36.1 es alto flujo, otra cosa) → pedir alta | falta |
+
+Para pedir alta: «ALQUILER DE CONCENTRADOR DE OXIGENO» y «ALQUILER DE EQUIPO BPAP» en 501.2, a
+nomencladorms@santafe.gov.ar. Falta que la usuaria decida si Rg.4/Rg.5 van con el genérico 501.2.28.1.
+
 ## Punto de retoma anterior (11/12/2026)
 
 11/12: **deployado `70c7e21`** (servidor y `main` al día, batería 147/147, controles en verde). Cierra el
