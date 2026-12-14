@@ -2376,6 +2376,19 @@
       "relacionados": [
         "ID Ciudadana"
       ]
+    },
+    {
+      "termino": "Bóveda",
+      "categoria": "E. Sistemas y registros",
+      "sencilla": "Todavía no sabemos a qué se refiere.",
+      "tecnica": "Lo preguntó una persona real en el chatbot de TIMBÓ Compras (18/11/2026, consulta «boveda») y no apareció ninguna mención en la documentación oficial revisada hasta ahora ni en ningún contenido ya cargado. Pendiente: confirmar con el servicio o con Compras a qué se refería antes de poder responder.",
+      "ejemplo": "",
+      "modulo": "TIMBÓ Compras",
+      "estado": "pendiente",
+      "fuentes": [],
+      "etapa": "",
+      "sistema": "TIMBÓ Compras",
+      "relacionados": []
     }
   ]
 }
