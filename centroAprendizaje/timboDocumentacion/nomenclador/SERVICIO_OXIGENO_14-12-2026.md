@@ -13,17 +13,18 @@ formularios. Si algún renglón no tiene código, el servicio debe informar cóm
 Adjuntos (solo en Descargas): OP 1090/2026 Air Liquide y OP 1091/2026 Praxair, Expte. 968/2026,
 junio–noviembre 2026, solicitado por Auditoría Médica.
 
-## Códigos (Catálogo WEB del 09/12; reconfirmar con el del día)
+## Códigos (rechequeados con el Catálogo WEB del 15/12/2026)
 
 | OP | Rg. | Renglón | Código | Estado |
 |---|---|---|---|---|
 | 1091 | 3 | Alquiler tubo O2 6 m³ | 501.2.28.1 | Existe |
 | 1091 | 2 | Alquiler CPAP | 501.2.35.1 | Existe |
-| 1090 | 5 | Alquiler tanque madre + mochila O2 líquido | 501.2.28.1 + Especificación | Genérico |
-| 1090 | 4 | Alquiler concentrador | 501.2.28.1 + Especificación | Genérico (o pedir alta) |
+| 1090 | 5 | Alquiler tanque madre + mochila O2 líquido | 503.2.7.1 Servicio de oxigenoterapia | Existe |
+| 1090 | 4 | Alquiler concentrador | 503.2.7.1 Servicio de oxigenoterapia | Existe |
 | 1091 | 1 | Alquiler BPAP | — | Pedir alta |
 
-Los 38.1.x / 42.1.x son de compra; para alquiler va el rubro 501.2.
+Los 38.1.x / 42.1.x son de compra. 503.2.7.1 (gasto 3.4.2.1, servicios médicos) cubre la oxigenoterapia
+domiciliaria; también podría usarse para el Rg.3 de la OP 1091.
 
 ## Borrador de respuesta (Auditoría Médica → Secretaría Financiera)
 
@@ -31,10 +32,9 @@ Los 38.1.x / 42.1.x son de compra; para alquiler va el rubro 501.2.
 > cada renglón del Servicio de Oxígeno:
 >
 > **OP 1090 (Air Liquide):**
-> – Rg. 4, alquiler mensual de concentrador de oxígeno: 501.2.28.1 – ALQUILER TUBO DE OXIGENO (con la
-> descripción del renglón en Especificación).
-> – Rg. 5, alquiler mensual de tanque madre de oxígeno líquido y mochila portátil: 501.2.28.1 – ALQUILER
-> TUBO DE OXIGENO (con la descripción del renglón en Especificación).
+> – Rg. 4, alquiler mensual de concentrador de oxígeno: 503.2.7.1 – SERVICIO DE OXIGENOTERAPIA.
+> – Rg. 5, alquiler mensual de tanque madre de oxígeno líquido y mochila portátil: 503.2.7.1 – SERVICIO DE
+> OXIGENOTERAPIA.
 >
 > **OP 1091 (Praxair):**
 > – Rg. 1, alquiler mensual de sistema respiratorio BPAP: no existe código en el Nomenclador. Se
@@ -48,6 +48,5 @@ Los 38.1.x / 42.1.x son de compra; para alquiler va el rubro 501.2.
 
 ## Falta
 
-1. Reconfirmar los códigos con el Catálogo WEB del día.
-2. Que el servicio complete cómo siguen las prestaciones de BPAP.
-3. Decidir genérico vs. alta para Rg.4 y Rg.5.
+1. Que el servicio complete cómo siguen las prestaciones de BPAP.
+2. Pedir el alta del BPAP a nomencladorms@santafe.gov.ar.

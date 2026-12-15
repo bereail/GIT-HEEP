@@ -21,7 +21,11 @@ errores reales en las tandas anteriores (ver CLAUDE.md del proyecto):
 números como tokens completos, "con"/"sin" nunca de relleno, formas o
 vías especiales no intercambiables.
 
+Lo revisado a mano va en `scripts/equivalencias_correcciones.csv` y pisa
+el match automático (también en cada re-cruce).
+
 Uso: python scripts/matching_nomenclador_heep.py
+     python scripts/matching_nomenclador_heep.py --solo-correcciones <Catalogo_WEB.csv>
 """
 
 import csv
@@ -36,6 +40,7 @@ CARPETA_FUENTES = os.path.join(os.path.dirname(RAIZ), "nomencladorDb")
 ARCHIVO_INTERNO = os.path.join(CARPETA_FUENTES, "totalarticulos (1).csv")
 ARCHIVO_CATALOGO = os.path.join(CARPETA_FUENTES, "Catalogo_WEB_al_14122026.csv")
 ARCHIVO_SALIDA = os.path.join(RAIZ, "scripts", "equivalencias_articulos.csv")
+ARCHIVO_CORRECCIONES = os.path.join(RAIZ, "scripts", "equivalencias_correcciones.csv")
 
 STOPWORDS = {
     "DE", "DEL", "LA", "EL", "LOS", "LAS", "Y", "O", "A", "EN", "PARA", "POR",
@@ -374,19 +379,58 @@ def main():
         })
 
     print("Clasificación final:", dict(contadores))
+    print(f"Correcciones manuales aplicadas: {aplicar_correcciones(filas_salida, catalogo)} filas.")
+    escribir_salida(filas_salida)
 
+
+CAMPOS_SALIDA = [
+    "nombre_interno", "codigo_catalogo", "rubro_especie", "sub_rubro_familia",
+    "bien_o_servicio", "item_especifico", "confianza", "origen", "notas", "bodega",
+    "codigo_articulo", "codigo_interno",
+]
+
+
+def escribir_salida(filas_salida):
     with open(ARCHIVO_SALIDA, "w", encoding="utf-8", newline="") as f:
-        campos = [
-            "nombre_interno", "codigo_catalogo", "rubro_especie", "sub_rubro_familia",
-            "bien_o_servicio", "item_especifico", "confianza", "origen", "notas", "bodega",
-            "codigo_articulo", "codigo_interno",
-        ]
-        escritor = csv.DictWriter(f, fieldnames=campos)
+        escritor = csv.DictWriter(f, fieldnames=CAMPOS_SALIDA)
         escritor.writeheader()
         escritor.writerows(filas_salida)
-
     print(f"Escrito: {ARCHIVO_SALIDA} ({len(filas_salida)} filas)")
 
 
+def aplicar_correcciones(filas_salida, catalogo):
+    """Pisa el match automático con lo revisado a mano en ARCHIVO_CORRECCIONES
+    (por código interno). Código vacío = no existe en el Catálogo WEB."""
+    with open(ARCHIVO_CORRECCIONES, encoding="utf-8") as f:
+        correcciones = {c["codigo_interno"]: c for c in csv.DictReader(f)}
+    por_codigo = {c["codigo_catalogo"]: c for c in catalogo}
+    aplicadas = 0
+    for fila in filas_salida:
+        corr = correcciones.get(fila["codigo_interno"])
+        if not corr:
+            continue
+        cand = por_codigo.get(corr["codigo_catalogo"]) if corr["codigo_catalogo"] else None
+        if corr["codigo_catalogo"] and not cand:
+            raise SystemExit(f"Corrección con código que no está en el catálogo: {corr['codigo_catalogo']}")
+        for campo in ("codigo_catalogo", "rubro_especie", "sub_rubro_familia", "bien_o_servicio", "item_especifico"):
+            fila[campo] = cand[campo] if cand else ""
+        fila["confianza"] = "alta" if cand else "sin_match"
+        fila["notas"] = f"[cod. interno {fila['codigo_interno']}] revisado a mano: {corr['nota']}"
+        aplicadas += 1
+    return aplicadas
+
+
+def solo_correcciones(ruta_catalogo):
+    """Aplica las correcciones sobre el CSV ya generado, sin rehacer el match."""
+    with open(ARCHIVO_SALIDA, encoding="utf-8") as f:
+        filas_salida = list(csv.DictReader(f))
+    print(f"Correcciones manuales aplicadas: {aplicar_correcciones(filas_salida, cargar_catalogo(ruta_catalogo))} filas.")
+    escribir_salida(filas_salida)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "--solo-correcciones":
+        solo_correcciones(sys.argv[2])
+    else:
+        main()

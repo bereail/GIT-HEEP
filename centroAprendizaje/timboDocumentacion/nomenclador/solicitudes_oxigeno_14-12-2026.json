@@ -1,6 +1,6 @@
 {
- "catalogo": "Catálogo WEB del 09/12/2026",
- "revisado": "2026-12-14T18:00",
+ "catalogo": "Catálogo WEB del 15/12/2026",
+ "revisado": "2026-12-15T07:00",
  "solicitudes": [
   {
    "servicio": "Servicio de Oxígeno (Auditoría Médica) — OP 1090 Air Liquide",
@@ -10,27 +10,27 @@
    "items": [
     {
      "renglon": 4,
-     "especie": "501",
+     "especie": "503",
      "familia": "2",
-     "elemento": "28",
+     "elemento": "7",
      "nombre": "ALQUILER MENSUAL DE CONCENTRADOR DE OXIGENO CON REGULADOR DE CAUDAL DE 0,25 A 5 LITROS POR MINUTO CON VASO HUMIDIFICADOR Y MATERIAL DESCARTABLE. TUBO DE 6 m3 DE RESPALDO POR CORTES DE ENERGIA ELECTRICA CON SU REGULADOR CAUDALIMETRO. TUBO PARA TRANSPORTE D",
      "art_desc": "Art. HEEP 22155",
-     "clasificador": "3.2.9.0",
+     "clasificador": "3.4.2.1",
      "estado": "generico",
-     "codigos": "501.2.28.1",
-     "nota": "No hay alquiler de concentrador. Genérico «ALQUILER TUBO DE OXIGENO» + Especificación, o pedir alta. 38.1.449.1 es de compra (4.3.0.0): no sirve para alquiler."
+     "codigos": "503.2.7.1",
+     "nota": "«SERVICIO DE OXIGENOTERAPIA» (servicios médicos) + Especificación. No hay alquiler de concentrador; 38.1.449.1 es de compra."
     },
     {
      "renglon": 5,
-     "especie": "501",
+     "especie": "503",
      "familia": "2",
-     "elemento": "28",
+     "elemento": "7",
      "nombre": "ALQUILER MENSUAL DE TANQUE MADRE DE OXIGENO LIQUIDO DE 32 LITROS POR MINUTO. MOCHILA PORTATIL DE OXIGENO LIQUIDO DE 0,5 A 1,2 LITROS CON VASO HUMIDIFICADOR Y REGULADOR DE CAUDALIMETRO DE 0,25 A 7 LITROS POR MINUTO CON MATERIAL DESCARTABLE. AMBOS EQUIPOS D",
      "art_desc": "Art. HEEP 22156",
-     "clasificador": "3.2.9.0",
+     "clasificador": "3.4.2.1",
      "estado": "generico",
-     "codigos": "501.2.28.1",
-     "nota": "Genérico «ALQUILER TUBO DE OXIGENO» + Especificación. 42.1.2.10 y 42.1.2.15 son el gas (compra, 2.5.1.0)."
+     "codigos": "503.2.7.1",
+     "nota": "«SERVICIO DE OXIGENOTERAPIA» (servicios médicos) + Especificación. 42.1.2.10 y 42.1.2.15 son el gas (compra)."
     }
    ]
   },
@@ -74,7 +74,7 @@
      "clasificador": "3.2.9.0",
      "estado": "ya_esta",
      "codigos": "501.2.28.1",
-     "nota": "«ALQUILER TUBO DE OXIGENO»."
+     "nota": "«ALQUILER TUBO DE OXIGENO». Alternativa: 503.2.7.1 SERVICIO DE OXIGENOTERAPIA."
     }
    ]
   }
