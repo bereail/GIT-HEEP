@@ -68,7 +68,8 @@ alta de BPAP por CAByS de la entrada de arriba (son dos trámites distintos para
     brazales para monitor MINDRAY — nada que ver con oxigenoterapia): extrajo bien todos los campos
     (solicitante, sector, sector destino, responsable, comentarios, total, los 3 renglones), confirma que el
     parser no depende de nada específico de este circuito, solo de la estructura del Reporte de Pedido.
-  - **🔶 Prueba temporal, sacar después**: 2 links "Pedido 2149 (Oxigenoterapia)" y "Pedido 1999 (Bioingeniería)"
+  - ~~Prueba temporal~~ — **sacada el 15/12**: los 2 pedidos quedaron solo en `tests/datos/` (los usa
+    `test_formularios_lc.py`), ya no se publican. Era: 2 links "Pedido 2149 (Oxigenoterapia)" y "Pedido 1999 (Bioingeniería)"
     al pie de `/neumo` para descargar esos Reportes de Pedido de ejemplo y probar el generador sin tener que
     buscar los archivos — copias en `app/static/ejemplos/`. Son solo para la demo, no tienen datos personales
     (el 1999 es de un hospital real pero de 2016, sin paciente identificado), pero no deberían quedar para

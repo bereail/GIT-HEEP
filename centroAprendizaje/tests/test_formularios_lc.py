@@ -5,7 +5,7 @@ import docx
 
 from app.services import formularios_lc as fl
 
-EJEMPLOS = os.path.join(os.path.dirname(__file__), "..", "app", "static", "ejemplos")
+EJEMPLOS = os.path.join(os.path.dirname(__file__), "datos")
 
 
 def _ejemplo(nombre):

@@ -37,13 +37,6 @@
   <a class="btn btn--ghost" style="width:100%;margin-top:20px;display:block;text-align:center"
      href="{{ url_for('ui.neumo_descargar_lc12') }}">⬇ Descargar Nómina de oferentes (LC-12)</a>
 
-  <div style="margin-top:28px;padding-top:14px;border-top:1px solid var(--border, #e5e7eb)">
-    <p class="text-muted" style="margin:0 0 6px;font-size:.82rem">Prueba temporal — pedidos de ejemplo para probar el generador:</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn btn--ghost btn--sm" href="{{ url_for('static', filename='ejemplos/pedido_2149_oxigenoterapia.html') }}" download>Pedido 2149 (Oxigenoterapia)</a>
-      <a class="btn btn--ghost btn--sm" href="{{ url_for('static', filename='ejemplos/pedido_1999_bioingenieria.html') }}" download>Pedido 1999 (Bioingeniería)</a>
-    </div>
-  </div>
 </div>
 
 <script nonce="{{ csp_nonce }}">
