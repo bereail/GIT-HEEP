@@ -74,6 +74,23 @@ alta de BPAP por CAByS de la entrada de arriba (son dos trámites distintos para
     (el 1999 es de un hospital real pero de 2016, sin paciente identificado), pero no deberían quedar para
     siempre: sacar el bloque de la plantilla y los 2 archivos cuando ya no hagan falta.
 
+15/12 (tarde, local, sin commit ni deploy todavía):
+- **`/formularios`** (sitio público): el mismo generador de `/neumo` para cualquier servicio. Del Reporte de
+  Pedido completa fecha, sector, renglones, costo unitario y total; lo propio de cada licitación (características,
+  modalidad, fundamento, unidad, «Utilización Prevista») queda en blanco para el Word. LC-03 «Área Solicitante» =
+  el `sector` del pedido **tal cual** (pedido de la usuaria: en el 1999 es «Bioingeniería», sin el sector destino
+  ni pasar a mayúscula inicial). `/neumo` sigue igual (sus datos fijos se pasan como `fijo`). Módulo renombrado a
+  `app/services/formularios_lc.py`; los números romanos del LC-03 ya no cortan en X. Tests en
+  `tests/test_formularios_lc.py`.
+- **Borradas `/admin/diagnostico` y `/admin/comparar-manual`** (pedido de la usuaria), con sus plantillas y los
+  lectores de archivos subidos de `control_altas`.
+- **`scripts/marcar_altas_pedidas.py`** (idempotente; sin «aplicar» solo muestra): pasa a «Alta pedida» el BPAP
+  (Oxígeno, OP 1091 Rg.1) y carga en `/admin/solicitudes-faltantes` la solicitud **Informática
+  (SDO-202600469520)** con sus 5 artículos en «Alta pedida»: pedidos y aprobados por expediente oficial, todavía
+  no en el Catálogo WEB. El control diario del catálogo (`buscar_altas`, estados «no_esta» + «pedido») los busca
+  cada mañana entre los ítems nuevos y manda mail si aparecen. Corrido en local (copia previa
+  `instance/antes-marcar-altas-pedidas-20261215.sqlite3`). **Falta correrlo en el servidor** después del deploy.
+
 ## Punto de retoma anterior (14/12/2026)
 
 14/12: **las 3 solicitudes del 03/12 (Lab Central 271, Biología Molecular 79, Microbiología 75 — 425

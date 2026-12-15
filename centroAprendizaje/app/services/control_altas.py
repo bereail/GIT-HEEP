@@ -422,7 +422,7 @@ def _comparar_nucleo(filas_entrada, catalogo, buscador, nuevos=frozenset()):
     """El corazón de la comparación: para cada artículo a pedir, busca contra
     el catálogo (ya leído e indexado) y decide su estado. No necesita llave
     ni base: lo usan tanto `control()` (con los datos de la llave) como
-    `comparar()` (con archivos subidos a mano, ver `comparar_subido`)."""
+    `comparar()` (artículos y catálogo ya leídos)."""
     filas = [dict(f, repetido_con=[]) for f in filas_entrada]
     for a in range(len(filas)):
         for b in range(a + 1, len(filas)):
@@ -526,44 +526,6 @@ ENCABEZADOS = ["Control", "Rubro / especie (sugerido)", "Subrubro / familia (sug
 ANCHOS = [34, 24, 26, 30, 44, 8, 9, 9, 10, 14, 14, 12, 14, 16, 60, 36, 34, 34, 22, 18]
 
 
-def filas_desde_excel(datos):
-    """Lee la hoja «PARA PEDIR EL ALTA» de un Excel ya generado por `libro()`
-    (el de «Revisión final automática», sin aprobar) y arma la lista de
-    artículos a pedir para `comparar()`. `datos` son los bytes del archivo."""
-    import io as _io
-
-    import openpyxl
-    wb = openpyxl.load_workbook(_io.BytesIO(datos), data_only=True)
-    if "PARA PEDIR EL ALTA" not in wb.sheetnames:
-        raise ValueError("No es un Excel de «Revisión final automática»: falta la hoja «PARA PEDIR EL ALTA».")
-    ws = wb["PARA PEDIR EL ALTA"]
-    filas = []
-    for fila in ws.iter_rows(min_row=2, values_only=True):
-        nombre = (fila[4] or "").strip() if len(fila) > 4 else ""
-        if not nombre:
-            continue
-        filas.append({"codigo": (fila[12] or "").strip() if len(fila) > 12 else "", "nombre": nombre,
-                      "accion": "", "propuesto": "", "observacion": (fila[17] or "") if len(fila) > 17 else ""})
-    return filas
-
-
-def leer_catalogo_subido(datos):
-    """Catálogo WEB a partir de los bytes de un CSV subido a mano (mismo
-    formato que descarga `/admin/servicios/catalogo/descargar`). `leer_completo`
-    espera una ruta de archivo: lo escribimos en un temporal y lo borramos
-    enseguida."""
-    import os as _os
-    import tempfile
-    texto = datos.decode("utf-8-sig")
-    fd, ruta = tempfile.mkstemp(suffix=".csv")
-    try:
-        with _os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
-            f.write(texto)
-        return leer_completo(ruta)
-    finally:
-        _os.remove(ruta)
-
-
 def libro(resultado, servicio):
     filas, colores = [], []
     for f in resultado["filas"]:
@@ -665,7 +627,7 @@ def libro_carga(resultado, servicio, aprobado_por, fecha, extra=None):
     """Excel listo para cargar en el Formulario Timbó Compras (CAByS).
     `extra` (opcional): {clave_fila(f): {unidad, marca, aporta, cargada, sdo,
     rubro, subrubro, elemento, inciso, principal, parcial, subparcial}} con lo
-    que se haya completado o corregido a mano (ver `/admin/comparar-manual`).
+    que se haya completado o corregido a mano.
     Lo que venga en `extra` manda por sobre la sugerencia automática."""
     extra = extra or {}
     referencia = f"Alta de bienes para el Hospital — servicio {servicio}"

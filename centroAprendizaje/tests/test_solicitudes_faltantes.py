@@ -114,4 +114,4 @@ def test_buscar_altas_entre_items_nuevos(app):
         assert [h[2] for h in hallados] == ["PSA (ECLIA)"]
         item = ItemSolicitudFaltante.query.filter_by(nombre="PSA (ECLIA)").one()
         assert item.estado_catalogo == "revisar" and item.codigos_catalogo == "37.2.900.1"
-        assert "Apareció" in item.eventos[0].detalle
+        assert any("Apareció" in e.detalle for e in item.eventos)  # con la misma hora, el orden no es fijo

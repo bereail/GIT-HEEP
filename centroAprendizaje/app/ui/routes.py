@@ -65,7 +65,10 @@ def portal_inicio():
                            avisos=recursos.novedades_vigentes(datetime.now(timezone(timedelta(hours=-3))).date()))
 
 
-# ------------------------------------------------------ neumo oxigenoterapia --
+# ------------------------------------------- formularios LC (/formularios, /neumo) --
+# /formularios sirve a cualquier servicio: del Reporte de Pedido salen fecha,
+# sectores, renglones y total; lo propio de cada licitación se completa en el
+# Word. /neumo es el mismo generador con los datos fijos de oxigenoterapia.
 
 _MIME_DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
@@ -78,17 +81,17 @@ def _docx_response(doc, nombre_archivo):
                     headers={"Content-Disposition": f'attachment; filename="{nombre_archivo}"'})
 
 
-def _pedido_a_sesion(datos):
+def _pedido_a_sesion(datos, clave):
     """Los Decimal no son serializables tal cual; se guardan como string."""
     renglones = [{**r, "cantidad": str(r["cantidad"]), "precio_unitario": str(r["precio_unitario"]),
                   "subtotal": str(r["subtotal"])} for r in datos["renglones"]]
-    session["neumo_pedido"] = {**datos, "renglones": renglones, "total": str(datos["total"])}
+    session[clave] = {**datos, "renglones": renglones, "total": str(datos["total"])}
 
 
-def _pedido_de_sesion():
+def _pedido_de_sesion(clave):
     from decimal import Decimal
 
-    datos = session.get("neumo_pedido")
+    datos = session.get(clave)
     if not datos:
         return None
     renglones = [{**r, "cantidad": Decimal(r["cantidad"]), "precio_unitario": Decimal(r["precio_unitario"]),
@@ -99,63 +102,102 @@ def _pedido_de_sesion():
     return {**datos, "renglones": renglones, "total": Decimal(datos["total"])}
 
 
-@ui_bp.route("/neumo", methods=["GET", "POST"])
-def neumo_oxigenoterapia():
-    from app.services import formularios_oxigenoterapia as fo
+def _subir_pedido(plantilla, clave):
+    from app.services import formularios_lc as fl
 
     if request.method == "GET":
-        return render_template("neumo.html", error=None, pedido=_pedido_de_sesion())
+        return render_template(plantilla, error=None, pedido=_pedido_de_sesion(clave))
 
     archivo = request.files.get("reporte_pedido")
     if not archivo or not archivo.filename:
-        return render_template("neumo.html", error="Subí el Reporte de Pedido (.html).", pedido=None)
+        return render_template(plantilla, error="Subí el Reporte de Pedido (.html).", pedido=None)
     try:
-        datos = fo.parsear_reporte_pedido(archivo.read())
-    except fo.ErrorReportePedido as e:
-        return render_template("neumo.html", error=str(e), pedido=None)
+        datos = fl.parsear_reporte_pedido(archivo.read())
+    except fl.ErrorReportePedido as e:
+        return render_template(plantilla, error=str(e), pedido=None)
 
-    _pedido_a_sesion(datos)
-    return render_template("neumo.html", error=None, pedido=datos)
+    _pedido_a_sesion(datos, clave)
+    return render_template(plantilla, error=None, pedido=datos)
+
+
+def _hoy():
+    from datetime import date
+    return date.today().strftime("%d/%m/%Y")
+
+
+def _descargar_lc12():
+    from app.services import formularios_lc as fl
+    return _docx_response(fl.generar_lc12(_hoy()), "LC-12_Nomina_de_oferentes.docx")
+
+
+@ui_bp.route("/formularios", methods=["GET", "POST"])
+def formularios_lc():
+    return _subir_pedido("formularios.html", "formularios_pedido")
+
+
+@ui_bp.route("/formularios/lc01.docx")
+def formularios_descargar_lc01():
+    from app.services import formularios_lc as fl
+
+    datos = _pedido_de_sesion("formularios_pedido")
+    if not datos:
+        return redirect(url_for("ui.formularios_lc"))
+    destinatario = (datos["sector_destino"] or datos["sector"]).title()
+    doc = fl.generar_lc01(datos, destinatario, _hoy())
+    return _docx_response(doc, f"LC-01_Pedido{datos['numero']}.docx")
+
+
+@ui_bp.route("/formularios/lc03.docx")
+def formularios_descargar_lc03():
+    from app.services import formularios_lc as fl
+
+    datos = _pedido_de_sesion("formularios_pedido")
+    if not datos:
+        return redirect(url_for("ui.formularios_lc"))
+    # «Área Solicitante» = el sector del pedido, tal cual figura (el sector destino no va en el LC-03)
+    doc = fl.generar_lc03(datos, datos["sector"], _hoy())
+    return _docx_response(doc, f"LC-03_Pedido{datos['numero']}.docx")
+
+
+@ui_bp.route("/formularios/lc12.docx")
+def formularios_descargar_lc12():
+    return _descargar_lc12()
+
+
+@ui_bp.route("/neumo", methods=["GET", "POST"])
+def neumo_oxigenoterapia():
+    return _subir_pedido("neumo.html", "neumo_pedido")
 
 
 @ui_bp.route("/neumo/lc01.docx")
 def neumo_descargar_lc01():
-    from datetime import date
+    from app.services import formularios_lc as fl
 
-    from app.services import formularios_oxigenoterapia as fo
-
-    datos = _pedido_de_sesion()
+    datos = _pedido_de_sesion("neumo_pedido")
     if not datos:
         return redirect(url_for("ui.neumo_oxigenoterapia"))
     destinatario = (datos["sector_destino"] or "Neumonología").title()
-    doc = fo.generar_lc01(datos, destinatario, date.today().strftime("%d/%m/%Y"))
+    doc = fl.generar_lc01(datos, destinatario, _hoy(), utilizacion="Oxigenoterapia domiciliaria — " + destinatario)
     return _docx_response(doc, f"LC-01_Pedido{datos['numero']}.docx")
 
 
 @ui_bp.route("/neumo/lc03.docx")
 def neumo_descargar_lc03():
-    from datetime import date
+    from app.services import formularios_lc as fl
 
-    from app.services import formularios_oxigenoterapia as fo
-
-    datos = _pedido_de_sesion()
+    datos = _pedido_de_sesion("neumo_pedido")
     if not datos:
         return redirect(url_for("ui.neumo_oxigenoterapia"))
     destinatario = (datos["sector_destino"] or "Neumonología").title()
     area_solicitante = f"{datos['sector'] or 'Auditoría Médica'} — {destinatario}"
     c = recursos.neumo_oxigenoterapia()
-    doc = fo.generar_lc03(datos, area_solicitante, date.today().strftime("%d/%m/%Y"), c["lc03_generador"])
+    doc = fl.generar_lc03(datos, area_solicitante, _hoy(), c["lc03_generador"], unidad="Mes")
     return _docx_response(doc, f"LC-03_Pedido{datos['numero']}.docx")
 
 
 @ui_bp.route("/neumo/lc12.docx")
 def neumo_descargar_lc12():
-    from datetime import date
-
-    from app.services import formularios_oxigenoterapia as fo
-
-    doc = fo.generar_lc12(date.today().strftime("%d/%m/%Y"))
-    return _docx_response(doc, "LC-12_Nomina_de_oferentes.docx")
+    return _descargar_lc12()
 
 
 # ------------------------------------------------------------------ tema ----

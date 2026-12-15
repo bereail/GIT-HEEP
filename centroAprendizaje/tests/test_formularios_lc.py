@@ -1,0 +1,64 @@
+import io
+import os
+
+import docx
+
+from app.services import formularios_lc as fl
+
+EJEMPLOS = os.path.join(os.path.dirname(__file__), "..", "app", "static", "ejemplos")
+
+
+def _ejemplo(nombre):
+    with open(os.path.join(EJEMPLOS, nombre), "rb") as f:
+        return f.read()
+
+
+def _subir(client, ruta, nombre):
+    return client.post(ruta, data={"reporte_pedido": (io.BytesIO(_ejemplo(nombre)), nombre)},
+                       content_type="multipart/form-data")
+
+
+def _texto(respuesta):
+    d = docx.Document(io.BytesIO(respuesta.data))
+    return "\n".join(c.text for t in d.tables for r in t.rows for c in r.cells)
+
+
+def test_formularios_genericos_con_pedido_de_otro_servicio(client):
+    r = _subir(client, "/formularios", "pedido_1999_bioingenieria.html")
+    assert r.status_code == 200
+    assert "Pedido N.º 1999 listo" in r.get_data(as_text=True)
+
+    for doc in ("lc01", "lc03", "lc12"):
+        r = client.get(f"/formularios/{doc}.docx")
+        assert r.status_code == 200
+        assert r.mimetype.endswith("wordprocessingml.document")
+
+    lc01 = _texto(client.get("/formularios/lc01.docx"))
+    lc03 = _texto(client.get("/formularios/lc03.docx"))
+    for texto in (lc01, lc03):
+        assert "Oxigenoterapia" not in texto
+        assert "MINDRAY" in texto.upper()
+    assert "ANMAT" not in lc03  # lo fijo de /neumo no se cuela
+    assert "Área Solicitante: Bioingeniería\n" in lc03  # el sector tal cual, sin el sector destino
+
+
+def test_neumo_sigue_con_sus_datos_fijos(client):
+    _subir(client, "/neumo", "pedido_2149_oxigenoterapia.html")
+    lc03 = _texto(client.get("/neumo/lc03.docx"))
+    assert "ANMAT" in lc03
+    assert "Oxigenoterapia domiciliaria" in _texto(client.get("/neumo/lc01.docx"))
+
+
+def test_formularios_sin_pedido_vuelve_a_subir(client):
+    r = client.get("/formularios/lc01.docx")
+    assert r.status_code == 302
+    assert r.headers["Location"].endswith("/formularios")
+
+
+def test_lc03_con_mas_de_diez_renglones():
+    datos = fl.parsear_reporte_pedido(_ejemplo("pedido_1999_bioingenieria.html"))
+    base = datos["renglones"][0]
+    datos["renglones"] = [{**base, "numero": i} for i in range(1, 13)]
+    t = fl.generar_lc03(datos, "Área", "15/12/2026").tables[0]
+    numeros = [t.rows[i].cells[0].text for i in range(4, 16)]
+    assert numeros[-1] == "XII"

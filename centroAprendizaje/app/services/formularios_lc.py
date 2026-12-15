@@ -1,12 +1,12 @@
-"""Genera el LC-01, el LC-03 y el LC-12 del circuito de Neumo Oxigenoterapia a
-partir de un «Reporte de Pedido» (el .html que exporta el sistema de pedidos
-internos del hospital). Parte de plantillas ya oficiales, vacías, guardadas en
+"""Genera el LC-01, el LC-03 y el LC-12 a partir de un «Reporte de Pedido»
+(el .html que exporta el sistema de pedidos internos del hospital), para
+cualquier servicio. Parte de plantillas ya oficiales, vacías, guardadas en
 `recursos/archivos/formularios_lc/`; solo completa los datos, nunca toca el
-diseño del formulario. Pensado para el caso puntual de la licitación de
-oxigenoterapia domiciliaria: lo fijo (fundamento, características técnicas,
-geo-referencia, oferentes) sale de `recursos/neumo_oxigenoterapia.json`, lo
-que cambia en cada pedido (fecha, sector destino, renglones, total) sale del
-Reporte de Pedido subido.
+diseño del formulario. Del pedido sale lo que cambia (fecha, sector, sector
+destino, renglones, total); lo que depende de cada licitación (características,
+modalidad, fundamento) se completa a mano en el Word, salvo que el circuito
+traiga sus datos fijos (`fijo`, ej. `recursos/neumo_oxigenoterapia.json` para
+/neumo).
 
 El Reporte de Pedido es un .html que el sistema de pedidos arma siempre con
 la misma forma general (encabezado con N° de pedido, una fila con
@@ -188,6 +188,17 @@ def _clonar_filas(tabla, fila_molde_idx, cuantas_mas):
         anterior = nueva
 
 
+def _romano(n):
+    valores = [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"),
+               (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
+    texto = ""
+    for valor, letras in valores:
+        while n >= valor:
+            texto += letras
+            n -= valor
+    return texto
+
+
 def _marcar(parrafo, texto):
     for r in parrafo.runs:
         if r.text.strip() == texto:
@@ -197,7 +208,9 @@ def _marcar(parrafo, texto):
     return False
 
 
-def generar_lc01(datos, destinatario, fecha):
+def generar_lc01(datos, destinatario, fecha, utilizacion=""):
+    """`utilizacion` va en «Utilización Prevista» de cada renglón; vacío, se
+    completa a mano."""
     d = docx.Document(LC01_LC03_MODELO)
     # el documento modelo trae LC-01 y LC-03 juntos; para el LC-01 solo
     # dejamos la primera tabla y cortamos ahí (se sirve aparte del LC-03).
@@ -211,7 +224,8 @@ def generar_lc01(datos, destinatario, fecha):
     for fila, r in zip(t.rows[4:4 + len(renglones)], renglones):
         fila.cells[0].paragraphs[0].add_run(str(r["cantidad"]))
         fila.cells[1].paragraphs[0].add_run(r["detalle"])
-        fila.cells[4].paragraphs[0].add_run("Oxigenoterapia domiciliaria — " + datos["sector_destino"].title())
+        if utilizacion:
+            fila.cells[4].paragraphs[0].add_run(utilizacion)
 
     # sacamos la segunda tabla (LC-03) y lo que haya alrededor: este archivo es solo el LC-01
     tbl2 = d.tables[1]._tbl
@@ -223,11 +237,12 @@ def generar_lc01(datos, destinatario, fecha):
     return d
 
 
-def generar_lc03(datos, area_solicitante, fecha, fijo):
-    """`fijo` es el sub-dict `lc03` de neumo_oxigenoterapia.json (características,
-    modalidad, servicios adicionales y fundamento ya redactados para este
-    circuito) — lo único que cambia de un pedido a otro son fecha, renglones y
-    el total."""
+def generar_lc03(datos, area_solicitante, fecha, fijo=None, unidad=""):
+    """`fijo` son los datos ya redactados de un circuito puntual (ej. el
+    sub-dict `lc03_generador` de neumo_oxigenoterapia.json: características,
+    modalidad, servicios adicionales y fundamento). Sin `fijo`, solo se
+    completan fecha, área, renglones y total; el resto queda para el Word."""
+    fijo = fijo or {}
     d = docx.Document(LC01_LC03_MODELO)
 
     # sacamos la tabla del LC-01: este archivo es solo el LC-03
@@ -239,15 +254,16 @@ def generar_lc03(datos, area_solicitante, fecha, fijo):
     cab.paragraphs[0].add_run(fecha)
     cab.paragraphs[1].add_run(" " + area_solicitante)
 
-    romanos = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
     renglones = datos["renglones"]
+    romanos = [_romano(i) for i in range(1, len(renglones) + 1)]
     _clonar_filas(t, 4, len(renglones) - 1)
     for fila, r, numero in zip(t.rows[4:4 + len(renglones)], renglones, romanos):
         p = fila.cells[0].paragraphs[0]
         p.clear()
         p.add_run(numero)
         fila.cells[1].paragraphs[0].add_run(str(r["cantidad"]))
-        fila.cells[2].paragraphs[0].add_run("Mes")
+        if unidad:
+            fila.cells[2].paragraphs[0].add_run(unidad)
         fila.cells[4].paragraphs[0].add_run(r["detalle"])
         especif = fijo.get("especificaciones_por_renglon", {}).get(str(r["numero"]), "")
         if especif:
@@ -260,34 +276,35 @@ def generar_lc03(datos, area_solicitante, fecha, fijo):
     _marcar(p, "Peso")
     p.add_run(" $" + _moneda(datos["total"]))
 
-    carac_izq = t.rows[10 + corrido].cells[0]
-    carac_der = t.rows[10 + corrido].cells[6]
-    for i, valor in enumerate(fijo["caracteristicas_si_no"]):
-        _marcar(carac_der.paragraphs[i], valor)
-    carac_izq.paragraphs[2].add_run(" " + fijo["normas_calidad"])
-    carac_izq.paragraphs[5].add_run(" " + fijo["bienes_obs"])
+    if fijo:
+        carac_izq = t.rows[10 + corrido].cells[0]
+        carac_der = t.rows[10 + corrido].cells[6]
+        for i, valor in enumerate(fijo["caracteristicas_si_no"]):
+            _marcar(carac_der.paragraphs[i], valor)
+        carac_izq.paragraphs[2].add_run(" " + fijo["normas_calidad"])
+        carac_izq.paragraphs[5].add_run(" " + fijo["bienes_obs"])
 
-    modal = t.rows[12 + corrido].cells[0]
-    _marcar(modal.paragraphs[0], "SI")
-    modal.paragraphs[0].add_run(" " + fijo["entregas_frecuencia"])
-    modal.paragraphs[1].add_run(fijo["plazo_entrega"])
-    modal.paragraphs[2].add_run(fijo["lugar_entrega"])
-    _marcar(modal.paragraphs[3], "SI")
-    modal.paragraphs[4].add_run(fijo["plazo_pago"])
-    modal.paragraphs[5].add_run(fijo["forma_cotizacion"])
-    _marcar(modal.paragraphs[6], "SI")
-    _marcar(modal.paragraphs[7], "NO")
-    _marcar(modal.paragraphs[8], "NO")
+        modal = t.rows[12 + corrido].cells[0]
+        _marcar(modal.paragraphs[0], "SI")
+        modal.paragraphs[0].add_run(" " + fijo["entregas_frecuencia"])
+        modal.paragraphs[1].add_run(fijo["plazo_entrega"])
+        modal.paragraphs[2].add_run(fijo["lugar_entrega"])
+        _marcar(modal.paragraphs[3], "SI")
+        modal.paragraphs[4].add_run(fijo["plazo_pago"])
+        modal.paragraphs[5].add_run(fijo["forma_cotizacion"])
+        _marcar(modal.paragraphs[6], "SI")
+        _marcar(modal.paragraphs[7], "NO")
+        _marcar(modal.paragraphs[8], "NO")
 
-    serv = t.rows[14 + corrido].cells[0]
-    _marcar(serv.paragraphs[0], "SI")
-    serv.paragraphs[0].add_run(" " + fijo["garantia_obs"])
-    _marcar(serv.paragraphs[1], "SI")
-    serv.paragraphs[1].add_run(" " + fijo["servicio_tecnico_obs"])
+        serv = t.rows[14 + corrido].cells[0]
+        _marcar(serv.paragraphs[0], "SI")
+        serv.paragraphs[0].add_run(" " + fijo["garantia_obs"])
+        _marcar(serv.paragraphs[1], "SI")
+        serv.paragraphs[1].add_run(" " + fijo["servicio_tecnico_obs"])
 
-    _marcar(t.rows[16 + corrido].cells[0].paragraphs[0], "NO")
+        _marcar(t.rows[16 + corrido].cells[0].paragraphs[0], "NO")
 
-    t.rows[18 + corrido].cells[0].paragraphs[0].add_run(fijo["fundamento"])
+        t.rows[18 + corrido].cells[0].paragraphs[0].add_run(fijo["fundamento"])
 
     # salto de página al principio por si este LC-03 se pega después de otro contenido
     if d.paragraphs:
