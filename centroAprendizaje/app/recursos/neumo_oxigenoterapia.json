@@ -47,6 +47,23 @@
     ],
     "fundamento": "El Hospital Escuela \"Eva Perón\" debe garantizar la continuidad de los tratamientos domiciliarios de pacientes con patologías respiratorias crónicas (oxigenoterapia, CPAP y BPAP). La Prórroga de Licitación Acelerada N.º 07/2025 (Ley 14.241, Decr. 219/24, prorrogada por Decr. 2962/24 y Ley 14.412, Expte. 30015) venció el 30/11/2026. La Licitación Pública N.º 13/2025, que debía reemplazarla, fue dejada sin efecto mediante el Decisorio N.º 1928 por un error en el pliego de bases (cantidad y características solicitadas). Se solicita, con carácter de urgencia, dar curso al presente pedido para el período diciembre 2026 – mayo 2027, con opción a prórroga, según especificaciones técnicas presentadas por la Dra. Nadia Branda (Neumonóloga, Nota N.º 36.849/26-I) y el Pedido N.º 2149 del sector Neumonología Adultos (13/11/2026)."
   },
+  "lc03_generador": {
+    "caracteristicas_si_no": ["NO", "NO", "SI", "NO", "NO"],
+    "normas_calidad": "SI — Aprobación ANMAT vigente y certificación internacional (FDA, CE o equivalente), Nota Dra. Branda 36.849/26-I",
+    "bienes_obs": "No aplica — es un servicio de alquiler mensual",
+    "entregas_frecuencia": "mensual, por 6 meses",
+    "plazo_entrega": "Inmediata, según necesidad, dentro del período de contratación",
+    "lugar_entrega": "Domicilio de los pacientes, geo-referencia del HEEP (Aldao, Andino, Barrancas, Capitán Bermúdez, Caps Zona Norte Rosario, Carrizales, Centeno, Diaz, Fray Luis Beltrán, Ibarlucea, Maciel, Monje, Oliveros, Puerto Gaboto, Puerto Gral. San Martín, Ricardone, San Genaro, San Lorenzo, Timbúes)",
+    "plazo_pago": "90 días hábiles o corridos desde la factura",
+    "forma_cotizacion": "Por renglón",
+    "garantia_obs": "Plazo mínimo: 12 meses (equipos CPAP/BPAP)",
+    "servicio_tecnico_obs": "incluido en el alquiler",
+    "especificaciones_por_renglon": {
+      "1": "Aprobación ANMAT vigente y certificación internacional (FDA, CE o equivalente)",
+      "2": "Aprobación ANMAT vigente y certificación internacional (FDA, CE o equivalente)"
+    },
+    "fundamento": "El Hospital Escuela \"Eva Perón\" debe garantizar la continuidad de los tratamientos domiciliarios de pacientes con patologías respiratorias crónicas (oxigenoterapia, CPAP y BPAP). La Prórroga de Licitación Acelerada N.º 07/2025 (Ley 14.241, Decr. 219/24, prorrogada por Decr. 2962/24 y Ley 14.412, Expte. 30015) venció el 30/11/2026. La Licitación Pública N.º 13/2025, que debía reemplazarla, fue dejada sin efecto mediante el Decisorio N.º 1928 por un error en el pliego de bases (cantidad y características solicitadas). Se solicita, con carácter de urgencia, dar curso al presente pedido, con opción a prórroga, según especificaciones técnicas presentadas por la Dra. Nadia Branda (Neumonóloga, Nota N.º 36.849/26-I)."
+  },
   "renglones": [
     {"rg": 1, "detalle": "Alquiler mensual de sistema respiratorio BPAP con máscara, tubuladura y descartables necesarios para la instalación", "cantidad": 30, "precio_unitario": "91.200,00", "subtotal": "2.736.000,00"},
     {"rg": 2, "detalle": "Alquiler mensual de sistema respiratorio CPAP con máscara, tubuladura, humidificador y descartables necesarios para la instalación", "cantidad": 480, "precio_unitario": "48.000,00", "subtotal": "23.040.000,00"},

@@ -35,15 +35,32 @@ Especificaciones Técnicas de la Dra. Nadia Branda (Nota N.º 36.849/26-I, 27–
 07/2025 venció el 30/11 y la Licitación Pública N.º 13/2025 que debía reemplazarla fue dejada sin efecto
 (Decisorio N.º 1928) por un error en el pliego — por eso hace falta un circuito LC-01/03/12 nuevo, aparte del
 alta de BPAP por CAByS de la entrada de arriba (son dos trámites distintos para el mismo servicio).
-- **Nueva sección `/admin/neumo-oxigenoterapia`** (botón "🫁 Neumo · Oxigenoterapia" en el admin): borrador del
-  circuito completo para armar a mano los Word oficiales — checklist de los 3 documentos (LC-01 ya resuelto por
-  la nota de la Neumonóloga; LC-03 y LC-12 en borrador), el fundamento del pedido, los 5 renglones con precios
-  (anexo al LC-03) y la nómina de oferentes (Air Liquide y Praxair) para el LC-12. Datos en
-  `app/recursos/neumo_oxigenoterapia.json`, plantilla `templates/admin/neumo_oxigenoterapia.html`. No carga ni
-  envía nada a ningún sistema real — es solo para revisar y copiar a los `.docx` oficiales
-  (`FORMULARIO LC 01 Y LC 03`, `FORMULARIO LC 12 NOMINA DE OFERENTES`, en Downloads). 209 tests OK antes de subir.
-- **Falta**: número de expediente de esta licitación (todavía no se abrió), correos electrónicos de Air Liquide
-  y Praxair (no están en ningún documento que tengamos), firmas del LC-03 y LC-12.
+- Primero se armó a mano (con `python-docx`) el LC-01 y el LC-03 dentro de
+  `nomencladorDb/formulariosOxigenoterapia/FORMULARIO LC 01 Y LC 03(1) (4).docx` (carpeta fuera de git,
+  `.gitignore`), tomando como base el Pedido N.º 2149 y las Especificaciones Técnicas de la Dra. Branda. Quedó
+  un bug al clonar filas de la tabla de ítems (arrastraba el «I» del molde: II, III, IIII…) — corregido
+  limpiando el párrafo antes de poner el número romano — y faltaba un salto de página explícito antes del LC-03
+  (si no, el LC-01 con 5 renglones en vez de 1 corre todo y el LC-03 queda cortado entre dos páginas).
+- **Generador automático en `/neumo` (sitio público, no en /admin — decisión explícita de la usuaria)**: subís el
+  Reporte de Pedido (.html) y te arma el LC-01 y el LC-03 en Word editable, listos para descargar por separado;
+  un botón aparte, fijo, descarga el LC-12 (Nómina de oferentes) siempre en blanco — varía de una licitación a
+  otra, se completa a mano. UI mínima a propósito (pedido explícito: "sumamente sencillo, extremadamente UI/UX,
+  solo la info justa"): una zona de arrastrar/soltar, un botón «Generar», y los links de descarga aparecen
+  después. Partes:
+  - `app/services/formularios_oxigenoterapia.py`: parser del Reporte de Pedido (por estructura de tabla —
+    negrita = etiqueta, celda de al lado = valor — no por clases CSS, para tolerar variaciones de export de un
+    pedido a otro) + funciones `generar_lc01/lc03/lc12` que parten de las plantillas **vacías** guardadas en
+    `app/recursos/archivos/formularios_lc/` (copiadas del `.docx` oficial antes de tocarlo) y solo completan
+    datos, nunca el diseño.
+  - Lo fijo del circuito (fundamento, características técnicas, geo-referencia, garantía) vive en
+    `app/recursos/neumo_oxigenoterapia.json` → `lc03_generador`; lo que cambia en cada pedido (fecha, sector
+    destino, renglones, total) sale del Reporte de Pedido subido.
+  - Entre el POST que parsea el pedido y los GET que arman cada `.docx` se guarda el pedido parseado en la
+    sesión Flask (los `Decimal` se convierten a string para que sea serializable).
+  - Requiere `python-docx` (agregado a `requirements.txt`, no estaba antes).
+  - 209 tests OK. Probado en local generando los 3 documentos a partir del Reporte de Pedido real; la descarga
+    real en el navegador no se pudo verificar desde acá (la automatización de Chrome cancela descargas que
+    dispara el agente) — falta que la usuaria confirme que los `.docx` abren bien en Word.
 
 ## Punto de retoma anterior (14/12/2026)
 

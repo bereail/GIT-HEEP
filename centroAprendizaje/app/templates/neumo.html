@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titulo %}Neumo · Oxigenoterapia{% endblock %}
+{% block contenido %}
+<div style="max-width:480px;margin:40px auto 0">
+  <h1 style="margin:0 0 6px">🫁 Oxigenoterapia</h1>
+  <p class="text-muted" style="margin:0 0 20px">Subí el Reporte de Pedido y te devuelvo el LC-01 y el LC-03 completos, en Word editable.</p>
+
+  <style nonce="{{ csp_nonce }}">
+    #zona-arrastre.is-active { border-color: var(--primary, #2654d6); background: var(--primary-soft, #eef2ff); }
+  </style>
+
+  {% if error %}
+  <div class="callout callout--warning"><span class="callout__icon">⚠️</span><div>{{ error }}</div></div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" id="form-neumo">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <label id="zona-arrastre" class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px 16px;cursor:pointer;border-style:dashed;text-align:center">
+      <span style="font-size:1.4rem">📄</span>
+      <span id="zona-arrastre-texto">Arrastrá acá el Reporte de Pedido, o hacé clic para elegirlo</span>
+      <input class="input" type="file" name="reporte_pedido" id="input-archivo" accept=".html,.htm" required style="display:none" />
+    </label>
+    <button class="btn btn--primary" style="width:100%;margin-top:12px">Generar</button>
+  </form>
+
+  {% if pedido %}
+  <div class="callout callout--tip" style="margin-top:20px">
+    <span class="callout__icon">✅</span>
+    <div>Pedido N.º {{ pedido.numero }} listo — {{ pedido.renglones | length }} renglones.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+    <a class="btn btn--primary" href="{{ url_for('ui.neumo_descargar_lc01') }}">⬇ Descargar LC-01</a>
+    <a class="btn btn--primary" href="{{ url_for('ui.neumo_descargar_lc03') }}">⬇ Descargar LC-03</a>
+  </div>
+  {% endif %}
+
+  <a class="btn btn--ghost" style="width:100%;margin-top:20px;display:block;text-align:center"
+     href="{{ url_for('ui.neumo_descargar_lc12') }}">⬇ Descargar Nómina de oferentes (LC-12)</a>
+</div>
+
+<script nonce="{{ csp_nonce }}">
+(() => {
+  const zona = document.getElementById("zona-arrastre");
+  const texto = document.getElementById("zona-arrastre-texto");
+  const input = document.getElementById("input-archivo");
+  const form = document.getElementById("form-neumo");
+
+  const nombrar = () => {
+    if (input.files.length) texto.textContent = input.files[0].name;
+  };
+  input.addEventListener("change", nombrar);
+
+  ["dragover", "dragleave", "drop"].forEach(evento => {
+    zona.addEventListener(evento, e => e.preventDefault());
+  });
+  zona.addEventListener("dragover", () => zona.classList.add("is-active"));
+  zona.addEventListener("dragleave", () => zona.classList.remove("is-active"));
+  zona.addEventListener("drop", e => {
+    zona.classList.remove("is-active");
+    if (e.dataTransfer.files.length) {
+      input.files = e.dataTransfer.files;
+      nombrar();
+    }
+  });
+})();
+</script>
+{% endblock %}

@@ -2,7 +2,19 @@ import re
 import secrets
 from datetime import datetime, timedelta, timezone
 
-from flask import Blueprint, Response, abort, current_app, flash, jsonify, redirect, render_template, request, url_for
+from flask import (
+    Blueprint,
+    Response,
+    abort,
+    current_app,
+    flash,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
 
 from app import csrf, recursos
 from app.extensions import db
@@ -51,6 +63,99 @@ def portal_inicio():
     tema_nomenclador = next((t for t in temas if t.equivalencias_articulos), None)
     return render_template("portal_inicio.html", temas=temas, tema_nomenclador=tema_nomenclador,
                            avisos=recursos.novedades_vigentes(datetime.now(timezone(timedelta(hours=-3))).date()))
+
+
+# ------------------------------------------------------ neumo oxigenoterapia --
+
+_MIME_DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+
+def _docx_response(doc, nombre_archivo):
+    import io
+    buf = io.BytesIO()
+    doc.save(buf)
+    return Response(buf.getvalue(), mimetype=_MIME_DOCX,
+                    headers={"Content-Disposition": f'attachment; filename="{nombre_archivo}"'})
+
+
+def _pedido_a_sesion(datos):
+    """Los Decimal no son serializables tal cual; se guardan como string."""
+    renglones = [{**r, "cantidad": str(r["cantidad"]), "precio_unitario": str(r["precio_unitario"]),
+                  "subtotal": str(r["subtotal"])} for r in datos["renglones"]]
+    session["neumo_pedido"] = {**datos, "renglones": renglones, "total": str(datos["total"])}
+
+
+def _pedido_de_sesion():
+    from decimal import Decimal
+
+    datos = session.get("neumo_pedido")
+    if not datos:
+        return None
+    renglones = [{**r, "cantidad": Decimal(r["cantidad"]), "precio_unitario": Decimal(r["precio_unitario"]),
+                  "subtotal": Decimal(r["subtotal"])} for r in datos["renglones"]]
+    for r in renglones:
+        if r["cantidad"] == r["cantidad"].to_integral_value():
+            r["cantidad"] = int(r["cantidad"])
+    return {**datos, "renglones": renglones, "total": Decimal(datos["total"])}
+
+
+@ui_bp.route("/neumo", methods=["GET", "POST"])
+def neumo_oxigenoterapia():
+    from app.services import formularios_oxigenoterapia as fo
+
+    if request.method == "GET":
+        return render_template("neumo.html", error=None, pedido=_pedido_de_sesion())
+
+    archivo = request.files.get("reporte_pedido")
+    if not archivo or not archivo.filename:
+        return render_template("neumo.html", error="Subí el Reporte de Pedido (.html).", pedido=None)
+    try:
+        datos = fo.parsear_reporte_pedido(archivo.read())
+    except fo.ErrorReportePedido as e:
+        return render_template("neumo.html", error=str(e), pedido=None)
+
+    _pedido_a_sesion(datos)
+    return render_template("neumo.html", error=None, pedido=datos)
+
+
+@ui_bp.route("/neumo/lc01.docx")
+def neumo_descargar_lc01():
+    from datetime import date
+
+    from app.services import formularios_oxigenoterapia as fo
+
+    datos = _pedido_de_sesion()
+    if not datos:
+        return redirect(url_for("ui.neumo_oxigenoterapia"))
+    destinatario = (datos["sector_destino"] or "Neumonología").title()
+    doc = fo.generar_lc01(datos, destinatario, date.today().strftime("%d/%m/%Y"))
+    return _docx_response(doc, f"LC-01_Pedido{datos['numero']}.docx")
+
+
+@ui_bp.route("/neumo/lc03.docx")
+def neumo_descargar_lc03():
+    from datetime import date
+
+    from app.services import formularios_oxigenoterapia as fo
+
+    datos = _pedido_de_sesion()
+    if not datos:
+        return redirect(url_for("ui.neumo_oxigenoterapia"))
+    destinatario = (datos["sector_destino"] or "Neumonología").title()
+    area_solicitante = f"{datos['sector'] or 'Auditoría Médica'} — {destinatario}"
+    c = recursos.neumo_oxigenoterapia()
+    doc = fo.generar_lc03(datos, area_solicitante, date.today().strftime("%d/%m/%Y"), c["lc03_generador"])
+    return _docx_response(doc, f"LC-03_Pedido{datos['numero']}.docx")
+
+
+@ui_bp.route("/neumo/lc12.docx")
+def neumo_descargar_lc12():
+    from datetime import date
+
+    from app.services import formularios_oxigenoterapia as fo
+
+    doc = fo.generar_lc12(date.today().strftime("%d/%m/%Y"))
+    return _docx_response(doc, "LC-12_Nomina_de_oferentes.docx")
 
 
 # ------------------------------------------------------------------ tema ----

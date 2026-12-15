@@ -1138,12 +1138,6 @@ def curso_admin_local_archivo(nombre):
     return send_from_directory(os.path.join(recursos.ARCHIVOS, "admin-local"), nombre)
 
 
-@admin_bp.route("/neumo-oxigenoterapia")
-@requiere_admin
-def neumo_oxigenoterapia():
-    return render_template("admin/neumo_oxigenoterapia.html", c=recursos.neumo_oxigenoterapia())
-
-
 @admin_bp.route("/capacitacion/licencias-de-personal")
 @requiere_admin
 def licencias_personal():
