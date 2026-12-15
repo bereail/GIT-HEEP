@@ -3,7 +3,33 @@
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
-## ▶ PUNTO DE RETOMA (14/12/2026) — leer primero
+## ▶ PUNTO DE RETOMA (15/12/2026) — leer primero
+
+15/12: **Servicio de Oxígeno (OP 1090/1091) y Anatomía Patológica, cargados en `/admin/solicitudes-faltantes`
+tanto en local como en el servidor**, rechequeados contra el Catálogo WEB del 15/12/2026 (18.331 ítems, bajado
+fresco con `scripts/actualizar_catalogo.py`):
+- **Oxígeno**: ya estaba cargado en el servidor de una corrida anterior (14/12), solo faltaba en local — cargado
+  con `scripts/cargar_solicitudes_faltantes.py` + `solicitudes_oxigeno_14-12-2026.json`. Sigue igual que el
+  14/12: concentrador y tanque madre (OP 1090) → `503.2.7.1 SERVICIO DE OXIGENOTERAPIA` (genérico); CPAP y tubo
+  (OP 1091) → ya están (`501.2.35.1` y `501.2.28.1`); BPAP (OP 1091 Rg.1) → sigue sin código, **falta que la
+  usuaria lo cargue a mano en TIMBÓ** (Documentos oficiales → Gestión → «Timbó Compras: Alta de bienes y
+  servicios CAByS», grilla completa en la hoja 2 de
+  `Oxigeno_OP1090_1091_Nomenclador_15-12-2026.xlsx` en Downloads). **Pendiente real: avisar cuando se firme** —
+  Claude no puede entrar a TIMBÓ por su cuenta ni quedar corriendo solo entre sesiones; en cuanto la usuaria
+  cargue el CAByS y pase el número de SDO, hay que anotarlo acá y revisarlo cada vez que se trabaje junto con
+  Chrome y la sesión de TIMBÓ de la usuaria abierta.
+- **Anatomía Patológica, 19 renglones**: nunca se había cargado el seguimiento (la planilla del 11/12 solo se
+  había armado y mandado por mail a nomencladorms@santafe.gov.ar el viernes 11/12, sin número de expediente FORM
+  — confirmado por la usuaria). Cargada con `solicitudes_anatomia_patologica_15-12-2026.json` (clasificación
+  igual a la del 11/12, verificada de nuevo hoy: los 19 elementos del catálogo no cambiaron en 4 días). **Las 19
+  siguen en 0/19 dado de alta** — se mandó el pedido pero el Catálogo WEB todavía no sumó ningún artículo nuevo
+  de los pedidos.
+- Deploy a producción: commit `d4dd965` pusheado a `main`, `git pull --ff-only` en el servidor, backup previo en
+  `copias/antes_cargar_oxigeno_anatpat_20261215.sqlite3`, corrido `cargar_solicitudes_faltantes.py` para
+  Anatomía Patológica (Oxígeno ya estaba). Verificado visualmente en `timboheep.duckdns.org/admin/solicitudes-faltantes`:
+  coincide con local.
+
+## Punto de retoma anterior (14/12/2026)
 
 14/12: **las 3 solicitudes del 03/12 (Lab Central 271, Biología Molecular 79, Microbiología 75 — 425
 renglones) se verificaron de nuevo, esta vez bajando el Catálogo WEB real del día** (18.331 ítems) y cruzando
