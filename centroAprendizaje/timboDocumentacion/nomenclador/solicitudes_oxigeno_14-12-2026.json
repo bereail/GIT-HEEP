@@ -1,0 +1,82 @@
+{
+ "catalogo": "Catálogo WEB del 09/12/2026",
+ "revisado": "2026-12-14T18:00",
+ "solicitudes": [
+  {
+   "servicio": "Servicio de Oxígeno (Auditoría Médica) — OP 1090 Air Liquide",
+   "expediente": "968/2026 · OP 1090",
+   "enviada": "2026-12-14",
+   "archivo": "OP 1090 AIR LIQUIDE.pdf",
+   "items": [
+    {
+     "renglon": 4,
+     "especie": "501",
+     "familia": "2",
+     "elemento": "28",
+     "nombre": "ALQUILER MENSUAL DE CONCENTRADOR DE OXIGENO CON REGULADOR DE CAUDAL DE 0,25 A 5 LITROS POR MINUTO CON VASO HUMIDIFICADOR Y MATERIAL DESCARTABLE. TUBO DE 6 m3 DE RESPALDO POR CORTES DE ENERGIA ELECTRICA CON SU REGULADOR CAUDALIMETRO. TUBO PARA TRANSPORTE D",
+     "art_desc": "Art. HEEP 22155",
+     "clasificador": "3.2.9.0",
+     "estado": "generico",
+     "codigos": "501.2.28.1",
+     "nota": "No hay alquiler de concentrador. Genérico «ALQUILER TUBO DE OXIGENO» + Especificación, o pedir alta. 38.1.449.1 es de compra (4.3.0.0): no sirve para alquiler."
+    },
+    {
+     "renglon": 5,
+     "especie": "501",
+     "familia": "2",
+     "elemento": "28",
+     "nombre": "ALQUILER MENSUAL DE TANQUE MADRE DE OXIGENO LIQUIDO DE 32 LITROS POR MINUTO. MOCHILA PORTATIL DE OXIGENO LIQUIDO DE 0,5 A 1,2 LITROS CON VASO HUMIDIFICADOR Y REGULADOR DE CAUDALIMETRO DE 0,25 A 7 LITROS POR MINUTO CON MATERIAL DESCARTABLE. AMBOS EQUIPOS D",
+     "art_desc": "Art. HEEP 22156",
+     "clasificador": "3.2.9.0",
+     "estado": "generico",
+     "codigos": "501.2.28.1",
+     "nota": "Genérico «ALQUILER TUBO DE OXIGENO» + Especificación. 42.1.2.10 y 42.1.2.15 son el gas (compra, 2.5.1.0)."
+    }
+   ]
+  },
+  {
+   "servicio": "Servicio de Oxígeno (Auditoría Médica) — OP 1091 Praxair",
+   "expediente": "968/2026 · OP 1091",
+   "enviada": "2026-12-14",
+   "archivo": "OP 1091 PRAXAIR.pdf",
+   "items": [
+    {
+     "renglon": 1,
+     "especie": "501",
+     "familia": "2",
+     "elemento": "",
+     "nombre": "ALQUILER MENSUAL DE SISTEMA RESPIRATORIO BPAP CON MÁSCARA, TUBULADURA Y DESCARTABLES NECESARIOS PARA LA INSTALACIÓN",
+     "art_desc": "Art. HEEP 22017",
+     "clasificador": "3.2.2.0",
+     "estado": "no_esta",
+     "codigos": "",
+     "nota": "No hay alquiler de BPAP: pedir alta a nomencladorms@santafe.gov.ar. 38.1.455.10 es de compra; 501.2.36.1 es alto flujo (otro equipo)."
+    },
+    {
+     "renglon": 2,
+     "especie": "501",
+     "familia": "2",
+     "elemento": "35",
+     "nombre": "ALQUILER MENSUAL DE SISTEMA RESPIRATORIO CPAP CON MÁSCARA, TUBULADURA Y DESCARTABLES NECESARIOS PARA LA INSTALACIÓN",
+     "art_desc": "Art. HEEP 22016",
+     "clasificador": "3.2.2.0",
+     "estado": "ya_esta",
+     "codigos": "501.2.35.1",
+     "nota": "«CUOTA ALQUILER EQUIPO HUMIDIFICADOR CPAP.»"
+    },
+    {
+     "renglon": 3,
+     "especie": "501",
+     "familia": "2",
+     "elemento": "28",
+     "nombre": "ALQUILER MENSUAL DE TUBO DE OXIGENO GASEOSO DE 6 m3 CON SISTEMA REGULADOR Y CAUDALIMETRO DE 0-15 LITROS POR MINUTO. VASO HUMIDIFICADOR Y CORRESPONDIENTE MATERIAL DESCARTABLE (DOS PRESTACIONES MENSUALES)",
+     "art_desc": "Art. HEEP 22154",
+     "clasificador": "3.2.9.0",
+     "estado": "ya_esta",
+     "codigos": "501.2.28.1",
+     "nota": "«ALQUILER TUBO DE OXIGENO»."
+    }
+   ]
+  }
+ ]
+}
