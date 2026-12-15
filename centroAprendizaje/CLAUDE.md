@@ -74,7 +74,11 @@ alta de BPAP por CAByS de la entrada de arriba (son dos trámites distintos para
     (el 1999 es de un hospital real pero de 2016, sin paciente identificado), pero no deberían quedar para
     siempre: sacar el bloque de la plantilla y los 2 archivos cuando ya no hagan falta.
 
-15/12 (tarde, local, sin commit ni deploy todavía):
+15/12 (tarde) — **deployado `9944c3d`** (batería 147/147, controles en verde; `/formularios` 200, las 2 páginas
+borradas 404) y `marcar_altas_pedidas.py aplicar` **ya corrido en el servidor** (BPAP + Informática en «Alta
+pedida»). Ojo: desde la PC «Administrador» no hay clave SSH autorizada; el deploy se hizo entrando con
+contraseña (`ssh -p5440 root@…`, a mano) y corriendo adentro `git pull --ff-only` (como timbo-capacitaciones)
+y `sh scripts/deploy_servidor.sh`.
 - **`/formularios`** (sitio público): el mismo generador de `/neumo` para cualquier servicio. Del Reporte de
   Pedido completa fecha, sector, renglones, costo unitario y total; lo propio de cada licitación (características,
   modalidad, fundamento, unidad, «Utilización Prevista») queda en blanco para el Word. LC-03 «Área Solicitante» =
