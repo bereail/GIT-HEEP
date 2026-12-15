@@ -61,6 +61,18 @@ alta de BPAP por CAByS de la entrada de arriba (son dos trámites distintos para
   - 209 tests OK. Probado en local generando los 3 documentos a partir del Reporte de Pedido real; la descarga
     real en el navegador no se pudo verificar desde acá (la automatización de Chrome cancela descargas que
     dispara el agente) — falta que la usuaria confirme que los `.docx` abren bien en Word.
+  - **Deployado**: commit `25d852b` pusheado a `main`, `git pull --ff-only` en el servidor, `python-docx` instalado
+    en el venv del servidor (no estaba, lo requiere el generador), `systemctl restart timbo-capacitaciones`.
+    Confirmado `https://timboheep.duckdns.org/neumo` responde 200 y se ve igual que en local.
+  - **Parser probado con un segundo pedido completamente distinto** (N.º 1999, Bioingeniería/UTI, 3 renglones de
+    brazales para monitor MINDRAY — nada que ver con oxigenoterapia): extrajo bien todos los campos
+    (solicitante, sector, sector destino, responsable, comentarios, total, los 3 renglones), confirma que el
+    parser no depende de nada específico de este circuito, solo de la estructura del Reporte de Pedido.
+  - **🔶 Prueba temporal, sacar después**: 2 links "Pedido 2149 (Oxigenoterapia)" y "Pedido 1999 (Bioingeniería)"
+    al pie de `/neumo` para descargar esos Reportes de Pedido de ejemplo y probar el generador sin tener que
+    buscar los archivos — copias en `app/static/ejemplos/`. Son solo para la demo, no tienen datos personales
+    (el 1999 es de un hospital real pero de 2016, sin paciente identificado), pero no deberían quedar para
+    siempre: sacar el bloque de la plantilla y los 2 archivos cuando ya no hagan falta.
 
 ## Punto de retoma anterior (14/12/2026)
 
