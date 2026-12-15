@@ -1,7 +1,8 @@
 """Aplica un JSON de `timboDocumentacion/nomenclador/solicitudes_*.json` (el
 mismo formato de cargar_solicitudes_faltantes.py) a solicitudes que ya están
 cargadas: por renglón, actualiza estado en el Catálogo WEB, códigos, nota y
-datos de clasificación. Cada cambio queda en el historial. No toca el
+datos de clasificación, y las observaciones de la solicitud. Cada cambio de
+renglón queda en el historial. No toca el
 seguimiento ni el código asignado, y no crea solicitudes nuevas.
 
 Uso: python scripts/actualizar_solicitudes_faltantes.py <archivo.json>
@@ -48,6 +49,9 @@ def main(ruta):
                 registrar(item, f"Rechequeado ({datos['catalogo']}): {ESTADOS_CATALOGO[it['estado']][0]}"
                                 + (f" ({it['codigos']})" if it["codigos"] else "") + ".", "Administración")
                 cambiados += 1
+            if s.get("observaciones", sol.observaciones) != sol.observaciones:
+                sol.observaciones = s["observaciones"]
+                print(f"{s['servicio']}: observaciones actualizadas")
             sol.catalogo = datos["catalogo"]
             sol.chequeada_en = datetime.fromisoformat(datos["revisado"]).replace(tzinfo=timezone.utc)
             db.session.commit()

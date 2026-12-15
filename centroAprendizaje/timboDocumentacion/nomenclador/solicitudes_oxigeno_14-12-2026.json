@@ -1,6 +1,6 @@
 {
  "catalogo": "Catálogo WEB del 15/12/2026",
- "revisado": "2026-12-15T07:00",
+ "revisado": "2026-12-15T10:00",
  "solicitudes": [
   {
    "servicio": "Servicio de Oxígeno (Auditoría Médica) — OP 1090 Air Liquide",
@@ -50,7 +50,7 @@
      "clasificador": "3.2.2.0",
      "estado": "no_esta",
      "codigos": "",
-     "nota": "No hay alquiler de BPAP: pedir alta a nomencladorms@santafe.gov.ar. 38.1.455.10 es de compra; 501.2.36.1 es alto flujo (otro equipo)."
+     "nota": "No hay alquiler de BPAP: pedir alta por formulario CAByS en TIMBÓ (ver Alta del BPAP arriba). 38.1.455.10 es de compra; 501.2.36.1 es alto flujo."
     },
     {
      "renglon": 2,
@@ -76,7 +76,8 @@
      "codigos": "501.2.28.1",
      "nota": "«ALQUILER TUBO DE OXIGENO». Alternativa: 503.2.7.1 SERVICIO DE OXIGENOTERAPIA."
     }
-   ]
+   ],
+   "observaciones": "Alta del BPAP — por formulario, no por mail\nEs un alquiler (rubro 501), no un producto médico (37/38): no va a nomencladorms@santafe.gov.ar.\nCanal: TIMBÓ → Documentos oficiales → Gestión → «Timbó Compras: Alta de bienes y servicios CAByS». Se envía a firmar y lo recibe la Unidad Rectora Central, que asigna el código.\n\nGrilla de bienes y servicios:\n• Rubro/Especie: 501 - ALQUILERES\n• Subrubro/Familia: 501.2 - ALQUILER DE MAQUINARIAS Y EQUIPOS\n• Elemento: ALQUILER DE EQUIPO BPAP (nuevo)\n• Nombre o descripción: 22017 - ALQUILER MENSUAL DE SISTEMA RESPIRATORIO BPAP CON MÁSCARA, TUBULADURA Y DESCARTABLES NECESARIOS PARA LA INSTALACIÓN\n  (el código interno del artículo va obligatoriamente en este campo)\n• Objeto del gasto: 3.2.2.0 Alquiler de maquinaria (el mismo del CPAP, 501.2.35.1)\n• Lugares de entrega: domicilio de los pacientes, según la OP 1091."
   }
  ]
 }

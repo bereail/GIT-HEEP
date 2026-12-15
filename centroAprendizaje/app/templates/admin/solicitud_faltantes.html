@@ -17,6 +17,7 @@
 </div>
 <p class="text-muted" style="margin-top:6px">{% if sol.expediente %}Expediente <b>{{ sol.expediente }}</b> · {% endif %}{% if sol.enviada_en %}planilla del {{ sol.enviada_en.strftime('%d/%m/%Y') }} · {% endif %}{{ sol.items | length }} renglones
   {% if sol.catalogo %}· {{ sol.catalogo }}{% if sol.chequeada_en %} (chequeado el {{ sol.chequeada_en | hora_ar }}){% endif %}{% endif %}</p>
+{% if sol.observaciones %}<section class="card" style="white-space:pre-line;padding:16px 20px;margin-top:12px">{{ sol.observaciones }}</section>{% endif %}
 
 <section class="card sf-resumen">
   <div class="sf-grupo">

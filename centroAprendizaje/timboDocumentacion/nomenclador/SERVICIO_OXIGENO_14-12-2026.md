@@ -38,7 +38,7 @@ domiciliaria; también podría usarse para el Rg.3 de la OP 1091.
 >
 > **OP 1091 (Praxair):**
 > – Rg. 1, alquiler mensual de sistema respiratorio BPAP: no existe código en el Nomenclador. Se
-> solicitó el alta a nomencladorms@santafe.gov.ar.
+> solicitó el alta por el formulario «Alta de bienes y servicios CAByS».
 > – Rg. 2, alquiler mensual de sistema respiratorio CPAP: 501.2.35.1 – CUOTA ALQUILER EQUIPO HUMIDIFICADOR CPAP.
 > – Rg. 3, alquiler mensual de tubo de oxígeno gaseoso de 6 m³: 501.2.28.1 – ALQUILER TUBO DE OXIGENO.
 >
@@ -49,4 +49,5 @@ domiciliaria; también podría usarse para el Rg.3 de la OP 1091.
 ## Falta
 
 1. Que el servicio complete cómo siguen las prestaciones de BPAP.
-2. Pedir el alta del BPAP a nomencladorms@santafe.gov.ar.
+2. Pedir el alta del BPAP por formulario CAByS en TIMBÓ (no por mail: es un alquiler, rubro 501).
+   Datos de la grilla en /admin/solicitudes-faltantes → OP 1091 Praxair.
