@@ -101,6 +101,12 @@ def curso_admin_local():
     return _leer("curso_admin_local.json")
 
 
+def neumo_oxigenoterapia():
+    # Circuito de compra de la licitación de BPAP/CPAP/oxigenoterapia de
+    # Neumonología Adultos (solo en /admin, borrador para armar LC-01/03/12).
+    return _leer("neumo_oxigenoterapia.json")
+
+
 @lru_cache(maxsize=None)
 def algoritmo():
     return _leer("algoritmo.json")

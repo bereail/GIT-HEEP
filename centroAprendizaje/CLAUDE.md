@@ -29,6 +29,22 @@ fresco con `scripts/actualizar_catalogo.py`):
   Anatomía Patológica (Oxígeno ya estaba). Verificado visualmente en `timboheep.duckdns.org/admin/solicitudes-faltantes`:
   coincide con local.
 
+15/12 (más tarde): **licitación nueva de Neumonología (BPAP/CPAP/tubo/concentrador/tanque madre, dic. 2026 –
+may. 2027)**, a partir del Pedido interno N.º 2149 (13/11/2026, Neumonología Adultos, Jesica Villarreal) y las
+Especificaciones Técnicas de la Dra. Nadia Branda (Nota N.º 36.849/26-I, 27–30/11). Contexto: la Prórroga N.º
+07/2025 venció el 30/11 y la Licitación Pública N.º 13/2025 que debía reemplazarla fue dejada sin efecto
+(Decisorio N.º 1928) por un error en el pliego — por eso hace falta un circuito LC-01/03/12 nuevo, aparte del
+alta de BPAP por CAByS de la entrada de arriba (son dos trámites distintos para el mismo servicio).
+- **Nueva sección `/admin/neumo-oxigenoterapia`** (botón "🫁 Neumo · Oxigenoterapia" en el admin): borrador del
+  circuito completo para armar a mano los Word oficiales — checklist de los 3 documentos (LC-01 ya resuelto por
+  la nota de la Neumonóloga; LC-03 y LC-12 en borrador), el fundamento del pedido, los 5 renglones con precios
+  (anexo al LC-03) y la nómina de oferentes (Air Liquide y Praxair) para el LC-12. Datos en
+  `app/recursos/neumo_oxigenoterapia.json`, plantilla `templates/admin/neumo_oxigenoterapia.html`. No carga ni
+  envía nada a ningún sistema real — es solo para revisar y copiar a los `.docx` oficiales
+  (`FORMULARIO LC 01 Y LC 03`, `FORMULARIO LC 12 NOMINA DE OFERENTES`, en Downloads). 209 tests OK antes de subir.
+- **Falta**: número de expediente de esta licitación (todavía no se abrió), correos electrónicos de Air Liquide
+  y Praxair (no están en ningún documento que tengamos), firmas del LC-03 y LC-12.
+
 ## Punto de retoma anterior (14/12/2026)
 
 14/12: **las 3 solicitudes del 03/12 (Lab Central 271, Biología Molecular 79, Microbiología 75 — 425

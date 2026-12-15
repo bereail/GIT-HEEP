@@ -2377,3 +2377,7 @@ details[open] > summary .gr-flecha { transform: rotate(180deg); }
 }
 .leccion-mas { background: var(--surface, #fff); border-color: var(--border); margin-top: 18px; }
 .leccion-mas[open] > summary { margin-bottom: 12px; }
+
+/* Neumo · Oxigenoterapia 12/2026 */
+.data-table td.num, .data-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table tfoot td { font-weight: 650; border-top: 2px solid var(--border); }

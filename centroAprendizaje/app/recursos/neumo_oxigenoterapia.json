@@ -1,0 +1,72 @@
+{
+  "titulo": "Oxigenoterapia domiciliaria — Neumonología Adultos",
+  "subtitulo": "Circuito de compra para la licitación de BPAP, CPAP, tubo de oxígeno, concentrador y tanque madre (dic. 2026 – may. 2027), armado a partir del Pedido N.º 2149",
+  "pedido": {"numero": "2149", "fecha": "2026-11-13", "sector": "Auditoría", "sector_destino": "Neumonología Adultos",
+             "solicitante": "Jesica Villarreal", "responsable_servicio": "Hueso, Juan"},
+  "expediente": "",
+  "periodo": "diciembre 2026 – mayo 2027",
+  "total_estimado": "65.364.056,40",
+  "contexto": [
+    {"fecha": "30/11/2026", "texto": "Venció la Prórroga de Licitación Acelerada N.º 07/2025 que venía cubriendo el servicio."},
+    {"fecha": "Decisorio N.º 1928", "texto": "La Licitación Pública N.º 13/2025, que debía reemplazarla, fue dejada sin efecto por un error en el pliego (cantidad y características)."},
+    {"fecha": "27–30/11/2026", "texto": "La Dra. Nadia Branda presenta las características técnicas mínimas de CPAP y BIPAP, con aprobación ANMAT y certificación FDA/CE (Nota N.º 36.849/26-I)."},
+    {"fecha": "13/11/2026", "texto": "Pedido interno N.º 2149, Neumonología Adultos, Jesica Villarreal: los 5 renglones para dic. 2026 – may. 2027."}
+  ],
+  "documentos": [
+    {"codigo": "LC-01", "titulo": "Especificaciones técnicas", "estado": "resuelto",
+     "nota": "Ya cubierto por la nota de la Dra. Nadia Branda (Neumonóloga), Nota N.º 36.849/26-I del 27/11, con pase a Financiera el 11–14/12. No hace falta el formulario aparte."},
+    {"codigo": "LC-03", "titulo": "Solicitud de compra por licitación o concurso", "estado": "borrador",
+     "nota": "Contenido completo más abajo. Falta el número de Expediente (todavía no se abrió) y las firmas."},
+    {"codigo": "LC-12", "titulo": "Nómina de oferentes", "estado": "borrador",
+     "nota": "Air Liquide y Praxair, los mismos proveedores de la prórroga anterior. Faltan los correos electrónicos (no están en ningún documento que tengamos)."}
+  ],
+  "lc03": {
+    "fecha": "2026-12-15",
+    "area_solicitante": "Auditoría Médica — Neumonología Adultos",
+    "destinatario": "Subsecretario de Coordinación Técnica y Gestión Administrativa o su equivalente funcional",
+    "caracteristicas": [
+      {"campo": "Requiere folletos ilustrativos", "valor": "NO"},
+      {"campo": "Requiere muestras", "valor": "NO"},
+      {"campo": "Normas de calidad/seguridad", "valor": "SI — Aprobación ANMAT vigente y certificación internacional (FDA, CE o equivalente), Nota Dra. Branda 36.849/26-I"},
+      {"campo": "Tolerancias / Control de calidad", "valor": "NO"},
+      {"campo": "Bienes (nuevo/usado/reacondicionado)", "valor": "No aplica — es un servicio de alquiler mensual"}
+    ],
+    "modalidad": [
+      {"campo": "Entregas parciales", "valor": "SI — mensual, por 6 meses"},
+      {"campo": "Plazo / fecha de entrega", "valor": "Inmediata, según necesidad, dentro de dic. 2026 – may. 2027"},
+      {"campo": "Lugar de entrega", "valor": "Domicilio de los pacientes, geo-referencia del HEEP (Aldao, Andino, Barrancas, Capitán Bermúdez, Caps Zona Norte Rosario, Carrizales, Centeno, Diaz, Fray Luis Beltrán, Ibarlucea, Maciel, Monje, Oliveros, Puerto Gaboto, Puerto Gral. San Martín, Ricardone, San Genaro, San Lorenzo, Timbúes)"},
+      {"campo": "Pagos parciales", "valor": "SI — mensual"},
+      {"campo": "Plazo de pago", "valor": "90 días hábiles o corridos desde la factura"},
+      {"campo": "Cotización por parte del renglón", "valor": "SI"},
+      {"campo": "Oferta alternativa / Productos a importar", "valor": "NO"}
+    ],
+    "servicios_adicionales": [
+      {"campo": "Garantía", "valor": "SI — mínimo 12 meses"},
+      {"campo": "Servicio técnico / mantenimiento", "valor": "SI — incluido en el alquiler"},
+      {"campo": "Variable de provisión o adjudicación (hasta 20%)", "valor": "NO"}
+    ],
+    "fundamento": "El Hospital Escuela \"Eva Perón\" debe garantizar la continuidad de los tratamientos domiciliarios de pacientes con patologías respiratorias crónicas (oxigenoterapia, CPAP y BPAP). La Prórroga de Licitación Acelerada N.º 07/2025 (Ley 14.241, Decr. 219/24, prorrogada por Decr. 2962/24 y Ley 14.412, Expte. 30015) venció el 30/11/2026. La Licitación Pública N.º 13/2025, que debía reemplazarla, fue dejada sin efecto mediante el Decisorio N.º 1928 por un error en el pliego de bases (cantidad y características solicitadas). Se solicita, con carácter de urgencia, dar curso al presente pedido para el período diciembre 2026 – mayo 2027, con opción a prórroga, según especificaciones técnicas presentadas por la Dra. Nadia Branda (Neumonóloga, Nota N.º 36.849/26-I) y el Pedido N.º 2149 del sector Neumonología Adultos (13/11/2026)."
+  },
+  "renglones": [
+    {"rg": 1, "detalle": "Alquiler mensual de sistema respiratorio BPAP con máscara, tubuladura y descartables necesarios para la instalación", "cantidad": 30, "precio_unitario": "91.200,00", "subtotal": "2.736.000,00"},
+    {"rg": 2, "detalle": "Alquiler mensual de sistema respiratorio CPAP con máscara, tubuladura, humidificador y descartables necesarios para la instalación", "cantidad": 480, "precio_unitario": "48.000,00", "subtotal": "23.040.000,00"},
+    {"rg": 3, "detalle": "Alquiler mensual de tubo de oxígeno gaseoso de 6 m³ con sistema regulador y caudalímetro de 0-15 l/min, vaso humidificador y descartable (dos prestaciones mensuales)", "cantidad": 30, "precio_unitario": "62.266,68", "subtotal": "1.868.000,40"},
+    {"rg": 4, "detalle": "Alquiler mensual de concentrador de oxígeno con regulador de caudal 0,25–5 l/min, vaso humidificador y material descartable. Tubo de 6 m³ de respaldo por cortes de energía, con regulador caudalímetro. Tubo para transporte", "cantidad": 60, "precio_unitario": "45.447,60", "subtotal": "2.726.856,00"},
+    {"rg": 5, "detalle": "Alquiler mensual de tanque madre de oxígeno líquido de 32 l/min. Mochila portátil de oxígeno líquido 0,5–1,2 l/min con vaso humidificador y regulador caudalímetro 0,25–7 l/min, con material descartable. Ambos equipos", "cantidad": 100, "precio_unitario": "349.932,00", "subtotal": "34.993.200,00"}
+  ],
+  "lc12": {
+    "organismo_licitante": "Hospital Escuela Eva Perón",
+    "lugar_fecha": "Granadero Baigorria, 15/12/2026",
+    "procedimiento_seleccion": "",
+    "oferentes": [
+      {"proveedor": "Air Liquide Argentina S.A.", "domicilio": "Avda. J.D. Perón 7680", "localidad": "Rosario", "telefono": "4582800", "correo": ""},
+      {"proveedor": "Praxair Argentina S.R.L.", "domicilio": "Saavedra 2251", "localidad": "Tigre", "telefono": "0800-4447729 / 341-4921591", "correo": ""}
+    ]
+  },
+  "fuentes": [
+    "Pedido N.º 2149 (13/11/2026)",
+    "Especificaciones Técnicas de la Dra. Nadia Branda, Nota N.º 36.849/26-I (27/11 y 30/11/2026)",
+    "OP 1090/2026 Air Liquide y OP 1091/2026 Praxair, Expte. 968/2026"
+  ],
+  "pendiente": ["Número de expediente de la nueva licitación", "Correos electrónicos de Air Liquide y Praxair", "Firmas del LC-03 y LC-12"]
+}
