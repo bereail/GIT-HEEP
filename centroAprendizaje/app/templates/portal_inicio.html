@@ -13,7 +13,7 @@
 {% if temas %}
 <div class="card-grid">
   {% for tema in temas %}
-  <a class="card card-link home-card" href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}" title="{{ tema.descripcion }}">
+  <a class="card card-link home-card{{ ' home-card--mihospital' if tema.slug == 'mihospital' else (' home-card--timbo' if tema.slug.startswith('timbo') else '') }}" href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}" title="{{ tema.descripcion }}">
     <span class="home-card__icon">{{ tema.icono }}</span>
     <div class="home-card__title">{{ tema.nombre }}</div>
     <div class="home-card__desc">{{ tema.descripcion }}</div>

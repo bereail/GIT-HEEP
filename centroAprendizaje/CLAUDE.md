@@ -16,6 +16,12 @@ aparición por lección o por situación, se abre al tocar/pasar el mouse). Qué
 atenuadas (brillo 0.86) en miHospital. Revisión en celular (390px): sin desbordes; después, solo en miHospital:
 sugerencias de 44px, 96px libres al final (el botón del asistente no tapa la última línea) y «tocá para
 ampliar» en pantallas táctiles. TIMBÓ tiene lo mismo pendiente si se quiere (no se tocó).
+Pedidos de la usuaria (16/12 noche): en miHospital, cada vez que se habla de iniciar sesión se aclara que
+usuario y contraseña son los mismos del sistema de compras del hospital. Capturas de miHospital regeneradas con
+`scripts/capturas/mejorar_mihospital.py` desde `timboDocumentacion/manual_img` (originales, no se tocan): sin
+borde blanco ni fondo vacío, al doble con nitidez; no hay originales de más resolución. Colores fijos de
+callouts/quiz/consulta corregidos para el tema oscuro. Color por sistema: tarjetas del portal (miHospital azul
+noche, TIMBÓ verde azulado) y menú lateral de TIMBÓ en verde azulado suave.
 
 16/12 (tarde): **miHospital separado de TIMBÓ** (`47b9fff`, `36580c0`,
 `51d535e`; aprobado por la usuaria mirándolo en local):

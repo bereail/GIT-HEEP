@@ -171,9 +171,18 @@ body[data-tema-slug="mihospital"] {
 body[data-tema-slug="mihospital"] .btn--primary,
 body[data-tema-slug="mihospital"] .btn--primary:hover { color: #0b1626; }
 body[data-tema-slug="mihospital"] .gr-avisos { border-color: #5a4521; }
+/* Componentes con colores fijos pensados para fondo claro: en el oscuro, texto claro. */
+body[data-tema-slug="mihospital"] .callout--tip { color: var(--text); }
+body[data-tema-slug="mihospital"] .callout--practice { color: #c9f2dc; border-color: #2f6b50; }
+body[data-tema-slug="mihospital"] .callout--warning { color: #f6d3a0; border-color: #5a4521; }
+body[data-tema-slug="mihospital"] .quiz-option:hover:not(:disabled) { background: var(--surface-sunken); color: var(--text); }
+body[data-tema-slug="mihospital"] .quiz-option.is-correct { color: #c9f2dc; }
+body[data-tema-slug="mihospital"] .quiz-option.is-incorrect { color: #ffc2bc; }
+body[data-tema-slug="mihospital"] .quiz-feedback--correct { color: #c9f2dc; }
+body[data-tema-slug="mihospital"] .consulta-sug { background: var(--warning-soft); border-color: #5a4521; }
 /* Capturas (casi blancas) un poco atenuadas sobre el fondo oscuro; al pasar
    el mouse, con foco o ampliadas se ven con su brillo real. */
-body[data-tema-slug="mihospital"] .step__image img { filter: brightness(0.86); transition: filter var(--dur-fast) var(--ease); }
+body[data-tema-slug="mihospital"] .step__image img { filter: brightness(0.95); transition: filter var(--dur-fast) var(--ease); }
 body[data-tema-slug="mihospital"] .step__image:hover img,
 body[data-tema-slug="mihospital"] .step__image:focus-visible img { filter: none; }
 /* miHospital en celular: sugerencias fáciles de tocar (44px), espacio al final
@@ -2412,6 +2421,12 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 .card-link { border-color: var(--border); }
 .card-link:hover { transform: translateY(-2px); border-color: var(--accent-soft-border); box-shadow: var(--shadow-md); }
 .home-card { display: flex; flex-direction: column; padding: 20px; }
+/* Cada sistema con su color, sutil: miHospital azul noche (como su tema
+   oscuro), TIMBÓ verde azulado. Se repite en el menú lateral de cada uno. */
+.home-card--mihospital { border-top: 4px solid #1b2e48; background: linear-gradient(180deg, #eef3fa, var(--surface) 55%); }
+.home-card--timbo { border-top: 4px solid #0e7c86; background: linear-gradient(180deg, #ecf6f5, var(--surface) 55%); }
+body[data-tema-slug^="timbo"] .sidebar { background: #f2f8f7; border-right-color: #d3e8e5; }
+body[data-tema-slug^="timbo"] .sidebar__section-title { color: #0e6670; }
 .home-card__icon { font-size: 28px; margin-bottom: 12px; }
 .home-card__title { font-size: 16.5px; margin-bottom: 6px; }
 .home-card__desc { line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

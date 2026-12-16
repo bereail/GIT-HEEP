@@ -164,7 +164,7 @@
               "caption": "Pantalla de inicio de sesión",
               "explanation": "Al entrar a la dirección del sistema, lo primero que ves es la pantalla de login.",
               "lookFor": "Dos campos: uno con ícono de persona (Usuario) y otro con ícono de candado (Contraseña). Al pie, el contacto de la Mesa de ayuda y la versión del sistema.",
-              "doThis": "Completá tu Usuario y tu Contraseña, y presioná \"Iniciar Sesión\"."
+              "doThis": "Completá tu Usuario y tu Contraseña (son los mismos que usás hoy para entrar al sistema de compras del hospital) y presioná \"Iniciar Sesión\"."
             },
             {
               "type": "text",
@@ -176,7 +176,7 @@
             },
             {
               "type": "practice",
-              "text": "Abrí miHospital en tu navegador e iniciá sesión con tu propio usuario. Fijate qué efector aparece arriba a la derecha."
+              "text": "Abrí miHospital en tu navegador e iniciá sesión con tu propio usuario (el mismo usuario y contraseña que usás hoy para entrar al sistema de compras del hospital). Fijate qué efector aparece arriba a la derecha."
             }
           ],
           "quiz": [
@@ -401,7 +401,7 @@
             {
               "type": "prereq",
               "items": [
-                "Haber iniciado sesión en miHospital."
+                "Haber iniciado sesión en miHospital (con el mismo usuario y contraseña que usás hoy para entrar al sistema de compras del hospital)."
               ]
             },
             {
@@ -1742,7 +1742,7 @@
       "situation": "La sesión se cierra sola / me pide loguearme de nuevo",
       "description": "Estás usando el sistema y, sin haber cerrado sesión vos, te encontrás de nuevo en la pantalla de login.",
       "cause": "Vencimiento de sesión por inactividad — es el comportamiento típico de este tipo de sistemas web. No se confirmó el tiempo exacto durante el relevamiento.",
-      "solution": "Volvé a iniciar sesión con tu usuario y contraseña. No es un error ni significa que perdiste información ya guardada.",
+      "solution": "Volvé a iniciar sesión con tu usuario y contraseña (son los mismos que usás hoy para entrar al sistema de compras del hospital). No es un error ni significa que perdiste información ya guardada.",
       "goesTo": {
         "moduleId": "primeros-pasos",
         "lessonId": "ingresar"
