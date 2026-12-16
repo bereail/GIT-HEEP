@@ -169,7 +169,17 @@ body[data-tema-slug="mihospital"] {
 
 /* En el tema oscuro, el texto sobre el acento claro va oscuro. */
 body[data-tema-slug="mihospital"] .btn--primary,
-body[data-tema-slug="mihospital"] .btn--primary:hover { color: #0b1626; }
+body[data-tema-slug="mihospital"] .btn--primary:hover,
+body[data-tema-slug="mihospital"] .topbar__brand-mark,
+body[data-tema-slug="mihospital"] .chatbot-fab,
+body[data-tema-slug="mihospital"] .chatbot-panel__send,
+body[data-tema-slug="mihospital"] .chatbot-msg--usuario,
+body[data-tema-slug="mihospital"] .filter-chip.is-active,
+body[data-tema-slug="mihospital"] .diagram-tab.is-active,
+body[data-tema-slug="mihospital"] .lesson-row.is-done .lesson-row__check { color: #0b1626; }
+body[data-tema-slug="mihospital"] .breadcrumbs .sep { color: var(--text-faint); }
+body[data-tema-slug="mihospital"] .nav-link__progress { color: var(--text-muted); }
+body[data-tema-slug="mihospital"] .btn--subtle { color: var(--text); }
 body[data-tema-slug="mihospital"] .gr-avisos { border-color: #5a4521; }
 /* Componentes con colores fijos pensados para fondo claro: en el oscuro, texto claro. */
 body[data-tema-slug="mihospital"] .callout--tip { color: var(--text); }
