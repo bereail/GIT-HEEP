@@ -117,8 +117,10 @@
       <div class="step__body">
         <p class="step__explanation">{{ b.explanation }}</p>
         {% if b.image %}
-          <button type="button" class="step__image lightbox-trigger" data-src="{{ img_base }}/{{ b.image }}" data-alt="{{ b.alt }}">
-            <img src="{{ img_base }}/{{ b.image }}" alt="{{ b.alt }}" loading="lazy" />
+          {# Con «?v=» (fecha del archivo): si se cambia una captura, el navegador baja la nueva. #}
+          {% set src = url_for('static', filename=img_base.split('/static/', 1)[1] ~ '/' ~ b.image) if '/static/' in img_base else img_base ~ '/' ~ b.image %}
+          <button type="button" class="step__image lightbox-trigger" data-src="{{ src }}" data-alt="{{ b.alt }}">
+            <img src="{{ src }}" alt="{{ b.alt }}" loading="lazy" />
           </button>
           <div class="step__caption">{{ b.caption }} — <span class="solo-mouse">clic</span><span class="solo-tactil">tocá</span> para ampliar</div>
         {% elif b.diagram %}
