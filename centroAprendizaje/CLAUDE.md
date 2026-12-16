@@ -96,6 +96,20 @@ y `sh scripts/deploy_servidor.sh`.
   cada mañana entre los ítems nuevos y manda mail si aparecen. Corrido en local (copia previa
   `instance/antes-marcar-altas-pedidas-20261215.sqlite3`). **Falta correrlo en el servidor** después del deploy.
 
+15/12 (tarde, pasado al repo el 16/12): **Intendencia (llave «in»), planilla de altas armada.** Sale de la revisión
+final automática `control-altas-in.xlsx` (15/12 16:44, 100 artículos «para pedir el alta»), rechequeada contra el
+Catálogo WEB del 15/12 17:13 (18.339 ítems): **65 no necesitan alta** (código existente + Especificación) y **35 se
+cubren con 26 pedidos de alta**. Planilla: `timboDocumentacion/nomenclador/Intendencia_altas_15-12-2026.xlsx`
+(RESUMEN, REVISAR ANTES DE ENVIAR, NO ES DE NUESTRO SERVICIO, GRILLA PARA CARGAR, USAR CÓDIGO EXISTENTE, LOS 100
+ARTÍCULOS, PASO A PASO y las hojas originales). Se arma con `scripts/armar_altas_intendencia.py <catalogo.csv>
+<salida.xlsx>` desde `control_altas_intendencia_15-12-2026.json` (las hojas del control); las decisiones están en
+`USAR` y `ALTAS` del script. Muchas sugerencias automáticas estaban mal (lavandina → medicamento, machete → hojas
+de bisturí, extintores → carro para matafuegos, etc.) y se corrigieron. **Pendiente antes de enviar**: 90
+artículos quedaron «No es de nuestro servicio» sin que ningún otro servicio los tenga (muchos parecen de
+Intendencia: papel higiénico, toallas, bolsas, pilas…) — confirmar con el servicio; y decidir si las recargas de
+extintor las pide Intendencia o Mantenimiento. **Todavía no se pidió el alta** (no hay SDO ni está marcada en
+`/admin/solicitudes-faltantes`).
+
 ## Punto de retoma anterior (14/12/2026)
 
 14/12: **las 3 solicitudes del 03/12 (Lab Central 271, Biología Molecular 79, Microbiología 75 — 425
