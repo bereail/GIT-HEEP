@@ -37,10 +37,11 @@
 <div class="hero"><h1>¿Tenés un problema?</h1><p class="hero__desc">Tocá la situación que te pasó para ver por qué pasa y qué hacer.</p></div>
 <div class="input-wrap" style="margin:6px 0 14px;max-width:480px">
   <span class="input-wrap__icon">🔎</span>
-  <input class="input" id="filtro-problemas" type="search" aria-label="Buscar un problema" placeholder="Buscá tu problema. Ej.: firmar, contraseña..." />
+  <input class="input" id="filtro-problemas" type="search" aria-label="Buscar un problema" placeholder="Buscá tu problema. Ej.: {{ 'guardar' if tema.slug == 'mihospital' else 'firmar' }}, contraseña..." />
 </div>
 
-{% if grupos|length > 1 %}
+{# Los atajos a categorías solo sirven si hay más de una con nombre. #}
+{% if grupos|map('first')|select|list|length > 1 %}
 <nav class="glossary-jump" aria-label="Ir a la categoría">
   {% for categoria_libre, situaciones in grupos %}
     {% if categoria_libre %}<a href="#cat-{{ loop.index }}">{{ categoria_libre }}</a>{% endif %}

@@ -171,6 +171,11 @@ body[data-tema-slug="mihospital"] {
 body[data-tema-slug="mihospital"] .btn--primary,
 body[data-tema-slug="mihospital"] .btn--primary:hover { color: #0b1626; }
 body[data-tema-slug="mihospital"] .gr-avisos { border-color: #5a4521; }
+/* Capturas (casi blancas) un poco atenuadas sobre el fondo oscuro; al pasar
+   el mouse, con foco o ampliadas se ven con su brillo real. */
+body[data-tema-slug="mihospital"] .step__image img { filter: brightness(0.86); transition: filter var(--dur-fast) var(--ease); }
+body[data-tema-slug="mihospital"] .step__image:hover img,
+body[data-tema-slug="mihospital"] .step__image:focus-visible img { filter: none; }
 
 .tema-actualizado {
   margin: -8px 0 20px;
