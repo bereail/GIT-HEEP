@@ -5,6 +5,12 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
 
+16/12 (noche): **Videos de capacitación suman «resumen»** — campo de texto libre (`VideoCapacitacion.resumen`,
+migración `c4d5e6f7a8b9`, solo agrega la columna), una pregunta clave o ítem importante por línea. Se muestra
+como lista («Lo importante de este video») en `/admin/videos` y en el público `/recursos/videos`
+(`resumen_items` en el modelo separa por líneas y descarta las vacías). Pensado para que alguien decida si le
+sirve mirar el video entero sin tener que arrancarlo (criterio de la usuaria: breve y accionable).
+
 16/12 (tarde): **cuatro cosas nuevas, deployadas** (ver «Deploy» más abajo) — 217/217 tests OK:
 - **Videos de capacitación**: modelo `VideoCapacitacion` + admin `/admin/videos` (subir/listar/borrar,
   solo mp4/webm/mov) + público `/recursos/videos`. Archivos en `app/static/video/capacitacion/`

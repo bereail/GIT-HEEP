@@ -927,6 +927,7 @@ def videos():
         archivo = request.files.get("archivo")
         titulo = (request.form.get("titulo") or "").strip()
         descripcion = (request.form.get("descripcion") or "").strip()
+        resumen = (request.form.get("resumen") or "").strip()
         tema_id = request.form.get("tema_id") or None
         if not archivo or not archivo.filename:
             flash("Elegí un archivo de video para subir.", "error")
@@ -940,8 +941,8 @@ def videos():
                 nombre = secure_filename(f"{datetime.now(timezone.utc):%Y%m%d%H%M%S}_{archivo.filename}")
                 archivo.save(os.path.join(_carpeta_videos(), nombre))
                 db.session.add(VideoCapacitacion(
-                    titulo=titulo, descripcion=descripcion or None, nombre_archivo=nombre,
-                    tema_id=int(tema_id) if tema_id else None,
+                    titulo=titulo, descripcion=descripcion or None, resumen=resumen or None,
+                    nombre_archivo=nombre, tema_id=int(tema_id) if tema_id else None,
                 ))
                 db.session.commit()
                 flash(f"Video '{titulo}' subido.", "ok")

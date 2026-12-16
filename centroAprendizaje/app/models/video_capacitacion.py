@@ -16,8 +16,16 @@ class VideoCapacitacion(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     titulo = db.Column(db.String(200), nullable=False)
     descripcion = db.Column(db.String(500))
+    resumen = db.Column(db.Text)
     nombre_archivo = db.Column(db.String(255), nullable=False)
     tema_id = db.Column(db.Integer, db.ForeignKey("temas.id"), nullable=True, index=True)
     subido_en = db.Column(db.DateTime, default=_ahora, index=True)
 
     tema = db.relationship("Tema")
+
+    @property
+    def resumen_items(self):
+        """Cada línea no vacía del resumen, como lista de ítems para mostrar."""
+        if not self.resumen:
+            return []
+        return [linea.strip() for linea in self.resumen.splitlines() if linea.strip()]

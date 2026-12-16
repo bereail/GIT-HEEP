@@ -14,6 +14,12 @@
     <video controls preload="metadata" style="width:100%;border-radius:8px" src="{{ url_for('static', filename='video/capacitacion/' + v.nombre_archivo) }}"></video>
     <h3 style="margin:10px 0 2px">{{ v.titulo }}</h3>
     {% if v.descripcion %}<p class="text-muted" style="margin:0">{{ v.descripcion }}</p>{% endif %}
+    {% if v.resumen_items %}
+    <p class="text-muted" style="margin:8px 0 2px;font-size:13px;font-weight:600">Lo importante de este video</p>
+    <ul style="margin:0;padding-left:18px;font-size:14px">
+      {% for item in v.resumen_items %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+    {% endif %}
     {% if v.tema %}<p class="text-muted" style="margin:4px 0 0;font-size:13px">{{ v.tema.icono }} {{ v.tema.nombre }}</p>{% endif %}
   </article>
   {% endfor %}

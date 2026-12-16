@@ -41,6 +41,28 @@ def test_subir_video_lo_deja_disponible_en_recursos(admin_client, app, carpeta_v
     assert b"Co\xc3\xb3mo cargar un pliego" in publico.data or "Cómo cargar un pliego".encode() in publico.data
 
 
+def test_resumen_queda_guardado_como_lista_de_items(admin_client, app, carpeta_videos):
+    admin_client.post(
+        "/admin/videos",
+        data={
+            "titulo": "Nomenclador de artículos",
+            "resumen": "¿Qué es el Catálogo WEB?\n\n¿Cómo pido un alta?  \n¿Qué hago si no encuentro el artículo?",
+            "archivo": (_mp4_falso(), "nomenclador.mp4"),
+        },
+        content_type="multipart/form-data", follow_redirects=True,
+    )
+    with app.app_context():
+        video = VideoCapacitacion.query.one()
+        assert video.resumen_items == [
+            "¿Qué es el Catálogo WEB?",
+            "¿Cómo pido un alta?",
+            "¿Qué hago si no encuentro el artículo?",
+        ]
+
+    publico = admin_client.get("/recursos/videos")
+    assert "¿Cómo pido un alta?".encode() in publico.data
+
+
 def test_solo_se_aceptan_extensiones_de_video(admin_client, carpeta_videos):
     admin_client.post(
         "/admin/videos",
