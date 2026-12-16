@@ -7,6 +7,12 @@
   <p class="hero__desc">{{ tema.descripcion }}</p>
 </div>
 
+{% if fecha_contenido %}
+<section class="tema-actualizado" aria-label="Actualización del contenido">
+  <span aria-hidden="true">🗓️</span> Contenido de {{ tema.nombre }} actualizado al <b>{{ fecha_contenido }}</b>
+</section>
+{% endif %}
+
 <form class="ask-box js-preguntar-form" autocomplete="off">
   <label class="ask-box__label" for="ask-box-input">¿Qué necesitás hacer?</label>
   <div class="ask-box__row">

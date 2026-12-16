@@ -265,7 +265,8 @@ def ver_tema(tema_slug):
     modulos = [c for c in tema.categorias if c.slug != "documentacion-oficial"]
     modulos.sort(key=lambda c: orden.index(c.slug) if c.slug in orden else len(orden))
     return render_template("tema_inicio.html", tema=tema, modulos=modulos,
-                           sugerencias=buscador.sugerencias_iniciales(tema, 6))
+                           sugerencias=buscador.sugerencias_iniciales(tema, 6),
+                           fecha_contenido=current_app.config.get("FECHAS_CONTENIDO", {}).get(tema.slug))
 
 
 def _en_corto(tutorial, largo=230):

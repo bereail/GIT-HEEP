@@ -9,19 +9,39 @@ from app.extensions import db, migrate
 csrf = CSRFProtect()
 
 
-def _version_sistema():
-    """Fecha del último commit desplegado («YYYY/MM/DD HH:MM»), para mostrar
-    en el topbar. Se toma de git (nunca queda desactualizada a mano); si no
-    hay git disponible (por ejemplo en un entorno de test), queda vacía."""
+def _fecha_ultimo_commit(formato, *rutas):
+    """Fecha del último commit (de todo el repo, o solo de `rutas`) según
+    `formato`. Se toma de git (nunca queda desactualizada a mano); si no hay
+    git disponible (por ejemplo en un entorno de test), queda vacía."""
     try:
         salida = subprocess.run(
-            ["git", "log", "-1", "--format=%cd", "--date=format:%Y/%m/%d %H:%M"],
+            ["git", "log", "-1", "--format=%cd", f"--date=format:{formato}", "--", *rutas],
             cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
             capture_output=True, text=True, timeout=5, check=True,
         )
         return salida.stdout.strip()
     except (OSError, subprocess.SubprocessError):
         return ""
+
+
+def _version_sistema():
+    """Fecha del último commit desplegado («YYYY/MM/DD HH:MM»), para el topbar."""
+    return _fecha_ultimo_commit("%Y/%m/%d %H:%M")
+
+
+# El contenido de cada tema sale de su JSON: la fecha de su último commit es
+# «Contenido actualizado al …» en la portada del tema (aparte de la versión
+# del sistema, que cambia con cualquier deploy).
+CONTENIDO_POR_TEMA = {
+    "mihospital": "scripts/content_mihospital.json",
+    "timbo-compras": "scripts/content_timbo_compras.json",
+    "timbo-expedientes": "scripts/content_timbo_expedientes.json",
+}
+
+
+def _fechas_contenido():
+    fechas = {slug: _fecha_ultimo_commit("%d/%m/%Y", ruta) for slug, ruta in CONTENIDO_POR_TEMA.items()}
+    return {slug: f for slug, f in fechas.items() if f}
 
 
 def create_app(test_config=None):
@@ -39,6 +59,7 @@ def create_app(test_config=None):
     # Se calcula una sola vez al iniciar (no en cada pedido): correr git de
     # más no tiene sentido si el commit desplegado no cambia hasta el próximo reinicio.
     version_sistema = _version_sistema()
+    app.config["FECHAS_CONTENIDO"] = _fechas_contenido()
 
     @app.context_processor
     def _inyectar_version():
