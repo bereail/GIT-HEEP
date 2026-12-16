@@ -16,6 +16,7 @@ import unicodedata
 from flask import url_for
 from markupsafe import escape
 
+from app import TEMAS_CON_GLOSARIO_PROPIO
 from app.models import Categoria, EntradaGlosario, EquivalenciaArticulo, Situacion, Tarea, Tutorial
 
 # Palabras muy frecuentes en preguntas en lenguaje natural ("¿Qué es el
@@ -154,7 +155,9 @@ def construir_indice(tema, con_nomenclador=True):
             "kind": "Glosario",
             "title": termino.termino,
             "subtitle": termino.definicion,
-            "url": url_for("ui.recursos_glosario", tema=tema.nombre, q=termino.termino),
+            "url": url_for("ui.ver_glosario", tema_slug=tema.slug, q=termino.termino)
+            if tema.slug in TEMAS_CON_GLOSARIO_PROPIO
+            else url_for("ui.recursos_glosario", tema=tema.nombre, q=termino.termino),
             "texto": normalizar(f"{termino.termino} {termino.definicion}"),
             "peso": 1,
             "ref": termino,
@@ -475,7 +478,7 @@ def armar_respuesta_chatbot(entrada):
         termino: EntradaGlosario = ref
         return {
             "html": f"<b>{escape(termino.termino)}:</b> {escape(termino.definicion)}",
-            "url": url_for("ui.ver_glosario", tema_slug=termino.tema.slug),
+            "url": url_for("ui.ver_glosario", tema_slug=termino.tema.slug, q=termino.termino),
             "link_texto": "Ver en el Glosario →",
         }
 

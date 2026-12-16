@@ -12,7 +12,7 @@
     </span>
     {% if not s.verificado %}<span class="badge badge--unverified" title="Esta respuesta todavía no está confirmada oficialmente">🟡 Sin confirmar</span>{% endif %}
   </summary>
-  <div class="situation-card__body">
+  <div class="situation-card__body" data-glosario-tema>
   {% if s.causa %}
   <div class="situation-card__label">Por qué pasa</div>
   <div class="situation-card__text">{{ s.causa }}</div>

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Glosario — {{ tema.nombre }}{% endblock %}
+
+{% block contenido %}
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep">/</span>Glosario
+</nav>
+<div class="hero"><h1>Glosario</h1><p class="hero__desc">Qué significa cada término que vas a ver en {{ tema.nombre }}.</p></div>
+<div class="input-wrap" style="margin:6px 0 14px;max-width:480px">
+  <span class="input-wrap__icon">🔎</span>
+  <input class="input" id="filtro-glosario" type="search" aria-label="Buscar un término" placeholder="Buscá un término. Ej.: efector, PACS..." />
+</div>
+
+<div class="glossary-grid">
+{% for e in terminos %}
+  <article class="card glossary-item" id="t-{{ loop.index }}" data-filtro="{{ (e.termino ~ ' ' ~ e.definicion ~ ' ' ~ (e.modulo or '')) | lower }}">
+    <div class="glossary-item__term">{{ e.termino }}</div>
+    <div class="glossary-item__def">{{ e.definicion }}</div>
+    {% if e.uso %}<div class="glossary-item__meta">📍 {{ e.uso }}</div>{% endif %}
+    {% if e.modulo %}<div class="glossary-item__meta">Módulo: {{ e.modulo }}</div>{% endif %}
+  </article>
+{% endfor %}
+</div>
+
+<div class="empty-state" id="sin-resultados" {{ '' if not terminos else 'style=display:none' }}>
+  <div class="empty-state__icon">📖</div>{{ 'No encontramos ese término.' if terminos else 'Todavía no hay términos cargados.' }}
+  <a href="{{ url_for('ui.consulta_nueva', tema_slug=tema.slug, contexto='Glosario') }}">Preguntanos qué significa →</a>
+</div>
+{% endblock %}
+
+{% block script_pagina %}
+<script nonce="{{ csp_nonce }}">
+  (function () {
+    var input = document.getElementById('filtro-glosario');
+    var items = Array.prototype.slice.call(document.querySelectorAll('.glossary-item[data-filtro]'));
+    var vacio = document.getElementById('sin-resultados');
+    function aplicar() {
+      var q = input.value.trim().toLowerCase();
+      var alguno = false;
+      items.forEach(function (it) {
+        var visible = !q || it.dataset.filtro.indexOf(q) !== -1;
+        it.style.display = visible ? '' : 'none';
+        alguno = alguno || visible;
+      });
+      vacio.style.display = alguno ? 'none' : '';
+    }
+    // Desde el buscador o el chatbot llega con ?q=<término>.
+    var pedido = new URLSearchParams(location.search).get('q');
+    if (pedido) input.value = pedido;
+    input.addEventListener('input', aplicar);
+    if (items.length) aplicar();
+  })();
+</script>
+{% endblock %}

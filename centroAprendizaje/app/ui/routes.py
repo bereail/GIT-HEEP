@@ -19,7 +19,7 @@ from flask import (
     url_for,
 )
 
-from app import csrf, recursos
+from app import TEMAS_CON_GLOSARIO_PROPIO, csrf, recursos
 from app.extensions import db
 from app.models import Categoria, Consulta, EquivalenciaArticulo, Feedback, MensajeConsulta, Tema, Tutorial
 from app.models.consulta import ESTADOS_CONSULTA, TIPOS_CONSULTA
@@ -378,10 +378,16 @@ def ver_problemas(tema_slug):
 
 @ui_bp.route("/temas/<tema_slug>/glosario")
 def ver_glosario(tema_slug):
-    # Hay un solo glosario: el Diccionario de Recursos, que junta el de todos
-    # los temas. El enlace viejo de cada tema lleva ahí, ya filtrado.
+    # Los temas con glosario propio (miHospital) tienen su página. Los de
+    # TIMBÓ van al Diccionario de Recursos, que junta el de todos, ya filtrado.
     tema = _tema_o_404(tema_slug)
-    return redirect(url_for("ui.recursos_glosario", tema=tema.nombre))
+    if tema.slug not in TEMAS_CON_GLOSARIO_PROPIO:
+        return redirect(url_for("ui.recursos_glosario", tema=tema.nombre, q=request.args.get("q")))
+    # Son pocos términos: lista alfabética con el módulo de cada uno (agrupar
+    # por módulo deja grupos de uno o dos).
+    terminos = sorted((e for e in tema.entradas_glosario if e.verificado),
+                      key=lambda e: e.termino.replace('"', "").lower())
+    return render_template("glosario_tema.html", tema=tema, terminos=terminos)
 
 
 @ui_bp.route("/temas/<tema_slug>/equivalencias")

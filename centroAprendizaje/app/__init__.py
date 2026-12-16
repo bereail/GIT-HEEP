@@ -1,4 +1,5 @@
 import os
+import re
 import subprocess
 
 from flask import Flask, render_template
@@ -37,6 +38,18 @@ CONTENIDO_POR_TEMA = {
     "timbo-compras": "scripts/content_timbo_compras.json",
     "timbo-expedientes": "scripts/content_timbo_expedientes.json",
 }
+
+
+# Temas con glosario propio (página propia y términos que se explican dentro
+# del texto). Los de TIMBÓ usan el Diccionario de Recursos.
+TEMAS_CON_GLOSARIO_PROPIO = {"mihospital"}
+
+
+def nombres_del_termino(termino):
+    """Cómo puede aparecer un término en el texto: sin comillas ni aclaración
+    entre paréntesis, y cada variante de «A / B» por separado."""
+    limpio = re.sub(r"\s*\([^)]*\)", "", termino.replace('"', "")).strip()
+    return [n.strip() for n in limpio.split(" / ") if len(n.strip()) >= 3]
 
 
 def _fechas_contenido():
@@ -132,6 +145,18 @@ def create_app(test_config=None):
         """Lista mínima [{slug}, ...] que progreso.js necesita para calcular
         el % de avance de una categoría leyendo localStorage."""
         return [{"slug": t.slug} for t in categoria.tutoriales]
+
+    @app.template_global()
+    def glosario_tema_para_js(tema):
+        """Términos verificados del glosario propio del tema, para explicarlos
+        dentro del texto. Vacío si el tema no tiene glosario propio."""
+        if not tema or tema.slug not in TEMAS_CON_GLOSARIO_PROPIO:
+            return []
+        return [
+            {"termino": e.termino, "nombres": nombres_del_termino(e.termino),
+             "definicion": e.definicion, "modulo": e.modulo or ""}
+            for e in tema.entradas_glosario if e.verificado
+        ]
 
     @app.template_global()
     def categorias_para_js(tema):

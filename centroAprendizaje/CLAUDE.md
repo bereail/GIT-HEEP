@@ -7,7 +7,16 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
 
-16/12 (tarde, pusheado a `main`, **sin deployar**): **miHospital separado de TIMBÓ** (`47b9fff`, `36580c0`,
+16/12 (noche): **deployado `015e6e3`** (147/147; las 3 situaciones de TIMBÓ ya no están en miHospital y sí en
+TIMBÓ Expedientes, verificado en producción). Después, **glosario propio de miHospital** (aprobado por la
+usuaria): página `/temas/mihospital/glosario` (los 20 términos de `GLOSSARY` del JSON, con buscador; vuelve
+«Glosario» al menú lateral) y términos explicados dentro del texto (`static/js/glosario-tema.js`: primera
+aparición por lección o por situación, se abre al tocar/pasar el mouse). Qué temas lo tienen:
+`TEMAS_CON_GLOSARIO_PROPIO` en `app/__init__.py`; los de TIMBÓ siguen yendo al Diccionario. También capturas
+atenuadas (brillo 0.86) en miHospital. Revisión en celular (390px): sin desbordes; opcionales pendientes:
+chips de sugerencias ~30px (llevar a 44), botón del asistente tapa la última línea, «clic para ampliar» en táctil.
+
+16/12 (tarde): **miHospital separado de TIMBÓ** (`47b9fff`, `36580c0`,
 `51d535e`; aprobado por la usuaria mirándolo en local):
 - Portada de cada tema: recuadro «Contenido de <tema> actualizado al DD/MM/AAAA» = fecha del último commit de su
   JSON (`CONTENIDO_POR_TEMA` en `app/__init__.py`; Claves y Consultas no tiene JSON: sin fecha). La versión del
@@ -16,7 +25,7 @@ en `README.md`; acá va lo que no se deduce del código.
   fuentes propias). Todo por variables en `body[data-tema-slug="mihospital"]` en `styles.css`. TIMBÓ no cambió
   (pedido explícito: «timbo dejalo como está»).
 - **En miHospital no se ve nada de TIMBÓ** (pedido explícito): sin menú Recursos, Novedades de TIMBÓ, Recursos,
-  Glosario ni «Qué significa…» (el glosario es solo de Compras). 3 situaciones de TIMBÓ que estaban en miHospital
+  ni «Qué significa…» (ese diccionario es de Compras; miHospital tiene su propio glosario). 3 situaciones de TIMBÓ que estaban en miHospital
   (permisos/curso de Administrador Local ×2, videos en YouTube) pasaron a TIMBÓ (Expedientes) en
   `scripts/importar_faq_chats.py`, que además las borra de miHospital. Verificado recorriendo las 38 páginas.
 - **Al deployar: correr también `scripts/importar_faq_chats.py` en el servidor**, si no las 3 siguen en miHospital.

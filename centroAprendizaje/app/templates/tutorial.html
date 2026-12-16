@@ -13,7 +13,7 @@
   <div>{{ badge_dificultad(tutorial.dificultad) }} <span class="badge badge--neutral">⏱ {{ tutorial.minutos }} min</span></div>
 </div>
 
-<div class="section" id="bloques-tutorial">
+<div class="section" id="bloques-tutorial" data-glosario-tema>
   {% set img_base = url_for('static', filename='img/' + tema.slug) %}
   {% set pdf_base = url_for('static', filename='docs/' + tema.slug) %}
   {# Lo esencial primero: hasta el último paso. Lo que viene después (consejos,

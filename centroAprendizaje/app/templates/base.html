@@ -36,7 +36,8 @@
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_tema' else '' }}" href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}"><span class="nav-link__icon">🏠</span>Guía rápida</a>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_tareas' else '' }}" href="{{ url_for('ui.ver_tareas', tema_slug=tema.slug) }}"><span class="nav-link__icon">🔎</span>Quiero hacer...</a>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_problemas' else '' }}" href="{{ url_for('ui.ver_problemas', tema_slug=tema.slug) }}"><span class="nav-link__icon">🩹</span>Tengo un problema</a>
-        {% if tema.slug != 'mihospital' %}<a class="nav-link" href="{{ url_for('ui.recursos_glosario', tema=tema.nombre) }}"><span class="nav-link__icon">📖</span>Glosario</a>{% endif %}
+        {% if tema.slug == 'mihospital' %}<a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_glosario' else '' }}" href="{{ url_for('ui.ver_glosario', tema_slug=tema.slug) }}"><span class="nav-link__icon">📖</span>Glosario</a>
+        {% else %}<a class="nav-link" href="{{ url_for('ui.recursos_glosario', tema=tema.nombre) }}"><span class="nav-link__icon">📖</span>Glosario</a>{% endif %}
         {% if tema.equivalencias_articulos %}
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_equivalencias' else '' }}" href="{{ url_for('ui.ver_equivalencias', tema_slug=tema.slug) }}"><span class="nav-link__icon">🔄</span>Nomenclador de artículos</a>
         {% endif %}
@@ -136,5 +137,16 @@
   <script type="application/json" id="topes-datos" nonce="{{ csp_nonce }}">{{ topes | tojson }}</script>
   <script type="application/json" id="enlaces-datos" nonce="{{ csp_nonce }}">{{ enlaces_oficiales | tojson }}</script>
   <script src="{{ url_for('static', filename='js/topes.js') }}"></script>
+  {% set glosario_tema = glosario_tema_para_js(tema) if tema else [] %}
+  {% if glosario_tema %}
+  {# Glosario propio del tema: la primera vez que aparece un término en la lección o en «Tengo un problema», se explica sin salir de la página. #}
+  <script type="application/json" id="glosario-tema-datos" nonce="{{ csp_nonce }}">{{ glosario_tema | tojson }}</script>
+  <div class="rec-popover" id="glosario-popover" role="dialog" aria-modal="false" aria-labelledby="glosario-popover-titulo" hidden>
+    <button type="button" class="rec-popover__cerrar" aria-label="Cerrar">×</button>
+    <div class="rec-popover__cuerpo"></div>
+    <a class="rec-popover__mas" href="{{ url_for('ui.ver_glosario', tema_slug=tema.slug) }}">Ver el glosario completo →</a>
+  </div>
+  <script src="{{ url_for('static', filename='js/glosario-tema.js') }}"></script>
+  {% endif %}
 </body>
 </html>
