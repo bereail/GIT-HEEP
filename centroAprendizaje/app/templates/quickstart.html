@@ -19,10 +19,16 @@
         <span class="lesson-row__title">{{ loop.index }}. {{ paso.titulo }}</span>
       </a>
     {% elif paso.situacion %}
-      <a class="lesson-row" href="{{ url_for('ui.ver_problemas', tema_slug=tema.slug) }}">
+      <a class="lesson-row" href="{{ url_for('ui.ver_problemas', tema_slug=tema.slug, _anchor='s-' ~ paso.situacion.slug) }}">
         <span class="lesson-row__check" aria-hidden="true">✓</span>
         <span class="lesson-row__title">{{ loop.index }}. {{ paso.titulo }}</span>
       </a>
+    {% elif paso.descripcion %}
+      {# Paso informativo: no lleva a otra página, se despliega acá. #}
+      <details class="lesson-row lesson-row--info">
+        <summary><span class="lesson-row__check" aria-hidden="true">✓</span><span class="lesson-row__title">{{ loop.index }}. {{ paso.titulo }}</span><span class="lesson-row__flecha" aria-hidden="true">▾</span></summary>
+        <p class="lesson-row__desc">{{ paso.descripcion }}</p>
+      </details>
     {% else %}
       <div class="lesson-row">
         <span class="lesson-row__check" aria-hidden="true">✓</span>

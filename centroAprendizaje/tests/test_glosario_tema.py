@@ -38,3 +38,13 @@ def test_los_otros_temas_siguen_yendo_al_diccionario(client):
     r = client.get("/temas/demo/glosario?q=OC")
     assert r.status_code == 302 and "/recursos/glosario" in r.headers["Location"] and "q=OC" in r.headers["Location"]
     assert "glosario-tema-datos" not in client.get("/temas/demo/problemas").get_data(as_text=True)
+
+
+def test_paso_informativo_de_la_ruta_guiada_se_despliega(app, client):
+    from app.models import PasoIntroductorio
+    with app.app_context():
+        tema = Tema.query.filter_by(slug="demo").first()
+        db.session.add(PasoIntroductorio(tema_id=tema.id, orden=0, titulo="Conocer el sistema", descripcion="Para qué sirve."))
+        db.session.commit()
+    html = client.get("/temas/demo/quickstart").get_data(as_text=True)
+    assert 'class="lesson-row lesson-row--info"' in html and "Para qué sirve." in html
