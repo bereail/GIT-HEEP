@@ -145,15 +145,26 @@ def _pedido_de_sesion(clave):
     return {**datos, "renglones": renglones, "total": Decimal(datos["total"])}
 
 
-def _subir_pedido(plantilla, clave):
+def _subir_pedido(plantilla, clave, *, validar_extension=False, limpiar_al_cargar=False):
     from app.services import formularios_lc as fl
 
     if request.method == "GET":
-        return render_template(plantilla, error=None, pedido=_pedido_de_sesion(clave))
+        # `limpiar_al_cargar`: al entrar o refrescar la página, arranca en
+        # blanco en vez de mostrar el pedido de una visita anterior (la
+        # sesión sigue viva para las descargas, pero la pantalla no debe
+        # quedar pegada a un resultado viejo).
+        pedido = None if limpiar_al_cargar else _pedido_de_sesion(clave)
+        return render_template(plantilla, error=None, pedido=pedido)
 
     archivo = request.files.get("reporte_pedido")
     if not archivo or not archivo.filename:
         return render_template(plantilla, error="Subí el Reporte de Pedido (.html).", pedido=None)
+    if validar_extension and not archivo.filename.lower().endswith((".html", ".htm")):
+        return render_template(
+            plantilla,
+            error="El archivo tiene que ser el Reporte de Pedido en formato .html (el que exporta el sistema de pedidos). No se aceptan PDF, Word ni Excel.",
+            pedido=None,
+        )
     try:
         datos = fl.parsear_reporte_pedido(archivo.read())
     except fl.ErrorReportePedido as e:
@@ -175,7 +186,7 @@ def _descargar_lc12():
 
 @ui_bp.route("/formularios", methods=["GET", "POST"])
 def formularios_lc():
-    return _subir_pedido("formularios.html", "formularios_pedido")
+    return _subir_pedido("formularios.html", "formularios_pedido", validar_extension=True, limpiar_al_cargar=True)
 
 
 @ui_bp.route("/formularios/lc01.docx")

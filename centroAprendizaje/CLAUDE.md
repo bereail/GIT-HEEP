@@ -1,11 +1,42 @@
 # Centro de Aprendizaje — memoria del proyecto
 
-**Última actualización: 2026/12/16 12:33**
+**Última actualización: 2026/12/16 12:54**
 
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
+
+16/12 (noche, sin deployar todavía — PENDIENTE: pushear y correr `deploy_servidor.sh`): **/formularios
+confirmado de punta a punta y con dos protecciones nuevas** (alcance explícitamente limitado a
+`/formularios`; `/neumo` queda sin tocar, comparte `_subir_pedido()` pero con los flags en `False`):
+- **Validación real de formato**: si el archivo subido no termina en `.html`/`.htm`,
+  `_subir_pedido(..., validar_extension=True)` corta antes de intentar parsear y muestra «El archivo
+  tiene que ser el Reporte de Pedido en formato .html… No se aceptan PDF, Word ni Excel.» — antes
+  dependía de que el parser fallara solo (funcionaba, pero con un mensaje genérico). Aclaración del
+  mismo texto agregada también como texto visible debajo de la zona de arrastre en `formularios.html`
+  (pedido explícito de la usuaria: que **se vea** que el único formato aceptado es `.html`).
+- **La pantalla se resetea entera al refrescar** (`limpiar_al_cargar=True`): antes, un GET a
+  `/formularios` (ej. F5) seguía mostrando el pedido de la visita anterior porque leía
+  `_pedido_de_sesion()` también en el método GET. Ahora en GET siempre arranca en blanco — la sesión
+  sigue viva por debajo (las descargas de LC-01/LC-03 andan igual sin volver a subir nada), pero la
+  pantalla no quedó pegada a un resultado viejo.
+- **Confirmado el fix del 502 con un archivo real, no solo el test sintético de 300 filas con
+  monkeypatch que ya existía** (ese test se mantuvo, sigue siendo válido): se armó un Reporte de
+  Pedido de 400 renglones duplicando de verdad la estructura HTML de `tests/datos/pedido_1999_bioingenieria.html`
+  (mismas etiquetas `<tbody>/<tr>/<td class="numero">`, no un dict armado a mano) y se subió por HTTP
+  real contra el servidor local: `Set-Cookie` de ~220 bytes (nada de 502), y los `.docx` descargados
+  se abrieron con `python-docx` con 407 y 421 filas de tabla respectivamente — sin corrupción.
+  Repetido además **en un Chrome real** (no curl): un `File` construido con los bytes exactos del
+  archivo real (`windows-1252`) subido al input oculto vía `DataTransfer` + evento `change`, igual
+  que haría un usuario arrastrando el archivo — el pedido se procesó bien («Pedido N.º 1999 listo —
+  3 renglones») y mostró los botones de descarga. (Ojo para la próxima vez que se quiera simular una
+  subida de archivo por JS: construir el `File` desde un string JS con `new File([texto], ...)` lo
+  re-codifica como UTF-8 y rompe los caracteres `º/ñ/í` al decodificarse como windows-1252 del lado
+  del servidor — hay que usar los bytes crudos del archivo, no un string.)
+- Tests nuevos en `tests/test_formularios_lc.py`: `test_formularios_rechaza_archivo_que_no_es_html` y
+  `test_formularios_refresca_en_blanco_pero_neumo_no` (este último confirma explícitamente que
+  `/neumo` NO cambió de comportamiento). 221/221 tests OK.
 
 16/12 (noche, sin deployar todavía): **dos cosas chicas más** —
 - **Aclaración de credenciales en miHospital**: bloque `tip` nuevo en la lección `ingresar` (primeros

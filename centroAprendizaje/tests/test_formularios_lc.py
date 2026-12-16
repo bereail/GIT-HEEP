@@ -55,6 +55,28 @@ def test_formularios_sin_pedido_vuelve_a_subir(client):
     assert r.headers["Location"].endswith("/formularios")
 
 
+def test_formularios_rechaza_archivo_que_no_es_html(client):
+    r = client.post("/formularios", data={"reporte_pedido": (io.BytesIO(b"%PDF-1.4 esto no es un reporte"), "pedido.pdf")},
+                    content_type="multipart/form-data")
+    assert r.status_code == 200
+    assert "tiene que ser el Reporte de Pedido en formato .html" in r.get_data(as_text=True)
+
+
+def test_formularios_refresca_en_blanco_pero_neumo_no(client):
+    """Pedido explícito de la usuaria: al volver a /formularios (ej. F5), la
+    pantalla tiene que arrancar en blanco, no seguir mostrando el pedido de
+    la visita anterior. /neumo no se tocó: mantiene el comportamiento viejo."""
+    _subir(client, "/formularios", "pedido_1999_bioingenieria.html")
+    r = client.get("/formularios")
+    assert "Pedido N.º 1999 listo" not in r.get_data(as_text=True)
+    # pero la sesión sigue viva: las descargas siguen andando sin volver a subir
+    assert client.get("/formularios/lc01.docx").status_code == 200
+
+    _subir(client, "/neumo", "pedido_2149_oxigenoterapia.html")
+    r = client.get("/neumo")
+    assert "listo" in r.get_data(as_text=True)
+
+
 def test_pedido_grande_no_infla_la_cookie_de_sesion(client, monkeypatch):
     """Regresión: un pedido con muchos renglones guardado entero en la cookie
     de sesión hacía que nginx cortara la respuesta con 502 (header de
