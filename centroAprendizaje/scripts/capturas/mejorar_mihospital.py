@@ -22,25 +22,17 @@ GAP = 6
 
 # Cada captura: lista de filas; cada fila, lista de zonas (x1, y1, x2, y2).
 ZONAS = {
-    # Formulario de ingreso y, abajo, el pie (Mesa de ayuda y versión).
-    "login.jpg": [[(330, 15, 740, 150)], [(395, 474, 670, 506)]],
-    # Barra superior (logo y menú a la izquierda, íconos y efector a la derecha), las tarjetas de la
-    # izquierda con el menú lateral y las de la derecha con Accesos externos (sin cortar el logo del centro).
-    "home.jpg": [[(0, 0, 250, 30), (880, 0, 1046, 30)], [(0, 30, 478, 130)], [(532, 75, 1046, 170)]],
-    # Los dos paneles: Buscador de Pacientes y Altas del Día.
-    "pacientes-inicio.jpg": [[(18, 38, 532, 78)], [(532, 38, 1046, 78)]],
-    # La tabla de resultados en dos mitades (Nombre…Sexo / Sexo…Obra Social).
-    "pacientes-resultado.jpg": [[(18, 15, 540, 116)], [(500, 15, 1046, 116)]],
-    # Panel fijo de la izquierda, las pestañas y el comienzo de Datos Personales.
-    "pacientes-ficha.jpg": [[(18, 40, 525, 232)]],
-    # Columnas Sala…Reservadas, la fórmula del pie y la columna Acciones («Ingresar»).
-    "salas.jpg": [[(18, 40, 700, 218), (996, 40, 1046, 218)]],
-    # Accesos y alertas (mitad izquierda) y la parte derecha de los accesos (Informes, Nomenclador).
-    "quirofano-inicio.jpg": [[(18, 40, 535, 440)], [(530, 40, 1046, 125)]],
-    # Columna izquierda de la Ficha de la Cirugía hasta Datos Presuntivos.
-    "nueva-cirugia.jpg": [[(18, 15, 530, 515)]],
-    # Nombres de los módulos y, a la derecha, «+ Nuevo» y «Desactivar Módulo».
-    "modulos-habilitados.jpg": [[(18, 38, 300, 168), (900, 38, 1046, 168)]],
+    # Sin pegar pedazos (la usuaria lo vio «horrible»): un solo recorte por
+    # captura, de la zona que explica la lección.
+    "login.jpg": [[(0, 0, 1046, 496)]],  # foto de fondo: entera, sin el borde blanco
+    "home.jpg": [[(0, 0, 1046, 170)]],
+    "pacientes-inicio.jpg": [[(18, 22, 532, 80)]],  # el Buscador de Pacientes
+    "pacientes-resultado.jpg": [[(18, 15, 760, 118)]],  # la tabla (Nombre … Nro. H.C.)
+    "pacientes-ficha.jpg": [[(18, 40, 525, 232)]],  # panel fijo, pestañas y Datos Personales
+    "salas.jpg": [[(18, 40, 700, 218)]],  # Sala … Reservadas y la fórmula
+    "quirofano-inicio.jpg": [[(18, 40, 535, 440)]],  # accesos y alertas
+    "nueva-cirugia.jpg": [[(18, 15, 530, 515)]],  # Ficha de la Cirugía
+    "modulos-habilitados.jpg": [[(18, 38, 1046, 168)]],
 }
 
 
