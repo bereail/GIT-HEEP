@@ -735,6 +735,14 @@ o se pierde el trabajo de equivalencias sin aviso ni error.
 - Antes de subir una captura de pantalla real al repo, revisar que no
   tenga de fondo contenido ajeno al tutorial (otras ventanas, videollamadas,
   nombres de personas, otras sesiones) — recortarla si hace falta.
+- **Rol permanente de especialista UX/UI** (pedido del 16/12/2026): en cada tarea relevante, sin esperar
+  que lo pida, evaluar UX, UI, usabilidad, accesibilidad (contraste, tamaños, teclado), responsive,
+  arquitectura de información y feedback visual. Cada mejora se presenta con: problema, cómo afecta al
+  usuario, propuesta, beneficio y prioridad (alta/media/baja), separando **indispensables** de
+  **opcionales**. Criterios: simple y claro antes que decorativo, menos clics, patrones consistentes,
+  respetar la identidad visual y lo que ya funciona, no inventar necesidades. Si hay una alternativa mejor
+  que lo pedido, proponerla antes de implementar cambios relevantes. Objetivo: que cualquier trabajador
+  lo use solo, sin saber informática. La evaluación va breve (ver «solo lo justo»).
 
 ## Dos líneas de trabajo en paralelo (2026-11-12)
 
