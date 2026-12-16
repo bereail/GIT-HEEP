@@ -55,6 +55,26 @@ def test_formularios_sin_pedido_vuelve_a_subir(client):
     assert r.headers["Location"].endswith("/formularios")
 
 
+def test_pedido_grande_no_infla_la_cookie_de_sesion(client, monkeypatch):
+    """Regresión: un pedido con muchos renglones guardado entero en la cookie
+    de sesión hacía que nginx cortara la respuesta con 502 (header de
+    respuesta demasiado grande). Ahora solo un token va en la cookie."""
+    datos = fl.parsear_reporte_pedido(_ejemplo("pedido_1999_bioingenieria.html"))
+    base = datos["renglones"][0]
+    datos_grandes = {**datos, "renglones": [{**base, "numero": i} for i in range(1, 301)]}
+    monkeypatch.setattr(fl, "parsear_reporte_pedido", lambda contenido: datos_grandes)
+
+    r = client.post("/formularios", data={"reporte_pedido": (io.BytesIO(b"x"), "pedido.html")},
+                     content_type="multipart/form-data")
+    assert r.status_code == 200
+    assert len(r.headers.get("Set-Cookie", "")) < 2000
+
+    lc01 = client.get("/formularios/lc01.docx")
+    assert lc01.status_code == 200
+    doc = docx.Document(io.BytesIO(lc01.data))
+    assert len(doc.tables[0].rows) >= 300  # los 300 renglones, clonados server-side
+
+
 def test_lc03_con_mas_de_diez_renglones():
     datos = fl.parsear_reporte_pedido(_ejemplo("pedido_1999_bioingenieria.html"))
     base = datos["renglones"][0]

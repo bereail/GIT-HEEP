@@ -1,5 +1,8 @@
+import json
+import os
 import re
 import secrets
+import time
 from datetime import datetime, timedelta, timezone
 
 from flask import (
@@ -81,19 +84,59 @@ def _docx_response(doc, nombre_archivo):
                     headers={"Content-Disposition": f'attachment; filename="{nombre_archivo}"'})
 
 
+def _carpeta_sesiones_formularios():
+    carpeta = os.path.join(current_app.instance_path, "tmp_formularios")
+    os.makedirs(carpeta, exist_ok=True)
+    return carpeta
+
+
+def _limpiar_sesiones_formularios_viejas(carpeta, horas=24):
+    """Autolimpieza: sin esto los archivos de pedidos abandonados quedan para siempre."""
+    limite = time.time() - horas * 3600
+    for nombre in os.listdir(carpeta):
+        ruta = os.path.join(carpeta, nombre)
+        try:
+            if os.path.getmtime(ruta) < limite:
+                os.remove(ruta)
+        except OSError:
+            pass
+
+
 def _pedido_a_sesion(datos, clave):
-    """Los Decimal no son serializables tal cual; se guardan como string."""
+    """Los Decimal no son serializables tal cual; se guardan como string.
+    El pedido entero NO va en la cookie de sesión: un Reporte de Pedido con
+    muchos renglones la hace demasiado grande y nginx corta la respuesta
+    con 502 ("upstream sent too big header"). Se guarda en un archivo
+    temporal del servidor y solo un token chico va en la cookie."""
     renglones = [{**r, "cantidad": str(r["cantidad"]), "precio_unitario": str(r["precio_unitario"]),
                   "subtotal": str(r["subtotal"])} for r in datos["renglones"]]
-    session[clave] = {**datos, "renglones": renglones, "total": str(datos["total"])}
+    cuerpo = {**datos, "renglones": renglones, "total": str(datos["total"])}
+
+    carpeta = _carpeta_sesiones_formularios()
+    _limpiar_sesiones_formularios_viejas(carpeta)
+    token_viejo = session.get(clave)
+    if token_viejo:
+        ruta_vieja = os.path.join(carpeta, f"{token_viejo}.json")
+        if os.path.isfile(ruta_vieja):
+            os.remove(ruta_vieja)
+
+    token = secrets.token_urlsafe(24)
+    with open(os.path.join(carpeta, f"{token}.json"), "w", encoding="utf-8") as f:
+        json.dump(cuerpo, f)
+    session[clave] = token
 
 
 def _pedido_de_sesion(clave):
     from decimal import Decimal
 
-    datos = session.get(clave)
-    if not datos:
+    token = session.get(clave)
+    if not token:
         return None
+    ruta = os.path.join(_carpeta_sesiones_formularios(), f"{token}.json")
+    if not os.path.isfile(ruta):
+        return None
+    with open(ruta, encoding="utf-8") as f:
+        datos = json.load(f)
     renglones = [{**r, "cantidad": Decimal(r["cantidad"]), "precio_unitario": Decimal(r["precio_unitario"]),
                   "subtotal": Decimal(r["subtotal"])} for r in datos["renglones"]]
     for r in renglones:

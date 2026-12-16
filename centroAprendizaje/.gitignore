@@ -11,6 +11,7 @@ scripts/server.log
 # Lo útil ya está volcado sin datos personales en FAQ_SOPORTE_TIMBO.md.
 timboDocumentacion/historialWp/
 instance/*.bak
+instance/tmp_formularios/
 
 # Secretos de producción (SECRET_KEY, ADMIN_PASSWORD). El ejemplo sin
 # valores reales sí se versiona: deploy/.env.example
