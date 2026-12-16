@@ -23,6 +23,13 @@ captura es un RECORTE de lo que explica la lección (zonas definidas a mano en `
 porque enteras la letra quedaba diminuta (pedido: «están demasiado lejos»). No hay originales de más
 resolución: lo ideal sigue siendo capturar de nuevo. Las imágenes de las lecciones llevan `?v=` (fecha del
 archivo) para que el navegador no muestre la vieja.
+16/12 (noche): **videos de la reunión del 01/12 (alta de bienes) en Recursos → Videos de capacitación**: 5 cortos
+armados con `scripts/capturas/recortar_reunion_nomenclador.py` desde `D:\Bere\Downloads\2026-12-01 09-05-31.mp4`
+(grabación de pantalla completa de Meet: se recorta SOLO la pantalla compartida; lo conversado va como audio + placa;
+borroneados el correo y el nombre/CUIL de la destinataria; afuera los tramos con nombres). Viven en
+`app/static/video/capacitacion/` y se cargan con `scripts/cargar_videos_capacitacion.py` (en el deploy), con
+«Lo importante de este video» por escrito. Aprobado por la usuaria mirándolo en local.
+
 16/12 (noche, «todas» las sugerencias): zoom en la imagen ampliada (rueda, pellizco, doble clic, botones ±,
 arrastrar; `main.js`); **control de datos personales** `scripts/revisar_datos_personales.py` (DNI/H.C./CUIL…
 en textos; test + paso 2b del deploy, que vuelve al commit anterior si encuentra algo); arreglos de celular

@@ -83,7 +83,7 @@ with app.app_context():
 else
   $COMO env FLASK_APP=run.py .venv/bin/flask db upgrade
 fi
-for s in importar_mihospital importar_timbo_expedientes importar_timbo_compras importar_faq_chats importar_equivalencias; do
+for s in importar_mihospital importar_timbo_expedientes importar_timbo_compras importar_faq_chats importar_equivalencias cargar_videos_capacitacion; do
   $COMO .venv/bin/python "scripts/$s.py" | tail -1
 done
 $COMO .venv/bin/python scripts/sembrar_procesos.py | tail -1
