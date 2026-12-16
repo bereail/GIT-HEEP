@@ -176,6 +176,18 @@ body[data-tema-slug="mihospital"] .gr-avisos { border-color: #5a4521; }
 body[data-tema-slug="mihospital"] .step__image img { filter: brightness(0.86); transition: filter var(--dur-fast) var(--ease); }
 body[data-tema-slug="mihospital"] .step__image:hover img,
 body[data-tema-slug="mihospital"] .step__image:focus-visible img { filter: none; }
+/* miHospital en celular: sugerencias fáciles de tocar (44px), espacio al final
+   para que el botón del asistente no tape la última línea, y «Tocá para
+   ampliar» en vez de «clic» en pantallas táctiles. */
+.step__caption .solo-tactil { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  body[data-tema-slug="mihospital"] .step__caption .solo-mouse { display: none; }
+  body[data-tema-slug="mihospital"] .step__caption .solo-tactil { display: inline; }
+}
+@media (max-width: 880px) {
+  body[data-tema-slug="mihospital"] .filter-chip { min-height: 44px; padding: 10px 15px; font-size: 13px; }
+  body[data-tema-slug="mihospital"] main.content { padding-bottom: 96px; }
+}
 
 .tema-actualizado {
   margin: -8px 0 20px;

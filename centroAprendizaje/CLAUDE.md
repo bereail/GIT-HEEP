@@ -13,8 +13,9 @@ usuaria): página `/temas/mihospital/glosario` (los 20 términos de `GLOSSARY` d
 «Glosario» al menú lateral) y términos explicados dentro del texto (`static/js/glosario-tema.js`: primera
 aparición por lección o por situación, se abre al tocar/pasar el mouse). Qué temas lo tienen:
 `TEMAS_CON_GLOSARIO_PROPIO` en `app/__init__.py`; los de TIMBÓ siguen yendo al Diccionario. También capturas
-atenuadas (brillo 0.86) en miHospital. Revisión en celular (390px): sin desbordes; opcionales pendientes:
-chips de sugerencias ~30px (llevar a 44), botón del asistente tapa la última línea, «clic para ampliar» en táctil.
+atenuadas (brillo 0.86) en miHospital. Revisión en celular (390px): sin desbordes; después, solo en miHospital:
+sugerencias de 44px, 96px libres al final (el botón del asistente no tapa la última línea) y «tocá para
+ampliar» en pantallas táctiles. TIMBÓ tiene lo mismo pendiente si se quiere (no se tocó).
 
 16/12 (tarde): **miHospital separado de TIMBÓ** (`47b9fff`, `36580c0`,
 `51d535e`; aprobado por la usuaria mirándolo en local):
