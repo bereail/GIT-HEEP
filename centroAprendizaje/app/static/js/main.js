@@ -39,9 +39,32 @@ function mostrarToast(texto) {
 
 // -------------------------------------------------------------- lightbox ---
 
+// Ampliada, la captura se puede acercar (rueda del mouse, pellizcar, doble
+// clic o los botones + / −) y mover arrastrándola, para leer la letra chica.
+const zoom = { escala: 1, x: 0, y: 0 };
+const ZOOM_MAX = 5;
+function aplicarZoom() {
+  zoom.escala = Math.min(ZOOM_MAX, Math.max(1, zoom.escala));
+  if (zoom.escala === 1) { zoom.x = 0; zoom.y = 0; }
+  lightboxImg.style.transform = `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.escala})`;
+  lightboxOverlay.classList.toggle('is-zoom', zoom.escala > 1);
+}
+// Acerca o aleja manteniendo quieto el punto (cx, cy) de la pantalla.
+function zoomEn(factor, cx, cy) {
+  const r = lightboxImg.getBoundingClientRect();
+  const ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+  const nueva = Math.min(ZOOM_MAX, Math.max(1, zoom.escala * factor));
+  const f = nueva / zoom.escala;
+  zoom.x += (cx - ox) * (1 - f);
+  zoom.y += (cy - oy) * (1 - f);
+  zoom.escala = nueva;
+  aplicarZoom();
+}
 function abrirLightbox(src, alt) {
   lightboxImg.src = src;
   lightboxImg.alt = alt || '';
+  zoom.escala = 1;
+  aplicarZoom();
   lightboxOverlay.classList.add('is-open');
 }
 function cerrarLightbox() {
@@ -52,6 +75,57 @@ if (lightboxOverlay) {
   lightboxOverlay.addEventListener('click', (ev) => {
     if (ev.target === lightboxOverlay) cerrarLightbox();
   });
+  const centro = () => [window.innerWidth / 2, window.innerHeight / 2];
+  document.getElementById('lightbox-mas')?.addEventListener('click', () => zoomEn(1.5, ...centro()));
+  document.getElementById('lightbox-menos')?.addEventListener('click', () => zoomEn(1 / 1.5, ...centro()));
+  lightboxOverlay.addEventListener('wheel', (ev) => {
+    if (!lightboxOverlay.classList.contains('is-open')) return;
+    ev.preventDefault();
+    zoomEn(ev.deltaY < 0 ? 1.2 : 1 / 1.2, ev.clientX, ev.clientY);
+  }, { passive: false });
+  lightboxImg.addEventListener('dblclick', (ev) => {
+    if (zoom.escala > 1) { zoom.escala = 1; aplicarZoom(); } else zoomEn(2.5, ev.clientX, ev.clientY);
+  });
+  // Arrastrar (un dedo o el mouse) y pellizcar (dos dedos).
+  const punteros = new Map();
+  let pellizco = null;
+  let ultimoToque = 0;
+  lightboxImg.addEventListener('pointerdown', (ev) => {
+    ev.preventDefault();
+    lightboxImg.setPointerCapture(ev.pointerId);
+    punteros.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (ev.pointerType === 'touch' && punteros.size === 1) {
+      // Doble toque: acerca o vuelve al tamaño normal.
+      const ahora = Date.now();
+      if (ahora - ultimoToque < 300) {
+        if (zoom.escala > 1) { zoom.escala = 1; aplicarZoom(); } else zoomEn(2.5, ev.clientX, ev.clientY);
+      }
+      ultimoToque = ahora;
+    }
+    if (punteros.size === 2) {
+      const [a, b] = [...punteros.values()];
+      pellizco = Math.hypot(a.x - b.x, a.y - b.y);
+    }
+  });
+  lightboxImg.addEventListener('pointermove', (ev) => {
+    const antes = punteros.get(ev.pointerId);
+    if (!antes) return;
+    const ahora = { x: ev.clientX, y: ev.clientY };
+    punteros.set(ev.pointerId, ahora);
+    if (punteros.size === 2 && pellizco) {
+      const [a, b] = [...punteros.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      zoomEn(dist / pellizco, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      pellizco = dist;
+    } else if (punteros.size === 1 && zoom.escala > 1) {
+      zoom.x += ahora.x - antes.x;
+      zoom.y += ahora.y - antes.y;
+      aplicarZoom();
+    }
+  });
+  const soltar = (ev) => { punteros.delete(ev.pointerId); if (punteros.size < 2) pellizco = null; };
+  lightboxImg.addEventListener('pointerup', soltar);
+  lightboxImg.addEventListener('pointercancel', soltar);
 }
 
 // --------------------------------------------------------------- búsqueda --

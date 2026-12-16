@@ -103,9 +103,9 @@ URL: /mihospital/panel/pacientes/pacienteLaboratorio/{id}
 Al abrir la pestaña "Laboratorios" de CUALQUIER ficha de paciente, el sistema devuelve **Error 500 Internal Server Error** (Doctrine DBALException): `SQLSTATE[42S22]: Column not found: 1054 Unknown column 'l0_.stamp_usu_id' in 'field list'` en la tabla `labt_orden_analisis`.
 - Parece un problema de esquema de base de datos desactualizado (falta la columna `stamp_usu_id`) en esta instancia.
 - La página de error expone información sensible de infraestructura: consultas SQL completas, nombres de tablas y columnas internas, y una ruta de servidor (`/home/sectorial/git/mihospital/diagnose-web/code/...`). Esto es un problema de "modo debug" activo — no debería exponerse así ante un error. Recomendación: reportar a Sectorial Informática.
-- Probado con paciente HC 1000001 (registro "VIRTUAL"/de prueba del propio sistema).
+- Probado con paciente de prueba (H.C. omitida) (registro "VIRTUAL"/de prueba del propio sistema).
 
-## Ficha del Paciente — estructura confirmada (paciente de prueba HC 1.000.001 "SOSA, MARTA", marcado VIRTUAL — NO es un paciente real, usado como ejemplo seguro)
+## Ficha del Paciente — estructura confirmada (paciente de prueba marcado VIRTUAL; sus datos no se anotan)
 Panel izquierdo fijo: Nombre, HC, DNI, F. Nacimiento (+edad calculada), Sexo, Obra Social, botón "PULSERA IDENT." (imprime pulsera identificatoria), bloque Contacto (Domicilio, Teléfono, Celular, C. Salud Ref.).
 Pestañas (todas bajo /mihospital/panel/pacientes/paciente{Tab}/{id}):
 - Datos Personales (pacienteDatos) — Datos Personales del Paciente + Datos Complementarios del Tutor (nombre/doc madre y padre)
@@ -194,7 +194,7 @@ Ambos widgets mostraron "No tienes notificaciones nuevas." / "No tienes mensajes
 - No se cambió la contraseña del usuario sa.
 - No se hizo clic en "Red Salud" (parámetros sin configurar, enlace externo).
 - No se probaron otros roles/usuarios — solo se documenta lo observable con el usuario "sa" (Administrador).
-- Las pantallas de listados de Pacientes, Internaciones y Diagnósticos muestran datos identificatorios reales de personas; se documentó su estructura sin citar nombres/DNI/diagnósticos reales, salvo el paciente de prueba "SOSA, MARTA" (HC 1.000.001), marcado por el propio sistema como "VIRTUAL".
+- Las pantallas de listados de Pacientes, Internaciones y Diagnósticos muestran datos identificatorios reales de personas; se documentó su estructura sin citar nombres/DNI/diagnósticos reales, salvo el paciente de prueba "[paciente de prueba]" (HC [H.C.]), marcado por el propio sistema como "VIRTUAL".
 - Los modales de "Parte Qx Diario", "Parte de Enfermería" y "Cx c/Fecha Probable" del módulo Quirófano se abrieron y documentaron el 2026-09-11 (ver sección "Continuación 2026-09-11" más abajo). No se generó ningún informe real (botón "Imprimir") para evitar una descarga sin confirmación.
 
 ## Continuación 2026-09-11 — Informes modales de Quirófano

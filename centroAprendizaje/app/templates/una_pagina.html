@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}{{ tema.nombre }} en una página{% endblock %}
+{% block contenido %}
+<nav class="breadcrumbs no-imprimir" aria-label="Ruta de navegación">
+  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep">/</span><a href="{{ url_for('ui.ver_capacitacion', tema_slug=tema.slug) }}">Capacitación</a><span class="sep">/</span>En una página
+</nav>
+<div class="hoja">
+  <div class="hoja__cabecera">
+    <div>
+      <h1>{{ tema.nombre }} en una página</h1>
+      <p class="hero__desc">Lo básico para el primer día. Para imprimir y tener a mano.</p>
+    </div>
+    <button type="button" class="btn btn--primary no-imprimir" id="btn-imprimir">🖨️ Imprimir</button>
+  </div>
+
+  <div class="hoja__grilla">
+    {% for l in lecciones %}
+    <section class="hoja__bloque">
+      <h2><span aria-hidden="true">{{ l.icono }}</span> {{ l.tutorial.titulo }}</h2>
+      <ol>{% for p in l.pasos %}<li>{{ p }}</li>{% endfor %}</ol>
+      {% if l.aviso %}<p class="hoja__aviso">⚠️ {{ l.aviso }}</p>{% endif %}
+    </section>
+    {% endfor %}
+  </div>
+
+  {% if situaciones %}
+  <section class="hoja__bloque hoja__problemas">
+    <h2><span aria-hidden="true">🩹</span> Si algo falla</h2>
+    <dl>
+      {% for s in situaciones %}<dt>{{ s.situacion }}</dt><dd>{{ s.solucion }}</dd>{% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  <p class="hoja__pie">Más ayuda: {{ request.host_url.rstrip('/') }}{{ url_for('ui.ver_tema', tema_slug=tema.slug) }} · Usuario, permisos o errores del sistema: Sectorial Informática de tu hospital.</p>
+</div>
+{% endblock %}
+
+{% block script_pagina %}
+<script nonce="{{ csp_nonce }}">
+  document.getElementById('btn-imprimir').addEventListener('click', function () { window.print(); });
+</script>
+{% endblock %}

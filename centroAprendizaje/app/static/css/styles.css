@@ -195,17 +195,17 @@ body[data-tema-slug="mihospital"] .consulta-sug { background: var(--warning-soft
 body[data-tema-slug="mihospital"] .step__image img { filter: brightness(0.95); transition: filter var(--dur-fast) var(--ease); }
 body[data-tema-slug="mihospital"] .step__image:hover img,
 body[data-tema-slug="mihospital"] .step__image:focus-visible img { filter: none; }
-/* miHospital en celular: sugerencias fáciles de tocar (44px), espacio al final
-   para que el botón del asistente no tape la última línea, y «Tocá para
-   ampliar» en vez de «clic» en pantallas táctiles. */
+/* En celular (todos los temas): sugerencias fáciles de tocar (44px), espacio
+   al final para que el botón del asistente no tape la última línea, y «Tocá
+   para ampliar» en vez de «clic» en pantallas táctiles. */
 .step__caption .solo-tactil { display: none; }
 @media (hover: none) and (pointer: coarse) {
-  body[data-tema-slug="mihospital"] .step__caption .solo-mouse { display: none; }
-  body[data-tema-slug="mihospital"] .step__caption .solo-tactil { display: inline; }
+  .step__caption .solo-mouse { display: none; }
+  .step__caption .solo-tactil { display: inline; }
 }
 @media (max-width: 880px) {
-  body[data-tema-slug="mihospital"] .filter-chip { min-height: 44px; padding: 10px 15px; font-size: 13px; }
-  body[data-tema-slug="mihospital"] main.content { padding-bottom: 96px; }
+  .filter-chip { min-height: 44px; padding: 10px 15px; font-size: 13px; }
+  body main.content { padding-bottom: 96px; }
 }
 
 .tema-actualizado {
@@ -849,6 +849,23 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   transition: transform var(--dur) var(--ease);
 }
 .lightbox-overlay.is-open img { transform: scale(1); }
+.lightbox-overlay { overflow: hidden; }
+.lightbox-overlay img { max-width: 100%; touch-action: none; cursor: zoom-in; user-select: none; transform-origin: center center; }
+.lightbox-overlay.is-zoom img { cursor: grab; transition: none; }
+.lightbox-overlay.is-zoom img:active { cursor: grabbing; }
+.lightbox-zoom {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(10, 14, 22, 0.72); color: #fff; border-radius: 999px; padding: 6px 8px;
+  font-size: 12.5px; max-width: calc(100vw - 24px);
+}
+.lightbox-zoom button {
+  width: 44px; height: 44px; border-radius: 50%; border: none; flex: none;
+  background: rgba(255,255,255,0.16); color: #fff; font-size: 22px; line-height: 1;
+}
+.lightbox-zoom button:hover { background: rgba(255,255,255,0.28); }
+.lightbox-zoom__ayuda { text-align: center; }
+@media (max-width: 640px) { .lightbox-zoom__ayuda { display: none; } }
 .lightbox-close {
   position: absolute; top: 20px; right: 24px;
   background: rgba(255,255,255,0.12);
@@ -2518,3 +2535,37 @@ details[open] > summary .gr-flecha { transform: rotate(180deg); }
 /* Neumo · Oxigenoterapia 12/2026 */
 .data-table td.num, .data-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .data-table tfoot td { font-weight: 650; border-top: 2px solid var(--border); }
+
+/* ------------------------------------------- Hoja «<tema> en una página» -- */
+.hoja__cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.hoja__cabecera h1 { margin: 0 0 4px; }
+.hoja__grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.hoja__bloque { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; break-inside: avoid; }
+.hoja__bloque h2 { font-size: 16px; margin: 0 0 8px; }
+.hoja__bloque ol { margin: 0; padding-left: 20px; font-size: 14px; }
+.hoja__bloque li + li { margin-top: 4px; }
+.hoja__aviso { margin: 8px 0 0; font-size: 13px; color: var(--text-muted); }
+.hoja__problemas dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; font-size: 13.5px; }
+.hoja__problemas dt { font-weight: 650; }
+.hoja__problemas dd { margin: 0 0 6px; color: var(--text-muted); }
+.hoja__problemas dl { grid-auto-flow: row; }
+.hoja__pie { font-size: 12.5px; color: var(--text-faint); margin-top: 12px; }
+@media (max-width: 760px) {
+  .hoja__grilla, .hoja__problemas dl { grid-template-columns: 1fr; }
+}
+@media print {
+  /* Impresa siempre en claro (aunque el tema sea oscuro) y en una hoja. */
+  body[data-tema-slug] {
+    --bg: #fff; --surface: #fff; --surface-sunken: #f4f6f9; --border: #c9d1dc; --border-strong: #9aa6b6;
+    --text: #111827; --text-muted: #374151; --text-faint: #4b5563; --accent: #1d4ed8;
+    background: #fff; color: #111827;
+  }
+  body:has(.hoja) .sidebar, body:has(.hoja) .topbar, body:has(.hoja) .chatbot-fab, body:has(.hoja) .no-imprimir { display: none !important; }
+  body:has(.hoja) main.content { padding: 0 !important; max-width: none; }
+  body:has(.hoja) .shell { display: block !important; }
+  .hoja { font-size: 12px; }
+  .hoja__cabecera h1 { font-size: 20px; }
+  .hoja__bloque { padding: 8px 10px; border-radius: 6px; }
+  .hoja__bloque ol, .hoja__problemas dl { font-size: 11.5px; }
+  @page { size: A4; margin: 12mm; }
+}

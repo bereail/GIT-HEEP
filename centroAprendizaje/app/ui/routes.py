@@ -376,6 +376,44 @@ def ver_problemas(tema_slug):
     return render_template("problemas.html", tema=tema, grupos=grupos)
 
 
+# Hoja imprimible «<tema> en una página» para el personal nuevo. Sale del
+# contenido ya cargado (lecciones y situaciones), sin texto propio: qué
+# lecciones y qué problemas entran se elige acá.
+HOJA_UNA_PAGINA = {
+    "mihospital": {
+        "lecciones": [
+            ("🔑", "primeros-pasos", "ingresar"),
+            ("🔎", "pacientes", "buscar-paciente"),
+            ("📋", "pacientes", "ficha-paciente"),
+            ("🛏️", "internaciones", "ocupacion-sala"),
+        ],
+        "situaciones": ["no-deja-guardar", "no-aparece-registro", "sesion-se-cierra-sola",
+                        "boton-deshabilitado", "buscador-lento-no-responde"],
+    },
+}
+
+
+@ui_bp.route("/temas/<tema_slug>/una-pagina")
+def ver_una_pagina(tema_slug):
+    tema = _tema_o_404(tema_slug)
+    config = HOJA_UNA_PAGINA.get(tema.slug)
+    if not config:
+        abort(404)
+    lecciones = []
+    for icono, categoria_slug, tutorial_slug in config["lecciones"]:
+        categoria = next((c for c in tema.categorias if c.slug == categoria_slug), None)
+        tutorial = categoria and next((t for t in categoria.tutoriales if t.slug == tutorial_slug), None)
+        if not tutorial:
+            continue
+        pasos = [b["doThis"] for b in tutorial.bloques if b.get("type") == "step" and b.get("doThis")]
+        # Solo el primer aviso de cada lección: tiene que entrar en una hoja.
+        aviso = next((b["text"] for b in tutorial.bloques if b.get("type") == "warning" and b.get("text")), None)
+        lecciones.append({"icono": icono, "tutorial": tutorial, "categoria": categoria, "pasos": pasos, "aviso": aviso})
+    por_slug = {s.slug: s for s in tema.situaciones}
+    situaciones = [por_slug[s] for s in config["situaciones"] if s in por_slug]
+    return render_template("una_pagina.html", tema=tema, lecciones=lecciones, situaciones=situaciones)
+
+
 @ui_bp.route("/temas/<tema_slug>/glosario")
 def ver_glosario(tema_slug):
     # Los temas con glosario propio (miHospital) tienen su página. Los de

@@ -50,6 +50,7 @@
         <div class="sidebar__section-title">Capacitación</div>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_capacitacion' else '' }}" href="{{ url_for('ui.ver_capacitacion', tema_slug=tema.slug) }}"><span class="nav-link__icon">🎓</span>Capacitación</a>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_quickstart' else '' }}" href="{{ url_for('ui.ver_quickstart', tema_slug=tema.slug) }}"><span class="nav-link__icon">🚀</span>Primeros 15 minutos</a>
+        {% if tema.slug == 'mihospital' %}<a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_una_pagina' else '' }}" href="{{ url_for('ui.ver_una_pagina', tema_slug=tema.slug) }}"><span class="nav-link__icon">🖨️</span>{{ tema.nombre }} en una página</a>{% endif %}
         <details class="nav-grupo" {{ 'open' if en_leccion or request.endpoint == 'ui.ver_categorias' }}>
           <summary class="nav-link nav-grupo__titulo"><span class="nav-link__icon">📚</span>Lecciones por módulo<span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary>
           {% for categoria in categorias_modulo %}
@@ -127,7 +128,12 @@
 
   <div class="lightbox-overlay" id="lightbox-overlay">
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar">×</button>
-    <img id="lightbox-img" src="" alt="" />
+    <img id="lightbox-img" src="" alt="" draggable="false" />
+    <div class="lightbox-zoom" role="group" aria-label="Acercar o alejar la imagen">
+      <button type="button" id="lightbox-menos" aria-label="Alejar">−</button>
+      <span class="lightbox-zoom__ayuda">Acercá con la rueda, pellizcando o con doble clic · arrastrá para moverla</span>
+      <button type="button" id="lightbox-mas" aria-label="Acercar">+</button>
+    </div>
   </div>
 
   <div class="toast" id="toast"></div>

@@ -13,8 +13,16 @@ echo "== 1. Copia de la base"
 $COMO sh -c "umask 077; mkdir -p ../copias && cp instance/centro_aprendizaje.sqlite3 ../copias/predeploy-$(date +%Y%m%d-%H%M).sqlite3"
 
 echo "== 2. Código"
+ANTES=$($COMO git rev-parse HEAD)
 $COMO git pull --ff-only
 git log --oneline -1
+
+echo "== 2b. Sin datos de personas en el contenido (si aparecen, se vuelve atrás)"
+if ! $COMO $PY scripts/revisar_datos_personales.py; then
+  $COMO git reset --hard "$ANTES"
+  echo "DEPLOY FRENADO: hay datos de personas. Se volvió al commit anterior."
+  exit 1
+fi
 
 echo "== 3. Dependencias (Flask 3.1.3)"
 $COMO .venv/bin/pip install -q --upgrade pip setuptools

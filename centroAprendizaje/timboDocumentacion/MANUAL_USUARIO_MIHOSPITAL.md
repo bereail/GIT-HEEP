@@ -206,7 +206,7 @@ Dos paneles:
 
 | Campo | Tipo | Obligatorio | ¿Para qué sirve? | Ejemplo |
 |---|---|---|---|---|
-| Buscar por Nombre/Apellido/Documento/H.C. | Texto libre | Sí (mínimo aprox. 3 caracteres) | Busca coincidencias parciales en nombre, apellido, número de documento o número de historia clínica | `Perez`, `30123456`, `1000001` |
+| Buscar por Nombre/Apellido/Documento/H.C. | Texto libre | Sí (mínimo aprox. 3 caracteres) | Busca coincidencias parciales en nombre, apellido, número de documento o número de historia clínica | `Perez`, `30123456`, `100123` |
 
 Al ampliar filtros (ícono de embudo) se agregan campos de búsqueda más específicos: Apellido, Nombre, Nro. Documento, Nro. H.C., Sexo, Fecha de Nacimiento, Tipo de H.C. y Activo/Inactivo.
 
@@ -813,7 +813,7 @@ No. Es un problema del sistema (modo de depuración activo en esta instancia), n
 - No se ejecutaron acciones potencialmente irreversibles: no se desactivó ningún módulo, no se ejecutó "Crear esquema de controles/permisos", no se confirmó ninguna cirugía nueva, no se generaron altas ni turnos reales, no se cambió la contraseña del usuario.
 - Se hizo clic en el enlace a **Red Salud** (botón "Red Provincial de Salud", con autorización explícita de Berenice): abre correctamente una pestaña externa hacia el sistema SICAP, pero el encabezado llega sin Usuario/Nodo/Efector porque los parámetros de RPS no están definidos en este efector — ver sección 9 para el detalle. No se ejecutó ninguna búsqueda real en esa pantalla externa.
 - Se probó "Imprimir" en el informe **Parte Qx Diario** (con autorización de Berenice): no descarga archivo, abre una página HTML imprimible en una pestaña nueva. Como el efector no tenía cirugías cargadas en la fecha probada, no se vio el formato con datos reales. No se probaron individualmente "Parte de Enfermería" ni "Cx c/Fecha Probable" (comparten el mismo modal y se asume el mismo mecanismo).
-- Las pantallas de listados de Pacientes, Internaciones y Diagnósticos exhiben datos identificatorios reales (nombre, DNI, diagnóstico). Por la regla de privacidad de este relevamiento, **no se transcribió ningún dato real de pacientes** en este manual; el único paciente citado por su nombre es un registro de prueba del propio sistema, marcado como "VIRTUAL" (HC 1.000.001, "SOSA, MARTA").
+- Las pantallas de listados de Pacientes, Internaciones y Diagnósticos exhiben datos identificatorios reales (nombre, DNI, diagnóstico). Por la regla de privacidad de este relevamiento, **no se transcribió ningún dato real de pacientes** en este manual; el único paciente citado por su nombre es un registro de prueba del propio sistema, marcado como "VIRTUAL" (HC [H.C.], "[paciente de prueba]").
 - Los campos obligatorios del formulario "Nueva Cirugía" se confirmaron (sección 8.4) probando el botón Confirmar con el formulario vacío, sin guardar ningún registro. No se probó este mismo método en otros formularios del sistema (por ejemplo, Altas o Turnos), por lo que en esos casos la obligatoriedad de campos sigue sin confirmar.
 - Este manual documenta el efector **HOSP EVA PERON**; otros efectores pueden tener módulos habilitados o configuraciones distintas.
 

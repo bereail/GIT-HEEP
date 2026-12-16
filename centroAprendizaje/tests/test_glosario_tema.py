@@ -58,3 +58,13 @@ def test_las_capturas_de_la_leccion_llevan_version_y_la_carpeta_no(app):
             "{% from '_bloques.html' import bloque %}{{ bloque(b, url_for('static', filename='img/mihospital')) }}",
             b={"type": "step", "number": 1, "explanation": "x", "image": "login.jpg", "alt": "a", "caption": "c"})
     assert 'src="/static/img/mihospital/login.jpg?v=' in html
+
+
+def test_hoja_en_una_pagina_de_mihospital(app, client):
+    _como_mihospital(app)
+    r = client.get("/temas/mihospital/una-pagina")
+    assert r.status_code == 200 and "en una página" in r.get_data(as_text=True)
+
+
+def test_los_otros_temas_no_tienen_hoja_en_una_pagina(client):
+    assert client.get("/temas/demo/una-pagina").status_code == 404
