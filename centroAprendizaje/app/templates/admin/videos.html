@@ -1,0 +1,40 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}Videos de capacitación — Panel de administración{% endblock %}
+{% block contenido %}
+<h1>Videos de capacitación</h1>
+<p class="text-muted">Subí acá los videos grabados de las capacitaciones. Quedan visibles para todos en
+  <a href="{{ url_for('ui.recursos_videos') }}">Recursos → Videos de capacitación</a>.</p>
+
+<form method="post" enctype="multipart/form-data" style="margin:18px 0;display:flex;flex-direction:column;gap:10px;max-width:520px">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <input type="text" name="titulo" placeholder="Título del video" required maxlength="200" />
+  <input type="text" name="descripcion" placeholder="Descripción (opcional)" maxlength="500" />
+  <select name="tema_id">
+    <option value="">Sin sistema asociado</option>
+    {% for t in temas %}
+    <option value="{{ t.id }}">{{ t.icono }} {{ t.nombre }}</option>
+    {% endfor %}
+  </select>
+  <input type="file" name="archivo" accept=".mp4,.webm,.mov" required />
+  <button type="submit" class="btn btn--primary btn--sm">Subir video</button>
+</form>
+
+<div class="upload-grid">
+  {% for v in videos %}
+  <div class="upload-grid__item">
+    <video controls preload="metadata" style="width:100%" src="{{ url_for('static', filename='video/capacitacion/' + v.nombre_archivo) }}"></video>
+    <div class="upload-grid__item-body">
+      <div class="upload-grid__item-name">{{ v.titulo }}</div>
+      {% if v.descripcion %}<div class="text-muted" style="font-size:13px">{{ v.descripcion }}</div>{% endif %}
+      {% if v.tema %}<div class="text-muted" style="font-size:13px">{{ v.tema.icono }} {{ v.tema.nombre }}</div>{% endif %}
+      <form method="post" action="{{ url_for('admin.video_eliminar', video_id=v.id) }}" data-confirmar="¿Eliminar este video?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button type="submit" class="btn btn--subtle btn--sm">Eliminar</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <div class="empty-state"><div class="empty-state__icon">🎬</div>Todavía no hay videos subidos.</div>
+  {% endfor %}
+</div>
+{% endblock %}

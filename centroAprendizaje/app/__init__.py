@@ -18,7 +18,7 @@ def create_app(test_config=None):
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     app.config["JSON_AS_ASCII"] = False
 
-    app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024  # 8 MB por archivo subido
+    app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024  # 500 MB (antes 8: no alcanzaba para subir videos)
 
     # Los .js y .css de /static llevan «?v=<fecha de modificación>»: cuando se
     # deploya un cambio, el navegador baja el nuevo en vez de usar el viejo

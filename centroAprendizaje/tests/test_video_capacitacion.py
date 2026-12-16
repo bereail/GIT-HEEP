@@ -1,0 +1,65 @@
+import io
+import os
+import shutil
+
+import pytest
+
+from app.models import VideoCapacitacion
+
+
+@pytest.fixture
+def carpeta_videos(app):
+    carpeta = os.path.join(app.static_folder, "video", "capacitacion")
+    yield carpeta
+    shutil.rmtree(carpeta, ignore_errors=True)
+
+
+def _mp4_falso():
+    return io.BytesIO(b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 20)
+
+
+def test_sin_sesion_no_puede_subir_ni_ver_el_panel(client):
+    assert client.get("/admin/videos").status_code in (302, 401)
+    assert client.post("/admin/videos", data={"titulo": "x"}).status_code in (302, 401)
+
+
+def test_subir_video_lo_deja_disponible_en_recursos(admin_client, app, carpeta_videos):
+    resp = admin_client.post(
+        "/admin/videos",
+        data={"titulo": "Cómo cargar un pliego", "descripcion": "Paso a paso", "archivo": (_mp4_falso(), "video.mp4")},
+        content_type="multipart/form-data", follow_redirects=True,
+    )
+    assert resp.status_code == 200
+    with app.app_context():
+        videos = VideoCapacitacion.query.all()
+        assert len(videos) == 1
+        assert videos[0].titulo == "Cómo cargar un pliego"
+        assert os.path.isfile(os.path.join(carpeta_videos, videos[0].nombre_archivo))
+
+    publico = admin_client.get("/recursos/videos")
+    assert publico.status_code == 200
+    assert b"Co\xc3\xb3mo cargar un pliego" in publico.data or "Cómo cargar un pliego".encode() in publico.data
+
+
+def test_solo_se_aceptan_extensiones_de_video(admin_client, carpeta_videos):
+    admin_client.post(
+        "/admin/videos",
+        data={"titulo": "Prueba", "archivo": (io.BytesIO(b"no es un video"), "informe.pdf")},
+        content_type="multipart/form-data",
+    )
+    assert not os.path.isdir(carpeta_videos) or not os.listdir(carpeta_videos)
+
+
+def test_eliminar_video_borra_archivo_y_registro(admin_client, app, carpeta_videos):
+    admin_client.post(
+        "/admin/videos", data={"titulo": "A borrar", "archivo": (_mp4_falso(), "borrar.mp4")},
+        content_type="multipart/form-data",
+    )
+    with app.app_context():
+        video = VideoCapacitacion.query.one()
+        video_id = video.id
+        nombre_archivo = video.nombre_archivo
+    admin_client.post(f"/admin/videos/{video_id}/eliminar")
+    with app.app_context():
+        assert VideoCapacitacion.query.count() == 0
+    assert not os.path.isfile(os.path.join(carpeta_videos, nombre_archivo))

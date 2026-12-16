@@ -1,0 +1,24 @@
+{% extends layout %}
+{% from "recursos/_comun.html" import subnav with context %}
+{% block titulo %}Videos de capacitación — Recursos{% endblock %}
+{% block shell_clase %}admin-shell--ancho{% endblock %}
+{% block contenido %}
+{{ subnav('videos') }}
+<h1 style="margin:8px 0 4px">Videos de capacitación</h1>
+<p class="text-muted" style="margin:0 0 14px">Videos grabados de las capacitaciones, para mirar cuando quieras.</p>
+
+{% if videos %}
+<div class="rec-bloque rec-seccion" style="display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">
+  {% for v in videos %}
+  <article class="card">
+    <video controls preload="metadata" style="width:100%;border-radius:8px" src="{{ url_for('static', filename='video/capacitacion/' + v.nombre_archivo) }}"></video>
+    <h3 style="margin:10px 0 2px">{{ v.titulo }}</h3>
+    {% if v.descripcion %}<p class="text-muted" style="margin:0">{{ v.descripcion }}</p>{% endif %}
+    {% if v.tema %}<p class="text-muted" style="margin:4px 0 0;font-size:13px">{{ v.tema.icono }} {{ v.tema.nombre }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><div class="empty-state__icon">🎬</div>Todavía no hay videos de capacitación subidos.</div>
+{% endif %}
+{% endblock %}

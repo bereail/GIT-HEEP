@@ -31,6 +31,7 @@ from app.models import (
     Tarea,
     Tema,
     Tutorial,
+    VideoCapacitacion,
 )
 from app.models.consulta import ESTADOS_CONSULTA
 from app.models.feedback import CATEGORIAS_FEEDBACK
@@ -41,6 +42,7 @@ from app.services.textutil import lineas_a_lista, slugify
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin", template_folder="../templates/admin")
 
 EXTENSIONES_PERMITIDAS = {"jpg", "jpeg", "png", "gif", "webp"}
+EXTENSIONES_VIDEO_PERMITIDAS = {"mp4", "webm", "mov"}
 
 
 # ------------------------------------------------------------------- auth ---
@@ -174,8 +176,12 @@ def _auditoria_dependencias():
 def estadisticas_vista():
     temas = Tema.query.order_by(Tema.orden).all()
     tema_actual = _tema_o_404(request.args["tema"]) if request.args.get("tema") else None
-    datos = estadisticas.resumen(tema_id=tema_actual.id if tema_actual else None)
-    return render_template("admin/estadisticas.html", temas=temas, tema_actual=tema_actual, datos=datos)
+    tema_id = tema_actual.id if tema_actual else None
+    datos = estadisticas.resumen(tema_id=tema_id)
+    return render_template(
+        "admin/estadisticas.html", temas=temas, tema_actual=tema_actual, datos=datos,
+        por_dia=estadisticas.por_dia(tema_id=tema_id), por_hora=estadisticas.por_hora(tema_id=tema_id),
+    )
 
 
 # ---------------------------------------------------------------- consultas --
@@ -877,6 +883,9 @@ def imagenes(tema_slug):
     tema = _tema_o_404(tema_slug)
     carpeta = _carpeta_imagenes(tema)
     if request.method == "POST":
+        # Límite propio (más chico que el general, que ahora permite videos grandes).
+        if request.content_length and request.content_length > 8 * 1024 * 1024:
+            abort(413)
         archivo = request.files.get("archivo")
         if not archivo or not archivo.filename:
             flash("Elegí un archivo para subir.", "error")
@@ -902,6 +911,56 @@ def imagen_eliminar(tema_slug, nombre):
         os.remove(ruta)
         flash(f"Imagen '{nombre}' eliminada.", "ok")
     return redirect(url_for("admin.imagenes", tema_slug=tema.slug))
+
+
+# -------------------------------------------------- videos de capacitación --
+def _carpeta_videos():
+    carpeta = os.path.join(current_app.static_folder, "video", "capacitacion")
+    os.makedirs(carpeta, exist_ok=True)
+    return carpeta
+
+
+@admin_bp.route("/videos", methods=["GET", "POST"])
+@requiere_admin
+def videos():
+    if request.method == "POST":
+        archivo = request.files.get("archivo")
+        titulo = (request.form.get("titulo") or "").strip()
+        descripcion = (request.form.get("descripcion") or "").strip()
+        tema_id = request.form.get("tema_id") or None
+        if not archivo or not archivo.filename:
+            flash("Elegí un archivo de video para subir.", "error")
+        elif not titulo:
+            flash("Ponele un título al video.", "error")
+        else:
+            extension = archivo.filename.rsplit(".", 1)[-1].lower() if "." in archivo.filename else ""
+            if extension not in EXTENSIONES_VIDEO_PERMITIDAS:
+                flash("Solo se permiten videos MP4, WEBM o MOV.", "error")
+            else:
+                nombre = secure_filename(f"{datetime.now(timezone.utc):%Y%m%d%H%M%S}_{archivo.filename}")
+                archivo.save(os.path.join(_carpeta_videos(), nombre))
+                db.session.add(VideoCapacitacion(
+                    titulo=titulo, descripcion=descripcion or None, nombre_archivo=nombre,
+                    tema_id=int(tema_id) if tema_id else None,
+                ))
+                db.session.commit()
+                flash(f"Video '{titulo}' subido.", "ok")
+        return redirect(url_for("admin.videos"))
+    lista = VideoCapacitacion.query.order_by(VideoCapacitacion.subido_en.desc()).all()
+    return render_template("admin/videos.html", videos=lista, temas=Tema.query.order_by(Tema.nombre).all())
+
+
+@admin_bp.route("/videos/<int:video_id>/eliminar", methods=["POST"])
+@requiere_admin
+def video_eliminar(video_id):
+    video = VideoCapacitacion.query.get_or_404(video_id)
+    ruta = os.path.join(_carpeta_videos(), video.nombre_archivo)
+    if os.path.isfile(ruta):
+        os.remove(ruta)
+    db.session.delete(video)
+    db.session.commit()
+    flash(f"Video '{video.titulo}' eliminado.", "ok")
+    return redirect(url_for("admin.videos"))
 
 
 # ----------------------------------------------------------------- recursos --
