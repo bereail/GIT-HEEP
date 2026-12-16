@@ -86,10 +86,11 @@ def create_app(test_config=None):
         if (endpoint == "static" and "v" not in values
                 and (str(values.get("filename", "")).endswith((".js", ".css"))
                      or str(values.get("filename", "")).startswith(("video/", "img/")))):
-            try:
-                values["v"] = int(os.stat(os.path.join(app.static_folder, values["filename"])).st_mtime)
-            except OSError:
-                pass
+            ruta = os.path.join(app.static_folder, values["filename"])
+            # Solo archivos: una carpeta (ej. «img/mihospital», que después se
+            # completa con el nombre de la imagen) no lleva «?v=».
+            if os.path.isfile(ruta):
+                values["v"] = int(os.stat(ruta).st_mtime)
 
     # Secretos (SECRET_KEY, ADMIN_PASSWORD) desde variables de entorno, cookies
     # seguras, encabezados HTTP y proxy. Nunca hay contraseña por defecto.

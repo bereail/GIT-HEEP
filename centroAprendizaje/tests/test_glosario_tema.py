@@ -48,3 +48,13 @@ def test_paso_informativo_de_la_ruta_guiada_se_despliega(app, client):
         db.session.commit()
     html = client.get("/temas/demo/quickstart").get_data(as_text=True)
     assert 'class="lesson-row lesson-row--info"' in html and "Para qué sirve." in html
+
+
+def test_las_capturas_de_la_leccion_llevan_version_y_la_carpeta_no(app):
+    from flask import render_template_string, url_for
+    with app.test_request_context():
+        assert "?v=" not in url_for("static", filename="img/mihospital")
+        html = render_template_string(
+            "{% from '_bloques.html' import bloque %}{{ bloque(b, url_for('static', filename='img/mihospital')) }}",
+            b={"type": "step", "number": 1, "explanation": "x", "image": "login.jpg", "alt": "a", "caption": "c"})
+    assert 'src="/static/img/mihospital/login.jpg?v=' in html
