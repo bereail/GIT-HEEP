@@ -4,9 +4,9 @@
 # que sirve aunque el sitio esté en uso. Guarda 14 días; la PC de la usuaria
 # se trae la última todos los días (scripts/traer_copia.sh).
 set -eu
-APP=/var/www/timbo-capacitaciones/centroAprendizaje
+APP=${APP:-/var/www/timbo-capacitaciones/centroAprendizaje}
 cd /  # cron o sudo pueden arrancar en una carpeta sin permiso
-DESTINO=/var/www/timbo-capacitaciones/copias
+DESTINO=${COPIAS:-$(dirname "$APP")/copias}
 umask 077
 mkdir -p "$DESTINO"
 ARCHIVO="$DESTINO/centro_aprendizaje-$(date +%Y%m%d).sqlite3"

@@ -1,0 +1,28 @@
+# Centro de Aprendizaje — servicio de systemd (Ubuntu 20.04.2 LTS).
+# gunicorn escucha solo en 127.0.0.1:8003; Apache le pasa los pedidos.
+# Instalarlo: cp a /etc/systemd/system/ → systemctl daemon-reload
+#             → systemctl enable --now timbo-capacitaciones
+# Si se clonó en otra carpeta, cambiar las 2 rutas. Si el puerto 8003 está
+# ocupado (ss -ltnp | grep 8003), usar otro acá y en el sitio de Apache.
+[Unit]
+Description=Timbo Capacitaciones - Centro de Aprendizaje (Flask + gunicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=timbo-capacitaciones
+Group=timbo-capacitaciones
+WorkingDirectory=/var/www/timbo-capacitaciones/centroAprendizaje
+EnvironmentFile=/etc/timbo-capacitaciones.env
+ExecStart=/var/www/timbo-capacitaciones/centroAprendizaje/.venv/bin/gunicorn run:app \
+    --bind 127.0.0.1:8003 --workers 3 --timeout 30 \
+    --access-logfile - --error-logfile -
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

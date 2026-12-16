@@ -118,6 +118,10 @@ el código son solo para desarrollo local.
 
 ## Deploy en un VPS Linux
 
+> **Servidor de destino: Ubuntu 20.04.2 LTS + Apache 2.4.41** (regla fija). Guía completa y script de
+> instalación: [`timboDocumentacion/INSTALACION_UBUNTU2004_APACHE.md`](timboDocumentacion/INSTALACION_UBUNTU2004_APACHE.md)
+> y `deploy/apache/`. Lo de abajo (nginx) es la referencia vieja del servidor de prueba.
+
 `python run.py` es solo para desarrollo local (corre con `debug=True`, sin
 TLS ni supervisión). En el servidor real se usa **gunicorn** detrás de
 **nginx**, supervisado por **systemd**. Los archivos de referencia están en

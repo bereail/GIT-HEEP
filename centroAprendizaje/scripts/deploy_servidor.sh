@@ -4,9 +4,14 @@
 #   git push origin integracion-deploy:main
 #   ssh -i ~/.ssh/timboheep_ed25519 -p5440 root@138.36.238.175 'sh -s' < scripts/deploy_servidor.sh
 # Todo lo de la app corre como el usuario del servicio, nunca como root.
+# En otro servidor (ej. Ubuntu 20.04 + Apache), las mismas variables cambian
+# la carpeta, el usuario del servicio y la dirección que se controla:
+#   APP=/ruta/centroAprendizaje SERVICIO=nombre URL=https://sitio sh deploy_servidor.sh
 set -eu
-cd /var/www/timbo-capacitaciones/centroAprendizaje
-COMO="sudo -u timbo-capacitaciones -H"
+APP=${APP:-/var/www/timbo-capacitaciones/centroAprendizaje}
+SERVICIO=${SERVICIO:-timbo-capacitaciones}
+cd "$APP"
+COMO="sudo -u $SERVICIO -H"
 PY=.venv/bin/python
 
 echo "== 1. Copia de la base"
@@ -42,12 +47,12 @@ echo "== 5. Pruebas antes de reiniciar"
 $COMO $PY scripts/bateria_chatbot.py | tail -1
 
 echo "== 6. Reinicio"
-systemctl restart timbo-capacitaciones
+systemctl restart "$SERVICIO"
 sleep 3
-systemctl is-active timbo-capacitaciones
+systemctl is-active "$SERVICIO"
 
 echo "== 7. Controles"
-B=https://timboheep.duckdns.org
+B=${URL:-https://timboheep.duckdns.org}
 for u in / /recursos /recursos/roles /recursos/glosario /recursos/algoritmo /recursos/explicame /recursos/sistemas /admin/login; do
   echo "$(curl -s -o /dev/null -w '%{http_code}' "$B$u") $u"
 done

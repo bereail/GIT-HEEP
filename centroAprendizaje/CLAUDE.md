@@ -754,7 +754,10 @@ o se pierde el trabajo de equivalencias sin aviso ni error.
   sirve de referencia. En 20.04 el Python del sistema es 3.8 y Flask 3.1 / python-docx 1.2 piden ≥3.9 → usar
   `python3.9` de los repos de focal; nada de sintaxis 3.10+ (`match`, `X | None` evaluado, `zip(strict=)`).
   Web: Apache como proxy inverso a gunicorn (mod_proxy, mod_proxy_http, mod_headers); lo de nginx en
-  `scripts/servidor/` hay que adaptarlo cuando se instale ahí.
+  `scripts/servidor/` hay que adaptarlo cuando se instale ahí. **Hecho (16/12): guía
+  `timboDocumentacion/INSTALACION_UBUNTU2004_APACHE.md`, `deploy/apache/` (sitio, servicio, variables) y
+  `scripts/servidor/instalar_ubuntu2004_apache.sh`**; `deploy_servidor.sh` y las tareas diarias aceptan
+  `APP`/`SERVICIO`/`URL` (por defecto, el servidor de prueba). Sin probar en un Ubuntu 20.04 real todavía.
 - El chatbot y los tutoriales tienen que ser **muy prácticos, intuitivos y
   fáciles**: completos pero sin saturar. Van respuestas cortas, y lo extra se
   pone en "Ver más" o en botones para tocar, no en párrafos largos.
