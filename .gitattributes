@@ -1,2 +1,4 @@
 # Los scripts de shell corren en Linux y en Git Bash: siempre con LF.
 *.sh text eol=lf
+# Archivos de configuración del servidor (Apache, systemd): también LF.
+centroAprendizaje/deploy/** text eol=lf
