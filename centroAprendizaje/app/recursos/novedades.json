@@ -3,13 +3,8 @@
     {
       "slug": "mantenimiento-14-16-diciembre-2026",
       "fecha": "2026-12-10",
-      "titulo": "Mantenimiento de TIMBÓ: 14 y 16 de diciembre",
-      "resumen": "TIMBÓ va a estar fuera de servicio en dos franjas horarias. Tenelas en cuenta al planificar tus tareas.",
-      "destacar_hasta": "2026-12-16",
-      "cortes": [
-        ["Lunes 14 de diciembre", "14:00 a 21:00", "Actualizan la infraestructura de TIMBÓ."],
-        ["Miércoles 16 de diciembre", "15:00 a 17:00", "Suman funciones nuevas y mejoras."]
-      ],
+      "titulo": "Funciones nuevas de TIMBÓ desde el 16 de diciembre",
+      "resumen": "La Provincia sumó mejoras en Compras, Expedientes, Comunicaciones oficiales, Atención Virtual y Delegación de permisos.",
       "mejoras_titulo": "Qué cambia desde el 16 de diciembre",
       "mejoras": [
         ["🛒", "Compras y Contrataciones", [

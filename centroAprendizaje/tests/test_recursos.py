@@ -383,9 +383,9 @@ def test_novedades(app):
     r = cliente.get("/novedades")
     assert r.status_code == 200
     texto = r.get_data(as_text=True)
-    assert "Mantenimiento de TIMBÓ" in texto and "DOC-2026-00326320" in texto
-    assert "/novedades" in cliente.get("/").get_data(as_text=True)
-    assert recursos.novedades_vigentes(date(2026, 12, 16)) and not recursos.novedades_vigentes(date(2026, 12, 17))
+    assert "Funciones nuevas de TIMBÓ" in texto and "DOC-2026-00326320" in texto
+    assert "Mantenimiento de TIMBÓ" not in texto and "no va a funcionar" not in texto  # el corte ya pasó (pedido 16/12)
+    assert not recursos.novedades_vigentes(date(2026, 12, 16))
 
 
 def test_guia_rapida_y_capacitacion(app):
