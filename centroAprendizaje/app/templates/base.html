@@ -26,7 +26,7 @@
         </div>
       </div>
       <div class="topbar__spacer"></div>
-      {% include "recursos/_menu.html" %}
+      {% if not (tema and tema.slug == 'mihospital') %}{% include "recursos/_menu.html" %}{% endif %}
       <button type="button" class="topbar__search-btn" id="btn-buscar-movil" aria-label="Buscar">🔎</button>
     </header>
 
@@ -36,7 +36,7 @@
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_tema' else '' }}" href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}"><span class="nav-link__icon">🏠</span>Guía rápida</a>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_tareas' else '' }}" href="{{ url_for('ui.ver_tareas', tema_slug=tema.slug) }}"><span class="nav-link__icon">🔎</span>Quiero hacer...</a>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_problemas' else '' }}" href="{{ url_for('ui.ver_problemas', tema_slug=tema.slug) }}"><span class="nav-link__icon">🩹</span>Tengo un problema</a>
-        <a class="nav-link" href="{{ url_for('ui.recursos_glosario', tema=tema.nombre) }}"><span class="nav-link__icon">📖</span>Glosario</a>
+        {% if tema.slug != 'mihospital' %}<a class="nav-link" href="{{ url_for('ui.recursos_glosario', tema=tema.nombre) }}"><span class="nav-link__icon">📖</span>Glosario</a>{% endif %}
         {% if tema.equivalencias_articulos %}
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.ver_equivalencias' else '' }}" href="{{ url_for('ui.ver_equivalencias', tema_slug=tema.slug) }}"><span class="nav-link__icon">🔄</span>Nomenclador de artículos</a>
         {% endif %}
@@ -66,8 +66,10 @@
         {% endif %}
 
         <div class="sidebar__section-title">Portal</div>
+        {% if tema.slug != 'mihospital' %}
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.novedades' else '' }}" href="{{ url_for('ui.novedades') }}"><span class="nav-link__icon">📢</span>Novedades de TIMBÓ</a>
         <a class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('ui.recursos') else '' }}" href="{{ url_for('ui.recursos_inicio') }}"><span class="nav-link__icon">📚</span>Recursos</a>
+        {% endif %}
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.feedback_nuevo' else '' }}" href="{{ url_for('ui.feedback_nuevo', tema_slug=tema.slug) }}"><span class="nav-link__icon">⭐</span>Dejá tu opinión</a>
         <a class="nav-link" href="{{ url_for('ui.portal_inicio') }}"><span class="nav-link__icon">🧭</span>Todos los sistemas</a>
       {% else %}

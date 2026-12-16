@@ -26,6 +26,17 @@ from app.models import Categoria, Situacion, Tema, Tutorial
 
 SITUACIONES_MIHOSPITAL = [
     {
+        "slug": "consultar-promotor-innovacion",
+        "situacion": "¿Quién es el Promotor de Innovación de mi hospital?",
+        "descripcion": "Necesitás saber quién es el referente de innovación pública de tu efector.",
+        "solucion": "Hay un listado oficial por efector acá: https://www.santafe.gob.ar/ms/innovacion-publica/promotores-innovacion/",
+        "categoria_libre": "Accesos y permisos",
+        "verificado": True,
+    },
+]
+
+SITUACIONES_TIMBO_EXPEDIENTES = [
+    {
         "slug": "pedir-permisos-admin-local",
         "situacion": "¿Cómo pido los permisos de Administrador Local de TIMBÓ?",
         "descripcion": "Necesitás permisos de Administrador Local y no sabés cómo tramitarlos.",
@@ -34,7 +45,6 @@ SITUACIONES_MIHOSPITAL = [
         "notas_adicionales": "Los tiempos de matriculación dependen de la oficina de Capacitación, no del área de soporte técnico — si tarda unos días, no es un error, es la demora habitual del circuito administrativo.",
         "categoria_libre": "Accesos y permisos",
         "verificado": True,
-        "tutorial": ("primeros-pasos", "roles-y-permisos"),
     },
     {
         "slug": "vencio-periodo-inscripcion-adm-local",
@@ -42,14 +52,6 @@ SITUACIONES_MIHOSPITAL = [
         "descripcion": 'El curso "Paso a paso" figura aprobado, pero la inscripción al curso de Administrador Local no está disponible.',
         "causa": "El período de inscripción al curso de Administrador Local se abre por tandas en el aula virtual — puede estar cerrado en ese momento.",
         "solucion": "No hay nada para hacer del lado del usuario: hay que esperar a que se habilite una nueva matriculación. Vas a recibir un mail avisándote cuando te matriculen.",
-        "categoria_libre": "Accesos y permisos",
-        "verificado": True,
-    },
-    {
-        "slug": "consultar-promotor-innovacion",
-        "situacion": "¿Quién es el Promotor de Innovación de mi hospital?",
-        "descripcion": "Necesitás saber quién es el referente de innovación pública de tu efector.",
-        "solucion": "Hay un listado oficial por efector acá: https://www.santafe.gob.ar/ms/innovacion-publica/promotores-innovacion/",
         "categoria_libre": "Accesos y permisos",
         "verificado": True,
     },
@@ -67,9 +69,6 @@ SITUACIONES_MIHOSPITAL = [
         "categoria_libre": "Capacitación y videos",
         "verificado": True,
     },
-]
-
-SITUACIONES_TIMBO_EXPEDIENTES = [
     {
         "slug": "numeracion-fecha-documento-oficial",
         "situacion": "Firmé un documento oficial (decisorio) y no tiene número ni fecha — ¿hay que agregarlo?",
@@ -474,7 +473,22 @@ def _cargar_situaciones(tema_slug, situaciones_datos):
     return cargadas
 
 
+# Eran de TIMBÓ pero estaban cargadas en miHospital (16/12/2026): pasaron a
+# TIMBÓ (Expedientes) y se borran de miHospital, donde no se ve nada de TIMBÓ.
+MOVIDAS_DE_MIHOSPITAL = ["pedir-permisos-admin-local", "vencio-periodo-inscripcion-adm-local",
+                         "youtube-bloqueado-capacitaciones"]
+
+
+def _borrar_movidas():
+    tema = Tema.query.filter_by(slug="mihospital").first()
+    if tema:
+        Situacion.query.filter(Situacion.tema_id == tema.id,
+                               Situacion.slug.in_(MOVIDAS_DE_MIHOSPITAL)).delete(synchronize_session=False)
+        db.session.commit()
+
+
 def importar():
+    _borrar_movidas()
     n1 = _cargar_situaciones("mihospital", SITUACIONES_MIHOSPITAL)
     n2 = _cargar_situaciones("timbo-expedientes", SITUACIONES_TIMBO_EXPEDIENTES)
     n3 = _cargar_situaciones("timbo-compras", SITUACIONES_TIMBO_COMPRAS)

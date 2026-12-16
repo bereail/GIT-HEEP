@@ -125,14 +125,52 @@ p:last-child { margin-bottom: 0; }
   font-size: 15px;
   flex: none;
 }
-/* Cada sistema con su color de acento: TIMBÓ queda con el azul de :root;
-   miHospital, verde azulado, para saber de un vistazo en cuál se está. */
-body[data-tema-slug="mihospital"] {
-  --accent: #0f7c6e;
-  --accent-hover: #0b6359;
-  --accent-soft: #e6f4f1;
-  --accent-soft-border: #bfe3dc;
+/* miHospital con su propio color, fondo y letra (Nunito, OFL, servida desde
+   /static porque la CSP solo permite fuentes propias), para saber de un
+   vistazo en qué sistema se está. TIMBÓ queda con lo de :root. */
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
 }
+
+body[data-tema-slug="mihospital"] {
+  /* Estética propia de miHospital: oscura y azulada, letra Nunito. */
+  --font: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+
+  --bg: #0e1a2b;
+  --surface: #15253b;
+  --surface-sunken: #1b2e48;
+  --border: #253c5c;
+  --border-strong: #35537c;
+
+  --text: #e6eef9;
+  --text-muted: #a8b8cf;
+  --text-faint: #7e91ad;
+
+  --accent: #4fb3ff;
+  --accent-hover: #7cc6ff;
+  --accent-soft: #17345a;
+  --accent-soft-border: #2a5486;
+
+  --success: #5fd39a;
+  --success-soft: #133a2c;
+  --warning: #f2b766;
+  --warning-soft: #3a2c15;
+  --danger: #ff8a80;
+  --danger-soft: #42201f;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* En el tema oscuro, el texto sobre el acento claro va oscuro. */
+body[data-tema-slug="mihospital"] .btn--primary,
+body[data-tema-slug="mihospital"] .btn--primary:hover { color: #0b1626; }
+body[data-tema-slug="mihospital"] .gr-avisos { border-color: #5a4521; }
 
 .tema-actualizado {
   margin: -8px 0 20px;

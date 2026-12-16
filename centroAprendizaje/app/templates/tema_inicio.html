@@ -31,7 +31,7 @@
   <a class="gr-atajo" href="{{ url_for('ui.ver_categorias', tema_slug=tema.slug) }}"><span aria-hidden="true">📚</span>Ver todos los módulos</a>
   <a class="gr-atajo" href="{{ url_for('ui.ver_tareas', tema_slug=tema.slug) }}"><span aria-hidden="true">🔎</span>Quiero hacer…</a>
   <a class="gr-atajo" href="{{ url_for('ui.ver_problemas', tema_slug=tema.slug) }}"><span aria-hidden="true">🩹</span>Tengo un problema</a>
-  <a class="gr-atajo" href="{{ url_for('ui.recursos_glosario', tema=tema.nombre) }}"><span aria-hidden="true">📖</span>Qué significa…</a>
+  {% if tema.slug != 'mihospital' %}<a class="gr-atajo" href="{{ url_for('ui.recursos_glosario', tema=tema.nombre) }}"><span aria-hidden="true">📖</span>Qué significa…</a>{% endif %}
   {% if tema.equivalencias_articulos %}<a class="gr-atajo" href="{{ url_for('ui.ver_equivalencias', tema_slug=tema.slug) }}"><span aria-hidden="true">🔄</span>Nomenclador de artículos</a>{% endif %}
 </div>
 
