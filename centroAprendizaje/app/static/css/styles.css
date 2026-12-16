@@ -850,6 +850,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 }
 .lightbox-overlay.is-open img { transform: scale(1); }
 .lightbox-overlay { overflow: hidden; }
+.lightbox-close, .lightbox-zoom { z-index: 2; } /* encima de la imagen acercada */
 .lightbox-overlay img { max-width: 100%; touch-action: none; cursor: zoom-in; user-select: none; transform-origin: center center; }
 .lightbox-overlay.is-zoom img { cursor: grab; transition: none; }
 .lightbox-overlay.is-zoom img:active { cursor: grabbing; }
