@@ -9,9 +9,16 @@ from app.models import VideoCapacitacion
 
 @pytest.fixture
 def carpeta_videos(app):
+    # Es la carpeta real del sitio (ahí viven los videos del repo): al terminar
+    # se borra solo lo que subió la prueba, nunca la carpeta entera.
     carpeta = os.path.join(app.static_folder, "video", "capacitacion")
+    antes = set(os.listdir(carpeta)) if os.path.isdir(carpeta) else None
     yield carpeta
-    shutil.rmtree(carpeta, ignore_errors=True)
+    if antes is None:
+        shutil.rmtree(carpeta, ignore_errors=True)
+    else:
+        for nombre in set(os.listdir(carpeta)) - antes:
+            os.remove(os.path.join(carpeta, nombre))
 
 
 def _mp4_falso():
