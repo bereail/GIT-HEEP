@@ -32,8 +32,6 @@ PREGUNTAS = [
     (MH, "qué es el CIE-10", "cie"),
     (MH, "altas del día", "altas"),
     (MH, "lista de espera quirófano", "lista de espera"),
-    (MH, "cómo pido el permiso de administrador local", "administrador"),
-    (MH, "youtube está bloqueado", "youtube"),
     (MH, "cómo hago un pase en timbo", "OTRO:" + EX),
     (MH, "internar un paciente", "ocupacion|internacion"),
     (MH, "agenda de un médico", "profesionales"),
@@ -77,6 +75,9 @@ PREGUNTAS = [
     (EX, "documento embebido", "embebido"),
     (EX, "subir un pdf como documento oficial", "importado"),
     (EX, "cargar una cirugía", "OTRO:" + MH),
+    # Pasaron de miHospital a TIMBÓ (Expedientes) el 16/12/2026.
+    (EX, "cómo pido el permiso de administrador local", "administrador"),
+    (EX, "youtube está bloqueado", "youtube"),
     (EX, "gracias", "CHARLA"),
     # TIMBÓ Compras
     (CO, "cómo hago una compra", "compra"),
