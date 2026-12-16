@@ -153,6 +153,10 @@
               "text": "Para empezar a usar miHospital necesitás un usuario y una contraseña propios, que te da el área de Sectorial Informática de tu hospital. Nunca compartas tu usuario con otra persona."
             },
             {
+              "type": "tip",
+              "text": "Si ya tenés un usuario para el sistema de compras del hospital, es el mismo usuario y la misma contraseña: no hace falta pedir uno nuevo para entrar a miHospital."
+            },
+            {
               "type": "step",
               "number": 1,
               "image": "login.jpg",

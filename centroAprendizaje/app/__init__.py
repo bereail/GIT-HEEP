@@ -1,4 +1,5 @@
 import os
+import subprocess
 
 from flask import Flask, render_template
 from flask_wtf import CSRFProtect
@@ -6,6 +7,21 @@ from flask_wtf import CSRFProtect
 from app.extensions import db, migrate
 
 csrf = CSRFProtect()
+
+
+def _version_sistema():
+    """Fecha del último commit desplegado («YYYY/MM/DD HH:MM»), para mostrar
+    en el topbar. Se toma de git (nunca queda desactualizada a mano); si no
+    hay git disponible (por ejemplo en un entorno de test), queda vacía."""
+    try:
+        salida = subprocess.run(
+            ["git", "log", "-1", "--format=%cd", "--date=format:%Y/%m/%d %H:%M"],
+            cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            capture_output=True, text=True, timeout=5, check=True,
+        )
+        return salida.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
 
 
 def create_app(test_config=None):
@@ -19,6 +35,14 @@ def create_app(test_config=None):
     app.config["JSON_AS_ASCII"] = False
 
     app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024  # 500 MB (antes 8: no alcanzaba para subir videos)
+
+    # Se calcula una sola vez al iniciar (no en cada pedido): correr git de
+    # más no tiene sentido si el commit desplegado no cambia hasta el próximo reinicio.
+    version_sistema = _version_sistema()
+
+    @app.context_processor
+    def _inyectar_version():
+        return {"version_sistema": version_sistema}
 
     # Los .js y .css de /static llevan «?v=<fecha de modificación>»: cuando se
     # deploya un cambio, el navegador baja el nuevo en vez de usar el viejo

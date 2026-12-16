@@ -16,7 +16,8 @@
       <button type="button" class="topbar__menu-btn" id="btn-menu" aria-label="Abrir menú">☰</button>
       <a class="topbar__brand" href="{{ url_for('ui.portal_inicio') }}">
         <span class="topbar__brand-mark">C</span>
-        <span>Centro de Aprendizaje</span>
+        <span class="topbar__brand-title">Centro de Aprendizaje</span>
+        {% if version_sistema %}<span class="topbar__version" title="Última actualización del sistema">V {{ version_sistema }}</span>{% endif %}
       </a>
       <div class="topbar__search">
         <div class="input-wrap">

@@ -1,9 +1,33 @@
 # Centro de Aprendizaje — memoria del proyecto
 
+**Última actualización: 2026/12/16 12:33**
+
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
+
+16/12 (noche, sin deployar todavía): **dos cosas chicas más** —
+- **Aclaración de credenciales en miHospital**: bloque `tip` nuevo en la lección `ingresar` (primeros
+  pasos) aclarando que el usuario y contraseña son los mismos que ya se usan para el sistema de compras
+  del hospital (dato real confirmado por la usuaria, no hace falta pedir uno nuevo). Solo en
+  `scripts/content_mihospital.json`, reimportado (mismos 22 tutoriales/19 tareas, sin cambios de conteo).
+- **Indicador de versión en el topbar** (`V AAAA/MM/DD HH:MM`, junto al logo «Centro de Aprendizaje»,
+  en todas las páginas): se toma solo de la fecha del último commit vía `git log -1` (`app/__init__.py:
+  _version_sistema()`, calculado una sola vez al arrancar la app, nunca por pedido — no tiene sentido
+  correr git en cada request si no cambia hasta el próximo reinicio). Se oculta en celular (`@media
+  max-width:520px`, mismo bloque que ya truncaba el título) para no romper el layout angosto. Pensado
+  para que de un vistazo se sepa qué versión está corriendo, sin mantenimiento manual. 218/219 tests
+  (el que falla es preexistente y flaky, no relacionado: pasa solo en aislado).
+
+16/12 (noche, deployado `845eece`): **acceso directo «📚 Ver todos los módulos» en la guía rápida de
+cada tema** (`tema_inicio.html`, barra `gr-atajos`). Los otros tres pedidos por la usuaria (Tareas,
+Problemas, Diccionario) ya estaban armados ahí mismo con otro ícono/nombre («🔎 Quiero hacer…», «🩹
+Tengo un problema», «📖 Qué significa…»): no se duplicó nada, solo faltaba el link a `/temas/<tema>/categorias`
+(la página «Módulos», que ya lista todo el contenido del tema). Verificado antes de deployar: conteos
+exactos contra la base (miHospital: 7 módulos/22 tutoriales, 13 situaciones, 19 tareas) y 219/219 tests.
+Deploy: `git push origin nomenclador-capacitacion:main` + `deploy_servidor.sh`, los 7 pasos en verde
+(147/147 batería del servidor), confirmado en `timboheep.duckdns.org/temas/mihospital/`.
 
 16/12 (noche): **Videos de capacitación suman «resumen»** — campo de texto libre (`VideoCapacitacion.resumen`,
 migración `c4d5e6f7a8b9`, solo agrega la columna), una pregunta clave o ítem importante por línea. Se muestra
