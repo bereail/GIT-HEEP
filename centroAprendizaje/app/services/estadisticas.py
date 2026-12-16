@@ -47,6 +47,38 @@ def registrar(tipo, tema=None, titulo=None, consulta=None, hubo_resultado=None):
     db.session.commit()
 
 
+def por_dia(tema_id=None, dias=30):
+    """Eventos por día (hora de Argentina), los últimos `dias` días, día por
+    medio aunque no haya habido nada (para que el gráfico no tenga huecos)."""
+    from collections import defaultdict
+    from datetime import datetime, timedelta, timezone
+
+    base = EventoUso.query
+    if tema_id:
+        base = base.filter_by(tema_id=tema_id)
+    desde = datetime.now(timezone.utc) - timedelta(days=dias)
+    filas = base.filter(EventoUso.creado_en >= desde.replace(tzinfo=None)).with_entities(EventoUso.creado_en).all()
+    cuenta = defaultdict(int)
+    for (creado,) in filas:
+        cuenta[(creado - timedelta(hours=3)).date()] += 1  # día en hora de Argentina
+    primer_dia = desde.date()
+    return [(primer_dia + timedelta(days=i), cuenta.get(primer_dia + timedelta(days=i), 0)) for i in range(dias + 1)]
+
+
+def por_hora(tema_id=None):
+    """Cuántos eventos hubo en cada hora del día (0 a 23, hora de Argentina),
+    sumando todo el historial: para ver en qué horarios se usa más el portal."""
+    from datetime import timedelta
+
+    base = EventoUso.query
+    if tema_id:
+        base = base.filter_by(tema_id=tema_id)
+    cuenta = [0] * 24
+    for (creado,) in base.with_entities(EventoUso.creado_en).all():
+        cuenta[(creado - timedelta(hours=3)).hour] += 1
+    return list(enumerate(cuenta))
+
+
 def _top_por_titulo(query, limite):
     filas = (
         query.with_entities(EventoUso.titulo, func.count(EventoUso.id).label("veces"))

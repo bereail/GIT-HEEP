@@ -3,13 +3,39 @@
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
-## ▶ PUNTO DE RETOMA (15/12/2026) — leer primero
+## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
 
-16/12: todo commiteado y pusheado (rama `nomenclador-capacitacion` = `main`). La usuaria sigue desde otra PC:
-hacer `git pull`. **Siguiente con Intendencia**: la planilla de altas ya está en el repo
-(`timboDocumentacion/nomenclador/Intendencia_altas_15-12-2026.xlsx`); antes de pedir el alta faltan los
-pendientes anotados en «15/12 (tarde, pasado al repo el 16/12)» más abajo en esta sección. Lo de Intendencia es
-solo documentación + script: no hace falta deployar (en qué commit está el servidor no se chequeó el 16/12).
+16/12 (tarde): **cuatro cosas nuevas, deployadas** (ver «Deploy» más abajo) — 217/217 tests OK:
+- **Videos de capacitación**: modelo `VideoCapacitacion` + admin `/admin/videos` (subir/listar/borrar,
+  solo mp4/webm/mov) + público `/recursos/videos`. Archivos en `app/static/video/capacitacion/`
+  (fuera de git, pesan). `MAX_CONTENT_LENGTH` general subió de 8 a 500 MB para poder subirlos; la
+  ruta de imágenes (`/admin/temas/<slug>/imagenes`) volvió a su propio límite de 8 MB a mano
+  (`request.content_length` + `abort(413)`), si no quedaba roto el test que lo cubre.
+- **Estadísticas** (`/admin/estadisticas`): dos gráficos nuevos sin JS (`estadisticas.por_dia` /
+  `.por_hora` en `app/services/estadisticas.py`, CSS `.mini-bars` en `styles.css`) — uso por día
+  (últimos 31) y por horario (todo el historial), hora de Argentina.
+- **Recursos reordenado**: la portada (`recursos/inicio.html`) pasa los tres grupos («día a día» /
+  «entender» / «profundizar») a `<details>` plegables (solo «día a día» abierto por defecto); sumé
+  la tarjeta «📝 Formularios» (va a `/formularios`, lo del 15/12). El nav lateral (`base.html`) tenía
+  SU PROPIA lista aparte (`recursos/_grupos.html`): ahí también hubo que sumar Formularios y Videos,
+  y anidar cada subgrupo en su propio `<details>` (antes el desplegable «Recursos» del nav mostraba
+  los tres grupos juntos de una — mala UX, señalado por la usuaria). Dos listas de tarjetas que se
+  pisan un poco (`inicio.html` vs `_grupos.html`): si se agrega un recurso nuevo, revisar las dos.
+- **«Mis consultas»** sale del menú (los dos branches de `base.html`); pasa a ser un link dentro de
+  «Tengo una duda» (`consulta_nueva.html`).
+- Portada del portal (`portal_inicio.html`): acceso directo a «🔄 Nomenclador de artículos», al lado
+  de «Timbó paso a paso» (antes solo estaba adentro del desplegable de Recursos).
+
+16/12 (mañana) — **Intendencia, trabajado con la usuaria hasta la planilla de reunión**: ver
+«Metodología: planillas de alta por servicio» más abajo en este archivo para el procedimiento
+general. Carpeta nueva **`timboDocumentacion/nomenclador/revision_nomenclador_por_servicio/<servicio>/`**
+(antes todo suelto en `timboDocumentacion/nomenclador/`): la de Intendencia (`intendencia/`) quedó
+con el JSON de origen y **un solo Excel, el de reunión** (`Intendencia_reunion_16-12-2026.xlsx`,
+3 hojas: 90 artículos a confirmar agrupados por parecido, 8 dudas con una pregunta clara cada una,
+26 pedidos de alta nuevos con 1 advertencia de variante parecida pero no igual) — los otros Excel
+técnicos (`armar_altas_intendencia.py`, `armar_planilla_intendencia_estados.py`) se regeneran en
+segundos si hacen falta de nuevo, no hace falta guardarlos. **Siguiente paso: la usuaria se sienta
+con el agente de Intendencia** a repasar esa planilla; después hay que cargar las respuestas.
 
 15/12: **Servicio de Oxígeno (OP 1090/1091) y Anatomía Patológica, cargados en `/admin/solicitudes-faltantes`
 tanto en local como en el servidor**, rechequeados contra el Catálogo WEB del 15/12/2026 (18.331 ítems, bajado
@@ -1022,6 +1048,64 @@ no cambia; solo se actualiza el Catálogo WEB.
   Timbó Compras CAByS, seguimiento por expediente); mail si falla la actualización del catálogo; control
   manual semanal. Farmacia va por su circuito (SUFYD), tema aparte. Quién firma en cada servicio lo pide
   ella. «Cód. Sistema Externo» del catálogo: probablemente SUFYD, falta confirmarlo con la Unidad Rectora.
+
+## Metodología: planillas de alta por servicio (armada con Intendencia, 15-16/12/2026)
+
+Regla de negocio para repetir con cualquier otro servicio después de tener su **control final
+automático** (`control-altas-<llave>.xlsx`, exportado a `control_altas_<servicio>_<fecha>.json`,
+ver «Revisión de artículos por servicio» arriba). Carpeta de cada servicio:
+`timboDocumentacion/nomenclador/revision_nomenclador_por_servicio/<servicio>/` (guarda el JSON de
+entrada y todos los Excel que salen). Scripts de ejemplo (Intendencia, llave «in»): `scripts/datos_altas_intendencia.py`
+(datos + helpers compartidos) y los 3 que arman cada Excel a partir de esos datos.
+
+**Paso 1 — Clasificar a mano los «para pedir el alta»** (en un módulo `datos_altas_<servicio>.py`
+nuevo, copiando la forma de `datos_altas_intendencia.py`):
+- `USAR`: artículos que YA tienen código en el Catálogo WEB — anotar código, especificación sugerida
+  para cuando se compre, y una nota si la sugerencia automática del sistema estaba equivocada (pasó
+  mucho: lavandina → medicamento, machete → hojas de bisturí, etc. — la sugerencia automática es un
+  punto de partida, nunca la respuesta final).
+- `ALTAS`: artículos que NO existen — agrupar varios artículos del hospital bajo un mismo pedido
+  cuando en realidad son el mismo producto (p. ej. 3 escobas de distinto largo → un solo pedido con
+  especificación «la medida va en la Especificación al comprar»).
+- `REVISAR_FIJO`: las inconsistencias que señala `app/services/control_altas.py: inconsistencias()`
+  (contradicciones, parecidos, repetidos) que no se resuelven solas — para cada una, una nota de
+  **qué pasa** y (si hace falta decidir algo) **qué hacer**; si es solo un aviso ya resuelto, dejarlo
+  con «qué hacer» vacío, no es una duda real.
+- `GRUPOS_<SERVICIO>` o similar: los «huérfanos» («no es nuestro servicio» y nadie más lo tiene) **agrupados
+  a mano por parecido** (misma familia de producto: pilas, bolsas, vehículos, etc.), no en el orden
+  en que salieron — así se puede preguntar por grupo en vez de uno por uno.
+- Validar siempre con un `assert` que las 100 (o el total) filas del excel original quedan cubiertas
+  exactamente una vez entre `USAR` y `ALTAS` (ver `validar()` del módulo).
+
+**Paso 2 — Bajar el catálogo del día antes de armar cualquier Excel final**
+(`python scripts/actualizar_catalogo.py`, deja el CSV en `instance/catalogo/`): el Catálogo WEB se
+publica una sola vez por día (6 AR), así que alcanza con una corrida. Volver a correr
+`armar_altas_<servicio>.py` con el catálogo nuevo antes de la reunión — puede que algo ya haya
+aparecido y no haga falta pedirlo (pasó: ver nota del ítem 1 de `USAR` en Intendencia).
+
+**Paso 3 — Dos Excel distintos, mismos datos**: uno técnico completo (rubro/subrubro/partida, pasos
+para cargar, todas las hojas originales sin perder nada — es el que se usa para el trámite real) y
+uno simplificado **para repasar en la reunión con el servicio** (sin códigos ni términos técnicos,
+columnas en blanco para completar ahí mismo), con esta estructura fija de hojas (en este orden, cada
+una con su color en el RESUMEN):
+1. 🔴 **Quedaron afuera** — huérfanos agrupados; columnas para anotar si es del servicio y, si no, de
+   cuál.
+2. 🟡 **Dudas a decidir** — una pregunta clara por fila (nunca «qué pasa» separado de «qué hacer»:
+   la pregunta tiene que poder leerse en voz alta y entenderse sola); los avisos que no son preguntas
+   reales NO van en esta hoja, se nombran en el RESUMEN nomás.
+3. 🔵 **Solicitados para alta** — lo que no existe en el catálogo; columna «¿Se pide?» en blanco.
+   **Ojo con las coincidencias automáticas de texto**: si un nombre pedido aparece como substring
+   de un ítem ya cargado, puede ser la MISMA variante (hay que sacarlo de la lista) o una DISTINTA
+   (color, medida — pasó con «Tela Milusos»: existe en verde, pedían amarillo). Nunca marcar «ya
+   está» solo por el texto: marcarlo en amarillo como advertencia a confirmar, nunca en verde como
+   certeza.
+4. 🟢 **Ya están en TIMBÓ** — lo que el servicio ya tiene cubierto, agrupado por el código que
+   comparten; solo para mostrar, sin columnas de decisión (no hay nada que resolver).
+
+**Para aplicarlo con el próximo servicio**: decirme «hagamos lo mismo con <servicio>» — repito estos
+3 pasos partiendo de su control-altas-<llave>.xlsx. El trabajo manual de clasificar `USAR`/`ALTAS`/
+dudas/grupos no se automatiza (cada servicio tiene artículos distintos); lo que sí se reutiliza es
+esta estructura y los scripts base como plantilla.
 
 ## «Timbó paso a paso» (23/11/2026, deployado en `8ee7e9d`)
 

@@ -67,7 +67,6 @@
         <div class="sidebar__section-title">Portal</div>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.novedades' else '' }}" href="{{ url_for('ui.novedades') }}"><span class="nav-link__icon">📢</span>Novedades de TIMBÓ</a>
         <a class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('ui.recursos') else '' }}" href="{{ url_for('ui.recursos_inicio') }}"><span class="nav-link__icon">📚</span>Recursos</a>
-        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.mis_consultas' else '' }}" href="{{ url_for('ui.mis_consultas') }}"><span class="nav-link__icon">💬</span>Mis consultas</a>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.feedback_nuevo' else '' }}" href="{{ url_for('ui.feedback_nuevo', tema_slug=tema.slug) }}"><span class="nav-link__icon">⭐</span>Dejá tu opinión</a>
         <a class="nav-link" href="{{ url_for('ui.portal_inicio') }}"><span class="nav-link__icon">🧭</span>Todos los sistemas</a>
       {% else %}
@@ -78,13 +77,16 @@
         <details class="nav-grupo" {{ 'open' if en_recursos }}>
           <summary class="nav-link nav-grupo__titulo"><span class="nav-link__icon">📚</span>Recursos<span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary>
           {% for titulo, items in grupos_recursos %}
-          <div class="nav-grupo__subtitulo">{{ titulo }}</div>
-          {% for icono, nombre, url, endpoint, clave in items if (clave or endpoint.split('_')[-1]) not in ocultos %}<a class="nav-link {{ activo(endpoint, clave) }}" href="{{ url }}"><span class="nav-link__icon">{{ icono }}</span>{{ nombre }}</a>{% endfor %}
+          {% set ns = namespace(activo=false) %}
+          {% for icono, nombre, url, endpoint, clave in items if endpoint == request.endpoint %}{% set ns.activo = true %}{% endfor %}
+          <details class="nav-subgrupo" {{ 'open' if ns.activo }}>
+            <summary class="nav-grupo__subtitulo">{{ titulo }}<span class="nav-grupo__flecha" aria-hidden="true">▾</span></summary>
+            {% for icono, nombre, url, endpoint, clave in items if (clave or endpoint.split('_')[-1]) not in ocultos %}<a class="nav-link {{ activo(endpoint, clave) }}" href="{{ url }}"><span class="nav-link__icon">{{ icono }}</span>{{ nombre }}</a>{% endfor %}
+          </details>
           {% endfor %}
         </details>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.novedades' else '' }}" href="{{ url_for('ui.novedades') }}"><span class="nav-link__icon">📢</span>Novedades de TIMBÓ</a>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.curso_timbo' else '' }}" href="{{ url_for('ui.curso_timbo') }}"><span class="nav-link__icon">🎓</span>Timbó paso a paso</a>
-        <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.mis_consultas' else '' }}" href="{{ url_for('ui.mis_consultas') }}"><span class="nav-link__icon">💬</span>Mis consultas</a>
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.consulta_nueva' else '' }}" href="{{ url_for('ui.consulta_nueva', tema_slug='timbo-compras') }}"><span class="nav-link__icon">❓</span>Tengo una duda</a>
       {% endif %}
     </aside>

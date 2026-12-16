@@ -41,6 +41,28 @@
 </div>
 
 <div class="section">
+  <h2 class="section__title">Uso por día <span class="text-muted" style="font-weight:400;font-size:13px">— últimos 31 días, hora de Argentina</span></h2>
+  {% set tope_dia = (por_dia | map(attribute=1) | max) or 1 %}
+  <div class="mini-bars" role="img" aria-label="Eventos por día en los últimos 31 días">
+    {% for fecha, veces in por_dia %}
+    <div class="mini-bars__bar" style="height:{{ (veces / tope_dia * 100) | round(1) }}%" title="{{ fecha.strftime('%d/%m') }}: {{ veces }}"></div>
+    {% endfor %}
+  </div>
+  <div class="mini-bars__eje"><span>{{ por_dia[0][0].strftime('%d/%m') }}</span><span>{{ por_dia[-1][0].strftime('%d/%m') }}</span></div>
+</div>
+
+<div class="section">
+  <h2 class="section__title">Uso por horario <span class="text-muted" style="font-weight:400;font-size:13px">— suma de todo el historial, hora de Argentina</span></h2>
+  {% set tope_hora = (por_hora | map(attribute=1) | max) or 1 %}
+  <div class="mini-bars mini-bars--horas" role="img" aria-label="Eventos por hora del día">
+    {% for hora, veces in por_hora %}
+    <div class="mini-bars__bar" style="height:{{ (veces / tope_hora * 100) | round(1) }}%" title="{{ '%02d'|format(hora) }} hs: {{ veces }}"></div>
+    {% endfor %}
+  </div>
+  <div class="mini-bars__eje"><span>00 hs</span><span>12 hs</span><span>23 hs</span></div>
+</div>
+
+<div class="section">
   <h2 class="section__title">Lecciones más vistas</h2>
   {{ tabla(datos.top_tutoriales, ["Lección", "Vistas"]) }}
 </div>
