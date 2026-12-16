@@ -5,6 +5,12 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (15/12/2026) — leer primero
 
+16/12: todo commiteado y pusheado (rama `nomenclador-capacitacion` = `main`). La usuaria sigue desde otra PC:
+hacer `git pull`. **Siguiente con Intendencia**: la planilla de altas ya está en el repo
+(`timboDocumentacion/nomenclador/Intendencia_altas_15-12-2026.xlsx`); antes de pedir el alta faltan los
+pendientes anotados en «15/12 (tarde, pasado al repo el 16/12)» más abajo en esta sección. Lo de Intendencia es
+solo documentación + script: no hace falta deployar (en qué commit está el servidor no se chequeó el 16/12).
+
 15/12: **Servicio de Oxígeno (OP 1090/1091) y Anatomía Patológica, cargados en `/admin/solicitudes-faltantes`
 tanto en local como en el servidor**, rechequeados contra el Catálogo WEB del 15/12/2026 (18.331 ítems, bajado
 fresco con `scripts/actualizar_catalogo.py`):
