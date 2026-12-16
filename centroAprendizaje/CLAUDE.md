@@ -228,7 +228,9 @@ y `sh scripts/deploy_servidor.sh`.
   (Oxígeno, OP 1091 Rg.1) y carga en `/admin/solicitudes-faltantes` la solicitud **Informática
   (SDO-202600469520)** con sus 5 artículos en «Alta pedida»: pedidos y aprobados por expediente oficial, todavía
   no en el Catálogo WEB. El control diario del catálogo (`buscar_altas`, estados «no_esta» + «pedido») los busca
-  cada mañana entre los ítems nuevos y manda mail si aparecen. Corrido en local (copia previa
+  cada mañana entre los ítems nuevos y manda mail si aparecen. **16/12: Informática DADA DE ALTA** (mail del Dpto. de
+  Innovación y Estandarización): 19.1.78.5, 19.1.79.4, 12.2.99.2, 19.1.25.92, 503.4.25.4, verificados en el Catálogo
+  WEB y registrados con `scripts/registrar_altas_informatica.py` (local y servidor). Corrido en local (copia previa
   `instance/antes-marcar-altas-pedidas-20261215.sqlite3`). Ya corrido en el servidor (verificado el 16/12 noche: todo «ya estaba (pedido)»).
 
 15/12 (tarde, pasado al repo el 16/12): **Intendencia (llave «in»), planilla de altas armada.** Sale de la revisión
