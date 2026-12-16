@@ -125,13 +125,23 @@ p:last-child { margin-bottom: 0; }
   font-size: 15px;
   flex: none;
 }
+/* Cada sistema con su color de acento: TIMBÓ queda con el azul de :root;
+   miHospital, verde azulado, para saber de un vistazo en cuál se está. */
+body[data-tema-slug="mihospital"] {
+  --accent: #0f7c6e;
+  --accent-hover: #0b6359;
+  --accent-soft: #e6f4f1;
+  --accent-soft-border: #bfe3dc;
+}
+
 .tema-actualizado {
   margin: -8px 0 20px;
   padding: 10px 14px;
   font-size: 13px;
   color: var(--text-muted);
-  background: var(--surface-sunken);
-  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-soft-border);
+  border-left: 4px solid var(--accent);
   border-radius: var(--radius-sm);
 }
 
