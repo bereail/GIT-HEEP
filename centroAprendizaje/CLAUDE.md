@@ -7,6 +7,21 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
 
+16/12 (tarde, pusheado a `main`, **sin deployar**): **miHospital separado de TIMBÓ** (`47b9fff`, `36580c0`,
+`51d535e`; aprobado por la usuaria mirándolo en local):
+- Portada de cada tema: recuadro «Contenido de <tema> actualizado al DD/MM/AAAA» = fecha del último commit de su
+  JSON (`CONTENIDO_POR_TEMA` en `app/__init__.py`; Claves y Consultas no tiene JSON: sin fecha). La versión del
+  topbar sigue siendo una sola para todo el sistema (decisión: un sitio = un deploy).
+- miHospital con estética propia: oscura azulada + letra Nunito (`app/static/fonts/`, OFL; la CSP solo deja
+  fuentes propias). Todo por variables en `body[data-tema-slug="mihospital"]` en `styles.css`. TIMBÓ no cambió
+  (pedido explícito: «timbo dejalo como está»).
+- **En miHospital no se ve nada de TIMBÓ** (pedido explícito): sin menú Recursos, Novedades de TIMBÓ, Recursos,
+  Glosario ni «Qué significa…» (el glosario es solo de Compras). 3 situaciones de TIMBÓ que estaban en miHospital
+  (permisos/curso de Administrador Local ×2, videos en YouTube) pasaron a TIMBÓ (Expedientes) en
+  `scripts/importar_faq_chats.py`, que además las borra de miHospital. Verificado recorriendo las 38 páginas.
+- **Al deployar: correr también `scripts/importar_faq_chats.py` en el servidor**, si no las 3 siguen en miHospital.
+  225/225 tests.
+
 16/12 (noche, sin deployar todavía — PENDIENTE: pushear y correr `deploy_servidor.sh`): **/formularios
 confirmado de punta a punta y con dos protecciones nuevas** (alcance explícitamente limitado a
 `/formularios`; `/neumo` queda sin tocar, comparte `_subir_pedido()` pero con los flags en `False`):
