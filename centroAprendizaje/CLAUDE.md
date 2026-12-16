@@ -49,7 +49,7 @@ noche, TIMBÓ verde azulado) y menú lateral de TIMBÓ en verde azulado suave.
 - **Al deployar: correr también `scripts/importar_faq_chats.py` en el servidor**, si no las 3 siguen en miHospital.
   225/225 tests.
 
-16/12 (noche, sin deployar todavía — PENDIENTE: pushear y correr `deploy_servidor.sh`): **/formularios
+16/12 (noche, ya deployado desde la otra PC): **/formularios
 confirmado de punta a punta y con dos protecciones nuevas** (alcance explícitamente limitado a
 `/formularios`; `/neumo` queda sin tocar, comparte `_subir_pedido()` pero con los flags en `False`):
 - **Validación real de formato**: si el archivo subido no termina en `.html`/`.htm`,
@@ -229,7 +229,7 @@ y `sh scripts/deploy_servidor.sh`.
   (SDO-202600469520)** con sus 5 artículos en «Alta pedida»: pedidos y aprobados por expediente oficial, todavía
   no en el Catálogo WEB. El control diario del catálogo (`buscar_altas`, estados «no_esta» + «pedido») los busca
   cada mañana entre los ítems nuevos y manda mail si aparecen. Corrido en local (copia previa
-  `instance/antes-marcar-altas-pedidas-20261215.sqlite3`). **Falta correrlo en el servidor** después del deploy.
+  `instance/antes-marcar-altas-pedidas-20261215.sqlite3`). Ya corrido en el servidor (verificado el 16/12 noche: todo «ya estaba (pedido)»).
 
 15/12 (tarde, pasado al repo el 16/12): **Intendencia (llave «in»), planilla de altas armada.** Sale de la revisión
 final automática `control-altas-in.xlsx` (15/12 16:44, 100 artículos «para pedir el alta»), rechequeada contra el
