@@ -71,12 +71,14 @@ def test_resumen_queda_guardado_como_lista_de_items(admin_client, app, carpeta_v
 
 
 def test_solo_se_aceptan_extensiones_de_video(admin_client, carpeta_videos):
+    antes = set(os.listdir(carpeta_videos)) if os.path.isdir(carpeta_videos) else set()
     admin_client.post(
         "/admin/videos",
         data={"titulo": "Prueba", "archivo": (io.BytesIO(b"no es un video"), "informe.pdf")},
         content_type="multipart/form-data",
     )
-    assert not os.path.isdir(carpeta_videos) or not os.listdir(carpeta_videos)
+    despues = set(os.listdir(carpeta_videos)) if os.path.isdir(carpeta_videos) else set()
+    assert despues == antes  # no se guardó nada nuevo
 
 
 def test_eliminar_video_borra_archivo_y_registro(admin_client, app, carpeta_videos):
