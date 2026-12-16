@@ -36,6 +36,35 @@ ZONAS = {
 }
 
 
+# Datos de pacientes: NUNCA se ven (pedido de la usuaria, 16/12). Se borronean
+# en el original antes de recortar: nombre, H.C., DNI, fecha de nacimiento,
+# sexo y domicilio. Si se agrega una captura con datos de personas, sumarla acá.
+TAPAR = {
+    "pacientes-ficha.jpg": [
+        (100, 43, 185, 73),   # nombre, H.C. y DNI (panel fijo)
+        (24, 77, 132, 88),    # nacimiento y edad
+        (34, 86, 82, 95),     # sexo
+        (20, 154, 130, 166),  # domicilio y localidad
+        (322, 92, 368, 105),  # nombre (Datos Personales)
+        (294, 107, 324, 119), # H.C.
+        (290, 119, 366, 132), # fecha de nacimiento y edad
+        (296, 138, 380, 151), # domicilio y localidad
+        (500, 92, 1046, 151), # columna derecha de Datos Personales (documento, sexo)
+    ],
+    "pacientes-resultado.jpg": [
+        (26, 98, 62, 110), (184, 98, 216, 110), (384, 98, 416, 110), (696, 98, 726, 110),
+    ],
+}
+
+
+def tapar(im, nombre):
+    for caja in TAPAR.get(nombre, []):
+        zona = im.crop(caja)
+        chico = zona.resize((max(1, zona.width // 8), max(1, zona.height // 8)), Image.BILINEAR)
+        im.paste(chico.resize(zona.size, Image.NEAREST).filter(ImageFilter.GaussianBlur(3)), caja[:2])
+    return im
+
+
 def armar(im, filas):
     piezas = []
     for fila in filas:
@@ -68,7 +97,7 @@ def mejorar(im):
 
 def main():
     for nombre, filas in ZONAS.items():
-        im = Image.open(ORIGEN / nombre).convert("RGB")
+        im = tapar(Image.open(ORIGEN / nombre).convert("RGB"), nombre)
         nueva = mejorar(armar(im, filas))
         nueva.save(DESTINO / nombre, "JPEG", quality=92, subsampling=0, optimize=True, progressive=True)
         print(f"{nombre}: {im.size} -> {nueva.size}")
