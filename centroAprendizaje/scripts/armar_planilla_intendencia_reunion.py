@@ -3,7 +3,7 @@ todo lo que todavía necesita una decisión humana, sin nada técnico de más.
 
   1. QUEDARON AFUERA        — los 90 «no es nuestro servicio» sin dueño: para cada uno, decidir
                                si es de Intendencia o de qué otro servicio es.
-  2. DUDAS A DECIDIR        — las 8 dudas reales que quedaron de la revisión (cada una, una sola
+  2. DUDAS A DECIDIR        — las 9 dudas reales que quedaron de la revisión (cada una, una sola
                                pregunta clara). Los 2 puntos que eran solo un aviso (no una duda
                                para preguntarle a Intendencia) van nombrados en el RESUMEN, no acá.
   3. SOLICITADOS PARA ALTA  — los 35 artículos que no existen en el Catálogo WEB: hay que decidir
@@ -65,10 +65,14 @@ DUDAS = [
     ("Verificación Técnica Vehicular (VTV)",
      "La VTV puede ser una tasa que se paga (como una patente) en vez de un servicio que se contrata. "
      "¿La VTV es una tasa o un servicio?"),
+    ("Artículos nuevos en el Catálogo WEB (17/12)",
+     "Desde el 15/12 aparecieron «guantes de látex afelpados» (13.1.41.1), «esencia de desodorante» (13.1.43.1) y "
+     "«batería 12 V 28 A» (21.1.76.4). ¿Los «Guantes de limpieza», el «Desodorante de ambiente concentrado» y la "
+     "«Batería de 12 V» de la hoja «Quedaron afuera» son esos mismos?"),
 ]
 filas_dudas = [[i, tema, duda, ""] for i, (tema, duda) in enumerate(DUDAS, 1)]
 col_dudas = ["amarillo"] * len(filas_dudas)
-assert len(filas_dudas) == 8
+assert len(filas_dudas) == 9
 
 # Avisos: no son dudas para preguntarle a Intendencia, quedan resueltos. Solo se nombran en el RESUMEN.
 AVISOS = [

@@ -30,6 +30,13 @@ progreso» ni «Documentación oficial» (están dentro de «Capacitación», qu
 de sección (un separador); «Dejá tu opinión» y la versión al pie. **Videos de capacitación ELIMINADOS** a pedido
 («que no quede nada»): sección, panel /admin/videos, modelo, tabla (migración d7e8f9a0b1c2), archivos, scripts y
 tests; límite de subida vuelve a 8 MB. Siguen en el historial de git y la grabación original en Descargas.
+17/12 (tarde): **miHospital Quirófano** — lección «La ficha de la cirugía, paso a paso», situación «Cerré la cirugía y
+me olvidé de cargar algo», 6 términos de glosario (fuente: capacitación grabada, `timboDocumentacion/MIHOSPITAL_QUIROFANO_CIRCUITO.md`;
+sin capturas: el video muestra datos de pacientes). **Nomenclador contra el catálogo del 17/12** (18.383 ítems, 52 nuevos
+desde el 15/12): Intendencia sin códigos dados de baja; paño de microfibra pasa a pedirse dentro del elemento nuevo 13.1.49;
+planilla de reunión regenerada (`Intendencia_reunion_17-12-2026.xlsx`, 9 dudas). Bioingeniería (2.532/2.539 respondidos) y
+Depósito (1.549/1.823, 252 sin responder) **todavía no enviaron** su revisión; control automático guardado en
+`revision_nomenclador_por_servicio/bioingenieria|deposito/`. Falta su clasificación manual (Paso 1 de la metodología).
 
 16/12 (noche): **deployado `015e6e3`** (147/147; las 3 situaciones de TIMBÓ ya no están en miHospital y sí en
 TIMBÓ Expedientes, verificado en producción). Después, **glosario propio de miHospital** (aprobado por la
