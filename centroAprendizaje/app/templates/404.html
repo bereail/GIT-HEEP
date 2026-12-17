@@ -2,8 +2,17 @@
 {% block titulo %}No encontrado — Centro de Aprendizaje{% endblock %}
 {% block contenido %}
 <div class="empty-state">
-  <div class="empty-state__icon">🧭</div>
-  <p>No encontramos esa página.</p>
-  <a class="btn btn--primary" href="{{ url_for('ui.portal_inicio') }}">Volver al inicio</a>
+  <div class="empty-state__icon" aria-hidden="true">🧭</div>
+  <h1>No encontramos esa página</h1>
+  <p>Puede que el enlace esté mal copiado o que la página haya cambiado de lugar.</p>
+  <div class="empty-state__acciones">
+    <a class="btn btn--primary" href="{{ url_for('ui.portal_inicio') }}">Ir al inicio</a>
+    <button type="button" class="btn btn--ghost" id="btn-404-buscar">🔎 Buscar una capacitación</button>
+  </div>
 </div>
+{% endblock %}
+{% block script_pagina %}
+<script nonce="{{ csp_nonce }}">
+  document.getElementById('btn-404-buscar').addEventListener('click', () => document.getElementById('btn-buscar-movil').click());
+</script>
 {% endblock %}

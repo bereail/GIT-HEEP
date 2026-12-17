@@ -2,7 +2,7 @@
 {% block titulo %}{{ tema.nombre }} en una página{% endblock %}
 {% block contenido %}
 <nav class="breadcrumbs no-imprimir" aria-label="Ruta de navegación">
-  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep">/</span><a href="{{ url_for('ui.ver_capacitacion', tema_slug=tema.slug) }}">Capacitación</a><span class="sep">/</span>En una página
+  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep" aria-hidden="true">/</span><a href="{{ url_for('ui.ver_capacitacion', tema_slug=tema.slug) }}">Capacitación</a><span class="sep" aria-hidden="true">/</span>En una página
 </nav>
 <div class="hoja">
   <div class="hoja__cabecera">

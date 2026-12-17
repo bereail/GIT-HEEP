@@ -2,7 +2,7 @@
 {% block titulo %}{{ 'Editar' if tema else 'Nuevo' }} tema — Panel de administración{% endblock %}
 {% block contenido %}
 {% set v = valores or tema %}
-<nav class="breadcrumbs"><a href="{{ url_for('admin.dashboard') }}">Temas</a><span class="sep">/</span>{{ 'Editar' if tema else 'Nuevo' }}</nav>
+<nav class="breadcrumbs"><a href="{{ url_for('admin.dashboard') }}">Temas</a><span class="sep" aria-hidden="true">/</span>{{ 'Editar' if tema else 'Nuevo' }}</nav>
 <h1>{{ 'Editar tema' if tema else 'Nuevo tema' }}</h1>
 
 <form method="post" class="admin-form">

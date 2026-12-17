@@ -3,7 +3,7 @@
 
 {% block contenido %}
 <nav class="breadcrumbs" aria-label="Ruta de navegación">
-  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep">/</span>Glosario
+  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep" aria-hidden="true">/</span>Glosario
 </nav>
 <div class="hero"><h1>Glosario</h1><p class="hero__desc">Qué significa cada término que vas a ver en {{ tema.nombre }}.</p></div>
 <div class="input-wrap" style="margin:6px 0 14px;max-width:480px">

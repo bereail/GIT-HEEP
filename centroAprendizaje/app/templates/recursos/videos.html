@@ -12,7 +12,7 @@
   {% for v in videos %}
   <article class="card">
     <video controls preload="metadata" style="width:100%;border-radius:8px" src="{{ url_for('static', filename='video/capacitacion/' + v.nombre_archivo) }}"></video>
-    <h3 style="margin:10px 0 2px">{{ v.titulo }}</h3>
+    <h2 style="margin:10px 0 2px;font-size:17px">{{ v.titulo }}</h2>
     {% if v.descripcion %}<p class="text-muted" style="margin:0">{{ v.descripcion }}</p>{% endif %}
     {% if v.resumen_items %}
     <p class="text-muted" style="margin:8px 0 2px;font-size:13px;font-weight:600">Lo importante de este video</p>

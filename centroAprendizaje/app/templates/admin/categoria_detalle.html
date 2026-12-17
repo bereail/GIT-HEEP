@@ -2,8 +2,8 @@
 {% block titulo %}{{ categoria.titulo }} — {{ tema.nombre }}{% endblock %}
 {% block contenido %}
 <nav class="breadcrumbs">
-  <a href="{{ url_for('admin.dashboard') }}">Temas</a><span class="sep">/</span>
-  <a href="{{ url_for('admin.tema_detalle', tema_slug=tema.slug) }}">{{ tema.nombre }}</a><span class="sep">/</span>
+  <a href="{{ url_for('admin.dashboard') }}">Temas</a><span class="sep" aria-hidden="true">/</span>
+  <a href="{{ url_for('admin.tema_detalle', tema_slug=tema.slug) }}">{{ tema.nombre }}</a><span class="sep" aria-hidden="true">/</span>
   {{ categoria.titulo }}
 </nav>
 

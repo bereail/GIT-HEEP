@@ -2,7 +2,7 @@
 {% block titulo %}Contanos qué te pasó — {{ tema.nombre }}{% endblock %}
 {% block contenido %}
 <nav class="breadcrumbs" aria-label="Ruta de navegación">
-  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep">/</span>Contanos qué te pasó
+  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep" aria-hidden="true">/</span>Contanos qué te pasó
 </nav>
 <div class="hero">
   <h1>Contanos qué te pasó</h1>
@@ -13,25 +13,36 @@
 <form method="post" class="card form-card">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
 
-  <label for="tipo" style="font-weight:600;font-size:13.5px;display:block;margin-bottom:6px">Tipo</label>
-  <select class="input" id="tipo" name="tipo" style="width:100%;margin-bottom:16px">
-    {% for valor, etiqueta in tipos.items() %}
-    <option value="{{ valor }}" {{ 'selected' if (valores.get('tipo') if valores else tipo_preseleccionado) == valor }}>{{ etiqueta }}</option>
-    {% endfor %}
-  </select>
+  <div class="campo">
+    <label class="campo__etiqueta" for="tipo">Tipo</label>
+    <select class="input" id="tipo" name="tipo">
+      {% for valor, etiqueta in tipos.items() %}
+      <option value="{{ valor }}" {{ 'selected' if (valores.get('tipo') if valores else tipo_preseleccionado) == valor }}>{{ etiqueta }}</option>
+      {% endfor %}
+    </select>
+  </div>
 
-  <label for="mensaje" style="font-weight:600;font-size:13.5px;display:block;margin-bottom:6px">Tu mensaje</label>
-  <textarea class="input" id="mensaje" name="mensaje" rows="5" required style="width:100%;resize:vertical;margin-bottom:16px" placeholder="Contanos con el mayor detalle posible qué necesitás.">{% if valores %}{{ valores.get('mensaje', '') }}{% elif contexto %}Sobre: {{ contexto }}
+  <div class="campo">
+    <label class="campo__etiqueta" for="mensaje">Tu mensaje</label>
+    <span class="campo__ayuda" id="mensaje-ayuda">Contanos con el mayor detalle posible qué necesitás: qué querías hacer, en qué pantalla y qué te apareció.</span>
+    <textarea class="input" id="mensaje" name="mensaje" rows="5" required aria-describedby="mensaje-ayuda">{% if valores %}{{ valores.get('mensaje', '') }}{% elif contexto %}Sobre: {{ contexto }}
 {% endif %}</textarea>
-  <div class="consulta-sug" id="consulta-sugerencias" hidden aria-live="polite"></div>
+    <div class="consulta-sug" id="consulta-sugerencias" hidden aria-live="polite"></div>
+  </div>
 
-  <label for="nombre_contacto" style="font-weight:600;font-size:13.5px;display:block;margin-bottom:6px">Tu nombre y apellido</label>
-  <input class="input" id="nombre_contacto" name="nombre_contacto" type="text" required maxlength="150" autocomplete="name" style="width:100%;margin-bottom:16px" value="{{ valores.get('nombre_contacto', '') if valores else '' }}" placeholder="Para saber a quién responderte" />
+  <div class="campo">
+    <label class="campo__etiqueta" for="nombre_contacto">Tu nombre y apellido</label>
+    <span class="campo__ayuda" id="nombre-ayuda">Para saber a quién responderle.</span>
+    <input class="input" id="nombre_contacto" name="nombre_contacto" type="text" required maxlength="150" autocomplete="name" aria-describedby="nombre-ayuda" value="{{ valores.get('nombre_contacto', '') if valores else '' }}" />
+  </div>
 
-  <label for="email" style="font-weight:600;font-size:13.5px;display:block;margin-bottom:6px">Tu email</label>
-  <input class="input" id="email" name="email" type="email" required maxlength="200" autocomplete="email" style="width:100%;margin-bottom:20px" value="{{ valores.get('email', '') if valores else '' }}" placeholder="Para avisarte por mail cuando te respondamos" />
+  <div class="campo">
+    <label class="campo__etiqueta" for="email">Tu email</label>
+    <span class="campo__ayuda" id="email-ayuda">Te avisamos ahí cuando te respondamos.</span>
+    <input class="input" id="email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" aria-describedby="email-ayuda" value="{{ valores.get('email', '') if valores else '' }}" />
+  </div>
 
-  <button type="submit" class="btn btn--primary">Enviar</button>
+  <button type="submit" class="btn btn--primary">Enviar consulta</button>
 </form>
 {% endblock %}
 {% block script_pagina %}<script src="{{ url_for('static', filename='js/consulta_sugerencias.js') }}" defer></script>{% endblock %}

@@ -130,22 +130,35 @@ if (lightboxOverlay) {
 
 // --------------------------------------------------------------- búsqueda --
 
-function abrirBusqueda() {
+// Al cerrar, el foco vuelve a donde estaba la persona (no queda perdido en la página).
+let focoAntesDeBuscar = null;
+function abrirBusqueda(textoInicial = '') {
   if (!searchOverlay) return;
+  if (!searchOverlay.classList.contains('is-open')) focoAntesDeBuscar = document.activeElement;
   searchOverlay.classList.add('is-open');
-  inputBuscarModal.value = '';
-  renderResultadosBusqueda('');
+  inputBuscarModal.value = textoInicial;
+  renderResultadosBusqueda(textoInicial);
   setTimeout(() => inputBuscarModal.focus(), 60);
 }
 function cerrarBusqueda() {
-  if (searchOverlay) searchOverlay.classList.remove('is-open');
+  if (!searchOverlay || !searchOverlay.classList.contains('is-open')) return;
+  searchOverlay.classList.remove('is-open');
+  if (focoAntesDeBuscar && document.contains(focoAntesDeBuscar)) focoAntesDeBuscar.focus({ preventScroll: true });
+  focoAntesDeBuscar = null;
 }
 
+let ultimaBusqueda = '';
 async function renderResultadosBusqueda(consulta) {
+  ultimaBusqueda = consulta;
   if (!consulta.trim()) {
     resultadosBusqueda.innerHTML = temaSlug
       ? '<div class="search-empty">Escribí para buscar tutoriales, tareas, glosario o problemas frecuentes.</div>'
       : '<div class="search-empty">Escribí para buscar en todas las capacitaciones.</div>';
+    return;
+  }
+  // Con una sola letra no se encuentra nada útil y la búsqueda es lenta.
+  if (consulta.trim().length < 2) {
+    resultadosBusqueda.innerHTML = '<div class="search-empty">Seguí escribiendo…</div>';
     return;
   }
   const url = temaSlug
@@ -155,6 +168,8 @@ async function renderResultadosBusqueda(consulta) {
   try {
     const resp = await fetch(url);
     resultados = await resp.json();
+    // Si mientras tanto la persona siguió escribiendo, esta respuesta ya no sirve.
+    if (consulta !== ultimaBusqueda) return;
   } catch {
     resultadosBusqueda.innerHTML = '<div class="search-empty">No se pudo buscar en este momento.</div>';
     return;
@@ -183,11 +198,29 @@ function buscarConDebounce(consulta) {
 }
 
 if (inputBuscarGlobal) {
-  inputBuscarGlobal.addEventListener('focus', abrirBusqueda);
-  inputBuscarGlobal.addEventListener('click', abrirBusqueda);
+  // Se abre al hacer clic o al empezar a escribir (no al pasar con Tab: antes, al
+  // volver con Shift+Tab se reabría solo y el teclado quedaba atrapado).
+  inputBuscarGlobal.addEventListener('click', () => abrirBusqueda());
+  inputBuscarGlobal.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'ArrowDown') { ev.preventDefault(); abrirBusqueda(); }
+    else if (ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey) { ev.preventDefault(); abrirBusqueda(ev.key); }
+  });
 }
 const btnBuscarMovil = document.getElementById('btn-buscar-movil');
-if (btnBuscarMovil) btnBuscarMovil.addEventListener('click', abrirBusqueda);
+if (btnBuscarMovil) btnBuscarMovil.addEventListener('click', () => abrirBusqueda());
+// Flechas: del campo a los resultados y entre resultados.
+if (searchOverlay) {
+  searchOverlay.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+    const items = [...resultadosBusqueda.querySelectorAll('a')];
+    if (!items.length) return;
+    const i = items.indexOf(document.activeElement);
+    ev.preventDefault();
+    if (ev.key === 'ArrowDown') items[Math.min(i + 1, items.length - 1)].focus();
+    else if (i <= 0) inputBuscarModal.focus();
+    else items[i - 1].focus();
+  });
+}
 if (inputBuscarModal) inputBuscarModal.addEventListener('input', () => buscarConDebounce(inputBuscarModal.value));
 if (searchOverlay) {
   searchOverlay.addEventListener('click', (ev) => {
@@ -204,19 +237,26 @@ document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Escape') {
     cerrarLightbox();
     cerrarBusqueda();
+    if (sidebar && sidebar.classList.contains('is-open')) { cerrarSidebarMovil(); if (btnMenu) btnMenu.focus(); }
   }
 });
 
 // -------------------------------------------------------------- sidebar móvil --
 
 function abrirSidebarMovil() {
-  if (sidebar) sidebar.classList.add('is-open');
+  if (!sidebar) return;
+  sidebar.classList.add('is-open');
+  if (btnMenu) { btnMenu.setAttribute('aria-expanded', 'true'); btnMenu.setAttribute('aria-label', 'Cerrar menú'); }
+  const actual = sidebar.querySelector('.nav-link.is-active') || sidebar.querySelector('a');
+  if (actual) setTimeout(() => actual.focus({ preventScroll: false }), 60);
 }
 function cerrarSidebarMovil() {
-  if (sidebar) sidebar.classList.remove('is-open');
+  if (!sidebar) return;
+  sidebar.classList.remove('is-open');
+  if (btnMenu) { btnMenu.setAttribute('aria-expanded', 'false'); btnMenu.setAttribute('aria-label', 'Abrir menú'); }
 }
 const btnMenu = document.getElementById('btn-menu');
-if (btnMenu) btnMenu.addEventListener('click', abrirSidebarMovil);
+if (btnMenu) btnMenu.addEventListener('click', () => (sidebar && sidebar.classList.contains('is-open') ? cerrarSidebarMovil() : abrirSidebarMovil()));
 if (sidebarScrim) sidebarScrim.addEventListener('click', cerrarSidebarMovil);
 
 // ------------------------------------------------- acciones sobre el contenido --
@@ -278,7 +318,14 @@ function pintarProgresoEnPagina() {
     const fill = el.querySelector('.progress-bar__fill');
     const label = el.querySelector('[data-progreso-label]');
     if (fill) fill.style.width = `${pct}%`;
-    if (label) label.textContent = `${pct}%`;
+    if (label) {
+      label.textContent = `${pct}%`;
+      // En el menú, el «0%» en cada módulo es ruido: se muestra recién cuando hay avance.
+      if (label.classList.contains('nav-link__progress')) {
+        label.hidden = pct === 0;
+        label.setAttribute('aria-label', `${pct}% hecho`);
+      }
+    }
   });
   document.querySelectorAll('[data-tutorial-check]').forEach((el) => {
     const { categoria, tutorial } = el.dataset;
@@ -303,3 +350,24 @@ pintarProgresoEnPagina();
 if (temaSlug) {
   initChatbot({ temaSlug, nombreTema: temaNombre });
 }
+
+// -------------------------------------------------- envío de formularios --
+// Un solo envío: el botón queda «Enviando…» (evita consultas duplicadas por doble clic
+// y avisa que algo está pasando cuando la conexión es lenta).
+document.addEventListener('submit', (ev) => {
+  const form = ev.target;
+  // Solo los formularios de consulta/opinión (los de /formularios devuelven un archivo y la página no cambia).
+  if (!(form instanceof HTMLFormElement) || !form.classList.contains('form-card') || ev.defaultPrevented) return;
+  const boton = ev.submitter || form.querySelector('button[type="submit"], button:not([type])');
+  if (!boton || boton.dataset.enviando) return;
+  setTimeout(() => {
+    if (ev.defaultPrevented) return;
+    boton.dataset.enviando = '1';
+    boton.setAttribute('aria-busy', 'true');
+    boton.disabled = true;
+    const texto = boton.textContent;
+    if (texto.trim() && !boton.querySelector('*')) boton.textContent = 'Enviando…';
+    // Si por algo la página no cambia (sin conexión), se puede volver a intentar.
+    setTimeout(() => { boton.disabled = false; boton.removeAttribute('aria-busy'); delete boton.dataset.enviando; boton.textContent = texto; }, 15000);
+  }, 0);
+});

@@ -2,8 +2,8 @@
 {% block titulo %}{{ 'Editar' if categoria else 'Nuevo' }} módulo — {{ tema.nombre }}{% endblock %}
 {% block contenido %}
 <nav class="breadcrumbs">
-  <a href="{{ url_for('admin.dashboard') }}">Temas</a><span class="sep">/</span>
-  <a href="{{ url_for('admin.tema_detalle', tema_slug=tema.slug) }}">{{ tema.nombre }}</a><span class="sep">/</span>
+  <a href="{{ url_for('admin.dashboard') }}">Temas</a><span class="sep" aria-hidden="true">/</span>
+  <a href="{{ url_for('admin.tema_detalle', tema_slug=tema.slug) }}">{{ tema.nombre }}</a><span class="sep" aria-hidden="true">/</span>
   {{ 'Editar' if categoria else 'Nuevo' }} módulo
 </nav>
 <h1>{{ 'Editar módulo' if categoria else 'Nuevo módulo' }}</h1>

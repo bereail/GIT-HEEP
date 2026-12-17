@@ -7,6 +7,16 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
 
+17/12: **auditoría UX/UI + accesibilidad (WCAG 2.2)** — commit local, SIN deploy (pedido explícito). Cambios sin tocar
+navegación ni lógica: contraste (`--text-faint`, `--success`, etiquetas de color, estrellas), «Saltar al contenido»,
+menú lateral como `<nav>`, menú del celular con `aria-expanded`/Escape/foco (cerrado = fuera del teclado), buscador
+(se abre al escribir o con clic, no al pasar con Tab; flechas; Escape devuelve el foco; desde 2 letras; descarta
+respuestas viejas), chat devuelve el foco al cerrar, formularios con ayuda visible (no en el placeholder) y botón
+«Enviando…» (solo `form.form-card`), 404/error con `h1` y salidas, títulos de las tarjetas del inicio como `h2`, «0%»
+del menú oculto hasta que hay avance, objetivos de 24px (44px táctil), `prefers-reduced-motion`. Sección al final de
+`styles.css` «Usabilidad y accesibilidad (17/12/2026)». **Propuestas pendientes de aprobación** (cambian la navegación):
+ver el informe de la sesión — menú lateral de TIMBÓ con ~17 entradas y accesos repetidos (Recursos ×3, consulta ×3).
+
 16/12 (noche): **deployado `015e6e3`** (147/147; las 3 situaciones de TIMBÓ ya no están en miHospital y sí en
 TIMBÓ Expedientes, verificado en producción). Después, **glosario propio de miHospital** (aprobado por la
 usuaria): página `/temas/mihospital/glosario` (los 20 términos de `GLOSSARY` del JSON, con buscador; vuelve

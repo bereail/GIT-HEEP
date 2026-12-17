@@ -2,7 +2,7 @@
 {% block titulo %}Tu consulta — {{ tema.nombre }}{% endblock %}
 {% block contenido %}
 <nav class="breadcrumbs" aria-label="Ruta de navegación">
-  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep">/</span>Tu consulta
+  <a href="{{ url_for('ui.ver_tema', tema_slug=tema.slug) }}">Guía rápida</a><span class="sep" aria-hidden="true">/</span>Tu consulta
 </nav>
 <div class="hero">
   <h1>{{ consulta.tipo_label }}</h1>
@@ -31,7 +31,7 @@
 {% if consulta.estado != 'cerrada' %}
 <form method="post" action="{{ url_for('ui.consulta_responder', token=consulta.token) }}" class="card form-card">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-  <textarea class="input" name="mensaje" rows="3" required style="width:100%;resize:vertical;margin-bottom:10px" placeholder="Sumar algo más..."></textarea>
+  <textarea class="input" name="mensaje" rows="3" required aria-label="Agregar un mensaje a esta consulta" style="width:100%;resize:vertical;margin-bottom:10px" placeholder="Sumar algo más..."></textarea>
   <button type="submit" class="btn btn--primary btn--sm">Enviar</button>
 </form>
 {% endif %}

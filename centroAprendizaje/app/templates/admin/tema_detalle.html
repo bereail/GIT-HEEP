@@ -1,7 +1,7 @@
 {% extends "admin/base_admin.html" %}
 {% block titulo %}{{ tema.nombre }} — Panel de administración{% endblock %}
 {% block contenido %}
-<nav class="breadcrumbs"><a href="{{ url_for('admin.dashboard') }}">Temas</a><span class="sep">/</span>{{ tema.nombre }}</nav>
+<nav class="breadcrumbs"><a href="{{ url_for('admin.dashboard') }}">Temas</a><span class="sep" aria-hidden="true">/</span>{{ tema.nombre }}</nav>
 
 <div class="admin-section-head">
   <h1 style="margin:0">{{ tema.icono }} {{ tema.nombre }}</h1>

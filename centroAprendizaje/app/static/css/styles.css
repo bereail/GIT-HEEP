@@ -15,14 +15,14 @@
 
   --text: #1c222b;
   --text-muted: #5b6472;
-  --text-faint: #8891a0;
+  --text-faint: #646d7b; /* 4.6:1 sobre --bg (antes 3:1) */
 
   --accent: #2456c7;
   --accent-hover: #1d47a8;
   --accent-soft: #eaf0fd;
   --accent-soft-border: #c9d9f8;
 
-  --success: #1b8a4c;
+  --success: #177a43; /* 4.8:1 sobre --success-soft */
   --success-soft: #e8f6ee;
   --warning: #9a5b10;
   --warning-soft: #fdf1e2;
@@ -149,7 +149,7 @@ body[data-tema-slug="mihospital"] {
 
   --text: #e6eef9;
   --text-muted: #a8b8cf;
-  --text-faint: #7e91ad;
+  --text-faint: #8fa1bb;
 
   --accent: #4fb3ff;
   --accent-hover: #7cc6ff;
@@ -2570,3 +2570,71 @@ details[open] > summary .gr-flecha { transform: rotate(180deg); }
   .hoja__bloque ol, .hoja__problemas dl { font-size: 11.5px; }
   @page { size: A4; margin: 12mm; }
 }
+
+/* ===== Usabilidad y accesibilidad (17/12/2026) ===============================
+   WCAG 2.2: foco siempre visible y nunca escondido, objetivos de 24px como
+   mínimo (44px en pantallas táctiles), movimiento reducido si la persona lo pide. */
+
+/* «Saltar al contenido»: primer Tab de la página. */
+.saltar-contenido {
+  position: absolute; left: 12px; top: -60px; z-index: 300;
+  background: var(--accent); color: #fff; font-weight: 650;
+  padding: 10px 16px; border-radius: var(--radius-sm);
+}
+.saltar-contenido:focus { top: 10px; text-decoration: none; }
+body[data-tema-slug="mihospital"] .saltar-contenido { color: #0e1a2b; }
+
+/* Cerrado = fuera del recorrido del teclado (antes se podía tabular adentro sin verlo). */
+.search-overlay:not(.is-open) { visibility: hidden; transition: opacity var(--dur) var(--ease), visibility 0s linear var(--dur); }
+@media (max-width: 880px) {
+  .sidebar:not(.is-open) { visibility: hidden; transition: transform var(--dur) var(--ease), visibility 0s linear var(--dur); }
+}
+.search-result:focus-visible { outline-offset: -2px; background: var(--surface-sunken); }
+
+/* Objetivos táctiles: migas de pan y desplegables. */
+.breadcrumbs a { display: inline-block; padding: 3px 0; }
+details > summary { min-height: 24px; }
+@media (pointer: coarse) {
+  .breadcrumbs a { padding: 10px 0; }
+  .gr-avisos summary, .gr-modulo__mas summary, .leccion-mas > summary { min-height: 44px; }
+  .equiv-copiar { min-height: 36px; min-width: 44px; }
+}
+
+/* Atajos de la guía rápida en el celular: alineados a la izquierda, el último impar a lo ancho. */
+@media (max-width: 760px) {
+  .gr-atajo { justify-content: flex-start; text-align: left; }
+  .gr-atajo:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Formularios: la ayuda va visible debajo de la etiqueta (no escondida en el placeholder). */
+.campo { margin-bottom: 18px; }
+.campo__etiqueta { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.campo__ayuda { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+.campo .input { width: 100%; }
+.campo textarea.input { resize: vertical; }
+.input::placeholder { color: var(--text-faint); opacity: 1; }
+.btn[aria-busy="true"] { opacity: .75; cursor: progress; }
+
+/* Página no encontrada / error: título claro y salidas útiles. */
+.empty-state h1 { font-size: 22px; color: var(--text); margin-top: 4px; }
+.empty-state p { color: var(--text-muted); }
+.empty-state__acciones { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Etiquetas de color: el texto se oscurece (el color del sistema queda en fondo y borde)
+   para que se lea con 4.5:1. Las estrellas vacías, 3:1 (componente de interfaz). */
+.alg-chip { color: color-mix(in srgb, var(--sis, var(--text-muted)) 70%, #000); }
+.est-chip { color: color-mix(in srgb, var(--est) 70%, #000); }
+.star-rating__star { color: #8b94a3; }
+.star-rating__star.is-active { color: var(--warning); }
+body[data-tema-slug="mihospital"] .star-rating__star:not(.is-active) { color: var(--text-faint); }
+/* Objetivos de 24px como mínimo (WCAG 2.5.8). */
+.rec-desplegable__todo, .equiv-copiar { min-height: 24px; display: inline-flex; align-items: center; }
+.glossary-jump a { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; }
+/* En formularios, el campo tiene que verse como campo (el gris de fondo parecía deshabilitado). */
+.form-card .input { background: var(--surface); border-color: var(--border-strong); }
+.form-card .input:hover { border-color: var(--text-faint); }

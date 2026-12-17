@@ -237,9 +237,11 @@ export function initChatbot({ temaSlug, nombreTema }) {
   }
 
   function cerrar() {
+    const focoAdentro = panel.contains(document.activeElement);
     panel.classList.remove('is-open');
     panel.setAttribute('aria-hidden', 'true');
     fab.setAttribute('aria-expanded', 'false');
+    if (focoAdentro) fab.focus();  // el foco no queda en un panel que ya no se ve
   }
 
   fab.addEventListener('click', () => {
