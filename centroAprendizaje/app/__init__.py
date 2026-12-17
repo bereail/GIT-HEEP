@@ -57,6 +57,36 @@ def _fechas_contenido():
     return {slug: f for slug, f in fechas.items() if f}
 
 
+# Lo que se ve de entrada en una lección: lo necesario para hacerla. El resto
+# (consejos, definiciones, más avisos, videos, PDF, enlaces) queda plegado en
+# «Más información»: está para quien quiera ampliar, sin agobiar a la vista.
+BLOQUES_A_LA_VISTA = {"text", "heading", "prereq", "step", "diagram"}
+
+
+def dividir_bloques_leccion(bloques):
+    """(a la vista, plegados), cada parte en su orden original. Un solo aviso
+    a la vista (el primero); un título queda a la vista solo si le sigue algo
+    visible antes del próximo título (si no, va con lo plegado)."""
+    bloques = list(bloques or [])
+    a_la_vista, aviso = [], False
+    for i, b in enumerate(bloques):
+        tipo = b.get("type")
+        if tipo == "warning" and not aviso:
+            aviso = True
+            a_la_vista.append(i)
+        elif tipo in BLOQUES_A_LA_VISTA:
+            a_la_vista.append(i)
+    elegidos = set()
+    for k, i in enumerate(a_la_vista):
+        if bloques[i].get("type") == "heading":
+            sig = a_la_vista[k + 1] if k + 1 < len(a_la_vista) else None
+            if sig is None or bloques[sig].get("type") == "heading":
+                continue
+        elegidos.add(i)
+    return ([b for i, b in enumerate(bloques) if i in elegidos],
+            [b for i, b in enumerate(bloques) if i not in elegidos])
+
+
 def create_app(test_config=None):
     app = Flask(__name__, instance_relative_config=True)
     os.makedirs(app.instance_path, exist_ok=True)
@@ -158,6 +188,10 @@ def create_app(test_config=None):
              "definicion": e.definicion, "modulo": e.modulo or ""}
             for e in tema.entradas_glosario if e.verificado
         ]
+
+    @app.template_global()
+    def dividir_bloques(bloques):
+        return dividir_bloques_leccion(bloques)
 
     @app.template_global()
     def categorias_para_js(tema):

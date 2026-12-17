@@ -20,6 +20,11 @@ ver el informe de la sesión — menú lateral de TIMBÓ con ~17 entradas y acce
 a mostrar en local): bloques nuevos `resumen` («En esta lección») y `link` (enlace con nombre) en `_bloques.html`;
 «Lección X de N» en todas las lecciones; las 3 lecciones del módulo sin datos repetidos ni recuadros en fila (de 5
 avisos a la vista a 1 en «Requisitos»), mismos datos oficiales. Si la usuaria aprueba: extender al resto de los módulos.
+17/12 (noche): regla de la usuaria «no info de más, es agobiante; si se interesa, que expanda». Lecciones de TODOS
+los temas: a la vista solo texto, pasos, requisitos, esquemas y UN aviso; consejos, definiciones, más avisos, videos,
+PDF y enlaces van plegados en «Más información» (`dividir_bloques_leccion` en `app/__init__.py`, test
+`test_lecciones_a_la_vista.py`). Se descartó el recuadro «En esta lección». Versión del sistema al pie del menú
+lateral; atajos de la guía rápida solo en celular; sin «Recursos» repetido en el menú lateral de los temas.
 
 16/12 (noche): **deployado `015e6e3`** (147/147; las 3 situaciones de TIMBÓ ya no están en miHospital y sí en
 TIMBÓ Expedientes, verificado en producción). Después, **glosario propio de miHospital** (aprobado por la

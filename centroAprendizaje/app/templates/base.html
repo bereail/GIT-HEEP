@@ -18,7 +18,6 @@
       <a class="topbar__brand" href="{{ url_for('ui.portal_inicio') }}">
         <span class="topbar__brand-mark">C</span>
         <span class="topbar__brand-title">Centro de Aprendizaje</span>
-        {% if version_sistema %}<span class="topbar__version" title="Última actualización del sistema">V {{ version_sistema }}</span>{% endif %}
       </a>
       <div class="topbar__search">
         <div class="input-wrap">
@@ -72,7 +71,6 @@
         <div class="sidebar__section-title">Portal</div>
         {% if tema.slug != 'mihospital' %}
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.novedades' else '' }}" href="{{ url_for('ui.novedades') }}"><span class="nav-link__icon">📢</span>Novedades de TIMBÓ</a>
-        <a class="nav-link {{ 'is-active' if request.endpoint and request.endpoint.startswith('ui.recursos') else '' }}" href="{{ url_for('ui.recursos_inicio') }}"><span class="nav-link__icon">📚</span>Recursos</a>
         {% endif %}
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.feedback_nuevo' else '' }}" href="{{ url_for('ui.feedback_nuevo', tema_slug=tema.slug) }}"><span class="nav-link__icon">⭐</span>Dejá tu opinión</a>
         <a class="nav-link" href="{{ url_for('ui.portal_inicio') }}"><span class="nav-link__icon">🧭</span>Todos los sistemas</a>
@@ -97,6 +95,7 @@
         <a class="nav-link {{ 'is-active' if request.endpoint == 'ui.consulta_nueva' else '' }}" href="{{ url_for('ui.consulta_nueva', tema_slug='timbo-compras') }}"><span class="nav-link__icon">❓</span>Tengo una duda</a>
       {% endif %}
      </nav>
+      {% if version_sistema %}<div class="sidebar__version" title="Última actualización del sistema">Versión {{ version_sistema }}</div>{% endif %}
     </aside>
     <div class="sidebar-scrim" id="sidebar-scrim"></div>
 

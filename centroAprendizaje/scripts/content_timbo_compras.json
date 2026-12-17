@@ -33,10 +33,6 @@
           "dificultad": "basico",
           "bloques": [
             {
-              "type": "resumen",
-              "text": "Cómo inscribirte en el Registro Único de Proveedores y Contratistas (RUPC), el registro que te habilita a presentar ofertas: qué necesitás antes y los 7 pasos del trámite."
-            },
-            {
               "type": "text",
               "text": "Para presentar ofertas tenés que estar inscripto en el Registro Único de Proveedores y Contratistas (RUPC) de la Provincia. Es un trámite distinto de la ID Ciudadana: con la ID Ciudadana entrás a TIMBÓ Compras; la inscripción en el RUPC es requisito para presentar ofertas."
             },
@@ -127,10 +123,6 @@
           "dificultad": "basico",
           "bloques": [
             {
-              "type": "resumen",
-              "text": "Quién puede presentar ofertas en TIMBÓ Compras y los tres trámites que necesitás tener hechos antes: ID Ciudadana, domicilio digital e inscripción en el RUPC."
-            },
-            {
               "type": "text",
               "text": "Pueden participar personas humanas, personas jurídicas y uniones transitorias, siempre a través de sus representantes autorizados."
             },
@@ -216,10 +208,6 @@
           "minutos": 3,
           "dificultad": "basico",
           "bloques": [
-            {
-              "type": "resumen",
-              "text": "Cómo entrar a TIMBÓ Compras y sumarte a un proceso publicado, en 3 pasos. Al final vas a tener tu formulario de oferta listo para completar."
-            },
             {
               "type": "text",
               "text": "Entrás con tu ID Ciudadana, por cualquiera de estos dos caminos que llevan al mismo lugar: en santafe.gov.ar/ms/compras, el ícono \"Procesos de Compra\" te lleva a la cartelera de ofertas, donde cada licitación digital tiene un botón naranja \"Ofertar\"; o el ícono \"Ofertar\" del portal te lleva directo a Timbó Compras. También podés entrar directo a gestionvirtual.santafe.gob.ar."

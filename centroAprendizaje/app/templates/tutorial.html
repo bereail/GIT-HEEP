@@ -19,25 +19,15 @@
 <div class="section" id="bloques-tutorial" data-glosario-tema>
   {% set img_base = url_for('static', filename='img/' + tema.slug) %}
   {% set pdf_base = url_for('static', filename='docs/' + tema.slug) %}
-  {# Lo esencial primero: hasta el último paso. Lo que viene después (consejos,
-     tablas de ayuda, contactos, documentos) queda plegado en «Más información».
-     Si la lección no tiene pasos (es explicación + fuentes, no un paso a paso),
-     se pliega igual desde el primer video o PDF: ahí termina la explicación y
-     empieza la referencia. #}
-  {% set ns = namespace(ultimo=-1) %}
-  {% for b in tutorial.bloques %}{% if b.type == 'step' %}{% set ns.ultimo = loop.index0 %}{% endif %}{% endfor %}
-  {% if ns.ultimo == -1 %}
-    {% for b in tutorial.bloques %}{% if ns.ultimo == -1 and b.type in ('video', 'pdf') and loop.index0 > 0 %}{% set ns.ultimo = loop.index0 - 1 %}{% endif %}{% endfor %}
-  {% endif %}
-  {% set despues = tutorial.bloques[ns.ultimo + 1:] if ns.ultimo >= 0 else [] %}
-  {% if despues | length >= 2 %}
-  {% for b in tutorial.bloques[:ns.ultimo + 1] %}{{ bloque(b, img_base, pdf_base) }}{% endfor %}
+  {# A la vista solo lo necesario para hacer la lección (texto, pasos, requisitos,
+     esquemas y un aviso). Lo demás, plegado en «Más información». #}
+  {% set partes = dividir_bloques(tutorial.bloques) %}
+  {% for b in partes[0] %}{{ bloque(b, img_base, pdf_base) }}{% endfor %}
+  {% if partes[1] %}
   <details class="gr-avisos leccion-mas">
-    <summary><span aria-hidden="true">➕</span> Más información, ayuda y fuentes <span class="gr-cuenta">{{ despues | length }}</span><span class="gr-flecha" aria-hidden="true">▾</span></summary>
-    {% for b in despues %}{{ bloque(b, img_base, pdf_base) }}{% endfor %}
+    <summary><span aria-hidden="true">➕</span> Más información, ayuda y fuentes <span class="gr-cuenta">{{ partes[1] | length }}</span><span class="gr-flecha" aria-hidden="true">▾</span></summary>
+    {% for b in partes[1] %}{{ bloque(b, img_base, pdf_base) }}{% endfor %}
   </details>
-  {% else %}
-  {% for b in tutorial.bloques %}{{ bloque(b, img_base, pdf_base) }}{% endfor %}
   {% endif %}
 </div>
 
