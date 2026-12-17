@@ -2,7 +2,7 @@ import os
 import re
 import subprocess
 
-from flask import Flask, render_template
+from flask import Flask, jsonify, render_template, request
 from flask_wtf import CSRFProtect
 
 from app.extensions import db, migrate
@@ -211,10 +211,57 @@ def create_app(test_config=None):
         return render_template("error.html", titulo="Demasiados intentos",
                                mensaje="Hiciste muchos pedidos seguidos. Esperá unos minutos y probá de nuevo."), 429
 
+    # Ningún error se muestra «crudo» (heurística 9 de Nielsen: decir qué pasó y qué hacer).
+    # Los pedidos de datos (.json, chatbot) reciben el mismo mensaje en JSON, para que la
+    # pantalla lo muestre en su lugar en vez de romperse.
+    def _mostrar_error(codigo, titulo, mensaje):
+        if request.path.endswith(".json") or "/chatbot" in request.path or request.accept_mimetypes.best == "application/json":
+            return jsonify({"error": mensaje}), codigo
+        return render_template("error.html", titulo=titulo, mensaje=mensaje, codigo=codigo), codigo
+
+    from flask_wtf.csrf import CSRFError
+
+    @app.errorhandler(CSRFError)
+    def formulario_vencido(_error):
+        return _mostrar_error(400, "El formulario se venció",
+                      "La página estuvo abierta mucho tiempo y, por seguridad, el formulario ya no es válido. "
+                      "Volvé atrás, recargá la página y envialo de nuevo (copiá antes lo que escribiste).")
+
+    @app.errorhandler(400)
+    def pedido_invalido(_error):
+        return _mostrar_error(400, "No pudimos procesar el pedido",
+                      "Faltó algún dato o llegó incompleto. Volvé atrás y probá de nuevo.")
+
+    @app.errorhandler(403)
+    def sin_permiso(_error):
+        return _mostrar_error(403, "No tenés acceso a esta página",
+                      "Esta parte es solo para quien administra el sitio. Si necesitás entrar, pedí el acceso.")
+
+    @app.errorhandler(405)
+    def metodo_no_permitido(_error):
+        return _mostrar_error(405, "Esta página no se abre así",
+                      "Llegaste a una dirección que solo funciona desde un botón o formulario. Volvé al inicio y entrá desde el menú.")
+
+    @app.errorhandler(413)
+    def archivo_grande(_error):
+        return _mostrar_error(413, "El archivo es demasiado grande",
+                      "Se pueden subir archivos de hasta 8 MB. Achicalo (por ejemplo, guardándolo en PDF o con menos calidad) y probá de nuevo.")
+
+    @app.errorhandler(429)
+    def demasiados_pedidos(_error):
+        return _mostrar_error(429, "Demasiados intentos",
+                      "Hiciste muchos pedidos seguidos. Esperá unos minutos y probá de nuevo.")
+
     @app.errorhandler(500)
     def error_interno(_error):
         # Sin detalles técnicos: el detalle queda en el log del servidor.
-        return render_template("error.html", titulo="Algo salió mal",
-                               mensaje="Hubo un error al procesar el pedido. Probá de nuevo en un rato."), 500
+        return _mostrar_error(500, "Algo salió mal",
+                      "Hubo un error al procesar el pedido. No es algo que hiciste vos. Probá de nuevo en un rato; "
+                      "si sigue pasando, avisanos desde «Tengo una duda».")
+
+    @app.errorhandler(503)
+    def no_disponible(_error):
+        return _mostrar_error(503, "El sitio no está disponible en este momento",
+                      "Puede estar actualizándose. Esperá un minuto y recargá la página.")
 
     return app

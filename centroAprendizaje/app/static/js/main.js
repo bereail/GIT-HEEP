@@ -170,8 +170,13 @@ async function renderResultadosBusqueda(consulta) {
     resultados = await resp.json();
     // Si mientras tanto la persona siguió escribiendo, esta respuesta ya no sirve.
     if (consulta !== ultimaBusqueda) return;
+    if (!resp.ok || !Array.isArray(resultados)) {
+      resultadosBusqueda.innerHTML = `<div class="search-empty">${escaparHtml((resultados && resultados.error) || 'No se pudo buscar en este momento. Probá de nuevo en un minuto.')}</div>`;
+      return;
+    }
   } catch {
-    resultadosBusqueda.innerHTML = '<div class="search-empty">No se pudo buscar en este momento.</div>';
+    if (consulta !== ultimaBusqueda) return;
+    resultadosBusqueda.innerHTML = '<div class="search-empty">No se pudo buscar en este momento: puede que el sitio se esté actualizando. Probá de nuevo en un minuto.</div>';
     return;
   }
   if (!resultados.length) {

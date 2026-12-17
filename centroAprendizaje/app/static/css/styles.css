@@ -2650,3 +2650,4 @@ body[data-tema-slug="mihospital"] .star-rating__star:not(.is-active) { color: va
 .sidebar__separador { height: 1px; background: var(--border); margin: 12px 10px; }
 .sidebar__pie { display: grid; gap: 4px; margin: 18px 12px 8px; font-size: 12px; color: var(--text-faint); }
 .sidebar__pie a { color: var(--text-muted); font-weight: 600; display: inline-flex; min-height: 24px; align-items: center; }
+.empty-state__codigo { font-size: 12.5px; color: var(--text-faint); margin-top: 18px; }

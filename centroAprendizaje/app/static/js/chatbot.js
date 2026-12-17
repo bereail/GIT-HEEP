@@ -136,7 +136,8 @@ export function initChatbot({ temaSlug, nombreTema }) {
     if (sugerenciasIniciales) return sugerenciasIniciales;
     try {
       const resp = await fetch(`/temas/${temaSlug}/chatbot/sugerencias`);
-      sugerenciasIniciales = await resp.json();
+      const lista = resp.ok ? await resp.json() : [];
+      sugerenciasIniciales = Array.isArray(lista) ? lista : [];
     } catch {
       sugerenciasIniciales = [];
     }
@@ -169,9 +170,13 @@ export function initChatbot({ temaSlug, nombreTema }) {
         body: JSON.stringify({ mensaje: consulta }),
       });
       datos = await resp.json();
-    } catch {
+      // El servidor respondió con un error (formulario vencido, demasiados pedidos, etc.):
+      // se muestra su explicación en vez de un «no encontré nada» engañoso.
+      if (!resp.ok || datos.error) throw { delServidor: datos.error || '' };
+    } catch (err) {
       escribiendo.remove();
-      agregarMensaje({ quien: 'bot', html: 'No pude conectarme para responder. Probá de nuevo en un momento.' });
+      const motivo = err && err.delServidor ? e(err.delServidor) : 'No pude conectarme para responder: puede que el sitio se esté actualizando. Probá de nuevo en un minuto.';
+      agregarMensaje({ quien: 'bot', html: motivo });
       return;
     }
     escribiendo.remove();
