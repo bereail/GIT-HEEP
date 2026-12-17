@@ -218,6 +218,8 @@ def solicitud_faltantes_rechequear(sol_id):
     for i in pendientes:
         estado, codigos, nota = veredictos.get(i.nombre, ("no_esta", "", ""))
         if estado == "revisar" and codigos:
+            if i.estado_catalogo == "generico" and i.codigos_catalogo:
+                codigos = f"{i.codigos_catalogo} · nuevo: {codigos}"  # no se pierde el genérico
             i.estado_catalogo, i.codigos_catalogo = "revisar", codigos
             registrar(i, f"Rechequeo con {catalogo}: apareció algo parecido ({codigos}). {nota}")
             cambiados += 1
@@ -367,8 +369,13 @@ def buscar_altas(codigos_nuevos, catalogo_completo, quien="Catálogo diario"):
     from app.services import control_altas
 
     nuevos = {c: catalogo_completo[c] for c in codigos_nuevos if c in catalogo_completo}
-    items = ItemSolicitudFaltante.query.filter(ItemSolicitudFaltante.estado_catalogo == "no_esta",
-                                               ItemSolicitudFaltante.seguimiento.in_(ESPERAN)).all()
+    # Se vigilan los que no están y también los que se pidieron con un genérico (ej. Anatomía
+    # Patológica: se pidió el ítem específico dentro de un elemento que ya existía).
+    items = ItemSolicitudFaltante.query.filter(
+        ItemSolicitudFaltante.seguimiento.in_(ESPERAN),
+        db.or_(ItemSolicitudFaltante.estado_catalogo == "no_esta",
+               db.and_(ItemSolicitudFaltante.estado_catalogo == "generico",
+                       ItemSolicitudFaltante.seguimiento == "pedido"))).all()
     if not nuevos or not items:
         return []
     buscador = control_altas.Buscador(nuevos)
@@ -379,6 +386,8 @@ def buscar_altas(codigos_nuevos, catalogo_completo, quien="Catálogo diario"):
         if candidatos:
             codigos = ", ".join(h["codigo"] for h in candidatos[:3])
             textos = "; ".join(f'{h["codigo"]} {" ".join(nuevos[h["codigo"]][6].split())}' for h in candidatos[:3])
+            if i.estado_catalogo == "generico" and i.codigos_catalogo:
+                codigos = f"{i.codigos_catalogo} · nuevo: {codigos}"  # no se pierde el genérico
             i.estado_catalogo, i.codigos_catalogo = "revisar", codigos
             registrar(i, f"Apareció en el Catálogo WEB un ítem nuevo parecido: {textos}. Confirmar si es el alta pedida.",
                       quien)

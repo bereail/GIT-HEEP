@@ -115,3 +115,22 @@ def test_buscar_altas_entre_items_nuevos(app):
         item = ItemSolicitudFaltante.query.filter_by(nombre="PSA (ECLIA)").one()
         assert item.estado_catalogo == "revisar" and item.codigos_catalogo == "37.2.900.1"
         assert any("Apareció" in e.detalle for e in item.eventos)  # con la misma hora, el orden no es fijo
+
+
+def test_buscar_altas_vigila_los_pedidos_con_generico(app):
+    """Un renglón que se pidió con un genérico (alta del ítem específico dentro de un elemento
+    existente) también avisa cuando aparece, y no pierde el código genérico."""
+    from app.admin.solicitudes_faltantes import buscar_altas
+    _crear(app)
+    fila = ("37 - X", "37.2 - X", "37.2.900", "PSA", "2.5.1.0 Prod.", "37.2.900.1", "PSA ECLIA", "")
+    with app.app_context():
+        item = ItemSolicitudFaltante.query.filter_by(nombre="PSA (ECLIA)").one()
+        item.estado_catalogo, item.codigos_catalogo, item.seguimiento = "generico", "37.2.1.1", "pedido"
+        db.session.commit()
+        assert [h[2] for h in buscar_altas(["37.2.900.1"], {"37.2.900.1": fila})] == ["PSA (ECLIA)"]
+        item = ItemSolicitudFaltante.query.filter_by(nombre="PSA (ECLIA)").one()
+        assert item.estado_catalogo == "revisar" and item.codigos_catalogo == "37.2.1.1 · nuevo: 37.2.900.1"
+        # Un genérico que todavía no se pidió no se vigila.
+        item.estado_catalogo, item.codigos_catalogo, item.seguimiento = "generico", "37.2.1.1", "pendiente"
+        db.session.commit()
+        assert buscar_altas(["37.2.900.1"], {"37.2.900.1": fila}) == []
