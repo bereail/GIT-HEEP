@@ -116,6 +116,11 @@ contraseña es siempre `admin123` (la fija `run.py`; el servidor no la usa).
 entorno `SECRET_KEY` y `ADMIN_PASSWORD` con valores propios — los que trae
 el código son solo para desarrollo local.
 
+## Criterios de diseño
+
+Toda interfaz nueva o modificada se evalúa con [`GUIA_UX_UI.md`](GUIA_UX_UI.md) (los 15 mandamientos de UX/UI,
+heurísticas de Nielsen, WCAG 2.2 y la checklist final).
+
 ## Deploy en un VPS Linux
 
 > **Servidor de destino: Ubuntu 20.04.2 LTS + Apache 2.4.41** (regla fija). Guía completa y script de
