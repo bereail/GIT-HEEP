@@ -131,6 +131,42 @@
       "definition": "Diagnóstico confirmado principal de una internación.",
       "module": "Internaciones",
       "usage": "Es una columna en el listado de Diagnósticos de Internaciones."
+    },
+    {
+      "term": "ASA",
+      "definition": "Campo del protocolo anestésico donde anestesia registra la clasificación del riesgo anestésico del paciente.",
+      "module": "Quirófano",
+      "usage": "Protocolo anestésico, en la pestaña Anestesiología."
+    },
+    {
+      "term": "Aptitud prequirúrgica",
+      "definition": "Resultado de cada evaluación prequirúrgica: apto o no apto, con una validez. Queda vigente la de fecha más reciente.",
+      "module": "Quirófano",
+      "usage": "Anestesiología → Prequirúrgicos."
+    },
+    {
+      "term": "Protocolo anestésico",
+      "definition": "Registro que carga anestesia el día de la cirugía; se redacta o se sube como foto.",
+      "module": "Quirófano",
+      "usage": "Pestaña Anestesiología de la ficha de la cirugía."
+    },
+    {
+      "term": "Protocolo quirúrgico",
+      "definition": "Registro de la cirugía realizada, con su responsable; se redacta o se sube como foto. Después se cierra la cirugía.",
+      "module": "Quirófano",
+      "usage": "Pestaña Cirugía de la ficha de la cirugía."
+    },
+    {
+      "term": "Remite material",
+      "definition": "Indica si de la cirugía sale material para analizar; si es que sí, genera el formulario para Anatomía Patológica.",
+      "module": "Quirófano",
+      "usage": "Protocolo quirúrgico."
+    },
+    {
+      "term": "Datos presuntivos",
+      "definition": "Lo previsto al cargar la cirugía (anestesia, materiales, tiempos). Se compara con los datos quirúrgicos, que son lo que realmente se usó.",
+      "module": "Quirófano",
+      "usage": "Nueva Cirugía y pestaña Cirugía."
     }
   ],
   "MODULES": [
@@ -1116,6 +1152,10 @@
             {
               "type": "tip",
               "text": "Cuando no hay cirugías pendientes, el sistema muestra: \"Sin Cirugías Pendientes - Por favor ingrese un filtro de búsqueda o cargue una nueva.\""
+            },
+            {
+              "type": "tip",
+              "text": "Si la búsqueda trae muchos resultados, usá Ctrl+F y después Enter para encontrar el que buscás entre las coincidencias."
             }
           ],
           "quiz": [
@@ -1217,6 +1257,127 @@
               "question": "\"Área Quirúrgica\" muestra siempre un aviso si se deja vacía.",
               "answer": false,
               "explanation": "Es un caso llamativo: no mostró aviso de obligatoriedad en las pruebas, aunque conviene completarla igual."
+            }
+          ]
+        },
+        {
+          "id": "ficha-cirugia",
+          "title": "La ficha de la cirugía, paso a paso",
+          "minutes": 6,
+          "difficulty": "intermedio",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Después de cargarla, la cirugía se completa en su ficha. Las pestañas siguen el orden del circuito: Turnos, Anestesiología, Cirugía, Enfermería y Finalización."
+            },
+            {
+              "type": "step",
+              "number": 1,
+              "image": null,
+              "alt": "",
+              "caption": "",
+              "explanation": "Asigná el turno.",
+              "doThis": "En la pestaña Turnos: quirófano, fecha, hora y dónde está internado el paciente."
+            },
+            {
+              "type": "step",
+              "number": 2,
+              "image": null,
+              "alt": "",
+              "caption": "",
+              "explanation": "Cargá cada evaluación prequirúrgica.",
+              "doThis": "En Anestesiología → Prequirúrgicos: tipo, fecha, profesional, estado (apto / no apto) y validez.",
+              "lookFor": "Queda vigente la evaluación con la fecha más reciente."
+            },
+            {
+              "type": "step",
+              "number": 3,
+              "image": null,
+              "alt": "",
+              "caption": "",
+              "explanation": "El día de la cirugía, anestesia carga el protocolo anestésico.",
+              "doThis": "Completá profilaxis antibiótica y ASA; después redactá el protocolo o subí una foto de la hoja."
+            },
+            {
+              "type": "step",
+              "number": 4,
+              "image": null,
+              "alt": "",
+              "caption": "",
+              "explanation": "Cargá diagnósticos, procedimientos y participantes.",
+              "doThis": "En la pestaña Cirugía: diagnóstico principal, procedimiento principal y, en cada procedimiento, quiénes participaron y con qué rol.",
+              "lookFor": "Si un profesional no aparece para elegir, falta cargarlo en Configuración → Roles/Profesionales (lo hace quien administra)."
+            },
+            {
+              "type": "step",
+              "number": 5,
+              "image": null,
+              "alt": "",
+              "caption": "",
+              "explanation": "Cargá el protocolo quirúrgico y cerrá la cirugía.",
+              "doThis": "Indicá el responsable y si remite material (genera el formulario para Anatomía Patológica). Después cerrá con el candado."
+            },
+            {
+              "type": "warning",
+              "text": "Al cerrar con el candado, la cirugía queda congelada: después solo alguien con permiso para reabrirla puede corregirla. Revisá que esté todo antes de cerrar."
+            },
+            {
+              "type": "step",
+              "number": 6,
+              "image": null,
+              "alt": "",
+              "caption": "",
+              "explanation": "Enfermería carga los tiempos en quirófano y su informe.",
+              "doThis": "Ingreso y salida del área quirúrgica y del quirófano, y fin de la limpieza y de la preparación del quirófano."
+            },
+            {
+              "type": "step",
+              "number": 7,
+              "image": null,
+              "alt": "",
+              "caption": "",
+              "explanation": "Indicá adónde va el paciente.",
+              "doThis": "En Finalización, el tipo: Ambulatorio, Pase a Sala, Pase a UTI, Pase a UCO, Suspendida o Defunción."
+            },
+            {
+              "type": "tip",
+              "text": "En la lista de cirugías con turno, la columna «Secciones» se enciende a medida que cada etapa queda completa: así ves de un vistazo qué falta."
+            },
+            {
+              "type": "tip",
+              "text": "Los protocolos (anestésico, quirúrgico y de enfermería) se pueden escribir o subir como foto; por ejemplo, una foto de la hoja en papel sacada con el celular."
+            },
+            {
+              "type": "concepts",
+              "items": [
+                {
+                  "term": "Datos presuntivos y datos quirúrgicos",
+                  "def": "Los presuntivos son lo previsto al cargar la cirugía; los quirúrgicos, lo que realmente se usó. Así queda registrada la diferencia entre lo pedido y lo usado."
+                }
+              ]
+            },
+            {
+              "type": "tip",
+              "text": "Fuente: capacitación grabada del Módulo Quirófano (Sectorial Informática – Ministerio de Salud). Algunas opciones, como las áreas quirúrgicas o los quirófanos, las configura cada hospital."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "true-false",
+              "question": "Si cargo una evaluación prequirúrgica nueva, la que queda vigente es la de fecha más reciente.",
+              "answer": true,
+              "explanation": "Cada evaluación queda en el historial; la de fecha más reciente es la que vale como aptitud para la cirugía."
+            },
+            {
+              "type": "multiple-choice",
+              "question": "Cerraste la cirugía con el candado y faltaba cargar algo. ¿Qué hacés?",
+              "options": [
+                "Pedirle a alguien con permiso que la reabra",
+                "Cargar una cirugía nueva",
+                "Editarla directamente, se puede siempre"
+              ],
+              "correctIndex": 0,
+              "explanation": "Al cerrarla queda congelada: para corregirla hay que reabrirla, y eso requiere el permiso."
             }
           ]
         },
@@ -1769,6 +1930,18 @@
         "lessonId": "buscar-paciente"
       },
       "verified": true
+    },
+    {
+      "id": "cirugia-cerrada-falta-algo",
+      "situation": "Cerré la cirugía y me olvidé de cargar algo",
+      "description": "La cirugía ya está cerrada con el candado y no te deja modificarla.",
+      "cause": "Al cerrarla, la cirugía queda congelada.",
+      "solution": "Pedile a alguien con permiso para reabrir cirugías que la reabra; cargá lo que faltaba y volvé a cerrarla.",
+      "goesTo": {
+        "moduleId": "quirofano",
+        "lessonId": "ficha-cirugia"
+      },
+      "verified": true
     }
   ],
   "TASKS": [
@@ -2068,6 +2241,25 @@
       "title": "Conocer la pantalla principal",
       "level": "basico",
       "minutes": 4
+    },
+    {
+      "id": "completar-ficha-cirugia",
+      "question": "¿Cómo completo una cirugía después de cargarla?",
+      "keywords": [
+        "ficha",
+        "protocolo",
+        "anestesia",
+        "prequirúrgico",
+        "prequirurgico",
+        "cerrar cirugía",
+        "finalización",
+        "participantes",
+        "turno quirófano"
+      ],
+      "moduleId": "quirofano",
+      "lessonId": "ficha-cirugia",
+      "level": "intermedio",
+      "minutes": 6
     }
   ]
 }
