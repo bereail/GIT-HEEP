@@ -206,9 +206,9 @@ FAMILIAS = [
 OTROS = "NUEVO: OTROS EQUIPOS Y REPUESTOS (revisar a qué elemento va)"
 
 DUDAS = [
-    ("Revisión sin enviar",
-     "Bioingeniería respondió 2.532 de 2.539 artículos pero todavía no tocó «Enviar». ¿Ya está terminada? "
-     "Hasta que se envíe, cualquier cambio en su pantalla cambia esta planilla."),
+    ("7 artículos sin responder",
+     "Bioingeniería respondió 2.532 de sus 2.539 artículos. ¿Los 7 que faltan son suyos? Se pueden mirar en su "
+     "pantalla de revisión (los que no tienen respuesta)."),
     ("Repuestos con marca y modelo",
      "La mayoría son repuestos de un equipo puntual (marca, modelo, n° de serie). El formulario CAByS pide el ítem "
      "SIN la marca (la marca es opcional). ¿Se piden como repuesto genérico del equipo, con el modelo en la "
