@@ -1,7 +1,7 @@
 """Planilla para repasar EN VIVO con el agente de Intendencia (se completa en la reunión):
 todo lo que todavía necesita una decisión humana, sin nada técnico de más.
 
-  1. QUEDARON AFUERA        — los 90 «no es nuestro servicio» sin dueño: para cada uno, decidir
+  1. QUEDARON AFUERA        — los «no es nuestro servicio» sin dueño (eran 90; salen los que pidió Depósito): para cada uno, decidir
                                si es de Intendencia o de qué otro servicio es.
   2. DUDAS A DECIDIR        — las 9 dudas reales que quedaron de la revisión (cada una, una sola
                                pregunta clara). Los 2 puntos que eran solo un aviso (no una duda
@@ -14,6 +14,7 @@ todo lo que todavía necesita una decisión humana, sin nada técnico de más.
 
 Uso: python scripts/armar_planilla_intendencia_reunion.py <catalogo.csv> <salida.xlsx>
 """
+import json
 import os
 import sys
 
@@ -31,12 +32,19 @@ validar_grupos_afuera()
 fuera = fuera_sin_dueno(d)
 
 # ---------------------------------------------------------------- 1. quedaron afuera
+# Los que Depósito pidió como propios en su revisión (17/12) ya tienen dueño: salen de esta hoja.
+from scripts.armar_planilla_reunion_servicio import BASE, normal  # noqa: E402
+_dep = json.load(open(os.path.join(BASE, "deposito", "control_altas_deposito_17-12-2026.json"), encoding="utf-8"))
+DEL_DEPOSITO = {normal(f[4]) for f in _dep["PARA PEDIR EL ALTA"][1:]}
+resueltos_deposito = [a for a in fuera if normal(a) in DEL_DEPOSITO]
+
 filas_afuera, col_afuera = [], []
 for nombre_grupo, ns in GRUPOS_AFUERA:
-    for j, n in enumerate(ns):
+    quedan = [n for n in ns if normal(fuera[n - 1]) not in DEL_DEPOSITO]
+    for j, n in enumerate(quedan):
         filas_afuera.append([nombre_grupo if j == 0 else "", n, fuera[n - 1], "", ""])
         col_afuera.append("rojo")
-assert len(filas_afuera) == 90
+assert len(filas_afuera) + len(resueltos_deposito) == 90
 
 # ---------------------------------------------------------------- 2. dudas a decidir
 # Cada una es UNA pregunta clara (contexto + pregunta en la misma frase).
@@ -142,7 +150,9 @@ resumen = [
     ["Para qué es esta planilla", "Repasar junto con el agente de Intendencia, en la reunión, todo lo que todavía "
                                    "necesita una decisión. Se completa ahí mismo: nada debe quedar sin respuesta."],
     ["1. QUEDARON AFUERA", f"{len(filas_afuera)} artículos. Intendencia dijo que no son suyos y ningún otro "
-                           "servicio los tiene. Para cada uno: ¿es de Intendencia? Si no, ¿de qué servicio es?"],
+                           "servicio los tiene. Para cada uno: ¿es de Intendencia? Si no, ¿de qué servicio es? "
+                           f"(Eran 90: {len(resueltos_deposito)} ya los pidió Depósito como propios, así que salen de la "
+                           "lista: " + "; ".join(resueltos_deposito) + ".)"],
     ["2. DUDAS A DECIDIR", f"{len(filas_dudas)} preguntas puntuales para decidir ahí mismo. Aparte, 2 puntos ya "
                            "quedaron resueltos (no hace falta preguntarlos): " + " · ".join(AVISOS)],
     ["3. SOLICITADOS PARA ALTA", f"35 artículos sin código en el Catálogo WEB, agrupados en {len(ALTAS)} pedidos. "

@@ -189,10 +189,6 @@ DUDAS = [
     ("Productos de farmacia",
      "Los antisépticos con clorhexidina, el alcohol en gel y el detergente para dispositivos médicos son productos "
      "farmacéuticos (código 37.x). ¿Los pide Depósito o los pide Farmacia por su circuito?"),
-    ("Artículos que Intendencia dijo que no son suyos",
-     "10 artículos de esta lista (sanitizantes y loción con clorhexidina, anteojo protector, nylon cristal, baterías, "
-     "desmoldante para autoclave) Intendencia los marcó como «no es de nuestro servicio». ¿Los compra Depósito para todo "
-     "el hospital? Si es así, a Intendencia se le resuelven esos 10."),
 ]
 
 # Agrupación de los «no es de nuestro servicio» sin dueño (por palabras del nombre).
