@@ -42,6 +42,11 @@ resto por familias de equipo: 165 con código existente —reparaciones con 502.
 Planilla de reunión genérica: `scripts/armar_planilla_reunion_servicio.py <servicio> <catalogo> <salida>` (valida
 códigos y cobertura; cruza los «sin dueño» con las listas de los otros servicios). 10 «sin dueño» de Intendencia
 los pidió Depósito como propios.
+17/12 (tarde): **errores siempre explicados** (pedido: «jamás debe aparecer un 502»): handlers en `app/__init__.py`
+(400/CSRF, 403, 405, 413, 429, 500, 503; JSON si es pedido de datos), páginas estáticas `app/static/errores/` para
+cuando la app no responde (502/503/504, se recarga sola cada 30 s), 413 y 429. **nginx del servidor de prueba editado**
+(solo el server block del sitio; copia en /root/timbo-capacitaciones.nginx.bak-*; líneas en `deploy/nginx/errores-timbo.conf`).
+Apache oficial: `ErrorDocument` en `deploy/apache/timbo-capacitaciones.conf`. Probado apagando la app: muestra la página.
 
 16/12 (noche): **deployado `015e6e3`** (147/147; las 3 situaciones de TIMBÓ ya no están en miHospital y sí en
 TIMBÓ Expedientes, verificado en producción). Después, **glosario propio de miHospital** (aprobado por la
