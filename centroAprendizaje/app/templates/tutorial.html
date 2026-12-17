@@ -10,7 +10,10 @@
 <div class="hero">
   <div class="hero__eyebrow">{{ categoria.icono }} {{ categoria.titulo }}</div>
   <h1>{{ tutorial.titulo }}</h1>
-  <div>{{ badge_dificultad(tutorial.dificultad) }} <span class="badge badge--neutral">⏱ {{ tutorial.minutos }} min</span></div>
+  {% set lecciones = categoria.tutoriales | list %}
+  {% set ns_pos = namespace(n=0) %}{% for t in lecciones %}{% if t.slug == tutorial.slug %}{% set ns_pos.n = loop.index %}{% endif %}{% endfor %}
+  <div>{{ badge_dificultad(tutorial.dificultad) }} <span class="badge badge--neutral">⏱ {{ tutorial.minutos }} min</span>
+    {% if lecciones | length > 1 and ns_pos.n %}<span class="badge badge--neutral">Lección {{ ns_pos.n }} de {{ lecciones | length }}</span>{% endif %}</div>
 </div>
 
 <div class="section" id="bloques-tutorial" data-glosario-tema>

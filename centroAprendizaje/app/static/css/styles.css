@@ -2638,3 +2638,10 @@ body[data-tema-slug="mihospital"] .star-rating__star:not(.is-active) { color: va
 /* En formularios, el campo tiene que verse como campo (el gris de fondo parecía deshabilitado). */
 .form-card .input { background: var(--surface); border-color: var(--border-strong); }
 .form-card .input:hover { border-color: var(--text-faint); }
+
+/* «En esta lección»: qué resuelve, antes de empezar a leer. Sobrio a propósito,
+   para no competir con los avisos. */
+.leccion-resumen { border-left: 3px solid var(--accent); background: var(--surface); padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 4px 0 18px; font-size: 15.5px; line-height: 1.5; }
+.leccion-resumen__titulo { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+/* Lo que hay que tener antes es contenido principal: se lee en el color del texto, no en gris. */
+.prereq-list { color: var(--text); }

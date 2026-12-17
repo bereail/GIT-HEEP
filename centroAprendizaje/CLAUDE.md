@@ -16,6 +16,10 @@ respuestas viejas), chat devuelve el foco al cerrar, formularios con ayuda visib
 del menú oculto hasta que hay avance, objetivos de 24px (44px táctil), `prefers-reduced-motion`. Sección al final de
 `styles.css` «Usabilidad y accesibilidad (17/12/2026)». **Propuestas pendientes de aprobación** (cambian la navegación):
 ver el informe de la sesión — menú lateral de TIMBÓ con ~17 entradas y accesos repetidos (Recursos ×3, consulta ×3).
+17/12 (después): **lecciones más fáciles de leer, prueba en «Primeros pasos» de TIMBÓ Compras** (aprobado: «dale»; SIN deploy,
+a mostrar en local): bloques nuevos `resumen` («En esta lección») y `link` (enlace con nombre) en `_bloques.html`;
+«Lección X de N» en todas las lecciones; las 3 lecciones del módulo sin datos repetidos ni recuadros en fila (de 5
+avisos a la vista a 1 en «Requisitos»), mismos datos oficiales. Si la usuaria aprueba: extender al resto de los módulos.
 
 16/12 (noche): **deployado `015e6e3`** (147/147; las 3 situaciones de TIMBÓ ya no están en miHospital y sí en
 TIMBÓ Expedientes, verificado en producción). Después, **glosario propio de miHospital** (aprobado por la

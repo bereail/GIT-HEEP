@@ -33,6 +33,10 @@
           "dificultad": "basico",
           "bloques": [
             {
+              "type": "resumen",
+              "text": "Cómo inscribirte en el Registro Único de Proveedores y Contratistas (RUPC), el registro que te habilita a presentar ofertas: qué necesitás antes y los 7 pasos del trámite."
+            },
+            {
               "type": "text",
               "text": "Para presentar ofertas tenés que estar inscripto en el Registro Único de Proveedores y Contratistas (RUPC) de la Provincia. Es un trámite distinto de la ID Ciudadana: con la ID Ciudadana entrás a TIMBÓ Compras; la inscripción en el RUPC es requisito para presentar ofertas."
             },
@@ -97,8 +101,9 @@
               "text": "Si ya estabas inscripto antes de la Circular UG TIMBÓ 2/2026: cuando venza tu inscripción, hacé por única vez el trámite de Actualización, y gestioná tu domicilio digital desde la ID Ciudadana."
             },
             {
-              "type": "tip",
-              "text": "Preguntas frecuentes oficiales del RUPC: www.santafe.gov.ar/proveedores/site/index.php?a=ayuda.faq"
+              "type": "link",
+              "url": "https://www.santafe.gov.ar/proveedores/site/index.php?a=ayuda.faq",
+              "title": "Preguntas frecuentes oficiales del RUPC"
             }
           ],
           "quiz": [
@@ -122,37 +127,24 @@
           "dificultad": "basico",
           "bloques": [
             {
+              "type": "resumen",
+              "text": "Quién puede presentar ofertas en TIMBÓ Compras y los tres trámites que necesitás tener hechos antes: ID Ciudadana, domicilio digital e inscripción en el RUPC."
+            },
+            {
               "type": "text",
               "text": "Pueden participar personas humanas, personas jurídicas y uniones transitorias, siempre a través de sus representantes autorizados."
             },
             {
               "type": "prereq",
               "items": [
-                "ID Ciudadana: se crea en www.santafe.gob.ar/portalciudadano, con \"Crear cuenta\".",
-                "Domicilio digital: se adhiere desde Atención Virtual (atencionvirtual.santafe.gob.ar).",
-                "Inscripción en el RUPC (Registro Único de Proveedores y Contratistas), con los datos de contacto y la situación jurídica al día."
+                "ID Ciudadana: se crea en www.santafe.gob.ar/portalciudadano, con \"Crear cuenta\", de tres formas: con ARCA, con Mi Argentina o con el DNI (fotos de frente y dorso). Para inscribirte en el RUPC tiene que ser nivel 3, validada con ARCA (Circular UG TIMBÓ 2/2026).",
+                "Domicilio digital: se adhiere desde Atención Virtual (atencionvirtual.santafe.gob.ar). Tiene la misma validez legal que el domicilio físico: ahí llega la notificación fehaciente. Además te avisan con un mail de cortesía.",
+                "Inscripción en el RUPC (Registro Único de Proveedores y Contratistas), con los datos de contacto y la situación jurídica al día. Es requisito indispensable para presentar ofertas: mirá la lección \"Inscribirte como proveedor (RUPC)\"."
               ]
-            },
-            {
-              "type": "tip",
-              "text": "La ID Ciudadana se crea de tres formas: con ARCA, con Mi Argentina o con el DNI (fotos de frente y dorso). Para inscribirte en el RUPC tiene que ser nivel 3, validada con ARCA (Circular UG TIMBÓ 2/2026)."
-            },
-            {
-              "type": "warning",
-              "text": "Estar inscripto en el RUPC es requisito indispensable para presentar ofertas. Mirá la lección \"Inscribirse como proveedor (RUPC)\"."
             },
             {
               "type": "warning",
               "text": "La Provincia todavía no tiene identificación digital para personas jurídicas ni UTE. Por eso, quien presenta la oferta es siempre una persona física, que tiene que acreditar facultades suficientes para representar al proveedor: ser miembro del directorio o tener un poder con facultades suficientes."
-            },
-            {
-              "type": "concepts",
-              "items": [
-                {
-                  "term": "Domicilio digital",
-                  "def": "Tiene la misma validez legal que el domicilio físico: ahí llega la notificación fehaciente. Además te avisan con un mail de cortesía."
-                }
-              ]
             },
             {
               "type": "concepts",
@@ -166,14 +158,6 @@
                   "def": "Lo que hace tu empresa (objeto social o actividad declarada) tiene que tener relación con lo que se compra. Si no, no te pueden adjudicar (Circular UG TIMBÓ 2/2026)."
                 }
               ]
-            },
-            {
-              "type": "tip",
-              "text": "¿Dudas? Escribí a timbocompras@santafe.gob.ar."
-            },
-            {
-              "type": "tip",
-              "text": "Guía oficial en PDF: compras.santafe.gob.ar/wp-content/uploads/sites/87/2026/02/PasoAPasoParaOfertar.docx.pdf"
             },
             {
               "type": "video",
@@ -195,6 +179,15 @@
               "type": "pdf",
               "file": "quienes-y-como-acceder.pdf",
               "title": "¿Quiénes pueden ingresar a Timbó Compras?"
+            },
+            {
+              "type": "pdf",
+              "url": "https://compras.santafe.gob.ar/wp-content/uploads/sites/87/2026/02/PasoAPasoParaOfertar.docx.pdf",
+              "title": "Paso a paso para ofertar"
+            },
+            {
+              "type": "tip",
+              "text": "¿Dudas? Escribí a timbocompras@santafe.gob.ar."
             }
           ],
           "quiz": [
@@ -224,12 +217,12 @@
           "dificultad": "basico",
           "bloques": [
             {
-              "type": "text",
-              "text": "Entrá a santafe.gov.ar/ms/compras y tocá \"Ofertar\", o entrá directo a gestionvirtual.santafe.gob.ar. Vas a ingresar con tu ID Ciudadana."
+              "type": "resumen",
+              "text": "Cómo entrar a TIMBÓ Compras y sumarte a un proceso publicado, en 3 pasos. Al final vas a tener tu formulario de oferta listo para completar."
             },
             {
-              "type": "tip",
-              "text": "Hay dos caminos para llegar al mismo lugar: desde el ícono \"Procesos de Compra\" entrás a la cartelera de ofertas, donde cada licitación digital tiene un botón naranja \"Ofertar\"; o podés ir directo al ícono \"Ofertar\" del portal, que te lleva igual a Timbó Compras con tu ID Ciudadana."
+              "type": "text",
+              "text": "Entrás con tu ID Ciudadana, por cualquiera de estos dos caminos que llevan al mismo lugar: en santafe.gov.ar/ms/compras, el ícono \"Procesos de Compra\" te lleva a la cartelera de ofertas, donde cada licitación digital tiene un botón naranja \"Ofertar\"; o el ícono \"Ofertar\" del portal te lleva directo a Timbó Compras. También podés entrar directo a gestionvirtual.santafe.gob.ar."
             },
             {
               "type": "step",

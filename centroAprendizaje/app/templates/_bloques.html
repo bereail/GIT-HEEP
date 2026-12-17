@@ -70,6 +70,10 @@
   {% elif b.type == 'text' %}
     <p>{{ b.text }}</p>
 
+  {% elif b.type == 'resumen' %}
+    {# Qué resuelve la lección, antes de leerla (sirve para saber si es la que buscás). #}
+    <div class="leccion-resumen"><span class="leccion-resumen__titulo">En esta lección</span>{{ b.text }}</div>
+
   {% elif b.type == 'prereq' %}
     <p class="step__meta-row"><b>Antes de empezar, necesitás:</b></p>
     <ul class="prereq-list">{% for it in b['items'] %}<li>{{ it }}</li>{% endfor %}</ul>
@@ -111,6 +115,15 @@
       </span>
     </a>
 
+  {% elif b.type == 'link' %}
+    <a class="video-link" href="{{ b.url }}" target="_blank" rel="noopener">
+      <span class="video-link__icon" aria-hidden="true">🔗</span>
+      <span>
+        <span class="video-link__title">{{ b.title }}</span>
+        <span class="video-link__meta">Sitio oficial · se abre aparte.</span>
+      </span>
+    </a>
+
   {% elif b.type == 'step' %}
     <div class="step">
       <div class="step__number">{{ b.number }}</div>
@@ -119,7 +132,7 @@
         {% if b.image %}
           {# Con «?v=» (fecha del archivo): si se cambia una captura, el navegador baja la nueva. #}
           {% set src = url_for('static', filename=img_base.split('/static/', 1)[1] ~ '/' ~ b.image) if '/static/' in img_base else img_base ~ '/' ~ b.image %}
-          <button type="button" class="step__image lightbox-trigger" data-src="{{ src }}" data-alt="{{ b.alt }}">
+          <button type="button" class="step__image lightbox-trigger" data-src="{{ src }}" data-alt="{{ b.alt }}" aria-label="Ampliar imagen: {{ b.alt }}">
             <img src="{{ src }}" alt="{{ b.alt }}" loading="lazy" />
           </button>
           <div class="step__caption">{{ b.caption }} — <span class="solo-mouse">clic</span><span class="solo-tactil">tocá</span> para ampliar</div>
