@@ -97,7 +97,7 @@ def create_app(test_config=None):
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     app.config["JSON_AS_ASCII"] = False
 
-    app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024  # 500 MB (antes 8: no alcanzaba para subir videos)
+    app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024  # 8 MB
 
     # Se calcula una sola vez al iniciar (no en cada pedido): correr git de
     # más no tiene sentido si el commit desplegado no cambia hasta el próximo reinicio.

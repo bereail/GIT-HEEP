@@ -25,6 +25,11 @@ los temas: a la vista solo texto, pasos, requisitos, esquemas y UN aviso; consej
 PDF y enlaces van plegados en «Más información» (`dividir_bloques_leccion` en `app/__init__.py`, test
 `test_lecciones_a_la_vista.py`). Se descartó el recuadro «En esta lección». Versión del sistema al pie del menú
 lateral; atajos de la guía rápida solo en celular; sin «Recursos» repetido en el menú lateral de los temas.
+17/12 (noche): **menú lateral de los temas más corto** (pedido: hacerlo ya): sin «Primeros 15 minutos», «Mi
+progreso» ni «Documentación oficial» (están dentro de «Capacitación», que queda marcada en esas páginas); sin títulos
+de sección (un separador); «Dejá tu opinión» y la versión al pie. **Videos de capacitación ELIMINADOS** a pedido
+(«que no quede nada»): sección, panel /admin/videos, modelo, tabla (migración d7e8f9a0b1c2), archivos, scripts y
+tests; límite de subida vuelve a 8 MB. Siguen en el historial de git y la grabación original en Descargas.
 
 16/12 (noche): **deployado `015e6e3`** (147/147; las 3 situaciones de TIMBÓ ya no están en miHospital y sí en
 TIMBÓ Expedientes, verificado en producción). Después, **glosario propio de miHospital** (aprobado por la

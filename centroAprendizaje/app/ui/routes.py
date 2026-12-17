@@ -921,13 +921,6 @@ def recursos_ficha_roles():
     return render_template("recursos/ficha_roles.html", **_contexto_recursos())
 
 
-@ui_bp.route("/recursos/videos")
-def recursos_videos():
-    from app.models import VideoCapacitacion
-    lista = VideoCapacitacion.query.order_by(VideoCapacitacion.subido_en.desc()).all()
-    return render_template("recursos/videos.html", videos=lista, **_contexto_recursos())
-
-
 @ui_bp.route("/recursos/proveedores")
 def recursos_proveedores():
     return render_template("recursos/proveedores.html", p=recursos.herramientas()["proveedores"], **_contexto_recursos())

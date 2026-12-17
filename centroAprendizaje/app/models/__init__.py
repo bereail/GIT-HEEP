@@ -20,7 +20,6 @@ from app.models.revision_servicio import (
     RevisionServicioHistorial,
 )
 from app.models.solicitud_faltantes import EventoSolicitudFaltante, ItemSolicitudFaltante, SolicitudFaltantes
-from app.models.video_capacitacion import VideoCapacitacion
 from app.models.proceso import (
     AuditoriaProceso,
     Circuito,
@@ -66,5 +65,4 @@ __all__ = [
     "SolicitudFaltantes",
     "ItemSolicitudFaltante",
     "EventoSolicitudFaltante",
-    "VideoCapacitacion",
 ]

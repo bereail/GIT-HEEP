@@ -37,7 +37,7 @@ echo "== 3b. Esquema de la base (migraciones nuevas, si hay)"
 $COMO env FLASK_APP=run.py .venv/bin/flask db upgrade
 
 echo "== 4. Contenido (en este orden)"
-for s in importar_mihospital importar_timbo_expedientes importar_timbo_compras importar_faq_chats importar_equivalencias cargar_videos_capacitacion; do
+for s in importar_mihospital importar_timbo_expedientes importar_timbo_compras importar_faq_chats importar_equivalencias; do
   $COMO $PY scripts/$s.py | tail -1
 done
 # Gestión de procesos: solo crea lo que falta (nunca pisa los circuitos).

@@ -18,7 +18,6 @@
     {% if prefijo == 'ui.' %}<a class="card card-link" href="{{ url_for('ui.formularios_lc') }}"><span class="home-card__icon">📝</span><div class="home-card__title">Formularios</div><div class="home-card__desc">Subí el Reporte de Pedido y se arman solos el LC-01, LC-03 y LC-12 en Word, listos para descargar.</div></a>{% endif %}
     {% if prefijo == 'admin.' or 'modelos' not in ocultos %}<a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='modelos') }}"><span class="home-card__icon">✉️</span><div class="home-card__title">Modelos de mensajes</div><div class="home-card__desc">Plantillas para copiar: consulta, reporte de error, pedido de rol.</div></a>{% endif %}
     {% if prefijo == 'admin.' or 'checklists' not in ocultos %}<a class="card card-link" href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='checklists') }}"><span class="home-card__icon">✅</span><div class="home-card__title">Checklists</div><div class="home-card__desc">Antes del pliego, de publicar, de la apertura, de preadjudicar y después de adjudicar.</div></a>{% endif %}
-    {% if prefijo == 'ui.' %}<a class="card card-link" href="{{ url_for('ui.recursos_videos') }}"><span class="home-card__icon">🎬</span><div class="home-card__title">Videos de capacitación</div><div class="home-card__desc">Videos grabados de las capacitaciones, para mirar cuando quieras.</div></a>{% endif %}
   </div>
 </details>
 

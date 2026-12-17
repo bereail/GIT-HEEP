@@ -30,7 +30,6 @@
   <a href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='sistemas') }}" class="{{ 'is-active' if activo == 'sistemas' }}">🔀 Cada sistema</a>
   <a href="{{ url_for(prefijo ~ 'recursos_glosario') }}" class="{{ 'is-active' if activo == 'glosario' }}">📖 Diccionario</a>
   <a href="{{ url_for(prefijo ~ 'recursos_biblioteca') }}" class="{{ 'is-active' if activo == 'biblioteca' }}">🗂️ Biblioteca</a>
-  {% if prefijo == 'ui.' %}<a href="{{ url_for('ui.recursos_videos') }}" class="{{ 'is-active' if activo == 'videos' }}">🎬 Videos de capacitación</a>{% endif %}
   <a href="{{ url_for('ui.ver_equivalencias', tema_slug='timbo-compras') }}">🔄 Nomenclador de artículos</a>
   <a href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='montos') }}" class="{{ 'is-active' if activo == 'montos' }}">💲 Montos 2026</a>
   <a href="{{ url_for(prefijo ~ 'recursos_herramienta', clave='plazos') }}" class="{{ 'is-active' if activo == 'plazos' }}">🗓️ Plazos</a>
