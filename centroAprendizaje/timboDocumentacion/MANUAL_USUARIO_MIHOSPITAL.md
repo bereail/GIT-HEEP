@@ -390,6 +390,8 @@ Mismo patrón que el CIE-10: búsqueda por Código/Descripción, catálogo insti
 
 ### 8.4 Quirófano
 
+> Circuito completo de una cirugía (turno, anestesiología, cirugía, enfermería, finalización), según la capacitación grabada del módulo: [`MIHOSPITAL_QUIROFANO_CIRCUITO.md`](MIHOSPITAL_QUIROFANO_CIRCUITO.md).
+
 #### ¿Para qué sirve?
 Gestiona todo el circuito de cirugías: lista de espera, cirugías con turno asignado, carga de una nueva cirugía, informes (parte diario, parte de enfermería, producción) y el nomenclador de procedimientos quirúrgicos.
 
