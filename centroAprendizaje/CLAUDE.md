@@ -47,6 +47,11 @@ los pidió Depósito como propios.
 cuando la app no responde (502/503/504, se recarga sola cada 30 s), 413 y 429. **nginx del servidor de prueba editado**
 (solo el server block del sitio; copia en /root/timbo-capacitaciones.nginx.bak-*; líneas en `deploy/nginx/errores-timbo.conf`).
 Apache oficial: `ErrorDocument` en `deploy/apache/timbo-capacitaciones.conf`. Probado apagando la app: muestra la página.
+17/12: **Oxígeno RESUELTO** — las 3 altas aparecieron en el Catálogo WEB del 17/12 (501.2.37.1 concentrador,
+501.2.38.1 tanque madre, 501.2.39.1 BPAP), registradas «Dado de alta» en el servidor (`registrar_altas_oxigeno_anatpat.py`,
+copia previa en copias/antes_altas_oxigeno_anatpat_*). **Anatomía Patológica**: 19 renglones pasados a «Alta pedida»
+(mail del 11/12); el control diario ahora vigila también los pedidos con genérico. Al 17/12 ninguno apareció (58 ítems
+nuevos desde el 11/12, 0 parecidos). Bioingeniería: la usuaria da su revisión por terminada (planilla del 17/12).
 
 16/12 (noche): **deployado `015e6e3`** (147/147; las 3 situaciones de TIMBÓ ya no están en miHospital y sí en
 TIMBÓ Expedientes, verificado en producción). Después, **glosario propio de miHospital** (aprobado por la
