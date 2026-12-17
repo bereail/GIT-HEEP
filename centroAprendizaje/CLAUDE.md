@@ -28,7 +28,9 @@ armados con `scripts/capturas/recortar_reunion_nomenclador.py` desde `D:\Bere\Do
 (grabación de pantalla completa de Meet: se recorta SOLO la pantalla compartida; lo conversado va como audio + placa;
 borroneados el correo y el nombre/CUIL de la destinataria; afuera los tramos con nombres). Viven en
 `app/static/video/capacitacion/` y se cargan con `scripts/cargar_videos_capacitacion.py` (en el deploy), con
-«Lo importante de este video» por escrito. Aprobado por la usuaria mirándolo en local.
+«Lo importante de este video» por escrito. Aprobado por la usuaria mirándolo en local. **Deployado: main y
+servidor en `094fa01`** (5 videos cargados, 147/147, 235 tests). Ojo: `tests/test_video_capacitacion.py` antes
+borraba la carpeta entera de videos (por eso el primer deploy cargó 0); ahora solo borra lo que crea el test.
 
 16/12 (noche, «todas» las sugerencias): zoom en la imagen ampliada (rueda, pellizco, doble clic, botones ±,
 arrastrar; `main.js`); **control de datos personales** `scripts/revisar_datos_personales.py` (DNI/H.C./CUIL…
