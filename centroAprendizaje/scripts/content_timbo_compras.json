@@ -507,6 +507,10 @@
             },
             {
               "type": "tip",
+              "text": "Ejemplo real compartido en el taller del 16/12/2026: el plazo para subsanar suele rondar las 72 horas (varía según lo que fije cada pedido). Si es la garantía la que está mal constituida, no se puede subsanar — directamente cae la oferta."
+            },
+            {
+              "type": "tip",
               "text": "Cuando termines, el trámite aparece en \"Finalizados\": desde ahí lo podés previsualizar."
             },
             {
@@ -2333,6 +2337,10 @@
               "lookFor": "El expediente se puede mover de oficina: eso no frena el proceso en TIMBÓ Compras."
             },
             {
+              "type": "warning",
+              "text": "Publicar el pliego en TIMBÓ no reemplaza las publicaciones legales tradicionales: TIMBÓ y el Boletín Oficial / el portal de la provincia son sistemas separados, sin comunicación automática entre sí (confirmado en el taller del 16/12/2026). Seguí publicando en Boletín Oficial, diarios y portal como siempre, y subí esa constancia al expediente electrónico como respaldo."
+            },
+            {
               "type": "step",
               "number": 2,
               "explanation": "Esperá la apertura.",
@@ -2611,6 +2619,10 @@
               "explanation": "Actualizá el portal de compras.",
               "doThis": "Publicá los documentos del proceso (pliegos, circulares, acta de apertura, informe de preadjudicación y acto de adjudicación) y pasá la gestión a estado \"Concluida\".",
               "lookFor": "Tenés 2 días hábiles desde el acto de adjudicación (o de dejarlo sin efecto). Si quedan gestiones sin actualizar, el hospital no puede publicar compras nuevas (Resolución 081/25 y Circular SCyGB 04/2025)."
+            },
+            {
+              "type": "tip",
+              "text": "La Orden de Provisión se arma por fuera de TIMBÓ (con el sistema interno del hospital) y se carga en el expediente electrónico como documento oficial IMPORTADO con firma conjunta — ahí se lo suele llamar “OPIC”. Orden correcto de los pasos (aclarado en el taller del 16/12/2026, porque generó dudas reales): primero el decisorio que adjudica, DESPUÉS correr vista al Tribunal de Cuentas sobre ese decisorio, y RECIÉN DESPUÉS incorporar la Orden de Provisión (OPIC) al expediente."
             },
             {
               "type": "step",
