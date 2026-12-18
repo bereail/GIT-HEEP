@@ -17,13 +17,13 @@ from app.admin.solicitudes_faltantes import registrar  # noqa: E402
 from app.extensions import db  # noqa: E402
 from app.models import SolicitudFaltantes  # noqa: E402
 
-# (parte del nombre de la solicitud, renglón) → código que apareció en el Catálogo WEB
+# (parte del nombre de la solicitud, renglón) → (código que apareció en el Catálogo WEB, fecha en que apareció)
 OXIGENO = {
-    ("OP 1090", 4): "501.2.37.1",  # ALQUILER DE CONCENTRADOR DE OXIGENO ...
-    ("OP 1090", 5): "501.2.38.1",  # ALQUILER DE TANQUE MADRE DE OXIGENO LIQUIDO ... MOCHILA PORTATIL
-    ("OP 1091", 1): "501.2.39.1",  # ALQUILER DE SISTEMA RESPIRATORIO BPAP CON MASCARA TUBULADORA
+    ("OP 1090", 4): ("501.2.37.1", "17/12/2026"),  # ALQUILER DE CONCENTRADOR DE OXIGENO ...
+    ("OP 1090", 5): ("501.2.38.1", "17/12/2026"),  # ALQUILER DE TANQUE MADRE DE OXIGENO LIQUIDO ... MOCHILA PORTATIL
+    ("OP 1091", 1): ("501.2.39.1", "18/12/2026"),  # ALQUILER DE SISTEMA RESPIRATORIO BPAP CON MASCARA TUBULADORA
 }
-DETALLE_OX = "Apareció en el Catálogo WEB el 17/12/2026 con el código {codigo}, con el mismo texto que la orden de provisión."
+DETALLE_OX = "Apareció en el Catálogo WEB el {fecha} con el código {codigo}, con el mismo texto que la orden de provisión."
 DETALLE_AP = "Pedido de alta enviado por mail a nomencladorms@santafe.gov.ar el 11/12/2026 (sin expediente FORM)."
 
 
@@ -33,15 +33,16 @@ def main(aplicar):
         for sol in SolicitudFaltantes.query.all():
             if "Oxígeno" in sol.servicio:
                 for item in sol.items:
-                    codigo = next((c for (op, r), c in OXIGENO.items()
-                                   if r == item.renglon and op in f"{sol.servicio} {sol.expediente}"), None)
-                    if not codigo or item.seguimiento == "dado_de_alta":
+                    par = next(((c, f) for (op, r), (c, f) in OXIGENO.items()
+                                if r == item.renglon and op in f"{sol.servicio} {sol.expediente}"), None)
+                    if not par or item.seguimiento == "dado_de_alta":
                         continue
+                    codigo, fecha = par
                     print(f"  Oxígeno → Dado de alta {codigo}: renglón {item.renglon} {item.nombre[:60]}")
                     if aplicar:
                         item.seguimiento, item.codigo_asignado = "dado_de_alta", codigo
                         item.estado_catalogo, item.codigos_catalogo = "ya_esta", codigo
-                        registrar(item, DETALLE_OX.format(codigo=codigo))
+                        registrar(item, DETALLE_OX.format(codigo=codigo, fecha=fecha))
             elif "Anatomía Patológica" in sol.servicio:
                 for item in sol.items:
                     if item.seguimiento != "pendiente":

@@ -21,17 +21,17 @@ SEPARADOR = (200, 207, 218)
 GAP = 6
 
 # Cada captura: lista de filas; cada fila, lista de zonas (x1, y1, x2, y2).
+# 18/12/2026: login.jpg, home.jpg, pacientes-inicio.jpg, salas.jpg y nueva-cirugia.jpg
+# se sacaron de acá — se reemplazaron por capturas nuevas de mucha mejor resolución
+# (ya no hace falta agrandarlas con pérdida de nitidez) y se procesaron aparte
+# (solo un recorte del sobrante vacío, sin el pipeline de esta función). Si hace
+# falta repetirlo, ver timboDocumentacion/manual_img/ (mismos nombres, ya recortados).
 ZONAS = {
     # Sin pegar pedazos (la usuaria lo vio «horrible»): un solo recorte por
     # captura, de la zona que explica la lección.
-    "login.jpg": [[(0, 0, 1046, 496)]],  # foto de fondo: entera, sin el borde blanco
-    "home.jpg": [[(0, 0, 1046, 170)]],
-    "pacientes-inicio.jpg": [[(18, 22, 532, 80)]],  # el Buscador de Pacientes
     "pacientes-resultado.jpg": [[(18, 15, 760, 118)]],  # la tabla (Nombre … Nro. H.C.)
     "pacientes-ficha.jpg": [[(18, 40, 525, 232)]],  # panel fijo, pestañas y Datos Personales
-    "salas.jpg": [[(18, 40, 700, 218)]],  # Sala … Reservadas y la fórmula
     "quirofano-inicio.jpg": [[(18, 40, 535, 440)]],  # accesos y alertas
-    "nueva-cirugia.jpg": [[(18, 15, 530, 515)]],  # Ficha de la Cirugía
     "modulos-habilitados.jpg": [[(18, 38, 1046, 168)]],
 }
 
