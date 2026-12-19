@@ -16,7 +16,12 @@ la usuaria decidió no reclamarlos. También desestimado (19/12): probar la guí
 conserva su Glosario). **Deployado `a02ab0b`** (main y servidor; 147/147, 238 tests): incluye lo del 18/12 (capturas de
 miHospital, taller de TIMBÓ Compras, planillas de Intendencia). **Intendencia**: las 26 altas
 (`Intendencia_para_cargar_CAByS_18-12-2026.xlsx`) rechequeadas contra el catálogo del 19/12: ninguna apareció, siguen
-haciendo falta. Falta que la usuaria cargue el CAByS en TIMBÓ y pase el N.º de SDO (después: `marcar_altas_pedidas`).
+haciendo falta. **Cargadas en TIMBÓ por Claude (pedido explícito), como BORRADOR, sin enviar**: SDO-202600490867
+(renglones 1-13, ya venía del 18/12) y SDO-202600492599 (14-26). Ojo: el ícono de disquete de arriba NO guarda los
+renglones; hay que usar «Guardar como borrador» al pie. Encabezado (fecha, jurisdicción, correo), destinatario y
+firma conjunta sin completar: los pone la usuaria al enviar. En `/admin/solicitudes-faltantes` (servidor y local):
+estado nuevo «Cargado en TIMBÓ (borrador)», Intendencia con 2 solicitudes (`registrar_cabys_intendencia.py`; copia
+previa `copias/antes_cabys_intendencia_*`). Al enviarlos: pasar los 26 a «Alta pedida».
 
 17/12: **auditoría UX/UI + accesibilidad (WCAG 2.2)** — commit local, SIN deploy (pedido explícito). Cambios sin tocar
 navegación ni lógica: contraste (`--text-faint`, `--success`, etiquetas de color, estrellas), «Saltar al contenido»,
