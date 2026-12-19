@@ -7,6 +7,12 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
 
+19/12: **Anatomía Patológica RESUELTA** — mail de nomencladorms del 19/12 con las altas; verificadas en el Catálogo
+WEB del 19/12 (18.439 ítems): los 19 renglones tienen código (37.2.754–762, 38.4.275–277, 38.4.60.4/.5; navajas →
+genérico 38.6.14.1). Registradas «Dado de alta» en el servidor con `scripts/registrar_altas_anatpat.py` (copia previa
+`copias/antes_altas_anatpat_20261219-1146.sqlite3`). Errores de tipeo en el catálogo (GIEMNSA, TRICOMICA, «TACOS71760»):
+la usuaria decidió no reclamarlos. También desestimado (19/12): probar la guía de Ubuntu 20.04 + Apache en un 20.04 real.
+
 17/12: **auditoría UX/UI + accesibilidad (WCAG 2.2)** — commit local, SIN deploy (pedido explícito). Cambios sin tocar
 navegación ni lógica: contraste (`--text-faint`, `--success`, etiquetas de color, estrellas), «Saltar al contenido»,
 menú lateral como `<nav>`, menú del celular con `aria-expanded`/Escape/foco (cerrado = fuera del teclado), buscador
