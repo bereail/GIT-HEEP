@@ -26,11 +26,12 @@ SEGUIMIENTO = {
     "pendiente": ("Pendiente", "gris"),
     "usar_existente": ("Usa código existente", "verde"),
     "consultado": ("Consultado", "amarillo"),
+    "cargado": ("Cargado en TIMBÓ (borrador)", "amarillo"),
     "pedido": ("Alta pedida", "azul"),
     "dado_de_alta": ("Dado de alta", "verde"),
     "rechazado": ("Rechazado", "naranja"),
 }
-ORDEN_SEGUIMIENTO = ("pendiente", "consultado", "usar_existente", "pedido", "dado_de_alta", "rechazado")
+ORDEN_SEGUIMIENTO = ("pendiente", "consultado", "usar_existente", "cargado", "pedido", "dado_de_alta", "rechazado")
 
 
 class SolicitudFaltantes(db.Model):

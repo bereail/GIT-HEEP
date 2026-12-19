@@ -362,7 +362,7 @@ def solicitud_faltantes_envio(sol_id):
 # Aviso diario: cuando el Catálogo WEB suma ítems, se buscan entre ellos los
 # renglones que todavía esperan el alta. No marca nada como dado de alta: lo
 # pasa a «Revisar» con el código encontrado y lo deja en el historial.
-ESPERAN = {"pendiente", "consultado", "pedido"}
+ESPERAN = {"pendiente", "consultado", "cargado", "pedido"}
 
 
 def buscar_altas(codigos_nuevos, catalogo_completo, quien="Catálogo diario"):
