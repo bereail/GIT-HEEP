@@ -12,6 +12,11 @@ WEB del 19/12 (18.439 ítems): los 19 renglones tienen código (37.2.754–762, 
 genérico 38.6.14.1). Registradas «Dado de alta» en el servidor con `scripts/registrar_altas_anatpat.py` (copia previa
 `copias/antes_altas_anatpat_20261219-1146.sqlite3`). Errores de tipeo en el catálogo (GIEMNSA, TRICOMICA, «TACOS71760»):
 la usuaria decidió no reclamarlos. También desestimado (19/12): probar la guía de Ubuntu 20.04 + Apache en un 20.04 real.
+19/12: **menú lateral de TIMBÓ sin Glosario ni Nomenclador** (siguen en «Recursos» de la barra superior; miHospital
+conserva su Glosario). **Deployado `a02ab0b`** (main y servidor; 147/147, 238 tests): incluye lo del 18/12 (capturas de
+miHospital, taller de TIMBÓ Compras, planillas de Intendencia). **Intendencia**: las 26 altas
+(`Intendencia_para_cargar_CAByS_18-12-2026.xlsx`) rechequeadas contra el catálogo del 19/12: ninguna apareció, siguen
+haciendo falta. Falta que la usuaria cargue el CAByS en TIMBÓ y pase el N.º de SDO (después: `marcar_altas_pedidas`).
 
 17/12: **auditoría UX/UI + accesibilidad (WCAG 2.2)** — commit local, SIN deploy (pedido explícito). Cambios sin tocar
 navegación ni lógica: contraste (`--text-faint`, `--success`, etiquetas de color, estrellas), «Saltar al contenido»,
