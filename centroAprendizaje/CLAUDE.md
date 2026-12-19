@@ -21,7 +21,9 @@ haciendo falta. **Cargadas en TIMBÓ por Claude (pedido explícito), como BORRAD
 renglones; hay que usar «Guardar como borrador» al pie. Encabezado (fecha, jurisdicción, correo), destinatario y
 firma conjunta sin completar: los pone la usuaria al enviar. En `/admin/solicitudes-faltantes` (servidor y local):
 estado nuevo «Cargado en TIMBÓ (borrador)», Intendencia con 2 solicitudes (`registrar_cabys_intendencia.py`; copia
-previa `copias/antes_cabys_intendencia_*`). Al enviarlos: pasar los 26 a «Alta pedida».
+previa `copias/antes_cabys_intendencia_*`). **Enviados a firma por la usuaria el 19/12** (firma conjunta Vanesa
+Seguezzo, estado «Firmar Documento Oficial»): los 26 en «Alta pedida» en servidor y local
+(`marcar_cabys_intendencia_enviado.py`); el control diario avisa cuando aparezcan en el catálogo.
 
 17/12: **auditoría UX/UI + accesibilidad (WCAG 2.2)** — commit local, SIN deploy (pedido explícito). Cambios sin tocar
 navegación ni lógica: contraste (`--text-faint`, `--success`, etiquetas de color, estrellas), «Saltar al contenido»,
