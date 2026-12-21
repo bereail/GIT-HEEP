@@ -1,18 +1,23 @@
 # Centro de Aprendizaje — memoria del proyecto
 
-**Última actualización: 2026/12/21 10:50**
+**Última actualización: 2026/12/21 12:40**
 
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
 
+21/12 (noche): **LC-02 (Solicitud de compra por licitación) sumado a `/formularios`**, con el mismo circuito
+que LC-01/LC-03: se arma a partir del Reporte de Pedido (fecha, área solicitante = sector tal cual, renglones
+con cantidad/detalle/precio unitario, costo total estimado), y el botón de descarga solo aparece después de
+subir un pedido. La planilla modelo (36 renglones, se clonan filas si el pedido trae más) sale de vaciar un
+documento real de Biología Molecular que pasó la usuaria — características específicas, modalidad, servicios
+adicionales y fundamento quedan en blanco para completar a mano (no salen del pedido). 239/239 tests.
+
 21/12 (noche): **la Nómina de oferentes (LC-12) de `/neumo` ya trae cargados Air Liquide y Praxair** (los
 únicos dos proveedores de ese circuito, según el archivo que pasó la usuaria) como valor por defecto —
 `generar_lc12(fecha, modelo=...)` ahora acepta qué molde usar; `/formularios/lc12.docx` sigue con la nómina
-genérica en blanco. Queda preparado (sin deployar, falta terminar de revisar) un LC-02 (Solicitud de compra
-por licitación) nuevo para `/formularios`, armado vaciando un documento real de Biología Molecular que pasó
-la usuaria — sin sistematizar, solo la planilla en blanco para completar a mano.
+genérica en blanco.
 
 21/12 (tarde): **Carolina Retamar confirmó por mail (viernes 19/12) las altas de Anatomía Patológica** —
 cruzados sus 19 códigos uno por uno contra el servidor: coinciden exactamente con lo ya registrado el 19/12

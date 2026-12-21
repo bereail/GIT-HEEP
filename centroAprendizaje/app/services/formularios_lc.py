@@ -27,6 +27,7 @@ from docx.enum.text import WD_BREAK
 
 CARPETA_MODELOS = os.path.join(os.path.dirname(__file__), "..", "recursos", "archivos", "formularios_lc")
 LC01_LC03_MODELO = os.path.join(CARPETA_MODELOS, "LC01_LC03_modelo.docx")
+LC02_MODELO = os.path.join(CARPETA_MODELOS, "LC02_modelo.docx")
 LC12_MODELO = os.path.join(CARPETA_MODELOS, "LC12_modelo.docx")
 # /neumo siempre licita entre los mismos dos proveedores de oxigenoterapia
 # (Air Liquide y Praxair): esta nómina ya los trae cargados por defecto.
@@ -302,6 +303,33 @@ def generar_lc03(datos, area_solicitante, fecha, fijo=None, unidad=""):
     if d.paragraphs:
         d.paragraphs[0].add_run().add_break(WD_BREAK.PAGE)
 
+    return d
+
+
+def generar_lc02(datos, area_solicitante, fecha):
+    """Igual que el LC-03: completa fecha, área, renglones y total a partir
+    del Reporte de Pedido. La planilla trae 36 renglones en blanco; si el
+    pedido tiene más, se clonan filas (si tiene menos, las de más quedan
+    vacías). Características específicas, modalidad, servicios adicionales y
+    fundamento quedan para completar a mano (no salen del pedido)."""
+    d = docx.Document(LC02_MODELO)
+    d.paragraphs[0].add_run(fecha)
+    d.paragraphs[1].add_run(area_solicitante)
+
+    t = d.tables[0]
+    renglones = datos["renglones"]
+    if len(renglones) > 36:
+        _clonar_filas(t, 37, len(renglones) - 36)
+    for fila, r, numero in zip(t.rows[2:2 + len(renglones)], renglones, range(1, len(renglones) + 1)):
+        p = fila.cells[0].paragraphs[0]
+        p.clear()
+        p.add_run(str(numero))
+        fila.cells[1].paragraphs[0].add_run(str(r["cantidad"]))
+        fila.cells[3].paragraphs[0].add_run(r["detalle"])
+        fila.cells[5].paragraphs[0].add_run(_moneda(r["precio_unitario"]))
+
+    fila_total = t.rows[2 + max(len(renglones), 36)]
+    fila_total.cells[5].paragraphs[0].add_run(_moneda(datos["total"]))
     return d
 
 

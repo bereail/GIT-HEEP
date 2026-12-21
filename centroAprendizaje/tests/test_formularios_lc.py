@@ -28,18 +28,26 @@ def test_formularios_genericos_con_pedido_de_otro_servicio(client):
     assert r.status_code == 200
     assert "Pedido N.º 1999 listo" in r.get_data(as_text=True)
 
-    for doc in ("lc01", "lc03", "lc12"):
+    for doc in ("lc01", "lc03", "lc02", "lc12"):
         r = client.get(f"/formularios/{doc}.docx")
         assert r.status_code == 200
         assert r.mimetype.endswith("wordprocessingml.document")
 
     lc01 = _texto(client.get("/formularios/lc01.docx"))
     lc03 = _texto(client.get("/formularios/lc03.docx"))
-    for texto in (lc01, lc03):
+    r_lc02 = client.get("/formularios/lc02.docx")
+    lc02 = _texto(r_lc02)
+    for texto in (lc01, lc03, lc02):
         assert "Oxigenoterapia" not in texto
         assert "MINDRAY" in texto.upper()
     assert "ANMAT" not in lc03  # lo fijo de /neumo no se cuela
     assert "Área Solicitante: Bioingeniería\n" in lc03  # el sector tal cual, sin el sector destino
+
+    d_lc02 = docx.Document(io.BytesIO(r_lc02.data))
+    assert d_lc02.paragraphs[1].text == "Área Solicitante: Bioingeniería"
+    # nada del pedido real que se usó como base de la plantilla vacía
+    assert "Biología Molecular" not in lc02
+    assert "781.199" not in lc02
 
 
 def test_neumo_sigue_con_sus_datos_fijos(client):

@@ -188,8 +188,6 @@ def _descargar_lc12(modelo=None):
     return _docx_response(fl.generar_lc12(_hoy(), **kwargs), "LC-12_Nomina_de_oferentes.docx")
 
 
-
-
 @ui_bp.route("/formularios", methods=["GET", "POST"])
 def formularios_lc():
     return _subir_pedido("formularios.html", "formularios_pedido", validar_extension=True, limpiar_al_cargar=True)
@@ -217,6 +215,17 @@ def formularios_descargar_lc03():
     # «Área Solicitante» = el sector del pedido, tal cual figura (el sector destino no va en el LC-03)
     doc = fl.generar_lc03(datos, datos["sector"], _hoy())
     return _docx_response(doc, f"LC-03_Pedido{datos['numero']}.docx")
+
+
+@ui_bp.route("/formularios/lc02.docx")
+def formularios_descargar_lc02():
+    from app.services import formularios_lc as fl
+
+    datos = _pedido_de_sesion("formularios_pedido")
+    if not datos:
+        return redirect(url_for("ui.formularios_lc"))
+    doc = fl.generar_lc02(datos, datos["sector"], _hoy())
+    return _docx_response(doc, f"LC-02_Pedido{datos['numero']}.docx")
 
 
 @ui_bp.route("/formularios/lc12.docx")
