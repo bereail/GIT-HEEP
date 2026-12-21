@@ -49,6 +49,19 @@ def test_neumo_sigue_con_sus_datos_fijos(client):
     assert "Oxigenoterapia domiciliaria" in _texto(client.get("/neumo/lc01.docx"))
 
 
+def test_neumo_lc12_trae_los_proveedores_de_oxigenoterapia(client):
+    """La nómina de oferentes de /neumo ya viene con Air Liquide y Praxair
+    cargados (los únicos dos proveedores de este circuito); la de
+    /formularios sigue en blanco."""
+    neumo_lc12 = _texto(client.get("/neumo/lc12.docx"))
+    assert "AIR LIQUIDE" in neumo_lc12
+    assert "PRAXAIR" in neumo_lc12
+
+    generico_lc12 = _texto(client.get("/formularios/lc12.docx"))
+    assert "AIR LIQUIDE" not in generico_lc12
+    assert "PRAXAIR" not in generico_lc12
+
+
 def test_formularios_sin_pedido_vuelve_a_subir(client):
     r = client.get("/formularios/lc01.docx")
     assert r.status_code == 302

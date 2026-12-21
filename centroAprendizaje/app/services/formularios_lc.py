@@ -28,6 +28,9 @@ from docx.enum.text import WD_BREAK
 CARPETA_MODELOS = os.path.join(os.path.dirname(__file__), "..", "recursos", "archivos", "formularios_lc")
 LC01_LC03_MODELO = os.path.join(CARPETA_MODELOS, "LC01_LC03_modelo.docx")
 LC12_MODELO = os.path.join(CARPETA_MODELOS, "LC12_modelo.docx")
+# /neumo siempre licita entre los mismos dos proveedores de oxigenoterapia
+# (Air Liquide y Praxair): esta nómina ya los trae cargados por defecto.
+LC12_NEUMO_MODELO = os.path.join(CARPETA_MODELOS, "LC12_neumo_modelo.docx")
 
 
 class ErrorReportePedido(ValueError):
@@ -302,10 +305,11 @@ def generar_lc03(datos, area_solicitante, fecha, fijo=None, unidad=""):
     return d
 
 
-def generar_lc12(fecha):
+def generar_lc12(fecha, modelo=LC12_MODELO):
     """Solo completa la fecha; la nómina de oferentes queda en blanco para
-    cargarla a mano (varía de una licitación a otra)."""
-    d = docx.Document(LC12_MODELO)
+    cargarla a mano (varía de una licitación a otra). `modelo` permite usar
+    una nómina con proveedores ya cargados por defecto (ver LC12_NEUMO_MODELO)."""
+    d = docx.Document(modelo)
     t = d.tables[0]
     cab = t.rows[1].cells[3]
     cab.paragraphs[0].add_run(fecha)

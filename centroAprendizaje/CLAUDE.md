@@ -1,11 +1,33 @@
 # Centro de Aprendizaje — memoria del proyecto
 
-**Última actualización: 2026/12/16 12:54**
+**Última actualización: 2026/12/21 10:50**
 
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
+
+21/12 (noche): **la Nómina de oferentes (LC-12) de `/neumo` ya trae cargados Air Liquide y Praxair** (los
+únicos dos proveedores de ese circuito, según el archivo que pasó la usuaria) como valor por defecto —
+`generar_lc12(fecha, modelo=...)` ahora acepta qué molde usar; `/formularios/lc12.docx` sigue con la nómina
+genérica en blanco. Queda preparado (sin deployar, falta terminar de revisar) un LC-02 (Solicitud de compra
+por licitación) nuevo para `/formularios`, armado vaciando un documento real de Biología Molecular que pasó
+la usuaria — sin sistematizar, solo la planilla en blanco para completar a mano.
+
+21/12 (tarde): **Carolina Retamar confirmó por mail (viernes 19/12) las altas de Anatomía Patológica** —
+cruzados sus 19 códigos uno por uno contra el servidor: coinciden exactamente con lo ya registrado el 19/12
+(dos tipeos de ella en el mail, «28-4» por «38-4» y «761» repetido por «762», no afectan nada). La usuaria
+ya le respondió directamente, sin que Claude mande nada. **Pendiente para mañana: sentarse con Bioingeniería**
+a repasar `Bioingenieria_para_reunion_21-12-2026.xlsx` (315 artículos para pedir el alta, agrupados en 16
+familias por color cuando podrían unificarse en un mismo pedido; 113 quedaron afuera por parecerse a algo
+que ya está en TIMBÓ — confirmar antes de descartarlos) antes de pedir las altas.
+
+21/12 (tarde): **`/formularios` deployado (`bb27672`)** — dos arreglos: los renglones del LC-01/LC-03 pasan
+a numerarse 1, 2, 3... en vez de I, II, III... (se saca `_romano`, sin uso); las descargas (LC-01/LC-03/LC-12)
+llevan `Cache-Control: no-store` para que el navegador no sirva un `.docx` viejo cacheado al volver a
+descargar después de subir un pedido nuevo. Probado en el navegador y por curl contra el servidor real
+(headers y contenido del `.docx` verificados). 238/238 tests en local, 147/147 en el servidor. Copia previa
+`instance/antes-deploy-formularios-20261221-104000.sqlite3`.
 
 21/12: **borrados del servidor real el revisor de Farmacia «Claudia» y la llave de servicio «informaica»
 (Informática)**, a pedido de la usuaria: ninguna de las dos la va a seguir usando el área (Claudia: 122

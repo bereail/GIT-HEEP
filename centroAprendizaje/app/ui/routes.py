@@ -182,9 +182,12 @@ def _hoy():
     return date.today().strftime("%d/%m/%Y")
 
 
-def _descargar_lc12():
+def _descargar_lc12(modelo=None):
     from app.services import formularios_lc as fl
-    return _docx_response(fl.generar_lc12(_hoy()), "LC-12_Nomina_de_oferentes.docx")
+    kwargs = {"modelo": modelo} if modelo else {}
+    return _docx_response(fl.generar_lc12(_hoy(), **kwargs), "LC-12_Nomina_de_oferentes.docx")
+
+
 
 
 @ui_bp.route("/formularios", methods=["GET", "POST"])
@@ -254,7 +257,8 @@ def neumo_descargar_lc03():
 
 @ui_bp.route("/neumo/lc12.docx")
 def neumo_descargar_lc12():
-    return _descargar_lc12()
+    from app.services import formularios_lc as fl
+    return _descargar_lc12(modelo=fl.LC12_NEUMO_MODELO)
 
 
 # ------------------------------------------------------------------ tema ----
