@@ -103,4 +103,4 @@ def test_lc03_con_mas_de_diez_renglones():
     datos["renglones"] = [{**base, "numero": i} for i in range(1, 13)]
     t = fl.generar_lc03(datos, "Área", "15/12/2026").tables[0]
     numeros = [t.rows[i].cells[0].text for i in range(4, 16)]
-    assert numeros[-1] == "XII"
+    assert numeros == [str(i) for i in range(1, 13)]

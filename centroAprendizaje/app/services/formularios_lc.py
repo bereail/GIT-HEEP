@@ -188,17 +188,6 @@ def _clonar_filas(tabla, fila_molde_idx, cuantas_mas):
         anterior = nueva
 
 
-def _romano(n):
-    valores = [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"),
-               (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
-    texto = ""
-    for valor, letras in valores:
-        while n >= valor:
-            texto += letras
-            n -= valor
-    return texto
-
-
 def _marcar(parrafo, texto):
     for r in parrafo.runs:
         if r.text.strip() == texto:
@@ -255,9 +244,9 @@ def generar_lc03(datos, area_solicitante, fecha, fijo=None, unidad=""):
     cab.paragraphs[1].add_run(" " + area_solicitante)
 
     renglones = datos["renglones"]
-    romanos = [_romano(i) for i in range(1, len(renglones) + 1)]
+    numeros = [str(i) for i in range(1, len(renglones) + 1)]
     _clonar_filas(t, 4, len(renglones) - 1)
-    for fila, r, numero in zip(t.rows[4:4 + len(renglones)], renglones, romanos):
+    for fila, r, numero in zip(t.rows[4:4 + len(renglones)], renglones, numeros):
         p = fila.cells[0].paragraphs[0]
         p.clear()
         p.add_run(numero)

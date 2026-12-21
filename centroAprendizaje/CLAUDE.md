@@ -7,6 +7,17 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
 
+21/12: **borrados del servidor real el revisor de Farmacia «Claudia» y la llave de servicio «informaica»
+(Informática)**, a pedido de la usuaria: ninguna de las dos la va a seguir usando el área (Claudia: 122
+observaciones de 8.564 amarillos, 1%, último acceso 20/11/2026; informaica: llave ya finalizada y enviada
+por la usuaria el 23/11/2026). Copia previa en el servidor:
+`instance/antes-de-borrar-claudia-informaica-20261221-082339.sqlite3`. Borrado manual en el orden correcto
+(sin cascada declarada en los modelos): historial de observaciones → observaciones → revisor; y
+revisiones/necesidades/registro/bodegas → llave. Quedan revisores de Farmacia: bereComputos,
+rodriAnatoPatologica. Quedan llaves de servicio: deposito, IMPRENTA, Bioingenieria, in (Intendencia).
+Servicio reiniciado y verificado (`systemctl restart timbo-capacitaciones`, 302 en `/admin/nomenclador/revision`
+como admin sin sesión, esperado).
+
 19/12: **Anatomía Patológica RESUELTA** — mail de nomencladorms del 19/12 con las altas; verificadas en el Catálogo
 WEB del 19/12 (18.439 ítems): los 19 renglones tienen código (37.2.754–762, 38.4.275–277, 38.4.60.4/.5; navajas →
 genérico 38.6.14.1). Registradas «Dado de alta» en el servidor con `scripts/registrar_altas_anatpat.py` (copia previa

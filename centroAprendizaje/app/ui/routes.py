@@ -80,8 +80,11 @@ def _docx_response(doc, nombre_archivo):
     import io
     buf = io.BytesIO()
     doc.save(buf)
+    # Sin esto, el navegador puede servir un .docx viejo (cacheado) en vez de
+    # generarlo de nuevo con el pedido que se acaba de subir.
     return Response(buf.getvalue(), mimetype=_MIME_DOCX,
-                    headers={"Content-Disposition": f'attachment; filename="{nombre_archivo}"'})
+                    headers={"Content-Disposition": f'attachment; filename="{nombre_archivo}"',
+                             "Cache-Control": "no-store"})
 
 
 def _carpeta_sesiones_formularios():
