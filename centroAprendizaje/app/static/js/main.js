@@ -134,11 +134,17 @@ if (lightboxOverlay) {
 let focoAntesDeBuscar = null;
 function abrirBusqueda(textoInicial = '') {
   if (!searchOverlay) return;
-  if (!searchOverlay.classList.contains('is-open')) focoAntesDeBuscar = document.activeElement;
+  const yaEstabaAbierto = searchOverlay.classList.contains('is-open');
+  if (!yaEstabaAbierto) focoAntesDeBuscar = document.activeElement;
   searchOverlay.classList.add('is-open');
-  inputBuscarModal.value = textoInicial;
-  renderResultadosBusqueda(textoInicial);
-  setTimeout(() => inputBuscarModal.focus(), 60);
+  // El foco es sincrónico (el overlay ya es focuseable apenas se agrega
+  // "is-open": solo la opacidad anima, "visibility" cambia en el mismo frame).
+  // Si igual llega una tecla de más mientras el foco todavía estaba en la barra
+  // colapsada, se acumula sobre lo ya escrito en vez de pisarlo (antes, cada
+  // letra tecleada rápido reiniciaba el valor del modal con solo esa letra).
+  inputBuscarModal.value = yaEstabaAbierto && textoInicial ? inputBuscarModal.value + textoInicial : textoInicial;
+  renderResultadosBusqueda(inputBuscarModal.value);
+  inputBuscarModal.focus();
 }
 function cerrarBusqueda() {
   if (!searchOverlay || !searchOverlay.classList.contains('is-open')) return;
