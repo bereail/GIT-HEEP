@@ -1,11 +1,25 @@
 # Centro de Aprendizaje — memoria del proyecto
 
-**Última actualización: 2026/12/21 12:40**
+**Última actualización: 2026/12/23 (noche)**
 
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
+
+**PENDIENTE — palabra clave `BUSCADOR-IA`** (23/12, sin empezar): sumar una sección en /admin del
+Nomenclador donde la usuaria escribe en texto libre qué artículo quiere cargar y el sistema busca
+contra el Catálogo WEB **por comprensión** (sinónimos, jerga, descripciones largas — no solo por
+parecido de letras, que es lo que ya hace `control_altas.py`). Decidido: el motor es **IA externa, vía
+API de Anthropic** (no el buscador 100 % local que usa el resto del sitio) — más preciso pero necesita
+clave de API paga por uso y conexión a internet desde el servidor. Diseño pensado (sin implementar):
+1) pedirle a Claude sinónimos/términos técnicos del texto escrito, 2) buscar esos términos + el original
+con el buscador local ya existente (barato, sin llamar de nuevo a la API), 3) mandarle a Claude los
+candidatos encontrados para que los ordene por relevancia conceptual con % y motivo. El catálogo ya se
+mantiene actualizado solo (cron diario de `actualizar_catalogo.py`): no hace falta nada nuevo para eso.
+**Bloqueado en**: falta la clave de API de Anthropic (console.anthropic.com, se cobra por uso) — la
+usuaria la va a conseguir y la va a cargar en el servidor (`/etc/timbo-capacitaciones.env`,
+`ANTHROPIC_API_KEY=...`) cuando retome esto. Decir la palabra clave `BUSCADOR-IA` para seguir desde acá.
 
 21/12 (noche): **LC-02 (Solicitud de compra por licitación) sumado a `/formularios`**, con el mismo circuito
 que LC-01/LC-03: se arma a partir del Reporte de Pedido (fecha, área solicitante = sector tal cual, renglones
