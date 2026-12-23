@@ -7,26 +7,32 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
 
-**HECHO — `VIDEO-CD01`** (23/12): la Rama A (gestión directa) del artifact "Del Pedido al Pago"
-(`https://claude.ai/code/artifact/c6321838-5921-43e1-8a60-fa33bdb50661`) quedó reescrita en 9 pasos según
-el video oficial del CD-01 (`https://youtu.be/b76RDFmcV3c`): solicitud de caratulación → crear CD-01
-(SDO, Guardar irreversible) → completar y enviar a firmar → firma conjunta y N° de Documento Oficial
-(ese se copia, no el SDO) → "Vincular Documento Oficial" → subir/incorporar/ordenar Nota, Ficha y
-Presupuestos (firma con Moorea Signer o firma electrónica web) → "Realizar Pase" → CD-02/03/04 → pago.
+**HECHO — `VIDEO-CD01`** (23/12): el artifact "Del Pedido al Pago"
+(`https://claude.ai/code/artifact/c6321838-5921-43e1-8a60-fa33bdb50661`) quedó con la Rama A reescrita en 9
+pasos según el video oficial del CD-01 (`https://youtu.be/b76RDFmcV3c`) y **todo desplegable con capturas**:
+17 cuadros del video CD-01 (sacados desde Chrome, silenciado; se taparon dos números tipo CUIL en «Enviar a
+Firmar»), las capturas ya verificadas de las lecciones (`app/static/img/timbo-compras|timbo-expedientes`)
+para el Camino B, «Nace el pedido» y las referencias, y 5 cuadros del video de pago (`BzxCGnsajmw`). Ese
+video muestra el procedimiento oficial de la Biblioteca de Procedimientos Administrativos («Gestión
+Directa - Por Monto Menor al Tope»): con eso se completaron el paso CD-02→CD-05 (también se pueden cargar en
+PDF con las plantillas; CD-05 = «Doc. Importado» o «Acta Libre») y la Gestión de pago (pasos 14 a 20:
+comprobantes → refrenda → autoriza → SIPAF → pago → control → vista al TCP y Guarda Temporal). Sin imagen
+quedaron Vista al Tribunal de Cuentas y OPIC (no hay captura oficial). yt-dlp ya no baja estos videos
+(«This video is not available»): usar el método de `scripts/capturas/`; para que no suene, antes de abrir el
+video se guarda en localStorage de youtube.com `yt-player-volume` = muted (desde `youtube.com/robots.txt`).
 
-**PENDIENTE — palabra clave `BUSCADOR-IA`** (23/12, sin empezar): sumar una sección en /admin del
-Nomenclador donde la usuaria escribe en texto libre qué artículo quiere cargar y el sistema busca
-contra el Catálogo WEB **por comprensión** (sinónimos, jerga, descripciones largas — no solo por
-parecido de letras, que es lo que ya hace `control_altas.py`). Decidido: el motor es **IA externa, vía
-API de Anthropic** (no el buscador 100 % local que usa el resto del sitio) — más preciso pero necesita
-clave de API paga por uso y conexión a internet desde el servidor. Diseño pensado (sin implementar):
-1) pedirle a Claude sinónimos/términos técnicos del texto escrito, 2) buscar esos términos + el original
-con el buscador local ya existente (barato, sin llamar de nuevo a la API), 3) mandarle a Claude los
-candidatos encontrados para que los ordene por relevancia conceptual con % y motivo. El catálogo ya se
-mantiene actualizado solo (cron diario de `actualizar_catalogo.py`): no hace falta nada nuevo para eso.
-**Bloqueado en**: falta la clave de API de Anthropic (console.anthropic.com, se cobra por uso) — la
-usuaria la va a conseguir y la va a cargar en el servidor (`/etc/timbo-capacitaciones.env`,
-`ANTHROPIC_API_KEY=...`) cuando retome esto. Decir la palabra clave `BUSCADOR-IA` para seguir desde acá.
+**HECHO (falta la clave) — `BUSCADOR-IA`** (23/12): `/admin/nomenclador/buscador-ia` (botón «🤖 Buscador
+con IA» en el panel). `app/services/buscador_ia.py`: 1) Claude propone términos, 2) el `Buscador` de
+`control_altas` los busca en la última copia del catálogo (índice en memoria, ~2 s la primera vez),
+3) Claude ordena hasta 15 candidatos con % y motivo — solo puede elegir códigos de la lista. Modelo
+`claude-opus-5-5` (esfuerzo low/medium), salida JSON con esquema, `fallbacks: "default"`. **Sin la clave
+funciona igual, solo por palabras** (con aviso). Límite: 30 búsquedas cada 10 min. Librería
+`anthropic==0.125.0` en requirements: es la última que corre en Python 3.9 (la 1.x pide 3.10).
+Tests: `tests/test_buscador_ia.py` con cliente simulado (pytest 249/249). **No está en el servidor**
+(deploy congelado después del 21/12). Para activarlo: deploy de esta rama + `pip install -r requirements.txt`
++ `ANTHROPIC_API_KEY=...` en `/etc/timbo-capacitaciones.env` + `sudo systemctl restart timbo-capacitaciones`;
+el servidor tiene que poder salir a `api.anthropic.com`. **No se probó contra la API real** (sin clave):
+la primera búsqueda real hay que mirarla. Decir `BUSCADOR-IA` para seguir.
 
 21/12 (noche): **LC-02 (Solicitud de compra por licitación) sumado a `/formularios`**, con el mismo circuito
 que LC-01/LC-03: se arma a partir del Reporte de Pedido (fecha, área solicitante = sector tal cual, renglones

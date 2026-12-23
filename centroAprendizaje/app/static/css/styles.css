@@ -2377,6 +2377,14 @@ a:hover .gfx-caja rect, a:focus .gfx-caja rect { stroke-width: 3.5; }
 .ca-tabla--editable th:nth-child(4), .ca-tabla--editable td:nth-child(4) { width: 26%; }
 .ca-tabla--editable th:nth-child(5), .ca-tabla--editable td:nth-child(5) { width: 24%; }
 .ca-tabla--editable td:nth-child(4), .ca-tabla--editable td:nth-child(5) { white-space: normal; overflow-wrap: normal; }
+/* Buscador con IA: %, código, descripción, clasificación y (con IA) el motivo */
+.bia-tabla td { overflow-wrap: normal; }
+.bia-tabla th:nth-child(1), .bia-tabla td:nth-child(1) { width: 4.5em; }
+.bia-tabla th:nth-child(2), .bia-tabla td:nth-child(2) { width: 8.5em; white-space: nowrap; }
+.bia-tabla th:nth-child(3), .bia-tabla td:nth-child(3) { width: auto; }
+.bia-tabla th:nth-child(4), .bia-tabla td:nth-child(4) { width: 24%; }
+.bia-tabla th:nth-child(5), .bia-tabla td:nth-child(5) { width: 26%; }
+.bia-pedido { width: 100%; font: inherit; }
 .ca-editable { display: flex; flex-direction: column; gap: 6px; }
 .ca-editable input, .ca-editable select { width: 100%; padding: 6px 8px; border: 1px solid var(--border, #c9ced6); border-radius: 6px; font-size: .85rem; box-sizing: border-box; }
 .ca-editable label { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: .85rem; font-weight: 600; white-space: normal; }

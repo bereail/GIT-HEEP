@@ -1517,3 +1517,6 @@ from app.admin import servicios  # noqa: E402,F401
 
 # Trazabilidad de las solicitudes de artículos faltantes al Nomenclador: ídem.
 from app.admin import solicitudes_faltantes  # noqa: E402,F401
+
+# Buscador con IA del Catálogo WEB: ídem.
+from app.admin import buscador_ia  # noqa: E402,F401

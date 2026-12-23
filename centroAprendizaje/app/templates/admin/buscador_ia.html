@@ -1,0 +1,52 @@
+{% extends "admin/base_admin.html" %}
+{% block titulo %}Buscador con IA — Catálogo WEB{% endblock %}
+{% block contenido %}
+{% macro tabla(filas, con_motivo) %}
+<div class="sv-tabla-scroll"><table class="data-table ca-tabla bia-tabla">
+  <thead><tr><th>%</th><th>Código ítem</th><th>Elemento / ítem específico</th><th>Rubro · familia · objeto del gasto</th>{% if con_motivo %}<th>Por qué</th>{% endif %}</tr></thead>
+  <tbody>{% for f in filas %}
+    <tr>
+      <td><b>{{ f.pct }}%</b></td>
+      <td><code>{{ f.codigo }}</code></td>
+      <td><b>{{ f.elemento }}</b><br>{{ f.item }}</td>
+      <td class="text-muted">{{ f.rubro }}<br>{{ f.familia }}<br>{{ f.objeto_gasto }}</td>
+      {% if con_motivo %}<td>{{ f.motivo }}</td>{% endif %}
+    </tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endmacro %}
+
+<h1 style="margin:0">🤖 Buscador con IA del Catálogo WEB</h1>
+<p class="text-muted" style="margin-top:6px">Describí el artículo como lo dirías vos: busca por lo que significa, no solo por las letras.</p>
+
+<section class="card rev-admin-bloque">
+  {% if not disponible %}<p class="ca-alerta">Falta la clave de API de Anthropic en el servidor: por ahora solo busca por palabras (sin IA).</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <textarea name="pedido" rows="3" maxlength="{{ max_texto }}" required class="bia-pedido"
+      placeholder="Ej.: algo para guardar archivos en la compu que se enchufa por USB">{{ r.pedido if r else '' }}</textarea>
+    <div class="ca-botones"><button class="btn btn--primary btn--sm">🔎 Buscar</button></div>
+  </form>
+</section>
+
+{% if r %}
+  {% if r.sin_catalogo %}
+  <p class="ca-alerta">Todavía no hay ninguna copia del Catálogo WEB guardada.</p>
+  {% else %}
+    {% if r.ia %}
+    <section class="card rev-admin-bloque">
+      <h2 class="section__title" style="margin-top:0">Lo que encontró la IA ({{ r.resultados | length }})</h2>
+      {% if r.error %}<p class="ca-alerta">⚠ {{ r.error }}</p>{% endif %}
+      {% if r.terminos %}<p class="text-muted">Buscó también: {{ r.terminos | join(' · ') }}</p>{% endif %}
+      {% if r.resultados %}{{ tabla(r.resultados, true) }}
+      {% elif not r.error %}<p>No encontró nada que sirva: puede que haya que pedir el alta.</p>{% endif %}
+      <p class="text-muted" style="margin-bottom:0">Es una sugerencia: confirmá el ítem en el Catálogo WEB antes de usarlo.</p>
+    </section>
+    {% endif %}
+    <details class="card rev-admin-bloque" {% if not r.ia or r.error %}open{% endif %}>
+      <summary><b>Búsqueda por palabras, sin IA ({{ r.locales | length }})</b></summary>
+      {% if r.locales %}{{ tabla(r.locales, false) }}{% else %}<p>No hay ítems con esas palabras.</p>{% endif %}
+    </details>
+  {% endif %}
+{% endif %}
+{% endblock %}
