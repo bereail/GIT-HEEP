@@ -7,6 +7,43 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
 
+**PENDIENTE — palabra clave `VIDEO-CD01`** (23/12, a mitad de camino): terminar de corregir el
+artifact "Del Pedido al Pago" (circuito de compras, `https://claude.ai/code/artifact/c6321838-5921-43e1-8a60-fa33bdb50661`)
+contra el video oficial del CD-01 (`https://youtu.be/b76RDFmcV3c`), que se bajó con yt-dlp
+(`--remote-components ejs:github --js-runtimes node`, necesario para esquivar el desafío JS de
+YouTube) y se revisó cuadro por cuadro con mosaicos de ffmpeg (método ya usado antes para videos
+sin subtítulos). Encontrada la secuencia real, más precisa que lo que tenía el diagrama — **falta
+reescribir la Rama A (gestión directa) del artifact con esto**:
+1. Solicitud de Caratulación (Interno/Externo, ¿Es Urgente?, buscar trámite) → solo la puede
+   *confirmar* Mesa de Entradas (ya corregido en el artifact, con cita de la Circular UG TIMBÓ
+   3/2025 art. 4° inc. c).
+2. CD-01 en Documentos Oficiales: Documentos oficiales → Gestión → "Nuevo Documento Oficial" →
+   Usuario Productor → Tipo "CD01" (hay un campo "Archivos de trabajo" que NO forma parte del
+   documento final) → Guardar **es una acción que no se puede deshacer** (modal de confirmación) →
+   queda en estado "Producir Documento Oficial" con un N° de proceso (formato SDO-...).
+3. Completar el CD-01 (entrando de nuevo, menú ⋮ → "Documento Oficial"): Referencia (100
+   caracteres), Fecha, Destinatario, Área Solicitante, renglones de "Compra de bienes(N)" y/o
+   "Contratación de servicios" (Cantidad/Detalle/Especificación/Costo Estimado), Costo total
+   estimado, Fundamentación del pedido, Nómina de proveedores propuestos → "Definir firmantes"
+   (buscador por nombre) → Acciones → "Enviar a Firmar" (pide un comentario).
+4. El firmante entra y usa Acciones → "Aprobar Firma Conjunta" (confirmación: "esta acción hará que
+   el trámite avance al siguiente estadío"). Al aprobarse queda "Documento Aprobado" con un **N° de
+   Documento Oficial distinto del SDO** (formato tipo SOLIC-AAAA-NNNNNNNN-APPSF-OD#OD-NNNN) — **ese
+   es el número que hay que copiar**, no el SDO (esto el artifact lo tenía mal/ambiguo).
+5. Volver al Gestor del expediente → Acciones → **"Vincular Documento Oficial"** (no "Vincular
+   documento" a secas) → pegar ese número.
+6. Acciones → "Subir nuevo archivo" para la Nota de Solicitud, la Ficha Técnica y cada Presupuesto
+   (cada uno con su Nombre y Referencia) → Acciones → "Incorporar Documentos" → ordenarlos (quedan
+   como Orden 1 Carátula, 2 el CD-01 vinculado, 3 Nota, 4 Ficha, 5+ Presupuestos) → **para firmarlos
+   hace falta un firmador digital de escritorio instalado, "Moorea Signer"** (si no está activo, el
+   sistema avisa "Firmador digital inhabilitado" y ofrece el link de descarga) o, alternativa, firma
+   electrónica web.
+7. Acciones → "Realizar Pase" → elegir oficina → comentario → Confirmar (mismo patrón: "esta acción
+   hará que el trámite avance… y podría no estar disponible en su bandeja").
+Los frames quedaron en `%TEMP%\...\scratchpad\video_cd01\` (mosaics m0-m7), por si hace falta
+revisarlos nuevamente — si no están más, se puede volver a descargar el video y repetir el método.
+Decir la palabra clave `VIDEO-CD01` para retomar y terminar de volcar esto al artifact.
+
 **PENDIENTE — palabra clave `BUSCADOR-IA`** (23/12, sin empezar): sumar una sección en /admin del
 Nomenclador donde la usuaria escribe en texto libre qué artículo quiere cargar y el sistema busca
 contra el Catálogo WEB **por comprensión** (sinónimos, jerga, descripciones largas — no solo por
