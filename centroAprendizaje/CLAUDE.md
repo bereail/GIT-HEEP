@@ -17,11 +17,13 @@ elemento, objeto del gasto y «— Cód. externo: …» (códigos del hospital d
 genérico sin código: Repuesto electrónica, Repuesto endoscopio, Colimador). Decisiones de la usuaria en
 `Bioingenieria_dudosos_24-12-2026.xlsx` (trócar, HOOK, cable humidificado, oftalmoscopio, BTR: se piden igual).
 Rechequeado contra el Catálogo WEB del 24/12 (18.581 ítems): ninguno existía. Verificado reabriendo cada documento: 18
-renglones en cada uno, idénticos a la grilla. Falta (lo hace la usuaria): fecha, jurisdicción, correo, Referencia,
-destinatario (Carolina Retamar) y firma conjunta (Vanesa Seguezzo) → Enviar a firmar. Técnica de carga: los campos del
+renglones en cada uno, idénticos a la grilla. **Enviados a firma por la usuaria el 24/12** y registrados en
+/admin/solicitudes-faltantes (servidor y local) como «Alta pedida» con `scripts/registrar_cabys_bioingenieria.py`
+(código del hospital en la nota; copia previa `copias/antes_cabys_bioingenieria_20261224-0833.sqlite3`); el control
+diario avisa cuando aparezcan en el catálogo. Técnica de carga: los campos del
 modal tienen `name` fijo (rubro, subrubrofamilia, elemento, descripcion, inciso, partida_principal, partida_parcial,
 partida_subparcial, unidad_medida, marca); se llenan por JS con el setter nativo + eventos input/change/blur, de a
-pocos renglones por llamada (18 juntos superan los 45 s). Pendiente: registrarlos en /admin/solicitudes-faltantes.
+pocos renglones por llamada (18 juntos superan los 45 s).
 
 **HECHO — `VIDEO-CD01`** (23/12): el artifact "Del Pedido al Pago"
 (`https://claude.ai/code/artifact/c6321838-5921-43e1-8a60-fa33bdb50661`) quedó con la Rama A reescrita en 9
