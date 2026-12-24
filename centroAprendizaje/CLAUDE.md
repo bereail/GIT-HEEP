@@ -25,6 +25,15 @@ modal tienen `name` fijo (rubro, subrubrofamilia, elemento, descripcion, inciso,
 partida_subparcial, unidad_medida, marca); se llenan por JS con el setter nativo + eventos input/change/blur, de a
 pocos renglones por llamada (18 juntos superan los 45 s).
 
+**24/12 — traspaso del pedido a Compras (artifact «Del Pedido al Pago»):** las 17 capturas del CD-01
+redibujadas como maquetas HTML (nítidas, recuadro rojo en lo que se toca, link al minuto del video). Respuesta
+oficial: Guía de Proceso pasos 1–4 → el área solicitante pide carátula, carga nota/CD-01/ficha/presupuestos y hace
+el **Pase** (ese pase es el traspaso); pero «lo decide cada jurisdicción» (video QH7zvgZ7sbQ 26:25). Taller 16/12
+(video del Drive de la usuaria, retranscripto): un hospital arma el pedido en Diagnos → PDF con autorizaciones →
+Compras carátula; el medio del PDF no se entiende en el audio (30:38). ¿Mail en vez de nota de pedido? se preguntó
+en la capacitación oficial y no se respondió (41:36). **Cómo lo hace el HEEP: no está en ninguna fuente**
+(preguntar a Compras). Recorte para escuchar: `D:\Bere\Downloads\Taller_16-12_pedido_28m00-31m45.mp4`.
+
 **HECHO — `VIDEO-CD01`** (23/12): el artifact "Del Pedido al Pago"
 (`https://claude.ai/code/artifact/c6321838-5921-43e1-8a60-fa33bdb50661`) quedó con la Rama A reescrita en 9
 pasos según el video oficial del CD-01 (`https://youtu.be/b76RDFmcV3c`) y **todo desplegable con capturas**:
@@ -39,18 +48,9 @@ quedaron Vista al Tribunal de Cuentas y OPIC (no hay captura oficial). yt-dlp ya
 («This video is not available»): usar el método de `scripts/capturas/`; para que no suene, antes de abrir el
 video se guarda en localStorage de youtube.com `yt-player-volume` = muted (desde `youtube.com/robots.txt`).
 
-**HECHO (falta la clave) — `BUSCADOR-IA`** (23/12): `/admin/nomenclador/buscador-ia` (botón «🤖 Buscador
-con IA» en el panel). `app/services/buscador_ia.py`: 1) Claude propone términos, 2) el `Buscador` de
-`control_altas` los busca en la última copia del catálogo (índice en memoria, ~2 s la primera vez),
-3) Claude ordena hasta 15 candidatos con % y motivo — solo puede elegir códigos de la lista. Modelo
-`claude-opus-5-5` (esfuerzo low/medium), salida JSON con esquema, `fallbacks: "default"`. **Sin la clave
-funciona igual, solo por palabras** (con aviso). Límite: 30 búsquedas cada 10 min. Librería
-`anthropic==0.125.0` en requirements: es la última que corre en Python 3.9 (la 1.x pide 3.10).
-Tests: `tests/test_buscador_ia.py` con cliente simulado (pytest 249/249). **No está en el servidor**
-(deploy congelado después del 21/12). Para activarlo: deploy de esta rama + `pip install -r requirements.txt`
-+ `ANTHROPIC_API_KEY=...` en `/etc/timbo-capacitaciones.env` + `sudo systemctl restart timbo-capacitaciones`;
-el servidor tiene que poder salir a `api.anthropic.com`. **No se probó contra la API real** (sin clave):
-la primera búsqueda real hay que mirarla. Decir `BUSCADOR-IA` para seguir.
+**DESCARTADO — `BUSCADOR-IA`** (24/12, «olvidate del buscador ia»): queda en esta rama
+(`/admin/nomenclador/buscador-ia`, f78d675) y viaja apagado sin `ANTHROPIC_API_KEY`. No proponerlo ni deployar
+la clave salvo que la usuaria lo pida.
 
 21/12 (noche): **LC-02 (Solicitud de compra por licitación) sumado a `/formularios`**, con el mismo circuito
 que LC-01/LC-03: se arma a partir del Reporte de Pedido (fecha, área solicitante = sector tal cual, renglones
