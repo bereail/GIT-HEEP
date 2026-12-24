@@ -7,6 +7,22 @@ en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
 
+**24/12: Bioingeniería — 2 CAByS cargados en TIMBÓ por Claude (pedido explícito), como BORRADOR, sin enviar**:
+**SDO-202600503788** (renglones 1-18) y **SDO-202600503790** (19-36), mensaje «Alta de bienes para el Hospital —
+servicio Bioingeniería (1 de 2 / 2 de 2)». 36 renglones = las 35 familias de
+`Bioingenieria_familias_limpio_22-12-2026.xlsx` + DOSIMETRIA (cód. 7201, de Consejo/Dirección/DX). Grilla con rubro,
+elemento, objeto del gasto y «— Cód. externo: …» (códigos del hospital de cada familia, sacados de
+`antes-de-completar-columna-c-20261222.xlsx` + `control_altas_bioingenieria_17-12-2026.json`):
+`bioingenieria/Bioingenieria_para_cargar_CAByS_24-12-2026.xlsx` (azul = se pide aunque hay algo parecido; amarillo =
+genérico sin código: Repuesto electrónica, Repuesto endoscopio, Colimador). Decisiones de la usuaria en
+`Bioingenieria_dudosos_24-12-2026.xlsx` (trócar, HOOK, cable humidificado, oftalmoscopio, BTR: se piden igual).
+Rechequeado contra el Catálogo WEB del 24/12 (18.581 ítems): ninguno existía. Verificado reabriendo cada documento: 18
+renglones en cada uno, idénticos a la grilla. Falta (lo hace la usuaria): fecha, jurisdicción, correo, Referencia,
+destinatario (Carolina Retamar) y firma conjunta (Vanesa Seguezzo) → Enviar a firmar. Técnica de carga: los campos del
+modal tienen `name` fijo (rubro, subrubrofamilia, elemento, descripcion, inciso, partida_principal, partida_parcial,
+partida_subparcial, unidad_medida, marca); se llenan por JS con el setter nativo + eventos input/change/blur, de a
+pocos renglones por llamada (18 juntos superan los 45 s). Pendiente: registrarlos en /admin/solicitudes-faltantes.
+
 **HECHO — `VIDEO-CD01`** (23/12): el artifact "Del Pedido al Pago"
 (`https://claude.ai/code/artifact/c6321838-5921-43e1-8a60-fa33bdb50661`) quedó con la Rama A reescrita en 9
 pasos según el video oficial del CD-01 (`https://youtu.be/b76RDFmcV3c`) y **todo desplegable con capturas**:
