@@ -32,8 +32,13 @@ pero estas tres alcanzan para empezar a encuadrar la gestión.
 **Del papel al expediente electrónico.** El hospital que ya lo implementó armó el circuito a mano, puertas adentro,
 antes de tocar el sistema: identificó dónde nace el pedido (ej. farmacia), por qué oficinas pasa (mesa de entrada,
 licitaciones) y quién interviene en cada paso. Usan un sistema interno (mencionado como «Diagnos» en la grabación)
-para iniciar el pedido como PDF ya con el análisis de las 3 preguntas resuelto, que viaja por mail con la
-autorización de cada supervisor hasta llegar a compras. Ahí entra TIMBÓ: se carátula el expediente electrónico
+para iniciar el pedido como PDF (desde el «centro de pedido») ya con el análisis de las 3 preguntas resuelto y el
+costo estimado incorporado; ese PDF pasa por las oficinas con la autorización o revisión de cada supervisor hasta
+llegar a licitaciones (min 28:00–29:10). Por qué medio viaja no se entiende con claridad en el audio: en el
+intercambio posterior se oye «en vez de imprimir… el PDF se manda», con menciones a TIMBÓ, mail y firmador web
+(30:38–31:10), y que mesa de entrada carátula «con un correo» (30:22). Revisado de nuevo el 24/12/2026 sobre el
+video del Drive de la usuaria. La orden de provisión también la arman en Diagnos y la suben como documento
+importado (1:18:00). Ahí entra TIMBÓ: se carátula el expediente electrónico
 según la herramienta elegida. Quién carátula varía por hospital (en este caso, el circuito arrancó con la propia
 oficina de compras liderando el trámite para no frenar el arranque, y después fue cediendo la tarea a mesa de
 entrada). Punto clave: el papel desaparece, pero el diálogo entre las oficinas no — es lo único que reemplaza al
