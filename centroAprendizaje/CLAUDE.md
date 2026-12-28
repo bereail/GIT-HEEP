@@ -27,15 +27,19 @@ pocos renglones por llamada (18 juntos superan los 45 s).
 
 **28/12 — los 2 CAByS de Bioingeniería (SDO-202600503788 y SDO-202600503790) fueron RECHAZADOS**: los
 consideraron equipamiento/proyectos médicos, no Alta de bienes CAByS. Van por otro circuito: Solicitud de
-Artículos Faltantes del Nomenclador (planilla modelo, rubro 38). Armada `Solicitud_Articulos_Faltantes_
-Bioingenieria_28-12-2026.xlsx` (Desktop de la usuaria) con los 34 renglones de bienes (se sacaron Reparación
-BTR —rubro 502— y Dosimetría —rubro 503—, son servicios, no corresponden a este circuito; quedan sueltos,
-sin resolver todavía). Registrada en `/admin/solicitudes-faltantes` (**solo local, no servidor**, id 7) con
-`armar_solicitud_bioingenieria.py` (quedó en el scratchpad de la sesión, no en el repo); copia previa
-`instance/antes-cargar-solicitud-bioingenieria-20261228-095012.sqlite3`. Chequeada contra el Catálogo WEB
-local del 18/12 (no contra el del 24/12: esa copia no estaba guardada en local) — **falta «Rechequear» en el
-panel cuando se tenga la copia del 24/12**. Resultado del chequeo: 10 renglones «revisar» (algo parecido), 24
-«no está»; todos en seguimiento «Pendiente» (todavía no se mandó la planilla).
+Artículos Faltantes del Nomenclador (planilla modelo). Armada `Solicitud_Articulos_Faltantes_
+Bioingenieria_28-12-2026.xlsx` (Desktop de la usuaria) con **35 renglones = las 35 familias de
+`Bioingenieria_familias_limpio_22-12-2026.xlsx`** (se sacó solo DOSIMETRIA, cód. 7201: no es una familia de
+Bioingeniería, es de Consejo/Dirección/DX. Reparación BTR —rubro 502, servicio— SÍ se mantiene: es una de
+las 35 familias de Bioingeniería aunque su rubro no sea de bienes). Registrada en
+`/admin/solicitudes-faltantes` (**solo local, no servidor**, id 7) con `armar_solicitud_bioingenieria.py`
+(quedó en el scratchpad de la sesión, no en el repo); copias previas
+`instance/antes-cargar-solicitud-bioingenieria-20261228-095012.sqlite3` y
+`instance/antes-corregir-solicitud-bioingenieria-20261228-100714.sqlite3`. **Rechequeada contra el Catálogo
+WEB real bajado el 28/12 (18.581 ítems, mismo sitio oficial `santafe.gob.ar/gestionesdecompras` que ya usa
+`actualizar_catalogo.py`)**, no contra el del 24/12 (esa copia puntual no había quedado guardada en esta PC).
+Resultado: 10 renglones «revisar» (algo parecido), 25 «no está»; todos en seguimiento «Pendiente» (todavía no
+se mandó la planilla).
 
 **24/12 — traspaso del pedido a Compras (artifact «Del Pedido al Pago»):** las 17 capturas del CD-01
 redibujadas como maquetas HTML (nítidas, recuadro rojo en lo que se toca, link al minuto del video). Respuesta
