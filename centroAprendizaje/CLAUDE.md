@@ -44,6 +44,9 @@ transcripción del taller, el chat de WhatsApp «Compras H E Eva Perón» y la G
    mandarlo, o eso se resuelve después, ya en el expediente?
 5. El «Pase» del paso 4 de la Guía de Proceso, ¿lo hace el área solicitante misma o lo tiene que hacer otra persona?
 6. ¿Quién carátula el expediente en el HEEP: la propia oficina de Compras, o Mesa de Entradas?
+7. **«Bóveda»** (término del Diccionario, estado `pendiente` en `glosario.json`): lo preguntó alguien en el chatbot
+   de TIMBÓ Compras el 18/11 y no hay ninguna fuente oficial que lo mencione. ¿A qué se refiere en el circuito de
+   compras del HEEP?
 
 **HECHO — `VIDEO-CD01`** (23/12): el artifact "Del Pedido al Pago"
 (`https://claude.ai/code/artifact/c6321838-5921-43e1-8a60-fa33bdb50661`) quedó con la Rama A reescrita en 9
