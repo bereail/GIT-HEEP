@@ -1,6 +1,6 @@
 # Centro de Aprendizaje — memoria del proyecto
 
-**Última actualización: 2026/12/23 (noche)**
+**Última actualización: 2026/12/28**
 
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
@@ -33,6 +33,17 @@ el **Pase** (ese pase es el traspaso); pero «lo decide cada jurisdicción» (vi
 Compras carátula; el medio del PDF no se entiende en el audio (30:38). ¿Mail en vez de nota de pedido? se preguntó
 en la capacitación oficial y no se respondió (41:36). **Cómo lo hace el HEEP: no está en ninguna fuente**
 (preguntar a Compras). Recorte para escuchar: `D:\Bere\Downloads\Taller_16-12_pedido_28m00-31m45.mp4`.
+
+**28/12 — preguntas armadas para llevarle a Compras** (nada de esto está en ninguna fuente del repo, se buscó en la
+transcripción del taller, el chat de WhatsApp «Compras H E Eva Perón» y la Guía de Proceso oficial):
+1. Antes de que el expediente entre a TIMBÓ, ¿el pedido se arma en algún sistema propio del HEEP (tipo «Diagnos») o
+   se hace en papel/Word?
+2. ¿Por qué medio llega ese pedido a Compras en el HEEP: mail, nota de pedido impresa, o se sube directo a TIMBÓ?
+3. Si es por mail: ¿a qué casilla, con qué asunto o formato para que lo tomen?
+4. El PDF del pedido del área solicitante, ¿necesita alguna firma/autorización previa (jefe de servicio) antes de
+   mandarlo, o eso se resuelve después, ya en el expediente?
+5. El «Pase» del paso 4 de la Guía de Proceso, ¿lo hace el área solicitante misma o lo tiene que hacer otra persona?
+6. ¿Quién carátula el expediente en el HEEP: la propia oficina de Compras, o Mesa de Entradas?
 
 **HECHO — `VIDEO-CD01`** (23/12): el artifact "Del Pedido al Pago"
 (`https://claude.ai/code/artifact/c6321838-5921-43e1-8a60-fa33bdb50661`) quedó con la Rama A reescrita en 9
