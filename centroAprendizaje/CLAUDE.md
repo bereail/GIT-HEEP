@@ -22,6 +22,9 @@ en `README.md`; acá va lo que no se deduce del código.
   estéril 37.9.12.1, kit de aféresis con vidrio 37.2.752.1, Anti-CDE 10 ml vs 5 ml). Detalle en
   `Hemoterapia_control_02-01-2027.xlsx` (Downloads). Script: `scripts/armar_solicitud_hemoterapia.py`.
   Cuando se mande, registrarla en `/admin/solicitudes-faltantes` como se hizo con Bioingeniería.
+- **Depósito: planilla de reunión lista** en el Escritorio, `Deposito_reunion_02-01-2027.xlsx` (mismo formato que
+  la de Hemoterapia del 30/12: 805 «quedó afuera» + 183 «hay que agregar»), armada con
+  `scripts/armar_planilla_deposito_reunion.py` desde `control-altas-deposito (1).xlsx` (catálogo del 02/01). Falta la reunión.
 
 **24/12: Bioingeniería — 2 CAByS cargados en TIMBÓ por Claude (pedido explícito), como BORRADOR, sin enviar**:
 **SDO-202600503788** (renglones 1-18) y **SDO-202600503790** (19-36), mensaje «Alta de bienes para el Hospital —
