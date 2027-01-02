@@ -1,11 +1,26 @@
 # Centro de Aprendizaje — memoria del proyecto
 
-**Última actualización: 2026/12/28**
+**Última actualización: 2027/01/02**
 
 Contexto para retomar el trabajo desde cualquier PC. El detalle técnico está
 en `README.md`; acá va lo que no se deduce del código.
 
 ## ▶ PUNTO DE RETOMA (16/12/2026) — leer primero
+
+**02/01 — PENDIENTES:**
+- **Bioingeniería: esperando la aprobación** de la Solicitud de Artículos Faltantes (35 renglones), que la usuaria
+  mandó por mail el 28/12. Registrada en `/admin/solicitudes-faltantes` (servidor y local) como «Mail 28/12/2026»,
+  los 35 en «Alta pedida» (el control diario avisa cuando aparezcan); los 2 CAByS del 24/12 pasaron a «Rechazado».
+  Script `scripts/registrar_mail_bioingenieria.py` (en el servidor se corrió desde /tmp, sin commit allá; copia
+  previa `copias/antes_mail_bioingenieria_20270102-1049.sqlite3`; local `instance/antes-mail-bioingenieria-20270102.sqlite3`).
+- **Hemoterapia: FALTA ENVIAR** `D:\Bere\Downloads\Solicitud_Articulos_Faltantes_Hemoterapia_02-01-2027.xlsx`
+  (planilla modelo, 20 renglones). Sale de los 51 aprobados de `Hemoterapia_reunion_30-12-2026.xlsx` (hoja «2. HAY
+  QUE AGREGAR»), revisados uno por uno contra el Catálogo WEB del 02/01 (18.614 ítems): todos son rubros 37/38;
+  **26 ya estaban tal cual** (Anti-A/B/AB/D/K/C/c/E/e, paneles, portaobjetos, tubos EDTA, aguja fístula 16G…: el
+  control del 29/12 no los había encontrado por palabras) y no se piden; 3 parecidos para confirmar (conector
+  estéril 37.9.12.1, kit de aféresis con vidrio 37.2.752.1, Anti-CDE 10 ml vs 5 ml). Detalle en
+  `Hemoterapia_control_02-01-2027.xlsx` (Downloads). Script: `scripts/armar_solicitud_hemoterapia.py`.
+  Cuando se mande, registrarla en `/admin/solicitudes-faltantes` como se hizo con Bioingeniería.
 
 **24/12: Bioingeniería — 2 CAByS cargados en TIMBÓ por Claude (pedido explícito), como BORRADOR, sin enviar**:
 **SDO-202600503788** (renglones 1-18) y **SDO-202600503790** (19-36), mensaje «Alta de bienes para el Hospital —
@@ -38,8 +53,8 @@ las 35 familias de Bioingeniería aunque su rubro no sea de bienes). Registrada 
 `instance/antes-corregir-solicitud-bioingenieria-20261228-100714.sqlite3`. **Rechequeada contra el Catálogo
 WEB real bajado el 28/12 (18.581 ítems, mismo sitio oficial `santafe.gob.ar/gestionesdecompras` que ya usa
 `actualizar_catalogo.py`)**, no contra el del 24/12 (esa copia puntual no había quedado guardada en esta PC).
-Resultado: 10 renglones «revisar» (algo parecido), 25 «no está»; todos en seguimiento «Pendiente» (todavía no
-se mandó la planilla).
+Resultado: 10 renglones «revisar» (algo parecido), 25 «no está»; **mandada por mail el 28/12** (ver
+PENDIENTES del 02/01 arriba).
 
 **24/12 — traspaso del pedido a Compras (artifact «Del Pedido al Pago»):** las 17 capturas del CD-01
 redibujadas como maquetas HTML (nítidas, recuadro rojo en lo que se toca, link al minuto del video). Respuesta
