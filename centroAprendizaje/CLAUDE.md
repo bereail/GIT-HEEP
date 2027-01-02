@@ -13,8 +13,9 @@ en `README.md`; acá va lo que no se deduce del código.
   los 35 en «Alta pedida» (el control diario avisa cuando aparezcan); los 2 CAByS del 24/12 pasaron a «Rechazado».
   Script `scripts/registrar_mail_bioingenieria.py` (en el servidor se corrió desde /tmp, sin commit allá; copia
   previa `copias/antes_mail_bioingenieria_20270102-1049.sqlite3`; local `instance/antes-mail-bioingenieria-20270102.sqlite3`).
-- **Hemoterapia: FALTA ENVIAR** `D:\Bere\Downloads\Solicitud_Articulos_Faltantes_Hemoterapia_02-01-2027.xlsx`
-  (planilla modelo, 20 renglones). Sale de los 51 aprobados de `Hemoterapia_reunion_30-12-2026.xlsx` (hoja «2. HAY
+- **Hemoterapia: FALTA ENVIAR** `D:\Bere\Downloads\Modelo_Solic_Artículos_Faltantes_Nomenclador.xlsx`
+  (planilla modelo con los **51** artículos aprobados, uno por renglón, pedido de la usuaria; la versión filtrada de
+  20 renglones `Solicitud_Articulos_Faltantes_Hemoterapia_02-01-2027.xlsx` quedó descartada). Sale de los 51 aprobados de `Hemoterapia_reunion_30-12-2026.xlsx` (hoja «2. HAY
   QUE AGREGAR»), revisados uno por uno contra el Catálogo WEB del 02/01 (18.614 ítems): todos son rubros 37/38;
   **26 ya estaban tal cual** (Anti-A/B/AB/D/K/C/c/E/e, paneles, portaobjetos, tubos EDTA, aguja fístula 16G…: el
   control del 29/12 no los había encontrado por palabras) y no se piden; 3 parecidos para confirmar (conector
